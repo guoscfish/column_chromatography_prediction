@@ -12,6 +12,7 @@
 | 少量权威结果与负结果 | [research](../research/README.md) |
 | 逐profile实际能力 | [CAPABILITY_MATRIX](CAPABILITY_MATRIX.md) |
 | 等价证据、阻塞与精简统计 | [EQUIVALENCE_REPORT](EQUIVALENCE_REPORT.md) |
+| 受控4g资源、原字节与恢复 | [resources](../resources/README.md) |
 | main方法的版本及迁移身份 | [LEGACY_TO_NEW_CAPABILITY_MATRIX](LEGACY_TO_NEW_CAPABILITY_MATRIX.md) |
 
 数据/权限合同位于 [protected_artifacts](../configs/protected_artifacts.json)、[data_consumption_register](../configs/data_consumption_register.json)。原论文/发布代码与历史项目实现的详细比较保留在 [归档paper/code审计](https://github.com/guoscfish/column_chromatography_prediction/blob/973ccaf8cb436e129ba3facc79d42853263923ce/docs/model/PAPER_CODE_CONTRACT_AUDIT.md)；其中“current Clean”描述原审计时期，不能替代当前独立V2合同。

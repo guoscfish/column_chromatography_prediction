@@ -1,8 +1,8 @@
 """Real Row adapter using the same model and same-initialization fit recipe.
 
 Execution requires the caller's separate training/label/provider permissions.
-This path is implemented, but new real training and K3 trajectories have not
-been measured in the migration task.
+Actual CPU2 retraining is qualified only for the states listed in the
+equivalence report; new online experiments still require separate authorization.
 """
 from __future__ import annotations
 from pathlib import Path
@@ -85,6 +85,24 @@ class QGeoGNNRowBackend(QGeoGNNBackend):
 
     def fit(self, **context):
         return self._fit_member(member=0,**context)
+
+    def validate(self, *, fit, validation_ids, validation_labels):
+        """Preserve main's native float32 truth arithmetic for Row metrics.
+
+        JSON labels are Python floats. Letting NumPy infer float64 here changes
+        RMSE/NRMSE despite bitwise-identical predictions and training history.
+        The original train_source reads float32 graph.y; do the same at report
+        time rather than accepting a small numeric drift.
+        """
+        if tuple(validation_ids) != self.validation_ids or set(validation_labels) != set(validation_ids):
+            raise ValueError('Row validation identity/order differs from prepared split')
+        from ...predictor.inference import predict_outputs
+        from ..evaluation.point import point_metrics
+        atom, angle = self._graphs(validation_ids)
+        prediction = predict_outputs(self._model(fit), atom, angle,
+                                     list(range(len(validation_ids))), int(self.config['batch_size']))
+        truth = np.asarray([validation_labels[i] for i in validation_ids], dtype=np.float32)
+        return point_metrics(truth, prediction, self.preprocessing['target_scales'])
 
     def recover_fit(self, **context):
         from .state import AmbiguousFit

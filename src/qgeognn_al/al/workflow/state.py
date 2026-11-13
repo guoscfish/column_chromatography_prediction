@@ -317,7 +317,12 @@ class RoundWorkflow:
         if self.selector is not None:
             if agent_plan is not None:
                 raise ValueError('cannot override a bound profile selector with a provided plan')
-            selection = self.selector.select(snapshot=snapshot, state=json.loads(json.dumps(self.state)),
+            # Host selectors receive only the current selection context. Keep
+            # validation scores and workflow recovery state outside this boundary.
+            selection_state = {key: self.state[key] for key in
+                               ('round', 'labeled_ids', 'candidate_ids', 'labels', 'fit')}
+            selection = self.selector.select(snapshot=snapshot,
+                                             state=json.loads(json.dumps(selection_state)),
                                              budget=count, spec=self.spec)
         elif agent_plan is None:
             selection = select(snapshot, acquisition=self.spec.acquisition, budget=count,
@@ -334,9 +339,9 @@ class RoundWorkflow:
             raise ValueError('selector budget or feature binding mismatch')
         if [r.get('sample_id') for r in selection['trace']] != list(selection['selected_ids']):
             raise ValueError('selection trace order differs from selected IDs')
-        chosen = selection['selected_ids']
-        if len(set(chosen)) != count or not set(chosen) <= set(self.state['candidate_ids']):
-            raise ValueError('acquisition violated the authorized budget or candidate set')
+        chosen = validate_plan({'selected_ids': selection['selected_ids']},
+                               candidate_ids=authorization.candidate_ids, budget=count)
+        selection = {**selection, 'selected_ids': list(chosen)}
         payload = {'schema_version': 2, 'scope': self.spec.scope, 'event': 'selection_frozen', 'round': self.state['round'],
                    'outer_seed': self.spec.seed, 'checkpoint_hash': self.state['fit']['checkpoint_hash'],
                    'labeled_ids_hash': content_hash(self.state['labeled_ids']),

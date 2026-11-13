@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "updated": "2026-09-04",
   "interpretation": {
     "developmental_available": "The outcomes may be reused for explicitly developmental analysis with prior use disclosed.",
@@ -14,7 +14,16 @@
       "validation_model_selection": true,
       "test_truth_read": true,
       "outcomes_inspected": true,
-      "experiments": ["data_audit", "E0", "G0", "E1", "E2", "A1a", "I0", "4g source anchors for E4/S1/T1/T1b-1"],
+      "experiments": [
+        "data_audit",
+        "E0",
+        "G0",
+        "E1",
+        "E2",
+        "A1a",
+        "I0",
+        "4g source anchors for E4/S1/T1/T1b-1"
+      ],
       "developmental_available": true,
       "pristine_confirmatory_available": false,
       "notes": "Extensively consumed source and in-domain AL dataset."
@@ -27,7 +36,17 @@
       "validation_model_selection": true,
       "test_truth_read": true,
       "outcomes_inspected": true,
-      "experiments": ["data_audit", "E0", "G0", "E1", "E4", "S1", "T1", "T1b-1", "I0"],
+      "experiments": [
+        "data_audit",
+        "E0",
+        "G0",
+        "E1",
+        "E4",
+        "S1",
+        "T1",
+        "T1b-1",
+        "I0"
+      ],
       "developmental_available": true,
       "pristine_confirmatory_available": false,
       "notes": "Repeated target-outcome use means further architecture selection is developmental, not independent confirmation."
@@ -40,7 +59,9 @@
       "validation_model_selection": false,
       "test_truth_read": false,
       "outcomes_inspected": true,
-      "experiments": ["data_audit"],
+      "experiments": [
+        "data_audit"
+      ],
       "developmental_available": true,
       "pristine_confirmatory_available": false,
       "notes": "Outcome columns were read for repository data audit; no current-study training or held-out test artifact was found. Legacy application functions alone are not evidence of execution."
@@ -53,7 +74,9 @@
       "validation_model_selection": false,
       "test_truth_read": false,
       "outcomes_inspected": true,
-      "experiments": ["data_audit"],
+      "experiments": [
+        "data_audit"
+      ],
       "developmental_available": true,
       "pristine_confirmatory_available": false,
       "notes": "Outcome columns were read for repository data audit; no current-study training or held-out test artifact was found."
@@ -66,7 +89,9 @@
       "validation_model_selection": false,
       "test_truth_read": false,
       "outcomes_inspected": true,
-      "experiments": ["data_audit"],
+      "experiments": [
+        "data_audit"
+      ],
       "developmental_available": true,
       "pristine_confirmatory_available": false,
       "notes": "Outcome columns were read for repository data audit; no current-study training or held-out test artifact was found."
@@ -79,7 +104,9 @@
       "validation_model_selection": false,
       "test_truth_read": false,
       "outcomes_inspected": true,
-      "experiments": ["data_audit"],
+      "experiments": [
+        "data_audit"
+      ],
       "developmental_available": true,
       "pristine_confirmatory_available": false,
       "notes": "Outcome columns were read for repository data audit; no current-study training or held-out test artifact was found."
@@ -92,7 +119,9 @@
       "validation_model_selection": false,
       "test_truth_read": false,
       "outcomes_inspected": true,
-      "experiments": ["data_audit"],
+      "experiments": [
+        "data_audit"
+      ],
       "developmental_available": true,
       "pristine_confirmatory_available": false,
       "notes": "Outcome columns were read for repository data audit; no current-study training or held-out test artifact was found."
@@ -105,10 +134,39 @@
       "validation_model_selection": false,
       "test_truth_read": false,
       "outcomes_inspected": true,
-      "experiments": ["data_audit"],
+      "experiments": [
+        "data_audit"
+      ],
       "developmental_available": true,
       "pristine_confirmatory_available": false,
       "notes": "Outcome columns were read for repository data audit; no current-study training or held-out test artifact was found."
     }
-  ]
+  ],
+  "resource_layout_updated": "2026-11-12",
+  "historical_contract": {
+    "commit": "973ccaf8cb436e129ba3facc79d42853263923ce",
+    "path": "docs/data_consumption_register.json",
+    "git_blob": "8ae005a55626d54b843a9a4a47f884564472e02c",
+    "bytes": 5089,
+    "sha256": "0f41a2ea8c043b085bfec5d602e7d64376f31547644ad091a3b03970b7dbafb1"
+  },
+  "current_resources": {
+    "manifest": "resources/manifest.json",
+    "current_study": "4g Row AL",
+    "canonical_4g": "resources/4g/canonical.csv",
+    "graph_cache_4g": "resources/4g/graph_cache.pt",
+    "row_partitions": "resources/4g/partitions",
+    "historical_source_anchors": "resources/4g/source_anchors",
+    "label_policy": "The canonical byte resource contains historical targets; RowDataset.from_files parses only seven public X columns. L0, validation and previously revealed labels must be separate explicitly authorized role-limited readonly snapshots. U/test truth is not opened by resource validation or selection.",
+    "source_anchor_policy": "Historical seed42/525/1101 full-source anchors are preserved evidence, not same-current-L K3 and not Row AL warm-starts.",
+    "retired_from_current_study": [
+      "8g graph cache",
+      "threshold-sensitivity canonical 8g",
+      "L375 d28 4g partitions",
+      "d28 8g partitions",
+      "low-budget transfer preregistration",
+      "data-audit process tables"
+    ],
+    "consumption_change": "No historical exposure flags or dataset source hashes are reset by this directory migration."
+  }
 }

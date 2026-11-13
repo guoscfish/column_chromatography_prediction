@@ -80,6 +80,12 @@ class ResponsesTransport:
         self.client_factory = client_factory
 
     def call(self, messages, config):
+        return self._call(messages, config)
+
+    def call_durable(self, messages, config, persist_completed):
+        return self._call(messages, config, persist_completed)
+
+    def _call(self, messages, config, persist_completed=None):
         # No secret lookup, SDK import, or client creation occurs before this gate.
         if not self.allow_provider:
             raise PermissionError('new paid provider execution requires separate explicit authorization')
@@ -91,28 +97,37 @@ class ResponsesTransport:
         if factory is None:
             from openai import OpenAI
             factory = OpenAI
+        completed = None
         try:
             with factory(api_key=key, base_url=config.base_url, max_retries=0, timeout=config.timeout_seconds) as client:
                 with client.responses.stream(model=config.model, input=messages,
                         reasoning={'effort':config.reasoning_effort}, tools=[], store=False,
                         **({} if config.max_output_tokens is None else {'max_output_tokens':config.max_output_tokens})) as stream:
                     response = stream.get_final_response()
-            if not isinstance(response.id,str) or not response.id.strip():
-                raise ValueError('missing provider response identity')
-            if response.status != 'completed':
-                raise ValueError('incomplete provider response')
-            if response.model != config.model and not response.model.startswith(config.model+'-'):
-                raise ValueError('served model drift')
-            if any(item.type not in ('message','reasoning') for item in response.output):
-                raise ValueError('native tool output rejected')
-            if not isinstance(response.output_text,str) or not response.output_text.strip():
-                raise ValueError('empty provider response')
+                    if not isinstance(response.id,str) or not response.id.strip():
+                        raise ValueError('missing provider response identity')
+                    if response.status != 'completed':
+                        raise ValueError('incomplete provider response')
+                    if response.model != config.model and not response.model.startswith(config.model+'-'):
+                        raise ValueError('served model drift')
+                    if any(item.type not in ('message','reasoning') for item in response.output):
+                        raise ValueError('native tool output rejected')
+                    if not isinstance(response.output_text,str) or not response.output_text.strip():
+                        raise ValueError('empty provider response')
+                    result = response.output_text, {'source_kind':'online','response_id':response.id,
+                        'served_model':response.model,'usage':response.usage.model_dump(mode='json') if response.usage else None,
+                        'native_tool_calls':0,'paid_request':True}
+                    # Preserve validated completion before stream/client __exit__.
+                    # Close failures must not lose success or incur a second call.
+                    if persist_completed is not None:
+                        persist_completed(*result)
+                    completed = result
         except Exception as error:
+            if completed is not None:
+                return completed
             # Never persist SDK error text, stderr, credential or provider body.
             raise RuntimeError('provider call/validation failed: '+type(error).__name__) from None
-        return response.output_text, {'source_kind':'online','response_id':response.id,
-            'served_model':response.model,'usage':response.usage.model_dump(mode='json') if response.usage else None,
-            'native_tool_calls':0,'paid_request':True}
+        return completed
 
 
 class DurableTransport:
@@ -143,6 +158,18 @@ class DurableTransport:
             payload = read_envelope(receipt)['payload']
             if payload['request_sha256'] != key:
                 raise ValueError('request changed after durable response')
+            self._validate_completion(payload['answer'], payload['provenance'], config)
+            return payload['answer'], payload['provenance']
+        completed = self.root/f'turn_{turn:02d}.completed.json'
+        if completed.exists():
+            if not marker.exists() or read_envelope(marker)['payload']['request_sha256'] != key:
+                raise ValueError('completed response lacks matching dispatch marker')
+            payload = read_envelope(completed)['payload']
+            if payload['request_sha256'] != key or payload.get('validated_completed') is not True:
+                raise ValueError('completed response request binding mismatch')
+            self._validate_completion(payload['answer'], payload['provenance'], config)
+            write_envelope(receipt, {'request_sha256':key,'answer':payload['answer'],
+                                    'provenance':payload['provenance']},exclusive=True)
             return payload['answer'], payload['provenance']
         if marker.exists():
             if read_envelope(marker)['payload']['request_sha256'] != key:
@@ -153,6 +180,24 @@ class DurableTransport:
         self.root.mkdir(parents=True,exist_ok=True)
         write_envelope(marker, {'request_sha256':key,'transport':self.transport.kind,
                                'messages':messages,'config':asdict(config)},exclusive=True)
-        answer, provenance = self.transport.call(messages,config)
+        def persist_completed(answer, provenance):
+            self._validate_completion(answer, provenance, config)
+            write_envelope(completed, {'request_sha256':key,'answer':answer,
+                'provenance':provenance,'validated_completed':True},exclusive=True)
+        if hasattr(self.transport, 'call_durable'):
+            answer, provenance = self.transport.call_durable(messages,config,persist_completed)
+        else:
+            answer, provenance = self.transport.call(messages,config)
+        self._validate_completion(answer, provenance, config)
         write_envelope(receipt, {'request_sha256':key,'answer':answer,'provenance':provenance},exclusive=True)
         return answer, provenance
+
+    def _validate_completion(self, answer, provenance, config):
+        if not isinstance(answer,str) or not answer.strip() or not isinstance(provenance,dict):
+            raise ValueError('invalid completed answer/provenance')
+        if self.transport.paid:
+            model=provenance.get('served_model')
+            if (not isinstance(model,str) or not (model==config.model or model.startswith(config.model+'-'))
+                    or not isinstance(provenance.get('response_id'),str) or not provenance['response_id'].strip()
+                    or provenance.get('native_tool_calls')!=0):
+                raise ValueError('completed provider identity/tool audit mismatch')

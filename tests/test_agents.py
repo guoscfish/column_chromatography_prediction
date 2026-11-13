@@ -70,6 +70,13 @@ def test_provided_packet_has_no_truth_channel_and_cannot_cross_seed_or_round():
     registry = json.loads((Path(__file__).resolve().parents[1]/'configs/method_registry.json').read_text())
     assert registry['provider_execution_supported'] is True
     assert registry['provider_authorization_required'] is True and registry['full_ready'] is False
-    assert all(p['runner_adapter_implemented'] and p['trajectory_equivalence']=='NOT_VERIFIED' for p in registry['agent_profiles'].values())
+    assert all(p['runner_adapter_implemented'] for p in registry['agent_profiles'].values())
+    qualified={name for name,p in registry['agent_profiles'].items()
+               if p['trajectory_equivalence']!='NOT_VERIFIED'}
+    assert qualified=={'cw16_llm16_scientist_v2','free16_cwgradient_lcmd16'}
+    for name in qualified:
+        status=registry['agent_profiles'][name]['trajectory_equivalence']
+        assert status.startswith('END_TO_END_EQUIVALENCE_PASS: seed157 two historical offline transitions only;')
+        assert status.endswith('ONLINE_NOT_MEASURED')
     assert all(profile['new_runner_adapter'] is False and profile['status'] == 'HISTORICAL_FROZEN'
                for profile in registry['archived_agent_protocols'].values())

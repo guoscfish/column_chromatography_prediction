@@ -10,7 +10,7 @@ from src.qgeognn_al.al.workflow.state import read_envelope, write_envelope
 from src.qgeognn_al.infra.contracts import content_hash
 
 
-def setup(root, acquisition='lcmd', **changes):
+def setup(root, acquisition='lcmd', selector=None, **changes):
     options = dict(seed=157, acquisition_seed=157000471, acquisition=acquisition, representation='latent',
                    batch_size=2, target_budget=6, initial_ids=('L0','L1'), candidate_ids=('U0','U1','U2','U3'),
                    validation_ids=('V0','V1'), dataset_hash='1'*64, split_hash='2'*64,
@@ -27,7 +27,7 @@ def setup(root, acquisition='lcmd', **changes):
         calls.append((ids,frozen)); return {identity: [2.,4.] for identity in ids}
     broker = LabelBroker(spec=spec, initial_labels={'L0':[1.,2.],'L1':[3.,6.]},
                          validation_labels={'V0':[1.2,2.2],'V1':[3.2,4.2]}, reveal=reveal)
-    workflow = RoundWorkflow(root, spec=spec, backend=backend, labels=broker)
+    workflow = RoundWorkflow(root, spec=spec, backend=backend, labels=broker, selector=selector)
     return workflow, spec, backend, broker, calls
 
 
@@ -185,3 +185,65 @@ def test_fixed_trajectory_profile_uses_one_U0_permutation_across_rounds(tmp_path
     expected=np.random.default_rng(s.acquisition_seed).permutation(list(s.candidate_ids)).tolist()[:3]
     assert [identity for ids,_ in c for identity in ids]==expected
     assert [len(ids) for ids,_ in c]==[2,1]
+
+
+class SuppliedSelector:
+    contract_hash = 'b' * 64
+
+    def __init__(self, selected_ids):
+        self.selected_ids = selected_ids
+
+    def select(self, *, snapshot, state, budget, spec):
+        return {'selected_ids': self.selected_ids, 'acquisition': 'owned_selector_fixture',
+                'seed': spec.acquisition_seed, 'budget': budget, 'feature_hash': snapshot.sha256,
+                'trace': [{'sample_id': identity, 'selection_order': position}
+                          for position, identity in enumerate(self.selected_ids)], 'audit': {}}
+
+
+@pytest.mark.parametrize('selected_ids', [
+    ['U0', 'U0', 'U1'],  # Correct unique count used to hide an overlong list.
+    ['U0', 'U0'], ['U0'], ['U0', 'U1', 'U2'], ['U0', 'V0'],
+])
+def test_bound_selector_invalid_ids_never_reach_freeze_or_reveal(tmp_path, selected_ids):
+    workflow, _, _, _, callbacks = setup(tmp_path, selector=SuppliedSelector(selected_ids))
+    ready(workflow)
+    before = json.loads(json.dumps(workflow.state))
+    with pytest.raises(ValueError):
+        workflow.advance()
+    assert workflow.state == before
+    assert not (tmp_path / 'round_0000.freeze.json').exists()
+    assert not (tmp_path / 'round_0000.reveal_started.json').exists()
+    assert not (tmp_path / 'round_0000.labels.json').exists()
+    assert callbacks == []
+
+
+def test_selector_context_excludes_validation_and_cannot_mutate_workflow_state(tmp_path):
+    seen = {}
+
+    class MutatingSelector(SuppliedSelector):
+        def select(self, *, snapshot, state, budget, spec):
+            assert set(state) == {'round', 'labeled_ids', 'candidate_ids', 'labels', 'fit'}
+            seen.update(json.loads(json.dumps(state)))
+            result = super().select(snapshot=snapshot, state=state, budget=budget, spec=spec)
+            state['round'] = 999
+            state['labeled_ids'].append('V0')
+            state['candidate_ids'].clear()
+            state['labels']['L0'][0] = 999.
+            state['fit']['checkpoint_hash'] = 'f' * 64
+            return result
+
+    workflow, _, _, _, callbacks = setup(tmp_path, selector=MutatingSelector(['U0', 'U1']))
+    ready(workflow)
+    before = json.loads(json.dumps(workflow.state))
+    assert before['validation']
+    assert workflow.advance() == 'frozen'
+    assert seen == {key: before[key] for key in ('round', 'labeled_ids', 'candidate_ids', 'labels', 'fit')}
+    for key, value in before.items():
+        if key != 'phase':
+            assert workflow.state[key] == value
+    assert callbacks == []
+    frozen = read_envelope(tmp_path / 'round_0000.freeze.json')['payload']
+    assert frozen['selected_ids'] == ['U0', 'U1']
+    assert frozen['checkpoint_hash'] == before['fit']['checkpoint_hash']
+    assert workflow.advance() == 'fit_pending'
+    assert len(callbacks) == 1 and callbacks[0][0] == ('U0', 'U1')

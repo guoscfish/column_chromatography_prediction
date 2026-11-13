@@ -1,53 +1,147 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
+  "resource_manifest": "resources/manifest.json",
+  "historical_contract": {
+    "commit": "973ccaf8cb436e129ba3facc79d42853263923ce",
+    "path": "docs/PROTECTED_ARTIFACTS.json",
+    "git_blob": "085c4f2bf6a899a7cb46b3679dcab19c84ec3f9f",
+    "bytes": 1655,
+    "sha256": "955fb400ae4c67e1c1d0c43f84c6d92b370c7e26bd53e81a9b1a998b69c0261d"
+  },
+  "scope": "Protect current resource bytes and original inputs. Historical experiments outside the current 4g Row path remain recoverable by fixed Git identity. This register never grants execution or label access.",
   "artifacts": [
     {
-      "path": "experiments/e0_4g_baseline/checkpoints/best.pt",
-      "role": "authoritative_source_checkpoint_seed42"
+      "path": "dataset/Compounds.csv",
+      "role": "original_input_bytes",
+      "bytes": 47513,
+      "sha256": "c5e9e7775257e3474495f8fc160b69bada2e2ec936d0b4374ac22850295a15ae"
     },
     {
-      "path": "experiments/e1_signal_qualification/source_members/member_seed_525/checkpoints/best.pt",
-      "role": "authoritative_source_checkpoint_seed525"
+      "path": "dataset/dataset_25g.csv",
+      "role": "original_input_bytes",
+      "bytes": 83252,
+      "sha256": "6ef36adfa8a73d5b51560cd39776cae78c731a1107b3dfdf2b90661942ac5d06"
     },
     {
-      "path": "experiments/e1_signal_qualification/source_members/member_seed_1101/checkpoints/best.pt",
-      "role": "authoritative_source_checkpoint_seed1101"
+      "path": "dataset/dataset_40g.csv",
+      "role": "original_input_bytes",
+      "bytes": 78430,
+      "sha256": "2d89921b4c84c720a7b3ae97e76d7a996a8f296c417ac42c29adf68d21574e0e"
     },
     {
-      "path": "experiments/e0_4g_baseline/graph_cache_4g.pt",
-      "role": "active_4g_graph_cache"
+      "path": "dataset/dataset_4g.csv",
+      "role": "original_input_bytes",
+      "bytes": 600907,
+      "sha256": "d485d3d46a96458d1baac11b2a21cd33374b1be42ba2303e7ae5823cc8ee553a"
     },
     {
-      "path": "experiments/e0_8g_transfer/graph_cache_8g_only.pt",
-      "role": "active_8g_graph_cache"
+      "path": "dataset/dataset_8g.csv",
+      "role": "original_input_bytes",
+      "bytes": 85472,
+      "sha256": "6bfe9c69ca5b32cb043af9d6cd2809c10bb2a7d27de279784b7e3783d021d5b9"
     },
     {
-      "path": "experiments/e0_4g_baseline/canonical_4g.csv",
-      "role": "canonical_source_dataset"
+      "path": "dataset/dataset_C18.csv",
+      "role": "original_input_bytes",
+      "bytes": 38987,
+      "sha256": "ee354cac032043d219f5bef717adb3ebf46ca8a732f425d97ed93e91d9adff01"
     },
     {
-      "path": "experiments/g0_3_threshold_sensitivity/canonical_8g_no_threshold.csv",
-      "role": "canonical_target_dataset"
+      "path": "dataset/dataset_CN.csv",
+      "role": "original_input_bytes",
+      "bytes": 36984,
+      "sha256": "6445efc28886812c195f5d13475f2e2f6f9f7f8b46ceb2028963c0502b050be5"
     },
     {
-      "path": "experiments/e0_4g_baseline/scaler.json",
-      "role": "frozen_source_scaler"
+      "path": "dataset/dataset_DCM.csv",
+      "role": "original_input_bytes",
+      "bytes": 53864,
+      "sha256": "5e66e1344cb086add5308cbe31591b94f488cfb758cab8268dac3cc3dea396f2"
     },
     {
-      "path": "experiments/e1_signal_qualification/source_members/member_seed_525/scaler.json",
-      "role": "source_member_scaler"
+      "path": "dataset/dataset_NH2.csv",
+      "role": "original_input_bytes",
+      "bytes": 40015,
+      "sha256": "4c16bb550fe7e0e865b2f68348b490fda772275e65daf19e4e346ea04c1f6b65"
     },
     {
-      "path": "experiments/e1_signal_qualification/source_members/member_seed_1101/scaler.json",
-      "role": "source_member_scaler"
+      "path": "resources/4g/canonical.csv",
+      "role": "current_row_source_X_only",
+      "bytes": 1109690,
+      "sha256": "6cbe81311177ae178d10ff75a8f07c41c99a18648ec6104d2ffedca6e912d51c"
     },
     {
-      "path": "experiments/d28_al_engineering/partitions",
-      "role": "frozen_e2_e4_partitions"
+      "path": "resources/4g/graph_cache.pt",
+      "role": "current_row_molecular_graph_cache",
+      "bytes": 2282007,
+      "sha256": "a48f8ea1ce4f89c5a1ea6d17466e7c7ffa0439edb8ec79bd8b765bad3a97c3ee"
     },
     {
-      "path": "experiments/e4_a2a_low_budget_preregistration/partitions",
-      "role": "frozen_low_label_partitions"
+      "path": "resources/4g/data_metadata.json",
+      "role": "canonical_source_provenance",
+      "bytes": 678,
+      "sha256": "d274a88d7c09d387106fe61a79fec1dad9d12013b799943c6de17082c2400c83"
+    },
+    {
+      "path": "resources/4g/source_anchors/seed_42.pt",
+      "role": "protected_frozen_source_anchor_not_row_AL",
+      "bytes": 6997818,
+      "sha256": "7b9e3d0d4c8036c738ef220802e7ee46bc6ab8261cc541fb7d194e8c17044323"
+    },
+    {
+      "path": "resources/4g/source_anchors/seed_525.pt",
+      "role": "protected_frozen_source_anchor_not_row_AL",
+      "bytes": 6997818,
+      "sha256": "719b2eb695e473c024c11eeb070a7835db78a3d5b01b6d50e8c3aa8f694d5916"
+    },
+    {
+      "path": "resources/4g/source_anchors/seed_1101.pt",
+      "role": "protected_frozen_source_anchor_not_row_AL",
+      "bytes": 6997818,
+      "sha256": "23cdc24472d5458046eebaa20aa743228e55ee3d6f1c4c3730d4ff431ea08a60"
+    },
+    {
+      "path": "resources/4g/source_anchors/scaler.json",
+      "role": "protected_frozen_source_anchor_scaler_not_row_AL",
+      "bytes": 1053,
+      "sha256": "43f99c0244fd3e60f19dd3cee6029fd3831c5e90242e6f7bd669984a97774cbf"
+    },
+    {
+      "path": "resources/4g/source_anchors/split_seed_42.csv",
+      "role": "protected_frozen_source_anchor_row42_split_not_row_AL",
+      "bytes": 163950,
+      "sha256": "9a758e115c63cc9de2491d483b224d2e4c4b88fd6aadabaf7a45d4e73263b198"
+    },
+    {
+      "path": "resources/4g/partitions/row_seed_157.csv",
+      "role": "current_frozen_row_partition",
+      "bytes": 375298,
+      "sha256": "e1718212472ae86f5ca3f16c4d8e3905c043b06bf4830e87b5a9d0bb64577472"
+    },
+    {
+      "path": "resources/4g/partitions/row_seed_887.csv",
+      "role": "current_frozen_row_partition",
+      "bytes": 375298,
+      "sha256": "0413fb5c356dc14b1d2c056379ef09f1925835e64fa41fa86dc12aa8703a1807"
+    },
+    {
+      "path": "resources/4g/partitions/row_seed_2357.csv",
+      "role": "current_frozen_row_partition",
+      "bytes": 379461,
+      "sha256": "360d81a9e239d7bbf6e2f89f5ce7db7e119f0783f5e134df122ac08a6fc1f1e7"
+    },
+    {
+      "path": "resources/4g/partitions/row_seed_6101.csv",
+      "role": "current_frozen_row_partition",
+      "bytes": 379461,
+      "sha256": "3c8c809b2b6e63bd0b3d2f28032f0ae60adc66078fafb5e459d4d510d599e338"
+    },
+    {
+      "path": "resources/4g/partitions/row_seed_12203.csv",
+      "role": "current_frozen_row_partition",
+      "bytes": 383624,
+      "sha256": "48f674a428b2c05d788074753105c3bba9bd3e3764f32c1c633d87d228961d35"
     }
-  ]
+  ],
+  "retired_protection": "Historical paths and byte identities are retained in resources/manifest.json; all original main paths and ignored/private data stay untouched."
 }

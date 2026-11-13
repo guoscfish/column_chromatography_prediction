@@ -241,3 +241,32 @@ def test_private_manifest_cannot_redeclare_hash_to_bypass_frozen_artifact(record
     manifest.chmod(0o644);manifest.write_text(json.dumps(declaration));manifest.chmod(0o444)
     with pytest.raises(ValueError,match='tracked freeze artifact hash'):
         replay_fixture(manifest)
+
+
+def test_reserved_numerical_advice_cannot_alias_baselines_or_execute_as_profile():
+    from src.qgeognn_al.al.agents.advisory import NumericalAdvice, GUIDED_PROFILE
+    from src.qgeognn_al.al.agents.profiles import get_profile
+    for name in ('free32_cwaware', 'free32_nocw', 'cw16_llm16_scientist_v2'):
+        with pytest.raises(ValueError):
+            NumericalAdvice(name, 'a'*64, ('u1',), (0.5,))
+    with pytest.raises((ValueError, KeyError)):
+        get_profile(GUIDED_PROFILE)
+    advice = NumericalAdvice(GUIDED_PROFILE, 'a'*64, ('u1',), (0.5,))
+    assert len(advice.sha256) == 64
+    with pytest.raises(ValueError):
+        NumericalAdvice(GUIDED_PROFILE, 'a'*64, ('u1',), (float('nan'),))
+    with pytest.raises(ValueError):
+        NumericalAdvice(GUIDED_PROFILE, 'a'*64, ('u1', 'u1'), (0.5, 0.6))
+
+
+def test_numerical_advice_checks_ordered_current_pool_and_frozen_representation():
+    from types import SimpleNamespace
+    from src.qgeognn_al.al.agents.advisory import NumericalAdvice, GUIDED_PROFILE
+    checks = []
+    snapshot = SimpleNamespace(sha256='b'*64, candidate_ids=('u2','u1'), verify=lambda: checks.append(True))
+    advice = NumericalAdvice(GUIDED_PROFILE, 'b'*64, ('u2','u1'), (0.2,0.3))
+    advice.verify(snapshot)
+    assert checks == [True]
+    for digest, ids in [('a'*64, ('u2','u1')), ('b'*64, ('u1','u2'))]:
+        with pytest.raises(ValueError):
+            NumericalAdvice(GUIDED_PROFILE, digest, ids, (0.2,0.3)).verify(snapshot)

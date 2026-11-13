@@ -249,3 +249,26 @@ def test_workflow_recovers_backend_completion_once_after_interrupted_outer_recei
     # The durable outer receipt now takes precedence; no recovery or fit repeats.
     resumed=RoundWorkflow(directory,spec=spec,backend=backend,labels=labels)
     assert resumed.advance()=='validate_pending' and len(events)==1
+
+
+def test_row_validation_preserves_original_float32_metric_arithmetic(monkeypatch,tmp_path):
+    from src.qgeognn_al.predictor import inference
+    from src.qgeognn_al.al.evaluation.point import point_metrics
+    backend=make_backend(monkeypatch,tmp_path)
+    backend.validation_ids=('v1','v2','v3')
+    truth=np.array([[.12345679,1.2345679],[3.456789,7.891234],[8.123456,19.12345]],dtype=np.float32)
+    prediction=np.array([[0.,.23456789,0.,0.,1.456789,0.],
+        [0.,3.234567,0.,0.,8.123456,0.],[0.,7.987654,0.,0.,18.98765,0.]],dtype=np.float32)
+    labels={i:row.astype(float).tolist() for i,row in zip(backend.validation_ids,truth)}
+    monkeypatch.setattr(backend,'_graphs',lambda ids:([],[]))
+    monkeypatch.setattr(backend,'_model',lambda fit:None)
+    def predict(model,atom,angle,indices,batch_size):
+        assert indices==[0,1,2] and batch_size==2048
+        return prediction
+    monkeypatch.setattr(inference,'predict_outputs',predict)
+    expected=point_metrics(truth,prediction,backend.preprocessing['target_scales'])
+    inferred64=point_metrics(truth.astype(np.float64),prediction,backend.preprocessing['target_scales'])
+    assert expected['combined_normalized_rmse'] != inferred64['combined_normalized_rmse']
+    assert backend.validate(fit={},validation_ids=backend.validation_ids,validation_labels=labels)==expected
+    with pytest.raises(ValueError,match='identity/order'):
+        backend.validate(fit={},validation_ids=tuple(reversed(backend.validation_ids)),validation_labels=labels)

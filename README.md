@@ -2,7 +2,7 @@
 
 柱色谱 QGeoGNN-V2 Row 模型、表示、数值选点、独立 LLM profiles 和唯一轮次状态机。模型与 loss 保持原数学；真实训练、付费请求及新标签揭示都需要单独授权。
 
-**当前不是 FULL READY。** 已验证确定性输入/初始化、已有模型推理、数值核心、30个真实录制选择回合，以及五seed两轮真实K3冻结checkpoint回归；完整重新训练及在线科研尚未资格化。逐项状态见 [能力矩阵](docs/CAPABILITY_MATRIX.md) 与 [等价报告](docs/EQUIVALENCE_REPORT.md)。main 实验独立保护，未切换或合并。
+**当前不是 FULL READY。** 已验证确定性输入/初始化、冻结模型推理、数值核心、30个常设真实录制选择回合，另补验Scientist157后续r2；已完成15次真实从头训练（14个不同科学状态）、K3训练与限定历史离线闭环。精确覆盖范围及尚未验证的完整轨迹、在线传输见下列报告。逐项状态见 [能力矩阵](docs/CAPABILITY_MATRIX.md) 与 [等价报告](docs/EQUIVALENCE_REPORT.md)。main 实验独立保护，未切换或合并。
 
 ## 五分钟开始
 
@@ -27,7 +27,7 @@ python -m scripts.run_al offline_replay --fixture tests/fixtures/llm_recorded_re
 python -m scripts.run_al offline_replay --fixture tests/fixtures/llm_recorded_replay.json.gz --profile cw16_llm16_scientist_v2
 ```
 
-内置8回合覆盖Screen两个seed各三轮、Scientist V2首轮与反馈纠错轮。外部只读私有快照另验证CW/NoCW五seed各两轮及Scientist第二seed两轮，共30独立回合；只证明相应选择/反馈层，不代替重新训练。
+内置8回合覆盖Screen两个seed各三轮、Scientist V2首轮与反馈纠错轮。外部只读私有快照另验证CW/NoCW五seed各两轮及Scientist第二seed两轮，共30常设独立回合；另补验新训L397、两轮实际反馈后的Scientist157 r2，见等价报告。录制选择回放与真实重新训练分别计量。
 
 外部快照保持在Git之外，取得明确授权并配置独立只读manifest后：
 
@@ -35,6 +35,8 @@ python -m scripts.run_al offline_replay --fixture tests/fixtures/llm_recorded_re
 python -m scripts.run_al offline_replay --fixture /snapshot/private_agent_manifest.json
 export QGEOGNN_PRIVATE_AGENT_REPLAY_MANIFEST=/snapshot/cw_nocw_manifest.json:/snapshot/scientist_manifest.json
 export QGEOGNN_K3_REGRESSION_MANIFEST=/snapshot/k3/MANIFEST.json
+# 已完成的真实重训证据；测试只核验，不重新训练
+export QGEOGNN_TRAINING_EQUIVALENCE_MANIFEST=/snapshot/training/MANIFEST.json
 ```
 
 ```sh
@@ -56,10 +58,11 @@ python -m scripts.run_al authorized_real_run --config /path/to/row_config.json -
 python -m scripts.run_al resume --config /path/to/row_config.json --authorization /path/to/explicit_grant.json --output /path/to/new_runtime
 ```
 
-上两条不训练、不加载标签、不检查secret。后两条可能训练、调用provider并消费选中标签，只有在另获明确授权时运行；本轮没有执行它们。provider依赖另见 `requirements-provider.txt`。未准备标签时停在持久化freeze，可补充精确收据后resume；模糊调用不自动重复。
+上两条不训练、不加载标签、不检查secret。后两条可能训练、调用provider并消费选中标签，须有对应授权。本轮真实训练验收只复用历史已揭示标签和录制回答，通过同一个RoundWorkflow执行；没有新provider请求或新候选真值揭示。provider依赖另见 `requirements-provider.txt`。未准备标签时停在持久化freeze，可补充精确收据后resume；模糊调用不自动重复。
 
 - 模型、图与训练：[predictor](src/qgeognn_al/predictor/)，仍依赖 [application](application/)。
 - 数值方法：[profiles](src/qgeognn_al/al/numerical_profiles.py)；LLM方法：[profiles](src/qgeognn_al/al/agents/profiles.py)。Free全池、Screen128、Scientist及NoCW各自保留版本身份。
+- 受控资源：[resources](resources/README.md)，原字节与来源由manifest绑定；运行时使用独立只读快照。
 - 科学定义与数据边界：[代码合同](docs/model/CODE_CONTRACT.md)、[输入合同](docs/model/INPUT_SCHEMA.md)、[真值消费登记](configs/data_consumption_register.json)。
 - 既有权威结果：[research](research/README.md)；其历史评价不作为新框架重训的结果。
 

@@ -11,6 +11,7 @@ from __future__ import annotations
 from dataclasses import asdict
 from pathlib import Path
 import math
+import json
 
 import numpy as np
 
@@ -102,7 +103,19 @@ class RowAgentPacketBuilder:
                 pending = sample_ids(record['pending_ids'],name='frozen pending')
                 if len(pending)!=self.profile.pending_count or tuple(ids[:len(pending)])!=pending:
                     raise ValueError('historical pending-ID order differs from frozen profile')
-                plan, predictions = record['accepted_response'],record['premeasurement_predictions']
+                # Envelope canonicalization sorts nested mapping keys. Memory
+                # must preserve the original accepted JSON's field order because
+                # it becomes part of the next request's literal message text.
+                raw = frozen.get('audit', {}).get('accepted_raw_response')
+                if not isinstance(raw, str) or not raw.strip():
+                    raise ValueError('BLOCKED_MISSING_FIXTURE: original accepted raw response required for exact memory order')
+                try:
+                    plan = json.loads(raw)
+                except (ValueError, TypeError):
+                    raise ValueError('invalid frozen accepted raw response') from None
+                if not isinstance(plan, dict) or plan != record['accepted_response']:
+                    raise ValueError('accepted raw response differs from frozen parsed response')
+                predictions = record['premeasurement_predictions']
                 if [p['candidate_id'] for p in predictions]!=list(ids):
                     raise ValueError('premeasurement predictions are not aligned with the frozen batch')
                 choices = {c['id']:c for c in plan['choices']}

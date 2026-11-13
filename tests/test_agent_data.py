@@ -69,7 +69,8 @@ def measured_next_round(builder, public, directory, scope):
     frozen=write_envelope(directory/'round_0000.freeze.json',{'scope':scope,'outer_seed':157,'round':0,
         'acquisition':builder.profile.name,'selected_ids':chosen,'budget':32,
         'labeled_ids_hash':content_hash(public['labeled_ids']),'candidate_ids_hash':content_hash(public['candidate_ids']),
-        'audit':{'agent_record':{'profile':builder.profile.name,'pending_ids':pending,
+        'audit':{'accepted_raw_response':json.dumps(plan),
+                 'agent_record':{'profile':builder.profile.name,'pending_ids':pending,
             'accepted_response':plan,'premeasurement_predictions':predictions}}})
     labels={i:[10.+j,20.+j] for j,i in enumerate(chosen)}
     write_envelope(directory/'round_0000.labels.json',{'scope':scope,'freeze_hash':frozen['sha256'],'labels':labels})
@@ -150,3 +151,66 @@ def test_screen_packet_matches_pinned_original_pure_constructor(tmp_path,row_inp
         np.arange(len(row_inputs.ids)),333,None,row_inputs.cw,proposal)
     assert {k:v for k,v in actual.items() if k!='packet_sha256'}==expected
     assert actual['packet_sha256']==hashlib.sha256((json.dumps(expected,indent=2)+'\n').encode()).hexdigest()
+
+
+def test_history_preserves_accepted_raw_nested_key_order_in_next_message(tmp_path, row_inputs):
+    from src.qgeognn_al.al.agents.replay_packets import build_messages
+
+    builder, public = builder_fixture(tmp_path, row_inputs, 'free32_cwaware')
+    _, current, _, _, _ = measured_next_round(builder, public, tmp_path, row_inputs.scope)
+    path = tmp_path / 'round_0000.freeze.json'
+    frozen = read_envelope(path)['payload']
+    plan = frozen['audit']['agent_record']['accepted_response']
+    # The hypothesis is nested inside memory; its source key order deliberately
+    # differs from sorted envelope order while all semantic values stay equal.
+    hypothesis = {'id': 'h1', 'content': 'test a relationship', 'basis': 'model_behavior',
+                  'supporting_observed_ids': [], 'contradicting_observed_ids': [],
+                  'confidence': 'medium', 'status': 'proposed',
+                  'why_it_matters_for_model_learning': 'reduce response uncertainty',
+                  'next_discriminating_question': 'measure a related condition'}
+    plan['hypotheses'] = [hypothesis]
+    raw = json.dumps(plan, ensure_ascii=False)
+    frozen['audit']['accepted_raw_response'] = raw
+    frozen['audit']['agent_record']['accepted_response'] = plan
+    envelope = write_envelope(path, frozen)
+    receipt_path = tmp_path / 'round_0000.labels.json'
+    receipt = read_envelope(receipt_path)['payload'];receipt['freeze_hash'] = envelope['sha256']
+    write_envelope(receipt_path, receipt)
+    persisted = read_envelope(path)['payload']['audit']['agent_record']['accepted_response']
+    assert persisted == plan
+    assert list(persisted['hypotheses'][0]) != list(hypothesis)
+
+    actual = builder(current)['packet']
+    expected = json.loads(json.dumps(actual))
+    expected['memory']['previous_hypotheses'] = [hypothesis]
+    expected['packet_sha256'] = content_hash({k: v for k, v in expected.items() if k != 'packet_sha256'})
+    assert actual == expected
+    actual_messages = build_messages(builder.profile, actual)
+    expected_messages = build_messages(builder.profile, expected)
+    assert actual_messages == expected_messages
+    digest = lambda messages: hashlib.sha256(json.dumps(messages, ensure_ascii=False,
+                                  separators=(',', ':')).encode()).hexdigest()
+    assert digest(actual_messages) == digest(expected_messages)
+    wrong = json.loads(json.dumps(expected))
+    wrong['memory']['previous_hypotheses'] = persisted['hypotheses']
+    assert wrong == actual  # Dict equality alone misses the protocol difference.
+    assert digest(build_messages(builder.profile, wrong)) != digest(actual_messages)
+
+
+@pytest.mark.parametrize('corruption', ['missing_raw', 'raw_value_drift'])
+def test_history_without_exact_accepted_raw_response_fails_closed(tmp_path, row_inputs, corruption):
+    builder, public = builder_fixture(tmp_path, row_inputs, 'free32_cwaware')
+    _, current, _, _, _ = measured_next_round(builder, public, tmp_path, row_inputs.scope)
+    path = tmp_path / 'round_0000.freeze.json';frozen = read_envelope(path)['payload']
+    if corruption == 'missing_raw':
+        frozen['audit'].pop('accepted_raw_response')
+    else:
+        plan = json.loads(frozen['audit']['accepted_raw_response'])
+        plan['feedback_interpretation'] = 'tampered raw value'
+        frozen['audit']['accepted_raw_response'] = json.dumps(plan)
+    envelope = write_envelope(path, frozen)
+    receipt_path = tmp_path / 'round_0000.labels.json'
+    receipt = read_envelope(receipt_path)['payload'];receipt['freeze_hash'] = envelope['sha256']
+    write_envelope(receipt_path, receipt)
+    with pytest.raises(ValueError, match='raw response'):
+        builder(current)

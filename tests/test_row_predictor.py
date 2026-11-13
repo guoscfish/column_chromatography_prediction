@@ -82,7 +82,9 @@ GOLDEN = {'157': {'l0': {'rows': 333,
 
 @pytest.mark.parametrize('seed', row.CONFIRMATION_SEEDS)
 def test_five_real_canonical_row_partitions_match_frozen_identity_roles(seed):
-    frame = pd.read_csv(ROOT/'experiments/e0_4g_baseline/canonical_4g.csv', usecols=list(row.FEATURE_COLUMNS))
+    manifest = json.loads((ROOT/'resources/manifest.json').read_text())
+    source = next(item for item in manifest['resources'] if item['id'] == 'canonical_4g')
+    frame = pd.read_csv(ROOT/source['path'], usecols=list(row.FEATURE_COLUMNS))
     split = row.make_row_protocol(frame, seed)
     assert len(split) == 4163 and split.canonical_index.tolist() == list(range(4163))
     for role, expected in GOLDEN[str(seed)].items():

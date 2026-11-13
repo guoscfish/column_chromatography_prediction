@@ -1,33 +1,33 @@
-# 当前能力矩阵
+# 当前科学能力矩阵
 
-2026-11-12；**FULL READY = false**。源为main `b1a6ed7a7bdca05487eb13ddd7b62c8a70870b28`，精确版本、候选/可见信息、训练与transport差异见 [来源映射](LEGACY_TO_NEW_CAPABILITY_MATRIX.md)，执行命令/hash及阻塞见 [等价报告](EQUIVALENCE_REPORT.md)。
+2026-11-13最终复核（20261112任务）；**FULL_READY=false**。M=`b1a6ed7a7bdca05487eb13ddd7b62c8a70870b28`，原源码/入口/版本/配置与blob见 [来源矩阵](LEGACY_TO_NEW_CAPABILITY_MATRIX.md)，准确输入hash、首偏差/修复、实际训练结果见 [等价报告](EQUIVALENCE_REPORT.md)。实现、冻结模型、真实训练、选择和端到端资格分别列出，不按profile名字推断结果。
 
-`入口`均为 `python -m scripts.run_al`；`I`表示代码实现及无真实动作集成通过，`G`表示需要独立授权、没有本轮真实测量，`B`表示本项尚未验证或所需外部fixture未配置，不推断原物理工件缺失。实现状态不等于科学等价或生产资格。
+当前入口均为`python -m scripts.run_al`的schema3 config；真实Row统一用row.py/row_fit.py/RowBackend；数值用NumericalSelector→numerical_profiles→原acquisition核，LLM用RowAgentPacketBuilder→AgentSelector→录制或有界provider。无第二套正式工作流。
 
-| Profile | CLI entry | dry-run | recorded-response replay | real fit | real provider | result equivalence / blocker |
-| --- | --- | --- | --- | --- | --- | --- |
-| free32_cwaware | schema3 config | I | EXACT：5seed×r0/1（外部） | G | Responses G | EXACT_REPLAY_PASS：独立私有snapshot五seed r0/1；完整pool/Prompt/messages/纠错/ID/freeze精确，重新训练NOT_VERIFIED |
-| free32_nocw | schema3 config | I | EXACT：5seed×r0/1（外部） | G | Responses G | 五seed初始profile与paired_v1分开；原catalog/Prompt/完整消息/纠错/选择精确，后续无界transport修订未迁移 |
-| cw16_llm16_screen_v1 | schema3 config | I | EXACT_REPLAY_PASS：157/6101各r0/1/2 | G | Responses G | 原packet/validator/fallback/ordered32/freeze匹配；原outgoing messages UNKNOWN；fit/reveal/metrics B |
-| cw16_llm16_scientist_v2 | schema3 config | I | EXACT_REPLAY_PASS：157/6101各r0/1及原纠错 | G | Responses G | 全池packet/Prompt/messages/request SHA/ID/freeze一致；6101外部私有snapshot同样通过；完整重新训练NOT_VERIFIED |
-| free16_cwgradient_lcmd16 | schema3 config | I | 复用上行的明确谱系别名 | G | Responses G | 原图例读取同Scientist路径；没有虚构新的独立实验 |
-| random32 | schema3 config | I | 数值录制接口I | G | 不适用 | 固定U0 permutation/seed/tie核心通过；完整真实fit轨迹及新指标NOT_VERIFIED |
-| gradient_lcmd32 | schema3 config | I | 数值录制接口I | G | 不适用 | NUMERIC_EQUIVALENCE_PASS：157 L333/L525/L973三个保存批次32-ID顺序完全一致；不是连续重训 |
-| cw_gradient_lcmd32 | schema3 config | I | 数值录制接口I | G | 不适用 | CW提取/dispatch通过；原短期实验157/6101，真实完整CW bank/多轮fixture B |
-| gradient_maxdet32 | schema3 config | I | 数值录制接口I | G | 不适用 | 原MaxDet核心/reference/tie通过；完整真实轨迹B；不可替代下面的K3门控版 |
-| kernel_ivr32 | schema3 config | I | 数值录制接口I | G | 不适用 | 固定L0+U0 reference及核数学通过；完整真实fit/metric轨迹B |
-| numerical_hybrid32 | schema3 config | I | 5seed×r0/1真实三权重/完整bank通过 | G，member0/1/2路径I | 不适用 | 同seed/同L三checkpoint供应与真实fit编排已实现；30个真实checkpoint已测，完整U/3330-row latent/ranking/32ID精确；L333/L365 validation NRMSE及两点AULC差0；未重训练 |
-| free32_cwaware_paired_v1 / free32_nocw_paired_v1 | 各自schema3 config | I | B | G | Responses G | 保留原COMMON_PROMPT共同修改，不冒称当前CW-Free与实际five-seed NoCW是单字段因果对照 |
-| uncertainty_gated_maxdet32 | NOT_IMPLEMENTED | 不接受 | B | NOT_IMPLEMENTED | 不适用 | 另一个top50% K3门控MaxDet；UNKNOWN_CURRENT_NEED，不能混同gradient_maxdet32 |
+| Profile / 原版本来源 | 数据与冻结模型 | 实际TRAINING_EQUIVALENCE | SELECTION_EQUIVALENCE / Prompt | END_TO_END / 恢复 / 指标 |
+| --- | --- | --- | --- | --- |
+| free32_cwaware / M Nov1 CW-visible rerun | 五seed原L333输入/全U六输出PASS | 五seedL333/L365 PASS；L365采用原Free-CW32 | 10/10 r0/r1完整全池Prompt/消息/反馈/纠错/ordered32 PASS；不是CW16+LLM16 | 完整Free轨迹NOT_VERIFIED；共享事务/恢复已实现，不冒充本profile全预算NRMSE/AULC |
+| free32_nocw / M five-seed historical-control-v1 | 五seed原L333 PASS；独立原NoCW catalog/role身份 | 共享五seedL333 PASS；NoCW取得批次后的L365未重训 | 10/10 r0/r1 PASS；独立Prompt，字段/历史/纠错无CW，非paired_v1 | 完整NoCW轨迹NOT_VERIFIED；后期hash-hint/unbounded完整对话未覆盖 |
+| cw16_llm16_screen_v1 / M screened128 | 原128 shortlist与pending16/fallback冻结身份 | 共享L333 PASS；本profile后续fit未测 | 6/6：157/6101各r0/r1/r2，ordered32 PASS；原outgoing transcript UNKNOWN | 完整fit/reveal/metric轨迹NOT_VERIFIED；不能用重建消息授予LEGACY_EXACT |
+| cw16_llm16_scientist_v2 / M astra_high_full_pool_20261001 | 新训模型生成的157 r0/r1/r2完整packet精确，L397全U2933×6 native0差 | 157 L333/L365/L397 PASS；其余共享L333 PASS | 常设4/4（157/6101 r0/r1），另157r2补充1/1；全剩余池补16、原完整请求/纠错/32ID PASS | **PASS：157两次历史离线转换**，全部32先freeze、历史labels、三fit、新权重validation/AULC严格0差、resume0动作；r2补充不算新AL轮次 |
+| random32 / M fixed-U0-permutation-b32 | 五seed共享L333 PASS；原U0身份 | 共享L333 PASS；Random后续状态未重训 | 固定原U0一次permutation/原seed/每轮32切片独立参考PASS | 完整真实Random轨迹NOT_VERIFIED |
+| gradient_lcmd32 / M q50-countsketch512-current-L | 原全3330-row banks，来源checkpoint/hash绑定 | 共享L333 PASS；LCMD后续L未重训 | 157 L333/L525/L973三个原32批次顺序PASS；非三轮连续fit | 完整LCMD重训/曲线NOT_VERIFIED |
+| cw_gradient_lcmd32 / M short_sequential CW | 原L0固定尺度/512D CW提取及核心参考PASS | 共享L333 PASS；CW轨迹后续L未重训 | 原数学/当前U/tie/dispatch通过；完整原CW feature轨迹fixture未配置 | 完整CW-LCMD轨迹NOT_VERIFIED |
+| gradient_maxdet32 / M all-current-U-ridge1 | 原gradient表示/尺度/reference身份 | 共享L333 PASS；MaxDet后续L未重训 | MaxDet独立原核与反事实bank选择PASS；不冒称原完整选点历史 | 完整MaxDet轨迹NOT_VERIFIED；非K3门控MaxDet |
+| kernel_ivr32 / M fixed-reference-universe | 固定原L0+U0 reference成员与顺序 | 共享L333 PASS；IVR后续L未重训 | 原IVR核/固定reference/排序独立参考PASS | 完整IVR轨迹NOT_VERIFIED |
+| numerical_hybrid32 / M current-K3-top25-latent-kcenter | 5seed×r0/r1的30原checkpoint frozen推理/latent/ordered32 PASS | **157/L333成员0/1/2真实训练PASS**；其它K3训练状态未测 | 新训三模型实际fullU→uncertainty排序→750 shortlist→member0 latent k-center32 PASS | 完整Hybrid多轮重训NOT_VERIFIED；原L333/L365冻结model validation两点AULC另计 |
 
-## 通过层次与缺口
+每行FULL_READY均false；未执行不因共享recipe或近似分数而变PASS。十五次完整fit含两次独立157/L333，合计十四个不同科学状态，2814epoch全部loss/score/weights精确；validation更差的原结果亦不调整。原数据与输入模型数学没有因精简更改。
 
-- **NUMERIC_EQUIVALENCE_PASS**：五个真实Row partition、15组初始化tensor、已有五seed L333六输出/hidden/gradient/CW、三批真实LCMD、五seed两轮真实K3及匹配预算validation，以及纯kernels的独立参考与排序。每项范围分别列证据，不能合并成五seed完整AL轨迹。
-- **EXACT_REPLAY_PASS**：30个独立真实录制选择回合（内置8+外部22），以及可恢复的packet/Prompt/纠错/选择/freeze层。Screen没有原始outgoing transcript；不能用重建messages替代缺失证据。
-- **INTEGRATION_PASS**：唯一多轮workflow、Row fit adapter、完整packet/反馈、NoCW边界、Responses mock、K3 member编排、成功结果恢复。使用自有合成输入或mock的项目明确标明。
-- **NOT_VERIFIED**：相同历史checkpoint选择/最佳epoch的重新训练、五seed真实多轮、完整重新训练的K3及所有profile新训练的Combined Row NRMSE/AULC。已测K3的L333/L365冻结模型validation区间不外推完整轨迹。
-- **ONLINE_SCIENCE_NOT_MEASURED**：所有在线profile；没有新付费调用、真实optimizer或真实新标签揭示。
+NoCW按原协议去除CW梯度距离及相关定义/反馈通道，仍保留原先允许的模型预测分位数；不将其改造成删除所有区间信息的另一种消融。
 
-Responses transport已实现且必须授权；原Codex CLI、CW-Free direct-SSE持久化完成恢复、H2/403/upstream错误调度与后续无界重试 **NOT_IMPLEMENTED**。未知dispatch结果使用新的fail-closed边界，不标历史transport/recovery EXACT。原V3/V3.2及旧简单Free/CW/NoCW标签继续作为固定历史协议，不自动映射到新profile。
+`free16_cwgradient_lcmd16`仅Scientist V2的历史绘图谱系别名，共享其有限证据，不新增独立case数。paired_v1 CW/NoCW保持独立COMMON_PROMPT版本，真实回放未资格化；不能当实际五seed的单字段因果对照。`uncertainty_gated_maxdet32`是另一个K3 top50门控MaxDet，NOT_IMPLEMENTED/UNKNOWN_CURRENT_NEED，不以普通MaxDet替代。
 
-已证实原ignored私有工件实际存在，并经freeze哈希链受控快照验收；未入Git、不是永久备份。当前只能在另获明确授权后测量真实训练/在线smoke；本次未生成授权文件，未接管main实验。用户可先使用无付费 [快速开始](../README.md) 和 [回放指南](ARCHITECTURE.md)。
+## 传输与研究扩展
+
+- 11个冻结历史SSE/H2/403/upstream/NoCW版本，原函数96/96离线决策差分PASS；原始raw SSE trace未配置。actual network栈仍SDK Responses，不能标LEGACY_EXACT。
+- 在线当前显式有限budget、started-only fail-closed；历史无界重试只离线重放，不自动产生新的付费动作。validated completion sidecar在close前写入，恢复不重复dispatch；未知结果与旧自动重试真实不同，ONLINE_TRANSPORT_LEGACY_EXACT=false。
+- No new provider/oracle/test开发读取；所有online science仍NOT_MEASURED。served alias有原receipt，完整model build UNKNOWN。
+- NumericalAdvisor仅保留合法FeatureSnapshot的可选接口；独立free32_numerical_guided_v1未注册/无算法，不改现有Prompt。日常必要资源见 [resources](../resources/README.md)。
+
+临时私有manifest要显式授权与配置；未配置的frozen tests返回BLOCKED，不推断原main物理文件不存在，也不声称fresh clone自动拥有私有资源。[运行方式](ARCHITECTURE.md)区分无动作validate、无付费录制回放、真实训练/provider/reveal授权。

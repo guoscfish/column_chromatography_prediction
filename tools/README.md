@@ -1,6 +1,6 @@
 # 日常离线工具
 
-仅保留固定历史恢复、当前文档检查与已保存曲线的可视化。模型和AL入口见 [架构](../docs/ARCHITECTURE.md)；`scripts/run_al.py` 当前只执行合成生命周期。
+仅保留固定历史恢复、当前文档检查与已保存曲线的可视化。模型和AL入口见 [架构](../docs/ARCHITECTURE.md)；`scripts/run_al.py` 是统一AL入口，支持合成演示、真实录制回放与独立授权的Row科研执行，实际资格以 [能力矩阵](../docs/CAPABILITY_MATRIX.md) 为准。
 
 | 工具 | 长期用途 | 边界 |
 | --- | --- | --- |
