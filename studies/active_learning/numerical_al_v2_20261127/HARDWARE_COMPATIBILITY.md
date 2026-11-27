@@ -22,3 +22,8 @@ EIT 初始 42004 实例的两张 3090 上有 PureLLM 计算进程。短验证申
 | 887 | 263.48 | 90.49 | 0.000138 | 30/32 | 一致 |
 
 每 seed 核验相同 3,330 行、checkpoint、L/U 顺序、CountSketch 和已封存梯度及 K3 预测。批处理峰值 CUDA 分配约 128.8 MB。预设相对误差上限 (10^{-5})。任一矩阵、singleton 或有序 B32 门槛未过即保持逐行 oracle。两次整池验证均为 **NO-GO**，Stage A 沿用逐行实现，无额外 QGeoGNN 拟合。[整池验证回执](receipts/RTX3090_POOL_VJP.json)
+
+
+## 实例故障与保留边界
+
+42041 的两个 worker 在 22:31 和 22:33 分别失去 CUDA，发生在 Gradient-IVR seed 2357 和 6101 的 L365 首 epoch 前向。L333 的两个采集批已合法封存。23:39 用新进程、原发布包和正确物理 UUID 单次重试。NVML 仍列出两个 GPU，CUDA 初始化在两个进程均返回 unknown error。未重置 GPU，未重跑已完成窗口。新同规格硬件可凭精确训练资格回执和保留的 L/U、模型及选择回执继续。 [原失败日志](receipts/stage_a_rtx3090/shard-0.log) · [复试回执](receipts/stage_a_rtx3090/retry_status.txt)

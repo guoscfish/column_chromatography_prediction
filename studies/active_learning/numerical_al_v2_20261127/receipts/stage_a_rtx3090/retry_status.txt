@@ -1,0 +1,68 @@
+2026-11-27T23:39:59+08:00
+{
+  "queue_id": "ea15bb66e8cf",
+  "host": "bitahub-a22010193478021120390610",
+  "pid": 2850,
+  "gpu": 0,
+  "started": "2026-11-27T15:39:25.139743+00:00",
+  "frozen_config_sha256": "b0c7440f3a3afeef2f7180434ca92a6a5fbedd54fb15006ed5ee32370b672194",
+  "shards": 2,
+  "shard_index": 0,
+  "physical_gpu_uuid": "GPU-16e33d12-82de-5172-1b15-6ec5a866efc4",
+  "hardware_parity_sha256": "1922d5a690cda19af2d105f5e63ff30d95d197ac73a4f0eb0ff0ee472fdcd008",
+  "vjp_receipt_sha256": "99d817efcdc510b4f4731d290f7505f9cd6e9aae51860ad46374e0fde510e56b",
+  "vjp_proof_sha256": null,
+  "status": "FAILED",
+  "current": "gradient_ivr32-2357",
+  "log": "/1/column_chromatography_prediction/numerical_al_v2_20261127/rtx3090_42041/stage_a/logs/gradient_ivr32-2357-ea15bb66e8cf.log",
+  "returncode": 1,
+  "completed": [
+    "qbc32-887",
+    "qbc32-6101",
+    "core_set32-887",
+    "core_set32-6101",
+    "gradient_ivr32-157"
+  ],
+  "updated": "2026-11-27T15:39:42.486897+00:00"
+}
+  File "/1/column_chromatography_prediction/worktree/scripts/studies/run_qgeognn_cuda_three_methods.py", line 97, in configure_device
+    torch.cuda.set_device(device)
+  File "/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py", line 584, in set_device
+    torch._C._cuda_setDevice(device)
+  File "/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py", line 424, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: CUDA unknown error - this may be due to an incorrectly set up environment, e.g. changing env variable CUDA_VISIBLE_DEVICES after program start. Setting the available devices to be zero.
+{
+  "queue_id": "140574cf4245",
+  "host": "bitahub-a22010193478021120390610",
+  "pid": 2853,
+  "gpu": 1,
+  "started": "2026-11-27T15:39:25.130425+00:00",
+  "frozen_config_sha256": "b0c7440f3a3afeef2f7180434ca92a6a5fbedd54fb15006ed5ee32370b672194",
+  "shards": 2,
+  "shard_index": 1,
+  "physical_gpu_uuid": "GPU-76854743-140e-6c6c-4bae-bd706c87c9b9",
+  "hardware_parity_sha256": "1922d5a690cda19af2d105f5e63ff30d95d197ac73a4f0eb0ff0ee472fdcd008",
+  "vjp_receipt_sha256": "c422860eb0414c9c41ff3a1e7cb705bcf4177e3fe6290354ca14f3b33aa8e64b",
+  "status": "FAILED",
+  "current": "gradient_ivr32-6101",
+  "log": "/1/column_chromatography_prediction/numerical_al_v2_20261127/rtx3090_42041/stage_a/logs/gradient_ivr32-6101-140574cf4245.log",
+  "returncode": 1,
+  "completed": [
+    "qbc32-157",
+    "qbc32-2357",
+    "qbc32-12203",
+    "core_set32-157",
+    "core_set32-2357",
+    "core_set32-12203",
+    "gradient_ivr32-887"
+  ],
+  "updated": "2026-11-27T15:39:42.462367+00:00"
+}
+  File "/1/column_chromatography_prediction/worktree/scripts/studies/run_qgeognn_cuda_three_methods.py", line 97, in configure_device
+    torch.cuda.set_device(device)
+  File "/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py", line 584, in set_device
+    torch._C._cuda_setDevice(device)
+  File "/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py", line 424, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: CUDA unknown error - this may be due to an incorrectly set up environment, e.g. changing env variable CUDA_VISIBLE_DEVICES after program start. Setting the available devices to be zero.

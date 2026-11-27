@@ -33,8 +33,10 @@ def curves(raw, paired, stage, path):
                        linewidth=1, zorder=1)
         summary = arm.groupby("budget").combined_normalized_rmse.agg(["mean", "count"])
         seed_count = int(summary["count"].min())
+        full_count = len(CONFIG["stage_a"]["seeds"])
         first.plot(summary.index, summary["mean"], color=color, marker="o", linewidth=2,
-                   label=f"{name} ({seed_count})", zorder=2)
+                   linestyle="-" if seed_count == full_count else "--",
+                   label=f"{name} ({seed_count}/{full_count})", zorder=2)
     first.set(xlabel="Labeled experimental rows", ylabel="Validation combined NRMSE",
               xticks=CONFIG[f"stage_{stage.lower()}"]["budgets"])
     first.grid(axis="y", alpha=0.22)

@@ -8,6 +8,7 @@ import fcntl
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import time
@@ -170,7 +171,7 @@ def acquire(context, args, round_index, labeled, pool, truth, checkpoint, fit, d
     noise, risk = config["observation_noise_standardized"], config["endpoint_weights_on_standardized_q50"]
     main = load_model(checkpoint, fit["checkpoint_state_hash"])
     artifacts = directory / "acquisition_artifacts"
-    artifacts.mkdir()
+    artifacts.mkdir(exist_ok=True)
     extra_fits = []
     audit = {}
     if args.method == "cw_lcmd":
@@ -296,6 +297,61 @@ def verify_outgoing(directory, record):
         raise RuntimeError("outgoing IDs are not bound to the sealed ordered selection")
 
 
+def interrupted_fit_directories(directory):
+    return [directory / "model", *(directory / "acquisition_artifacts").glob("ensemble_member_*")]
+
+
+def fit_recovery_status(directory):
+    required = ("best.pt", "predictions.csv.gz", "fit_audit.json", "history.csv", "timing.json")
+    if all((directory / name).is_file() for name in required):
+        return "complete"
+    if any((directory / name).exists() for name in (*required, "training_progress.json")):
+        return "partial"
+    return "unstarted"
+
+
+def archive_unsealed_round(directory, output):
+    recoverable = [path for path in interrupted_fit_directories(directory) if path.is_dir()]
+    if any(fit_recovery_status(path) == "partial" for path in recoverable):
+        raise RuntimeError("unsealed fit has training artifacts but no complete fit receipt")
+    complete = [path.relative_to(directory) for path in recoverable if fit_recovery_status(path) == "complete"]
+    archive = output / "interrupted" / f"{directory.name}_{uuid4().hex}"
+    archive.parent.mkdir(exist_ok=True)
+    directory.rename(archive)
+    directory.mkdir()
+    for name in complete:
+        shutil.copytree(archive / name, directory / name)
+
+
+def write_window_contract(output, current, hardware_parity=None):
+    path = output / "run_contract.json"
+    if not path.exists():
+        seq._write_json_once(path, current)
+        return
+    past = seq._json(path)
+    if past == current:
+        return
+    if hardware_parity is None:
+        raise RuntimeError("a changed worker environment requires a verified continuation")
+    qualification = seq._json(hardware_parity)
+    comparable = ("seed", "method", "stage", "budgets", "source_round_hash", "source_checkpoint_sha256",
+                  "protocol_sha256", "vjp_proof_sha256", "cuda_environment", "gpu", "training", "test_label_access_count")
+    kernels = ("states.py", "emcm.py", "gradients.py", "posterior.py", "numerical_selectors.py")
+    if (qualification["status"] != "PASS" or qualification["gpu"] != current["gpu"]
+            or qualification["packages"] != current["cuda_environment"]
+            or set(qualification["passed_seeds"]) != set(CONFIG["stage_a"]["seeds"])
+            or qualification["test_truth_access_count"] != 0
+            or any(past.get(key) != current.get(key) for key in comparable)
+            or any(past["study_source_sha256"].get(key) != current["study_source_sha256"].get(key) for key in kernels)):
+        raise RuntimeError("continued run changes the frozen scientific contract")
+    evidence = {
+        "prior_run_contract_sha256": sha256_file(path),
+        "replacement_hardware_parity_sha256": sha256_file(hardware_parity),
+        "run_contract": current,
+    }
+    seq._write_json_once(output / "continuation_receipts" / f"{stable_hash(evidence)}.json", evidence)
+
+
 def window(args, device, packages):
     config = CONFIG[f"stage_{args.stage.lower()}"]
     context = seq.SequentialSeedContext(args.seed, seq._partition(args.seed), args.output / "context", PREREG)
@@ -309,7 +365,7 @@ def window(args, device, packages):
         truth = np.vstack((context.l0_truth, previous_truth))
     else:
         truth = context.l0_truth.copy()
-    seq._write_json_once(args.output / "run_contract.json", {
+    write_window_contract(args.output, {
         "seed": args.seed, "method": args.method, "stage": args.stage, "budgets": config["budgets"],
         "source_round_hash": stable_hash(anchor), "source_checkpoint_sha256": anchor["checkpoint_sha256"],
         "protocol_sha256": sha256_file(STUDY / "FROZEN_CONFIG.json"),
@@ -318,7 +374,7 @@ def window(args, device, packages):
         "cuda_environment": packages, "gpu": torch.cuda.get_device_name(device),
         "gpu_uuid": str(torch.cuda.get_device_properties(device).uuid), "training": context.training_config(),
         "test_label_access_count": 0,
-    })
+    }, args.continue_verified_hardware)
     fit = dict(anchor)
     validation_rows, auxiliary = [], []
     for offset, budget in enumerate(config["budgets"]):
@@ -344,10 +400,9 @@ def window(args, device, packages):
                 raise RuntimeError("resumed checkpoint changed")
         else:
             if directory.exists():
-                archived = args.output / "interrupted" / f"{directory.name}_{uuid4().hex}"
-                archived.parent.mkdir(exist_ok=True)
-                directory.rename(archived)
-            directory.mkdir()
+                archive_unsealed_round(directory, args.output)
+            else:
+                directory.mkdir()
             if offset:
                 fit = context.fit(
                     method=args.method, round_index=absolute_round, labeled_indices=labeled, labeled_truth=truth,
@@ -410,6 +465,7 @@ def main():
     parser.add_argument("--advancement", type=Path)
     parser.add_argument("--anchor-cache", type=Path)
     parser.add_argument("--vjp-proof", type=Path)
+    parser.add_argument("--continue-verified-hardware", type=Path)
     args = parser.parse_args()
     allowed = CONFIG["stage_a"]["methods"]
     if args.stage == "B":

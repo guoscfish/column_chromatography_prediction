@@ -44,3 +44,5 @@ python -m studies.active_learning.numerical_al_v2_20261127.run_cuda \
 ```
 
 遍历 [25 个待运行任务](STAGE_A_WORKLIST.csv) 前应取得可用租期与通过 CUDA smoke。Stage B 的新方法依赖冻结规则生成的推进回执；Stage C 没有自动入口。
+
+42041 的 12 条完整窗口和两条 L333 封存批次已保留在 GPFS。使用新 3090 的五 seed 资格回执和各物理卡 smoke 回执，以同一 `--output`、两路分片和 `--continue-verified-hardware` 启动队列。该路径核对训练、学习预算、数据、固定起点及采集数学依赖，并单独封存物理 UUID 和代码变化。已经完整的窗口跳过。没有完整拟合回执的训练工件需要审计确认，队列拒绝静默重复拟合。[当前运行状态](stage_a_status/new_window_status.csv) · [CUDA 事件证据](HARDWARE_COMPATIBILITY.md)

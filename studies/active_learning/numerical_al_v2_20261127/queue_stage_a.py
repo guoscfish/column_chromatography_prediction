@@ -15,7 +15,7 @@ from uuid import uuid4
 from src.qgeognn_al.artifacts import sha256_file
 from src.qgeognn_al.training.predictor import atomic_json
 
-from .run_cuda import physical_gpu_uuid
+from .run_cuda import fit_recovery_status, interrupted_fit_directories, physical_gpu_uuid
 from .states import CONFIG, STUDY
 
 
@@ -29,6 +29,7 @@ def main():
     parser.add_argument("--shards", type=int, choices=(1, 2), default=1)
     parser.add_argument("--shard-index", type=int, default=0)
     parser.add_argument("--vjp-proof", type=Path)
+    parser.add_argument("--continue-verified-hardware", action="store_true")
     for name in ("anchor-root", "lease-root", "output", "hardware-parity", "vjp-receipt"):
         parser.add_argument(f"--{name}", type=Path, required=True)
     args = parser.parse_args()
@@ -84,11 +85,12 @@ def main():
             if (window / "completed.json").exists():
                 completed.append(key)
                 continue
-            if (list(window.glob("round_*/model/fit_audit.json"))
-                    or list(window.glob("round_*/model/training_progress.json"))
-                    or list(window.glob("round_*/acquisition_artifacts/ensemble_member_*/training_progress.json"))):
-                # Sealed-window reruns are safe. A partially trained window
-                # needs explicit reconciliation of physical fit attempts.
+            interrupted = [directory for directory in window.glob("round_*")
+                           if not (directory / "round_receipt.json").exists()]
+            if any(fit_recovery_status(fit) == "partial" for directory in interrupted
+                   for fit in interrupted_fit_directories(directory)):
+                # An interrupted optimizer state is unavailable. Never
+                # silently spend a second fit for the same attempt.
                 atomic_json(state_file, {**run_receipt, "status": "RECONCILE_INCOMPLETE_WINDOW",
                                          "current": key, "completed": completed, "updated": utc()})
                 return 1
@@ -101,6 +103,8 @@ def main():
                 "--anchor-root", str(args.anchor_root), "--lease-root", str(args.lease_root),
                 "--output", str(window), "--anchor-cache", str(args.output / "shared_l333_gradients"),
             ]
+            if args.continue_verified_hardware:
+                command += ["--continue-verified-hardware", str(args.hardware_parity)]
             if args.vjp_proof is not None and method in gradient_methods:
                 command += ["--vjp-proof", str(args.vjp_proof)]
             with log.open("x") as output:

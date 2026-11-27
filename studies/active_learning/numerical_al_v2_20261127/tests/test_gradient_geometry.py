@@ -166,3 +166,50 @@ def test_gradient_probe_failure_returns_the_row_oracle(monkeypatch):
     np.testing.assert_array_equal(bank, np.ones((33, 2, 4)))
     assert engines == ["batched_vjp", "row", "row"]
     assert audit["engine"] == "row_fallback"
+
+
+def test_interrupted_round_preserves_complete_fit_and_rejects_partial_fit(tmp_path):
+    from studies.active_learning.numerical_al_v2_20261127.run_cuda import archive_unsealed_round
+
+    output = tmp_path / "window"
+    path = output / "round_01"
+    fit_dir = path / "model"
+    fit_dir.mkdir(parents=True)
+    (fit_dir / "best.pt").write_bytes(b"best")
+    with pytest.raises(RuntimeError, match="no complete fit receipt"):
+        archive_unsealed_round(path, output)
+    for name in ("predictions.csv.gz", "fit_audit.json", "history.csv", "timing.json"):
+        (fit_dir / name).write_text(name)
+    (path / "unsealed_note").write_text("interrupted work")
+    archive_unsealed_round(path, output)
+    assert (fit_dir / "best.pt").read_bytes() == b"best"
+    assert not (path / "unsealed_note").exists()
+    assert len(list((output / "interrupted").glob("*/unsealed_note"))) == 1
+
+
+def test_new_gpu_continuation_preserves_scientific_contract(tmp_path):
+    import json
+
+    from studies.active_learning.numerical_al_v2_20261127.run_cuda import CONFIG, write_window_contract
+
+    output = tmp_path / "window"
+    output.mkdir()
+    source = {
+        "seed": 157, "method": "gradient_ivr32", "stage": "A", "budgets": [333, 365, 397, 429],
+        "source_round_hash": "original", "source_checkpoint_sha256": "same",
+        "protocol_sha256": "protocol", "cuda_environment": {"torch": "same"}, "gpu": "RTX",
+        "gpu_uuid": "original", "training": {}, "test_label_access_count": 0,
+        "study_source_sha256": dict.fromkeys(
+            ("states.py", "emcm.py", "gradients.py", "posterior.py", "numerical_selectors.py"), "matching"),
+    }
+    hardware = tmp_path / "parity.json"
+    hardware.write_text(json.dumps({
+        "status": "PASS", "gpu": "RTX", "packages": {"torch": "same"},
+        "passed_seeds": CONFIG["stage_a"]["seeds"], "test_truth_access_count": 0,
+    }))
+    write_window_contract(output, source)
+    write_window_contract(output, {**source, "gpu_uuid": "replacement"}, hardware)
+    assert json.loads((output / "run_contract.json").read_text()) == source
+    assert len(list((output / "continuation_receipts").glob("*.json"))) == 1
+    with pytest.raises(RuntimeError, match="scientific contract"):
+        write_window_contract(output, {**source, "method": "emcm_mse32"}, hardware)

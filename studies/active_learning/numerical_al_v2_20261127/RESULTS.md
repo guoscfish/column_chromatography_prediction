@@ -1,6 +1,6 @@
 # Numerical Active Learning V2 中文总报告
 
-截至 2026 年 11 月 27 日，完成了历史源码和归档核查、新数值方法实现、五 seed 的冻结状态重放与本地测试。原实例的 PureLLM 仍占用 GPU。独立 A100 的跨卡复训未通过。新双 3090 的五 seed 资格复训精确复现历史 Random，Stage A 已开始。新增付费 LLM API 调用 **0 次**，研究方法未提前揭示候选或读取原测试真值。[CUDA 硬件证据](HARDWARE_COMPATIBILITY.md)
+截至 2026 年 11 月 27 日，完成了历史源码和归档核查、新数值方法实现、五 seed 的冻结状态重放与本地测试。原实例的 PureLLM 仍占用 GPU。独立 A100 的跨卡复训未通过。新双 3090 的五 seed 资格复训精确复现历史 Random。Stage A 完成 12/25 条窗口后遇到实例 CUDA 故障。新增付费 LLM API 调用 **0 次**，研究方法未提前揭示候选或读取原测试真值。[CUDA 硬件证据](HARDWARE_COMPATIBILITY.md)
 
 ## 正式 CUDA 改写了哪些历史结论
 
@@ -32,9 +32,17 @@ Huang 的下游损失方差下降、Hübotter 的预测参考任务、Ash 的 ba
 
 ## 新方法是否改善预测，下一步跑哪两条
 
-**Stage A 正在执行。** 25 个窗口使用通过工程资格的新双 3090 和已冻结的历史对照。QBC 的五 seed 已完成，L333–L429 平均验证 AULC 0.6984、L429 0.6185，均高于 Hybrid，低于 Random。QBC 配对 AULC 只在 seed 6101 低于 Hybrid。Core-set 的五 seed 平均 AULC 0.6638、L429 0.5707。配对 AULC 仅 2/5 低于 Hybrid，未达到 4/5 的推进门槛。[当前验证清单](stage_a_status/validation_points.csv) · [配对图](stage_a_status/validation_and_paired_aulc.png)
+**Stage A 已封存 12/25 条窗口，推进判定保持 PENDING。** 五个 QBC、五个 Core-set 和两个 Gradient-IVR 窗口都到达 L429。共接受 36 次新增主模型拟合和 20 次新增辅助成员拟合。在两条受影响的 Gradient-IVR 窗口中，L333 的下一批已封存。两路均在首个新增主拟合的初次前向遇到 CUDA 错误，单次重启又在初始化失败，均无新增拟合回执。原 PureLLM 持续由另一台实例执行。[状态与故障回执](receipts/stage_a_rtx3090/retry_status.txt)
 
-Stage B/C 尚未启动。当前长轨迹 **NO-GO**。有独立 GPU 时先运行 QBC 和 Core-set 的五 seed 短窗组件消融，再按清单推进风险目标。长轨迹的两个条件候选是 QBC32 和 Multi-output Gradient-IVR，两者分别检验 Hybrid 不确定性组件及下游风险取向；是否晋级依赖 A/B 的实际效能。两条长轨迹预估合计 360 主 fit、350 额外 fit，约 30.1 GPU·小时，估算来自历史时钟。[阶段决定及费用](NEXT_STAGE_DECISION.md) · [计算台账](COMPUTE_LEDGER.json)
+| 方法 | 完整 seed 数 | L333–L429 验证 AULC | L429 NRMSE | 对 Hybrid 配对 AULC 较低 |
+| --- | ---: | ---: | ---: | ---: |
+| Hybrid | 5 | 0.6654 | 0.5752 | — |
+| QBC32 | 5 | 0.6984 | 0.6185 | 1/5 |
+| Core-set32 | 5 | 0.6638 | 0.5707 | 2/5 |
+| Gradient-IVR | 2 | 0.5988 | 0.5338 | 2/2 |
+
+表末行仅覆盖 seed 157 和 887。它们相对各自 Hybrid 的 AULC 分别降低 0.0289 和 0.0170，L429 误差反而高 0.0158 和 0.0171。Core-set 的均值优势未达到 4/5 一致性门槛。以这两条轨迹无法确定 Gradient-IVR 的五 seed 表现。Ensemble-IVR、EMCM-MSE 未启动 CUDA 顺序重训。Stage B/C 均为 **NOT RUN**。现阶段没有两条已入围的长轨迹。运行清单还余 39 个正式主 fit 和约 40 个辅助 fit。[当前验证清单](stage_a_status/validation_points.csv) · [配对图](stage_a_status/validation_and_paired_aulc.png) · [逐轮局部响应](stage_a_status/local_response/validation_local_response.csv) · [计算台账](COMPUTE_LEDGER.json)
+
 
 ## 哪些信号可用于评估 PureLLM
 
