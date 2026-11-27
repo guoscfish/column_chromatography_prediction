@@ -1,0 +1,46 @@
+# Numerical Active Learning V2
+
+4g Row-level、五 seed、L333 起点、B32。主报告见 [中文总报告](RESULTS.md)。研究分支 `codex/numerical-al-v2-20261127` 从远端 main `3f1d9aee7` 派生。研究目录之外的历史源码和 PureLLM 运行合同保留在原分支。
+
+| 证据 | 入口 |
+| --- | --- |
+| 555 个 CUDA 预算点、正式协议和历史方法 | [实现审计](IMPLEMENTATION_AUDIT.md) · [协议兼容性](PROTOCOL_COMPATIBILITY.md) · [方法库存](HISTORICAL_METHOD_INVENTORY.csv) |
+| 原论文、代码与本项目迁移边界 | [文献](LITERATURE_REVIEW.md) · [论文实现矩阵](PAPER_TO_IMPLEMENTATION_MATRIX.md) |
+| 新选择器、后验、算法与数值合同 | [方法定义](METHOD_DEFINITIONS.md) · [冻结配置](FROZEN_CONFIG.json) · [归档回执](FROZEN_ARCHIVE_RECEIPTS.json) |
+| 冻结权重诊断、开发验证校准及 PureLLM | [冻结状态](FROZEN_STATE_DIAGNOSTICS.md) · [后验资格](POSTERIOR_QUALIFICATION.md) · [机制分析](MECHANISM_ANALYSIS.md) |
+| 运行状态与预算 | [Stage A 清单](STAGE_A_WORKLIST.csv) · [计算台账](COMPUTE_LEDGER.json) · [推进决策](NEXT_STAGE_DECISION.md) · [硬件资格](HARDWARE_COMPATIBILITY.md) · [限制](LIMITATIONS.md) |
+
+## 本地复现
+
+在独立 worktree 根目录用已有科学 Python 运行。Mac 上使用 Python 3.11.14、PyTorch 2.10.0。历史提取从归档读取验证工件。完整 CPU 重放需要从历史 GPFS 只读取得对应目录结构中的 20 份 Random 权重及 L/U 和回执，并取得各 seed 历史 Hybrid L333 的辅助成员 1、2 权重和 fit audit。分析入口按档案比对关键工件的 SHA-256。临时 NPZ 包含可见验证真值和参数，保存在研究输出目录之外。
+
+```bash
+study=studies.active_learning.numerical_al_v2_20261127
+folder=studies/active_learning/numerical_al_v2_20261127
+python -m "$study.audit_archived_cuda" --help
+python -m "$study.capture_frozen" --anchor-root "$ANCHORS" --output "$CAPTURE"
+python -m "$study.capture_frozen" --anchor-root "$ANCHORS" --output "$EXACT" --round 0 --gradient-mode exact-subset
+python -m "$study.capture_frozen" --anchor-root "$ANCHORS" --output "$SKETCH" --round 0 --gradient-mode full-sketch
+python -m "$study.analyze_frozen" --capture "$CAPTURE" --gradient-capture "$SKETCH" --output "$folder/frozen_results"
+python -m "$study.analyze_gradients" --capture "$EXACT" --output "$folder/frozen_results"
+python -m "$study.analyze_emcm" --anchor-root "$ANCHORS" --capture "$CAPTURE" --scratch "$SCRATCH" --output "$folder/frozen_results"
+python -m "$study.ensemble_diagnostics" --help
+python -m "$study.gradient_qualification" --help
+python -m "$study.audit_purellm" --help
+python -m pytest -q "$folder/tests" tests/active_learning_v2/test_block_ivr.py tests/active_learning_v2/test_lcmd.py tests/active_learning_v2/test_gradient_sketch.py tests/active_learning_v2/test_gradient_bank.py tests/active_learning_v2/test_sequential_b32.py
+```
+
+## CUDA 入口
+
+方法运行器需要经历史 source receipt 校验的 `scripts/studies/run_qgeognn_cuda_three_methods.py`、`scripts/benchmark_qgeognn_cuda.py`、原科学环境和原 GPFS 的 Random/Hybrid 冻结工件。Stage B 的 CW 对照还校验历史 CW 适配器。同一进程独占一物理卡，使用 PureLLM 共用的 lease 文件和运行进程检查。Stage A 每个命令只处理一个 seed 的一个窗口。下例对应待运行清单第一行。
+
+```bash
+export PYTHONPATH="$NUMERICAL_RELEASE:$LEGACY_WORKTREE"
+export CUBLAS_WORKSPACE_CONFIG=:4096:8
+python -m studies.active_learning.numerical_al_v2_20261127.run_cuda \
+  --stage A --method qbc32 --seed 157 --gpu "$FREE_GPU" \
+  --anchor-root "$HISTORICAL_SUITE/trajectories" --lease-root "$HISTORICAL_SUITE" \
+  --output "$NEW_RESULTS/stage_a/qbc32-157"
+```
+
+遍历 [25 个待运行任务](STAGE_A_WORKLIST.csv) 前应取得可用租期与通过 CUDA smoke。Stage B 的新方法依赖冻结规则生成的推进回执；Stage C 没有自动入口。

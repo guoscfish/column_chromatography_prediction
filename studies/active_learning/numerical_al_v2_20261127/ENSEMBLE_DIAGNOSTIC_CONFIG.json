@@ -1,0 +1,15 @@
+{
+  "scope": "five common Random/Hybrid CUDA L333 anchors, CPU inference, frozen posterior proxy and reused validation",
+  "epig_reference_size": 256,
+  "epig_reference_seed_offset": 8000009,
+  "epig_reference_noise": "independent new hypothetical measurement, including if row identity coincides",
+  "covariance_pairs": 4096,
+  "covariance_pair_seed_offset": 8100019,
+  "predictive_noise_variance_sensitivity": [0.25, 1.0, 4.0],
+  "blr_prior_precision_sensitivity": [0.25, 1.0, 4.0],
+  "blr_feature_transform": "center at L333 latent mean; divide by L333 root mean squared row norm; add separate endpoint intercepts",
+  "development_conditioning": "five canonical-SMILES group folds, observe other folds' residuals, score complete held-out groups",
+  "development_size_control": "five canonical-SMILES group folds; Gaussian log-variance regression with intercept alone, log1p absolute prediction, and log1p scaled epistemic variance added; slopes L2 0.0001",
+  "nll_variance_floor": 1e-8,
+  "probability_admission": "none; underlying models and encoders selected checkpoints with this validation set"
+}

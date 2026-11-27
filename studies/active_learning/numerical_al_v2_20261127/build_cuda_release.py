@@ -1,0 +1,47 @@
+"""Build the deterministic source overlay for the existing EIT CUDA environment."""
+
+from __future__ import annotations
+
+import argparse
+from hashlib import sha256
+from io import BytesIO
+import json
+from pathlib import Path
+import tarfile
+
+STUDY = Path(__file__).resolve().parent
+ROOT = STUDY.parents[2]
+SOURCE_RECEIPT = ROOT / "reports/eit_cuda_three_methods_20261124/evidence/qualification_verified/source_receipt.json"
+FILES = (
+    "FROZEN_CONFIG.json", "FROZEN_CONFIG.sha256", "FROZEN_ARCHIVE_RECEIPTS.json", "states.py",
+    "run_cuda.py", "cuda_vjp_smoke.py", "gradients.py", "numerical_selectors.py", "posterior.py", "emcm.py",
+    "cuda_hardware_parity.py", "CUDA_HARDWARE_PARITY_CONFIG.json", "CUDA_HARDWARE_PARITY_REFERENCE.json",
+    "queue_stage_a.py",
+)
+ANALYSIS_FILES = (
+    "capture_frozen.py", "summarize_cuda_windows.py", "summarize_local_response.py", "audit_purellm.py",
+    "historical_cuda/stage_a_validation_points.csv",
+)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--include-analysis", action="store_true")
+    args = parser.parse_args()
+    members = FILES + ANALYSIS_FILES if args.include_analysis else FILES
+    digests = {}
+    with tarfile.open(args.output, "x", format=tarfile.USTAR_FORMAT) as archive:
+        for path in sorted((SOURCE_RECEIPT, *(STUDY / name for name in members))):
+            data = path.read_bytes()
+            name = path.relative_to(ROOT).as_posix()
+            record = tarfile.TarInfo(name)
+            record.size = len(data)
+            archive.addfile(record, BytesIO(data))
+            digests[name] = sha256(data).hexdigest()
+    print(json.dumps({"archive_sha256": sha256(args.output.read_bytes()).hexdigest(),
+                      "file_sha256": digests}, indent=2))
+
+
+if __name__ == "__main__":
+    main()

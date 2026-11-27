@@ -1,0 +1,56 @@
+{
+  "source_checkpoint_sha256": "affd5fc2c046beb35a666ba2d81bce6e5293244d8e0e0e58deaf5b7879ca8e46",
+  "source_state_hash": "fa79af53da5e22a3a64f2407e3d15f73e015d3c7086d7f15c6bb541aa65e9b8f",
+  "source_seed": 157,
+  "canonical_positions": [
+    11,
+    52,
+    60,
+    0,
+    2,
+    3,
+    4,
+    5
+  ],
+  "sketch": [
+    512,
+    4000194
+  ],
+  "python_packages": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.5",
+    "torch": "2.10.0+cu128",
+    "torch-geometric": "2.7.0",
+    "rdkit": "2025.9.3",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.0"
+  },
+  "gpu_name": "NVIDIA GeForce RTX 3090",
+  "deterministic_algorithms": true,
+  "results": {
+    "row": {
+      "seconds": 2.8941118642687798,
+      "peak_allocated_bytes": 111381504,
+      "peak_reserved_bytes": 117440512
+    },
+    "chunk": {
+      "seconds": 1.8987227100878954,
+      "peak_allocated_bytes": 127331328,
+      "peak_reserved_bytes": 142606336,
+      "max_absolute_error": 3.439188003540039e-05,
+      "relative_frobenius_error": 1.9817393592802546e-07,
+      "within_tolerance": true
+    },
+    "row_repeat_bitwise": true,
+    "batched_vjp": {
+      "seconds": 1.354118200019002,
+      "peak_allocated_bytes": 125495296,
+      "peak_reserved_bytes": 157286400,
+      "max_absolute_error": 3.0517578125e-05,
+      "relative_frobenius_error": 1.9919512794785987e-07,
+      "within_tolerance": true
+    }
+  },
+  "new_model_fits": 0,
+  "test_truth_access_count": 0
+}

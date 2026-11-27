@@ -1,0 +1,16 @@
+{
+  "purpose": "Qualify numerical compatibility for alternate CUDA hardware with five replay-only Random L365 refits; no novel acquisition or label reads outside original Random L365 and validation.",
+  "source": "official RTX 3090 Random L333 to L365 on 2026-11-24",
+  "seeds": [157, 887, 2357, 6101, 12203],
+  "fixed_checkpoint_max_combined_nrmse_delta": 0.00001,
+  "fixed_checkpoint_max_normalized_endpoint_rmse_or_mae_delta": 0.0001,
+  "fixed_checkpoint_max_endpoint_r2_delta": 0.0001,
+  "refit_max_combined_nrmse_delta": 0.005,
+  "refit_mean_absolute_combined_nrmse_delta": 0.0025,
+  "refit_max_normalized_endpoint_rmse_or_mae_delta": 0.01,
+  "refit_max_endpoint_r2_delta": 0.015,
+  "refit_checkpoint_to_its_own_history_max_combined_nrmse_delta": 0.0000002,
+  "pass_rule": "all five seed gates and mean absolute combined NRMSE bound, exact source/labels/validation/training/initialization, zero test truth; no one-sided cancellation",
+  "margin_rationale": "The archived nearest five-seed comparator difference in L333-L429 normalized AULC was about 0.0113. Limit every replay combined NRMSE difference to under half that gap and the mean absolute drift to under one quarter. Endpoint guardrails prevent offsetting V1/V2 drift and the identical-checkpoint forward-pass check is much tighter because retraining is absent. A pass is bounded L365 equivalence, with state and epoch differences still reported.",
+  "decision": "No Stage A claim based on these engineering fits. Record selected epoch, epochs run, checkpoint bytes/state equality and all metric deltas whether or not the gate passes."
+}

@@ -1,0 +1,94 @@
+{
+  "as_of_local_date": "2026-11-27",
+  "timezone": "Asia/Shanghai",
+  "baseline_and_artifact_reuse": {
+    "historical_cuda_trajectories_checked": 15,
+    "historical_cuda_budget_points_checked": 555,
+    "historical_cuda_selection_receipts_checked": 540,
+    "random_cuda_checkpoints_replayed_on_cpu": 20,
+    "hybrid_cuda_auxiliary_checkpoints_replayed_on_cpu": 10,
+    "historical_hybrid_l333_auxiliary_fit_seconds": 324.55,
+    "archived_best_checkpoints_bytes_downloaded_approx_mb": 56
+  },
+  "new_execution": {
+    "paid_llm_api_calls": 0,
+    "test_truth_accesses": 0,
+    "unrevealed_u_truth_accesses": 0,
+    "new_qgeognn_main_fits": 0,
+    "new_qgeognn_ensemble_fits": 0,
+    "new_cross_fitted_encoder_fits": 0,
+    "diagnostic_latent_blr_solves_in_published_replay": 20,
+    "new_gpu_rental_orders": 0,
+    "measured_seconds_by_cpu_activity": {
+      "frozen_base_forward_sum_final_receipts": 82.33,
+      "l333_complete_pool_gradient_extraction": 220.91,
+      "ensemble_diagnostic_published_replay_wall": 9.32,
+      "validation_gradient_qualification_wall": 27.11,
+      "emcm_six_output_extraction_and_scoring_sum": 7.01
+    },
+    "cpu_measurement_scope": "Selected instrumented steps, excluding archive verification, downloading, test repetitions, plotting, tooling and repeated inference. Wall times across activities are not a single job clock.",
+    "engineering_historical_replay_fits": {
+      "a100": 5,
+      "new_rtx3090": 5
+    },
+    "cuda_vjp_smoke_sessions": 3
+  },
+  "eit_execution": {
+    "ssh_alias": "eit-hpc",
+    "gpus": [
+      "NVIDIA GeForce RTX 3090",
+      "NVIDIA GeForce RTX 3090"
+    ],
+    "torch": "2.10.0+cu128",
+    "pyg": "2.7.0",
+    "gpfs_available": true,
+    "lease_expires_at": null,
+    "lease_expiry_evidence": "No expiration receipt from accessible SSH session. PID 1 start timestamp is observed, not the booked duration.",
+    "vjp_attempt_status": "NOT RUN: EAGAIN from GPU 1 shared nonblocking lease before model CUDA execution. Subsequent nvidia-smi showed active PureLLM processes on both GPUs.",
+    "attempt_log": "receipts/CUDA_VJP_ATTEMPT.txt",
+    "gpu_status_log": "receipts/EIT_GPU_STATUS.txt",
+    "alternate_gpu_sessions": {
+      "a100_42077": {
+        "status": "NO_GO",
+        "mean_absolute_nrmse_drift": 0.008026008045780908,
+        "receipt": "receipts/a100_parity/hardware_parity.json"
+      },
+      "rtx3090_42041": {
+        "status": "PASS",
+        "mean_absolute_nrmse_drift": 0,
+        "historical_checkpoints_byte_identical": 5,
+        "receipt": "receipts/rtx3090_qualification/parity/hardware_parity.json"
+      }
+    }
+  },
+  "planned": {
+    "stage_a": {
+      "status": "RUNNING",
+      "main_fit_cap": 75,
+      "new_auxiliary_fit_cap_with_anchor_reuse": 60,
+      "logical_reuses_of_archived_auxiliary_fits": 30,
+      "unique_archived_auxiliary_fits": 10,
+      "compute_reference_gpu_hours_approx": 4.4,
+      "cost_basis": "75 new main fits and 60 new auxiliary fits at observed early CUDA fit times plus 30 gradient acquisitions priced at historic early CW-LCMD acquisition time.",
+      "gpfs_root": "/1/column_chromatography_prediction/numerical_al_v2_20261127/rtx3090_42041/stage_a"
+    },
+    "stage_b": {
+      "status": "NO-GO / NOT RUN",
+      "main_fit_cap": 75,
+      "maximum_new_auxiliary_fits": 120
+    },
+    "stage_c": {
+      "status": "NO-GO / NOT RUN",
+      "conditional_candidates": [
+        "qbc32",
+        "gradient_ivr32"
+      ],
+      "main_fits_for_two_complete_5seed_trajectories": 360,
+      "new_auxiliary_fits_for_two_complete_5seed_trajectories": 350,
+      "estimated_gpu_hours": 30.1,
+      "historical_two_gpu_instance_cny_per_hour": 6.0,
+      "ideal_two_slot_estimated_cost_cny": 90.3,
+      "projection_basis": "Historical Hybrid and CW-LCMD observed proxies. No resource was ordered."
+    }
+  }
+}

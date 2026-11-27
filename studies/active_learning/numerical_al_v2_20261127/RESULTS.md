@@ -1,0 +1,39 @@
+# Numerical Active Learning V2 中文总报告
+
+截至 2026 年 11 月 27 日，完成了历史源码和归档核查、新数值方法实现、五 seed 的冻结状态重放与本地测试。原实例的 PureLLM 仍占用 GPU。独立 A100 的跨卡复训未通过。新双 3090 的五 seed 资格复训精确复现历史 Random，Stage A 已开始。新增付费 LLM API 调用 **0 次**，研究方法未提前揭示候选或读取原测试真值。[CUDA 硬件证据](HARDWARE_COMPATIBILITY.md)
+
+## 正式 CUDA 改写了哪些历史结论
+
+15 条完整轨迹、555 个预算点和 540 次合法选批均已核验。每 seed 的 Random、Hybrid 和 CW-LCMD 从字节一致的 L333 checkpoint 和一致 L/U 出发。历史 CPU 或同状态探测中的方法顺序不能直接外推到完整 CUDA 轨迹。正式验证汇总如下，所有值以同一验证 NRMSE 定义和实际 B32 网格计算。[协议核查](PROTOCOL_COMPATIBILITY.md) · [逐点验证轨迹](historical_cuda/stage_a_validation_points.csv)
+
+| 正式 CUDA 方法 | L333–L429 AULC | L429 NRMSE | L333–L1485 AULC | L1485 NRMSE |
+| --- | ---: | ---: | ---: | ---: |
+| Random | 0.7263 | 0.7169 | 0.5545 | 0.4436 |
+| Hybrid | 0.6654 | 0.5752 | 0.4052 | 0.3407 |
+| CW-LCMD | 0.6767 | 0.6084 | 0.4204 | 0.3471 |
+
+Hybrid 相对 CW-LCMD 的配对短窗 AULC 差为 −0.0113，5 seed 中 3 个较低。L429 的配对差为 −0.0332，5 个中 4 个较低。L1485 配对差为 −0.0063，5 个中 4 个较低。结果支持以 Hybrid 为下轮较强对照，并保留 CW-LCMD 的机制价值。[配对明细](historical_cuda/stage_a_paired_differences.csv) · [原 CUDA 最终报告](../../../reports/eit_cuda_three_methods_20261124/analysis_final/REPORT.md)
+
+## 哪些问题已确认和修复
+
+LCMD 在全部剩余距离为零时可能将未占用中心当作最大簇，导致函数报错。新版本入口从实际仍有候选的簇中稳定打破平局。旧实现、历史运行合同和冻结结果保持原样。端点变换、受限表示、同状态与顺序实验口径差异、低秩协方差以及 CountSketch 误差均分别归类。目标和代理的局限不自动定性为实现缺陷。[实现审计](IMPLEMENTATION_AUDIT.md) · [方法分类](HISTORICAL_METHOD_INVENTORY.csv)
+
+新增方法包含任意合法 K 的 QBC、独立条件和结构表示、全池组合、广义双输出 IVR、经验集成 IVR、冻结 encoder BLR 以及 MSE 和实际六输出 pinball 混合损失的 EMCM。端点噪声、风险权重、候选和参考空间分别声明。直接精度矩阵重算、PSD、相关噪声、尺度变换、近奇异、重复输入和真实损失梯度均有测试。[方法定义](METHOD_DEFINITIONS.md) · [测试回执](receipts/FOCUSED_TESTS.txt)
+
+## 哪些论文值得迁移
+
+Huang 的下游损失方差下降、Hübotter 的预测参考任务、Ash 的 batch trace 目标，直接对应本项目对比风险目标与 diversity 的需求。最优先的是同一真实 QGeoGNN 后验上比较 QBC、IVR 和 EPIG，以及明确端点权重和参考总体。Rich-BLL 的正式 NTK 投影公式值得在后续独立校准中检验。历史 encoder-BLR、GP surrogate、EPIG v1/v2 已覆盖重复的纯 latent/surrogate 问题。ActiveFusion 支持先做固定表示的冻结覆盖对照。加权 conformal 需要独立校准条件，且主要解决边际预测区间。[文献综述](LITERATURE_REVIEW.md) · [原论文到实现矩阵](PAPER_TO_IMPLEMENTATION_MATRIX.md)
+
+## 哪些后验与数值信号站得住
+
+20 个预定 CUDA Random 状态均已绑定真实权重和 L/U。512D CountSketch 在 80 行精确梯度诊断中虽有约 11% 联合 Gram 相对误差中位数，IVR 排序 Spearman 中位数为 0.981，最大精确目标相对 regret 约 0.21%。真实 K3 经验后验秩恒为 2，IVR、QBC、Gaussian EPIG 的平均固定代理风险降幅分别为 96.66%、96.28%、96.13%，同状态的历史 Hybrid 为 90.06%。K3 下原 Top25% 没有排除全池 IVR B32。
+
+概率资格全部未通过。K3 名义 80% 覆盖实测约 94%–95%，原始 Gradient-IVR 为 99.62%，且全网梯度条件化在五个 seed 均提高了两个端点的预测 RMSE。冻结 latent BLR 的一些开发对照更稳定，完整 encoder 仍没有独立验证。现有数值得分适合做明确标注的探索性代理。[冻结状态诊断](FROZEN_STATE_DIAGNOSTICS.md) · [后验资格](POSTERIOR_QUALIFICATION.md)
+
+## 新方法是否改善预测，下一步跑哪两条
+
+**Stage A 正在执行。** 25 个窗口使用通过工程资格的新双 3090 和已冻结的历史对照。Stage B/C 尚未启动。当前长轨迹 **NO-GO**。有独立 GPU 时先运行 QBC 和 Core-set 的五 seed 短窗组件消融，再按清单推进风险目标。长轨迹的两个条件候选是 QBC32 和 Multi-output Gradient-IVR，两者分别检验 Hybrid 不确定性组件及下游风险取向；是否晋级依赖 A/B 的实际效能。两条长轨迹预估合计 360 主 fit、350 额外 fit，约 30.1 GPU·小时，估算来自历史时钟。[阶段决定及费用](NEXT_STAGE_DECISION.md) · [计算台账](COMPUTE_LEDGER.json)
+
+## 哪些信号可用于评估 PureLLM
+
+在五个共同 L333 状态上，20 个已封存批次可以做同状态比较。PureLLM 首批后实际验证 NRMSE 平均下降 0.0774，Hybrid 0.0339，CW-LCMD 0.0431，Random 0.0170。固定化学覆盖的同 seed 四批排序相关中位数为 0.8，latent 与 Ensemble-IVR 为 0.4，Gradient-IVR、EMCM 和 QBC 为 0。每个相关只有四批。固定化学覆盖和严格单因素实验对适合优先核验，梯度与集成风险适合作互补冗余指标。这些历史关联尚不足以配置 LLM critic 或决定融合权重。[PureLLM 同状态机制证据](MECHANISM_ANALYSIS.md)
