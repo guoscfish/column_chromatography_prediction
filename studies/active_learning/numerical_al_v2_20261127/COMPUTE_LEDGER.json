@@ -31,7 +31,15 @@
       "a100": 5,
       "new_rtx3090": 5
     },
-    "cuda_vjp_smoke_sessions": 3
+    "cuda_vjp_smoke_sessions": 3,
+    "gpu_full_pool_vjp_qualification": {
+      "status": "NO_GO",
+      "states": 2,
+      "new_qgeognn_fits": 0,
+      "measured_new_batched_extraction_seconds": 180.98966810433194,
+      "utc_host_session": "rtx3090_42041",
+      "receipt": "receipts/RTX3090_POOL_VJP.json"
+    }
   },
   "eit_execution": {
     "ssh_alias": "eit-hpc",
@@ -70,7 +78,12 @@
       "unique_archived_auxiliary_fits": 10,
       "compute_reference_gpu_hours_approx": 4.4,
       "cost_basis": "75 new main fits and 60 new auxiliary fits at observed early CUDA fit times plus 30 gradient acquisitions priced at historic early CW-LCMD acquisition time.",
-      "gpfs_root": "/1/column_chromatography_prediction/numerical_al_v2_20261127/rtx3090_42041/stage_a"
+      "gpfs_root": "/1/column_chromatography_prediction/numerical_al_v2_20261127/rtx3090_42041/stage_a",
+      "last_local_receipt_snapshot": {
+        "complete_candidate_windows": 10,
+        "accepted_main_fits_in_complete_windows": 30,
+        "new_auxiliary_fits_in_complete_windows": 20
+      }
     },
     "stage_b": {
       "status": "NO-GO / NOT RUN",

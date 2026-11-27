@@ -10,4 +10,15 @@ EIT 初始 42004 实例的两张 3090 上有 PureLLM 计算进程。短验证申
 
 ## 42041 双 3090
 
-五个 Random L365 复训的权重文件、参数哈希、选定 epoch、验证 combined NRMSE 与原 CUDA 归档逐一一致。五 seed 平均绝对漂移为 **0**。采用同一 3090 合同直接复用历史验证对照。两卡各自的 8 行短测通过逐行 bitwise 重复校验，分块与 batched VJP 对逐行 oracle 的相对误差约 (2	imes 10^{-7})。三个显卡验证会话均使用确定性模式。Stage A 继续使用逐行梯度提取，GPU VJP 的整池替换和跨架构同条件速度估计仍待验证。[RTX 工程回执](receipts/rtx3090_qualification/parity/hardware_parity.json) · [GPU 0 短测](receipts/rtx3090_qualification/smoke0.json) · [GPU 1 短测](receipts/rtx3090_qualification/smoke1.json)
+五个 Random L365 复训的权重文件、参数哈希、选定 epoch、验证 combined NRMSE 与原 CUDA 归档逐一一致。五 seed 平均绝对漂移为 **0**。采用同一 3090 合同直接复用历史验证对照。GPU 路由修复后的两卡在 8 行短测分别通过逐行 bitwise 重复校验，分块与 batched VJP 对逐行 oracle 的相对误差约 (2	imes 10^{-7})。三个显卡验证会话均使用确定性模式。Stage A 继续使用逐行梯度提取，GPU VJP 的整池替换和跨架构同条件速度估计仍待验证。[RTX 工程回执](receipts/rtx3090_qualification/parity/hardware_parity.json) · [首次 slot 0 短测](receipts/rtx3090_qualification/smoke0.json) · [首次 slot 1 短测](receipts/rtx3090_qualification/smoke1.json)
+
+## 整池 VJP 资格与运行路由
+
+初始双 worker 的 CUDA runtime 在设备环境变量修改前已读取可见设备。NVML 显示两条 QBC 窗口都实际在物理 GPU 0 执行。这两条窗口自然封存后才换新调度。修正版子进程在启动前传入物理 UUID，初始化后交叉验证 PyTorch 的实际 UUID，再使用同一物理租约。两个进程随后分配到两个不同 UUID。初始窗口按原训练合同纳入预测比较，其时钟单独标明发生了占用争用。未重跑任何已封存拟合。
+
+| L333 seed | 逐行秒数 | 批处理秒数 | 512D bank 相对 Frobenius 差 | Gradient-IVR B32 相交 | EMCM-MSE 有序 B32 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 157 | 247.13 | 90.50 | 0.001122 | 32/32 | 顺序变化 |
+| 887 | 263.48 | 90.49 | 0.000138 | 30/32 | 一致 |
+
+每 seed 核验相同 3,330 行、checkpoint、L/U 顺序、CountSketch 和已封存梯度及 K3 预测。批处理峰值 CUDA 分配约 128.8 MB。预设相对误差上限 (10^{-5})。任一矩阵、singleton 或有序 B32 门槛未过即保持逐行 oracle。两次整池验证均为 **NO-GO**，Stage A 沿用逐行实现，无额外 QGeoGNN 拟合。[整池验证回执](receipts/RTX3090_POOL_VJP.json)

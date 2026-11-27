@@ -120,7 +120,7 @@ def test_l333_gradient_cache_binds_checkpoint_and_row_order(tmp_path, monkeypatc
     monkeypatch.setattr(run_cuda.runner, "loader_pair", lambda *unused: ((), ()))
     calls = []
 
-    def extract(model, batches, positions, *, maps):
+    def extract(model, batches, positions, *, maps, **unused):
         calls.append(list(positions))
         return {maps[0]: np.zeros((len(positions), 2, maps[0][0]))}
 
@@ -130,9 +130,11 @@ def test_l333_gradient_cache_binds_checkpoint_and_row_order(tmp_path, monkeypatc
         ([1, 2], "same", False), ([1, 2], "same", True), ([2, 1], "same", False),
         ([1, 2], "another", False),
     ):
-        array, reused = run_cuda.current_gradient_bank(None, context, order, mapping, checkpoint, cache_root=tmp_path)
+        array, reused, backend = run_cuda.current_gradient_bank(
+            None, context, order, mapping, checkpoint, cache_root=tmp_path)
         assert array.shape == (2, 2, 4)
         assert reused == expected_cache
+        assert backend == {"engine": "row"}
     assert calls == [[1, 2], [2, 1], [1, 2]]
 
 
@@ -143,3 +145,24 @@ def test_cuda_uuid_guard_rejects_a_different_physical_device(monkeypatch):
     assert run_cuda.verified_cuda_uuid(0, "GPU-ABCD") == "abcd"
     with pytest.raises(RuntimeError, match="physical lease"):
         run_cuda.verified_cuda_uuid(0, "GPU-OTHER")
+
+
+def test_gradient_probe_failure_returns_the_row_oracle(monkeypatch):
+    from studies.active_learning.numerical_al_v2_20261127 import run_cuda
+
+    context = SimpleNamespace(ids=lambda rows: list(map(str, rows)), atom=(), angle=())
+    monkeypatch.setattr(run_cuda.torch.cuda, "get_device_properties", lambda _: SimpleNamespace(uuid="GPU-a"))
+    monkeypatch.setattr(run_cuda.runner, "loader_pair", lambda *unused: ((), ()))
+    engines = []
+
+    def extract(model, batches, positions, *, maps, engine, **unused):
+        engines.append(engine)
+        return {maps[0]: np.full((len(positions), 2, maps[0][0]), 1.0 if engine == "row" else 2.0)}
+
+    monkeypatch.setattr(run_cuda, "extract_bank", extract)
+    proof = {"forward_rows": 4, "vjp_block_size": 4, "engine": "batched_vjp", "relative_frobenius_max": 1e-5}
+    bank, reused, audit = run_cuda.current_gradient_bank(None, context, np.arange(33), (4, 11), "same", proof=proof)
+    assert not reused
+    np.testing.assert_array_equal(bank, np.ones((33, 2, 4)))
+    assert engines == ["batched_vjp", "row", "row"]
+    assert audit["engine"] == "row_fallback"

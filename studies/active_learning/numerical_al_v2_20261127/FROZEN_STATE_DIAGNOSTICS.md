@@ -17,7 +17,7 @@
 
 L333 完整 L/U 的五个 512D 梯度 bank 共耗 CPU 220.9 秒，未做 CUDA 内核计时。完整 U 上 Raw Gradient-IVR 提议批的代理风险降幅约 63.5%–67.0%，直接协方差核对的最大绝对误差为 (1.27	imes 10^{-13})。同一 bank 的 EMCM-MSE 批内方向绝对余弦约 0.42–0.71。实测六输出 EMCM-Quantile 与 MSE 的 64 候选子集的打分 Spearman 为 0.927–0.970，B32 平均相交比例 0.90。见 [EMCM 结果](frozen_results/emcm_summary.csv)和[逐候选分数](frozen_results/emcm_scores.csv)。
 
-A100 和新双 3090 已通过每卡 8 行的 CUDA VJP 对照。GPU 小样本计时、显存与误差见 [硬件验证](HARDWARE_COMPATIBILITY.md)。整池替换资格和整池优化性能为 **NOT RUN**。正式选择入口使用逐行 oracle。
+A100 和新双 3090 已通过每卡 8 行的 CUDA VJP 对照。GPU 小样本计时、显存与误差见 [硬件验证](HARDWARE_COMPATIBILITY.md)。两次 3,330 行 RTX 3090 整池验证显示批处理约快 2.7–2.9 倍，未保持预冻结矩阵误差和有序 B32 门槛。正式选择入口保留逐行 oracle。
 
 ## Top25% 与固定化学比较
 

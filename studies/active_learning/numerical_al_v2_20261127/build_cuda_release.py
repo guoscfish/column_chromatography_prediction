@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import ast
 from hashlib import sha256
 from io import BytesIO
 import json
@@ -16,11 +17,11 @@ FILES = (
     "FROZEN_CONFIG.json", "FROZEN_CONFIG.sha256", "FROZEN_ARCHIVE_RECEIPTS.json", "states.py",
     "run_cuda.py", "cuda_vjp_smoke.py", "gradients.py", "numerical_selectors.py", "posterior.py", "emcm.py",
     "cuda_hardware_parity.py", "CUDA_HARDWARE_PARITY_CONFIG.json", "CUDA_HARDWARE_PARITY_REFERENCE.json",
-    "queue_stage_a.py",
+    "queue_stage_a.py", "cuda_vjp_pool_qualification.py",
 )
 ANALYSIS_FILES = (
     "capture_frozen.py", "summarize_cuda_windows.py", "summarize_local_response.py", "audit_purellm.py",
-    "historical_cuda/stage_a_validation_points.csv",
+    "audit_archived_cuda.py", "historical_cuda/stage_a_validation_points.csv",
 )
 
 
@@ -30,6 +31,14 @@ def main():
     parser.add_argument("--include-analysis", action="store_true")
     args = parser.parse_args()
     members = FILES + ANALYSIS_FILES if args.include_analysis else FILES
+    member_set = set(members)
+    for name in members:
+        if name.endswith(".py"):
+            for node in ast.walk(ast.parse((STUDY / name).read_text())):
+                if isinstance(node, ast.ImportFrom) and node.level == 1 and node.module:
+                    dependency = node.module + ".py"
+                    if (STUDY / dependency).exists() and dependency not in member_set:
+                        raise RuntimeError(f"release is missing {dependency}, used by {name}")
     digests = {}
     with tarfile.open(args.output, "x", format=tarfile.USTAR_FORMAT) as archive:
         for path in sorted((SOURCE_RECEIPT, *(STUDY / name for name in members))):

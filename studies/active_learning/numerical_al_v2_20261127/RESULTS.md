@@ -32,7 +32,9 @@ Huang 的下游损失方差下降、Hübotter 的预测参考任务、Ash 的 ba
 
 ## 新方法是否改善预测，下一步跑哪两条
 
-**Stage A 正在执行。** 25 个窗口使用通过工程资格的新双 3090 和已冻结的历史对照。Stage B/C 尚未启动。当前长轨迹 **NO-GO**。有独立 GPU 时先运行 QBC 和 Core-set 的五 seed 短窗组件消融，再按清单推进风险目标。长轨迹的两个条件候选是 QBC32 和 Multi-output Gradient-IVR，两者分别检验 Hybrid 不确定性组件及下游风险取向；是否晋级依赖 A/B 的实际效能。两条长轨迹预估合计 360 主 fit、350 额外 fit，约 30.1 GPU·小时，估算来自历史时钟。[阶段决定及费用](NEXT_STAGE_DECISION.md) · [计算台账](COMPUTE_LEDGER.json)
+**Stage A 正在执行。** 25 个窗口使用通过工程资格的新双 3090 和已冻结的历史对照。QBC 的五 seed 已完成，L333–L429 平均验证 AULC 0.6984、L429 0.6185，均高于 Hybrid，低于 Random。QBC 配对 AULC 只在 seed 6101 低于 Hybrid。Core-set 的五 seed 平均 AULC 0.6638、L429 0.5707。配对 AULC 仅 2/5 低于 Hybrid，未达到 4/5 的推进门槛。[当前验证清单](stage_a_status/validation_points.csv) · [配对图](stage_a_status/validation_and_paired_aulc.png)
+
+Stage B/C 尚未启动。当前长轨迹 **NO-GO**。有独立 GPU 时先运行 QBC 和 Core-set 的五 seed 短窗组件消融，再按清单推进风险目标。长轨迹的两个条件候选是 QBC32 和 Multi-output Gradient-IVR，两者分别检验 Hybrid 不确定性组件及下游风险取向；是否晋级依赖 A/B 的实际效能。两条长轨迹预估合计 360 主 fit、350 额外 fit，约 30.1 GPU·小时，估算来自历史时钟。[阶段决定及费用](NEXT_STAGE_DECISION.md) · [计算台账](COMPUTE_LEDGER.json)
 
 ## 哪些信号可用于评估 PureLLM
 

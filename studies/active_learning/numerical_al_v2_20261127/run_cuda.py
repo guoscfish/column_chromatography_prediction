@@ -94,7 +94,21 @@ def predict(model, context, rows):
     return outputs
 
 
-def current_gradient_bank(model, context, current, key, checkpoint_hash, *, cache_root=None):
+def verified_vjp_proof(path, gpu_name):
+    if path is None:
+        return None
+    evidence = seq._json(path)
+    if (evidence["status"] != "PASS" or evidence["gpu_model"] != gpu_name
+            or evidence["config_sha256"] != sha256_file(STUDY / "FROZEN_CONFIG.json")
+            or evidence["gradients_sha256"] != sha256_file(STUDY / "gradients.py")
+            or evidence["new_fits"] != 0 or evidence["test_truth_access_count"] != 0
+            or evidence["engine"] != "batched_vjp" or evidence["forward_rows"] != 4
+            or evidence["vjp_block_size"] != 4 or set(evidence["seeds"]) != {157, 887}):
+        raise RuntimeError("unqualified VJP acceleration receipt")
+    return evidence
+
+
+def current_gradient_bank(model, context, current, key, checkpoint_hash, *, cache_root=None, proof=None):
     inputs = {
         "ordered_ids_hash": stable_hash(context.ids(current)),
         "checkpoint_sha256": checkpoint_hash,
@@ -104,12 +118,28 @@ def current_gradient_bank(model, context, current, key, checkpoint_hash, *, cach
         "torch_version": str(torch.__version__),
     }
 
-    def extract():
-        return extract_bank(model, zip(*runner.loader_pair(context.atom, context.angle, current, 1)),
-                            current, maps=[key])[key]
+    def extract(positions, batch_size, engine, block_size=4):
+        return extract_bank(model, zip(*runner.loader_pair(context.atom, context.angle, positions, batch_size)),
+                            positions, maps=[key], engine=engine, block_size=block_size)[key]
+
+    def compute():
+        if proof is None:
+            return extract(current, 1, "row"), {"engine": "row"}
+        try:
+            fast = extract(current, proof["forward_rows"], proof["engine"], proof["vjp_block_size"])
+        except (NotImplementedError, RuntimeError) as error:
+            return extract(current, 1, "row"), {"engine": "row_fallback", "failed_engine": str(error)}
+        spots = np.linspace(0, len(current) - 1, num=min(32, len(current)), dtype=int)
+        oracle = extract(current[spots], 1, "row")
+        audited = fast[spots]
+        error = float(np.linalg.norm(audited - oracle) / max(np.linalg.norm(oracle), 1e-30))
+        if error > proof["relative_frobenius_max"] or not np.allclose(audited, oracle, atol=1e-4, rtol=1e-4):
+            return extract(current, 1, "row"), {"engine": "row_fallback", "probe_relative_frobenius_error": error}
+        return fast, {"engine": proof["engine"], "probe_relative_frobenius_error": error}
 
     if cache_root is None:
-        return extract(), False
+        gradient, backend = compute()
+        return gradient, False, backend
     cache_root.mkdir(parents=True, exist_ok=True)
     stem = cache_root / stable_hash(inputs)
     matrix, receipt = stem.with_suffix(".npy"), stem.with_suffix(".json")
@@ -119,13 +149,17 @@ def current_gradient_bank(model, context, current, key, checkpoint_hash, *, cach
             saved = seq._json(receipt)
             if saved["input"] != inputs or saved["matrix_sha256"] != sha256_file(matrix):
                 raise RuntimeError("frozen shared A100 gradient bank differs")
-            return np.load(matrix, allow_pickle=False), True
-        gradient = extract()
+            backend = saved.get("backend", {"engine": "row"})
+            if backend["engine"] == "batched_vjp" and proof is None:
+                gradient, backend = compute()
+                return gradient, False, backend
+            return np.load(matrix, allow_pickle=False), True, backend
+        gradient, backend = compute()
         temporary = stem.with_suffix(f".{uuid4().hex}.npy")
         np.save(temporary, gradient, allow_pickle=False)
         temporary.replace(matrix)
-        atomic_json(receipt, {"input": inputs, "matrix_sha256": sha256_file(matrix)})
-        return gradient, False
+        atomic_json(receipt, {"input": inputs, "matrix_sha256": sha256_file(matrix), "backend": backend})
+        return gradient, False, backend
 
 
 def acquire(context, args, round_index, labeled, pool, truth, checkpoint, fit, directory, anchor):
@@ -177,15 +211,14 @@ def acquire(context, args, round_index, labeled, pool, truth, checkpoint, fit, d
         current = np.r_[labeled, pool]
         dimension = config["gradient"]["sketch_dimension"]
         key = (dimension, context.seed + config["gradient"]["projection_seed_offset"])
-        # One-row forward remains the formal selection entry until a real tensor
-        # parity check qualifies a new PyG VJP engine.
         gradient_started = time.perf_counter()
-        raw, reused = current_gradient_bank(
+        proof = verified_vjp_proof(args.vjp_proof, torch.cuda.get_device_name(0))
+        raw, reused, backend = current_gradient_bank(
             main, context, current, key, fit["checkpoint_sha256"],
-            cache_root=args.anchor_cache if round_index == 0 else None,
+            cache_root=args.anchor_cache if round_index == 0 else None, proof=proof,
         )
         bank = raw / scale[None, :, None]
-        audit.update({"gradient_cache_reused": reused,
+        audit.update({"gradient_cache_reused": reused, "gradient_backend": backend,
                       "gradient_bank_seconds": time.perf_counter() - gradient_started})
         np.save(artifacts / "gradient_bank.npy", bank)
     if args.method == "qbc32":
@@ -280,6 +313,7 @@ def window(args, device, packages):
         "seed": args.seed, "method": args.method, "stage": args.stage, "budgets": config["budgets"],
         "source_round_hash": stable_hash(anchor), "source_checkpoint_sha256": anchor["checkpoint_sha256"],
         "protocol_sha256": sha256_file(STUDY / "FROZEN_CONFIG.json"),
+        "vjp_proof_sha256": sha256_file(args.vjp_proof) if args.vjp_proof else None,
         "study_source_sha256": {path.name: sha256_file(path) for path in sorted(STUDY.glob("*.py"))},
         "cuda_environment": packages, "gpu": torch.cuda.get_device_name(device),
         "gpu_uuid": str(torch.cuda.get_device_properties(device).uuid), "training": context.training_config(),
@@ -375,6 +409,7 @@ def main():
     parser.add_argument("--gpu", type=int, required=True)
     parser.add_argument("--advancement", type=Path)
     parser.add_argument("--anchor-cache", type=Path)
+    parser.add_argument("--vjp-proof", type=Path)
     args = parser.parse_args()
     allowed = CONFIG["stage_a"]["methods"]
     if args.stage == "B":

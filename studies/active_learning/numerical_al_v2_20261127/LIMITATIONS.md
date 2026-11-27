@@ -1,6 +1,6 @@
 # 限制与未执行事项
 
-- Stage A 正在新 3090 执行。Stage B/C 为 **NOT RUN**。GPU VJP 已完成 8 行级别的同精度、显存与时间对照；整池优化倍率和替代进入点为 **NOT RUN**。
+- Stage A 正在新 3090 执行。Stage B/C 为 **NOT RUN**。GPU VJP 完成 8 行及两个 L333 整池对照。合格的批处理替代入口尚未找到，正式方法使用逐行梯度。
 - **NOT RUN**。真实 K5/K10、跨拟合 encoder、独立划分或第二数据集、可解释为真测量噪声的独立重复测量估计。验证集用于了历史 checkpoint 选择。新研究零原测试真值访问。
 - **NOT RUN**。晚期 Random L525/L813/L1005 上的新增成员训练、全网梯度后验、EMCM 和条件化检验。三预算上的固定化学和 latent 诊断已完成。精确全网 Gram 在预固定 80 行子集上计算。
 - **NOT RUN**。子采样 NTK last-layer 正式移植、structured shrinkage 训练筛选、全池混合权重搜索。已有 empirical K3 和独立固定表示用于探索。

@@ -28,6 +28,7 @@ def main():
     parser.add_argument("--gpu", type=int, required=True)
     parser.add_argument("--shards", type=int, choices=(1, 2), default=1)
     parser.add_argument("--shard-index", type=int, default=0)
+    parser.add_argument("--vjp-proof", type=Path)
     for name in ("anchor-root", "lease-root", "output", "hardware-parity", "vjp-receipt"):
         parser.add_argument(f"--{name}", type=Path, required=True)
     args = parser.parse_args()
@@ -66,6 +67,7 @@ def main():
             "shards": args.shards, "shard_index": args.shard_index, "physical_gpu_uuid": gpu_uuid,
             "hardware_parity_sha256": sha256_file(args.hardware_parity),
             "vjp_receipt_sha256": sha256_file(args.vjp_receipt),
+            "vjp_proof_sha256": sha256_file(args.vjp_proof) if args.vjp_proof else None,
         }
         state_file = args.output / f"status-{args.shard_index}.json"
         completed = []
@@ -99,6 +101,8 @@ def main():
                 "--anchor-root", str(args.anchor_root), "--lease-root", str(args.lease_root),
                 "--output", str(window), "--anchor-cache", str(args.output / "shared_l333_gradients"),
             ]
+            if args.vjp_proof is not None and method in gradient_methods:
+                command += ["--vjp-proof", str(args.vjp_proof)]
             with log.open("x") as output:
                 worker = subprocess.run(command, stdin=subprocess.DEVNULL, stdout=output, stderr=output,
                                         env={**os.environ, "CUDA_VISIBLE_DEVICES": gpu_uuid})
