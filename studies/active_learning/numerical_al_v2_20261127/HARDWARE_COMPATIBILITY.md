@@ -26,4 +26,4 @@ EIT 初始 42004 实例的两张 3090 上有 PureLLM 计算进程。短验证申
 
 ## 实例故障与保留边界
 
-42041 的两个 worker 在 22:31 和 22:33 分别失去 CUDA，发生在 Gradient-IVR seed 2357 和 6101 的 L365 首 epoch 前向。L333 的两个采集批已合法封存。23:39 用新进程、原发布包和正确物理 UUID 单次重试。NVML 仍列出两个 GPU，CUDA 初始化在两个进程均返回 unknown error。未重置 GPU，未重跑已完成窗口。新同规格硬件可凭精确训练资格回执和保留的 L/U、模型及选择回执继续。 [原失败日志](receipts/stage_a_rtx3090/shard-0.log) · [复试回执](receipts/stage_a_rtx3090/retry_status.txt)
+42041 的两个 worker 在 22:31 和 22:33 分别失去 CUDA，发生在 Gradient-IVR seed 2357 和 6101 的 L365 首 epoch 前向。L333 的两个采集批已合法封存。23:39 用新进程、原发布包和正确物理 UUID 单次重试。NVML 仍列出两个 GPU，CUDA 初始化在两个进程均返回 unknown error。未重置 GPU，未重跑已完成窗口。新同规格硬件可凭精确训练资格回执和保留的 L/U、模型及选择回执继续。 [原失败日志](receipts/stage_a_rtx3090/shard-0.txt) · [复试回执](receipts/stage_a_rtx3090/retry_status.txt)
