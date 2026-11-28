@@ -23,4 +23,6 @@ A100 和新双 3090 已通过每卡 8 行的 CUDA VJP 对照。GPU 小样本计�
 
 在五个 L333 状态里，初始 latent 最近中心距离最大的 32 行有 0–5 行落在 Top25% 以外。K3 后验上单点 IVR 前 32 和条件化 IVR B32 在五个状态均由 Top25% 覆盖，受限与全池选择完全一致。K3 的极低秩限制了结论范围。
 
-同一 L333 上，固定化学 core-set 的平均新分子数为 21.4，latent core-set 为 4.2，历史 Hybrid 为 5.0，全池秩和 Hybrid 为 6.8。固定化学选点使用额外的实验条件距离，几何覆盖证据不提供 QGeoGNN 误差收益。其余 15 个较晚状态完成结构、latent、条件融合和 Core-set 冻结诊断。较晚状态真实 K3、全梯度、后验筛查为 **NOT RUN**。见 [选择清单](frozen_results/representation_batches.csv)和[覆盖图](frozen_results/representation_coverage.png)。
+同一 L333 上，固定化学 core-set 的平均新分子数为 21.4，latent core-set 为 4.2，历史 Hybrid 为 5.0，全池秩和 Hybrid 为 6.8。固定化学选点使用额外的实验条件距离，几何覆盖证据不提供 QGeoGNN 误差收益。其余 15 个较晚状态完成结构、latent、条件融合和 Core-set 冻结诊断。较晚状态已完成全网梯度和 latent BLR 后验筛查。较晚状态的真实匹配 K3 正在排队，供集成后验和 EMCM 检查。见 [选择清单](frozen_results/representation_batches.csv)和[覆盖图](frozen_results/representation_coverage.png)。
+
+2026 年 11 月 28 日补跑了五 seed 的 L525、L813、L1005 共 15 个冻结状态。原始 Gradient-IVR 的 B32 平均代理风险降幅依次为 52.18%、41.67%、36.51%。三个预算上的条件与边际误差仍属于开发集证据。[复核报告](LATE_POSTERIOR_DIAGNOSTICS.md) · [验证工件](late_posteriors/receipt.json)

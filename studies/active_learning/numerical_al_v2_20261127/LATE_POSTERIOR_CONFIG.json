@@ -1,0 +1,22 @@
+{
+  "status": "FROZEN_BEFORE_LATE_POSTERIOR_OUTPUTS",
+  "seeds": [157, 887, 2357, 6101, 12203],
+  "source": "formal Random CUDA",
+  "rounds": [6, 15, 21],
+  "budgets": [525, 813, 1005],
+  "reference": "all current U rows, equally weighted and fixed during a batch",
+  "gradient_scenarios_source": "GRADIENT_QUALIFICATION_CONFIG.json",
+  "gradient_scenarios_sha256": "411b8f54b29558ceb6244e7bf9bbb74c3f9703a552010451000aea4a50726228",
+  "development_gradient_scenarios_for_group_folds": ["stage_a_raw_no_rms", "rms_unit"],
+  "latent_blr_prior_precisions": [0.25, 1.0, 4.0],
+  "latent_blr_normalization": "current ordered L latent mean and RMS row norm, with a separate intercept per endpoint",
+  "latent_blr_labels": "only L333 and the additional labels in the hashed historical Random L_t state",
+  "latent_blr_noise": [[1.0, 0.0], [0.0, 1.0]],
+  "ensemble": {
+    "members": 3,
+    "epig_reference_size": 256,
+    "epig_reference_seed_offset": 8000009,
+    "noise": [[1.0, 0.0], [0.0, 1.0]]
+  },
+  "qualification": "EXPLORATORY_VALIDATION_REUSED; no posterior calibration or acquisition performance qualification"
+}

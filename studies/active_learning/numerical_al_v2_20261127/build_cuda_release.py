@@ -12,6 +12,7 @@ import tarfile
 
 STUDY = Path(__file__).resolve().parent
 ROOT = STUDY.parents[2]
+SPLITS = ROOT / "studies/active_learning/qgeognn_v2_row_sequential_b32/splits"
 SOURCE_RECEIPT = ROOT / "reports/eit_cuda_three_methods_20261124/evidence/qualification_verified/source_receipt.json"
 FILES = (
     "FROZEN_CONFIG.json", "FROZEN_CONFIG.sha256", "FROZEN_ARCHIVE_RECEIPTS.json", "states.py",
@@ -25,6 +26,9 @@ ANALYSIS_FILES = (
     "run_a100_pilot.py", "run_a100_stage_a.py", "summarize_a100_stage_a.py",
     "run_a100_stage_b.py", "summarize_a100_stage_b.py", "A100_STAGE_B_CONFIG.json",
     "receipts/a100_stage_a/full/a100_screening_decision.json",
+    "run_a100_ensemble_diagnostics.py", "A100_ENSEMBLE_DIAGNOSTIC_PLAN.json",
+    "compare_nested_ensembles.py", "NESTED_ENSEMBLE_PROTOCOL.json",
+    "ensemble_diagnostics.py", "ENSEMBLE_DIAGNOSTIC_CONFIG.json",
 )
 
 
@@ -42,9 +46,13 @@ def main():
                     dependency = node.module + ".py"
                     if (STUDY / dependency).exists() and dependency not in member_set:
                         raise RuntimeError(f"release is missing {dependency}, used by {name}")
+    inputs = ()
+    if args.include_analysis:
+        seeds = json.loads((STUDY / "FROZEN_CONFIG.json").read_text())["stage_a"]["seeds"]
+        inputs = (SPLITS / "split_manifest.json", *(SPLITS / f"row_seed_{seed}.csv" for seed in seeds))
     digests = {}
     with tarfile.open(args.output, "x", format=tarfile.USTAR_FORMAT) as archive:
-        for path in sorted((SOURCE_RECEIPT, *(STUDY / name for name in members))):
+        for path in sorted((SOURCE_RECEIPT, *inputs, *(STUDY / name for name in members))):
             data = path.read_bytes()
             name = path.relative_to(ROOT).as_posix()
             record = tarfile.TarInfo(name)

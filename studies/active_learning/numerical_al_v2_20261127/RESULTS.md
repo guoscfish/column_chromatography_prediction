@@ -30,6 +30,8 @@ Huang 的下游损失方差下降、Hübotter 的预测参考任务、Ash 的 ba
 
 概率资格全部未通过。K3 名义 80% 覆盖实测约 94%–95%，原始 Gradient-IVR 为 99.62%，且全网梯度条件化在五个 seed 均提高了两个端点的预测 RMSE。冻结 latent BLR 的一些开发对照更稳定，完整 encoder 仍没有独立验证。现有数值得分适合做明确标注的探索性代理。[冻结状态诊断](FROZEN_STATE_DIAGNOSTICS.md) · [后验资格](POSTERIOR_QUALIFICATION.md)
 
+已补齐五 seed 在 L525、L813 和 L1005 的 15 个冻结状态诊断。全网梯度和 latent BLR 通过数值重放检查，原始梯度的名义 80% 区间覆盖率仍为 98.70%–99.28%。真实 K5/K10 辅助训练排在 A100 Stage B 后。[较晚状态报告](LATE_POSTERIOR_DIAGNOSTICS.md)
+
 ## 新方法是否改善预测，下一步跑哪两条
 
 **Stage A 已封存 12/25 条窗口，推进判定保持 PENDING。** 五个 QBC、五个 Core-set 和两个 Gradient-IVR 窗口都到达 L429。共接受 36 次新增主模型拟合和 20 次新增辅助成员拟合。在两条受影响的 Gradient-IVR 窗口中，L333 的下一批已封存。两路均在首个新增主拟合的初次前向遇到 CUDA 错误，单次重启又在初始化失败，均无新增拟合回执。原 PureLLM 持续由另一台实例执行。[状态与故障回执](receipts/stage_a_rtx3090/retry_status.txt)

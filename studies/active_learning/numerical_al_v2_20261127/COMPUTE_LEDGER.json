@@ -86,6 +86,30 @@
       "test_truth_access_count": 0,
       "final_status_receipt": "receipts/a100_stage_a/full/status.json",
       "screening_decision": "receipts/a100_stage_a/full/a100_screening_decision.json"
+    },
+    "late_frozen_posterior_diagnostics": {
+      "status": "COMPLETE_GRADIENT_AND_LATENT_BLR",
+      "archive_states": 15,
+      "active_labels": [
+        525,
+        813,
+        1005
+      ],
+      "seeds": [
+        157,
+        887,
+        2357,
+        6101,
+        12203
+      ],
+      "analytic_latent_blr_solves": 45,
+      "new_model_fits": 0,
+      "gradient_capture_seconds": 551.55,
+      "anchor_inference_and_latent_capture_seconds": 51.78,
+      "core_cpu_analysis_seconds": 372.85,
+      "test_truth_accesses": 0,
+      "unrevealed_candidate_label_accesses": 0,
+      "receipt": "late_posteriors/receipt.json"
     }
   },
   "eit_execution": {
@@ -169,18 +193,43 @@
       "receipt": "receipts/a100_stage_b/queue_contract.json"
     },
     "stage_c": {
-      "status": "NO-GO / NOT RUN",
-      "conditional_candidates": [
-        "ensemble_ivr32",
-        "gradient_ivr32"
-      ],
-      "main_fits_for_two_complete_5seed_trajectories": 360,
-      "new_auxiliary_fits_for_two_complete_5seed_trajectories": 350,
-      "estimated_gpu_hours": 30.1,
-      "historical_two_gpu_instance_cny_per_hour": 6.0,
-      "ideal_two_slot_estimated_cost_cny": 90.3,
-      "projection_basis": "Historical Hybrid and CW-LCMD observed proxies. No resource was ordered.",
-      "candidate_status": "illustrative sizing scenarios only; no arm qualifies while stage A is incomplete"
+      "status": "PENDING_STAGE_B / NOT RUN",
+      "stage_a_candidate": "gradient_ivr32",
+      "separate_resource_authorization_required": true,
+      "gross_main_fits": 180,
+      "gross_gradient_extractions": 180,
+      "auxiliary_fits": 0,
+      "incremental_main_fits_after_verified_a100_l429_reuse": 165,
+      "incremental_gradient_extractions_after_verified_a100_l429_reuse": 165,
+      "gpu_hours_gross_at_measured_stage_a_pace": 17.76,
+      "gpu_hours_incremental_at_measured_stage_a_pace": 16.28,
+      "billing": "No A100 price receipt; multiply measured duration by the confirmed A100 hourly instance rate.",
+      "historical_sizing_scenarios": {
+        "status": "NO-GO / NOT RUN",
+        "conditional_candidates": [
+          "ensemble_ivr32",
+          "gradient_ivr32"
+        ],
+        "main_fits_for_two_complete_5seed_trajectories": 360,
+        "new_auxiliary_fits_for_two_complete_5seed_trajectories": 350,
+        "estimated_gpu_hours": 30.1,
+        "historical_two_gpu_instance_cny_per_hour": 6.0,
+        "ideal_two_slot_estimated_cost_cny": 90.3,
+        "projection_basis": "Historical Hybrid and CW-LCMD observed proxies. No resource was ordered.",
+        "candidate_status": "illustrative sizing scenarios only; no arm qualifies while stage A is incomplete"
+      }
+    },
+    "same_a100_ensemble_diagnostics": {
+      "status": "QUEUED_AFTER_STAGE_B",
+      "L333_first_ten_members": 45,
+      "L525_and_L1005_fresh_members": 20,
+      "L813_reused_stage_b_members": 10,
+      "new_auxiliary_fits": 65,
+      "new_main_fits": 0,
+      "gpu_root": "/1/column_chromatography_prediction/numerical_al_v2_20261127/a100_sxm_42095/ensemble_diagnostics_a100",
+      "gpu_release_sha256": "960076c2b702435b743f6ef74dde870ec321d3a2c341f81b6de62e35c06c8557",
+      "frozen_plan": "A100_ENSEMBLE_DIAGNOSTIC_PLAN.json",
+      "frozen_k_prefix_comparison": "NESTED_ENSEMBLE_PROTOCOL.json"
     }
   }
 }

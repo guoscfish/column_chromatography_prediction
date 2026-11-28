@@ -9,14 +9,7 @@
 
 3090 批次中，QBC32 和 Core-set32 分别只有 1/5 和 2/5 的配对 AULC 优于 Hybrid。同状态诊断中，rank-2 集成的 QBC、IVR、EPIG 近似同序，Gradient-IVR 的条件概率表现较弱。它们可以按计划作为探索性采集目标检验重训效果，概率解释仍受[资格审查](POSTERIOR_QUALIFICATION.md)约束。A/B 推进要求使用同 seed 的归一化 AULC、终点 NRMSE、五 seed 的方向、局部条件响应和成本。阈值及并列顺序在 [FROZEN_CONFIG.json](FROZEN_CONFIG.json)。
 
-A100 短窗完成后，长轨迹仍需中期配对和资源授权。下表用 Gradient-IVR 和有同后验证据的 Ensemble-IVR 说明两条高成本实验的资源数量。若最终推进的是其他方法，应重算费用。
-
-| 条件候选 | 5 seed 主 fit | 额外成员 fit | 历史成本代理 |
-| --- | ---: | ---: | ---: |
-| Ensemble-IVR | 180 | 350，另复用 10 个已存在的 L333 辅助成员 | 约 9.4 GPU·小时，按 Hybrid 正式 CUDA 时长扣除公共主锚点和 L333 辅助 fit |
-| Multi-output Gradient-IVR | 180 | 0 | 约 20.7 GPU·小时，按历史 CW 全网逐图成本替代，实际耗时待测 |
-
-两项合计约 30.1 GPU·小时。若有两张等效 GPU 可持续并行，沿用历史实例价格每小时 6 元，理想下约 15.1 实例小时或 90 元。价格来自历史计算台账，实际租价、I/O、低利用率、选择实现差异和停机不在此估算内。未订购资源。
+Gradient-IVR 是目前唯一进入中期窗口的新方法。长轨迹 Go/No-Go 等待 Stage B 的五 seed 配对和局部响应审计。按 A100 Stage A 的 Gradient-IVR 采集加训练实测 355.3 秒/轮，五 seed 从 L333 到 L1485 合计 180 次主拟合及 180 次梯度提取，预计 17.76 GPU·小时。若核验并延续同卡已有 L429 轨迹，剩余各 165 次，预计 16.28 GPU·小时，无新增 ensemble 拟合。以上为短窗外推；Stage B 完成后用中期实测更新。费用按确认的 A100 小时单价乘相应 GPU·小时，当前无 A100 实际费率回执。Stage C 需另行确认资源和授权。
 
 A100 入围判定绑定本次同卡验证和局部响应工件。[同卡判定](receipts/a100_stage_a/full/a100_screening_decision.json) · [五 seed 汇总](receipts/a100_stage_a/full/method_summary.csv)
 
