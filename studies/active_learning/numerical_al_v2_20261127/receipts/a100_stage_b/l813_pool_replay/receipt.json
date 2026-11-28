@@ -1,0 +1,293 @@
+{
+  "source": "Immutable round-15 Hybrid acquisition from the same A100 Stage B experiment",
+  "pool_prediction_device": "NVIDIA A100-SXM4-80GB",
+  "pool_prediction_gpu_uuid": "GPU-d7f510b8-0381-d595-9a74-3e331f9c4b32",
+  "gradient_device": "CPU on the historical main Random checkpoint",
+  "validation_prediction_device": "CPU for all three members",
+  "qualification": "Exploratory reused-development and frozen pool proxies. No independent qualification.",
+  "gpu_kernels_launched": 0,
+  "new_main_fits": 0,
+  "new_auxiliary_fits": 0,
+  "test_truth_accesses": 0,
+  "unrevealed_candidate_label_accesses": 0,
+  "cpu_auxiliary_validation_inferences": 10,
+  "cpu_seconds": 17.62275895779021,
+  "states": [
+    {
+      "seed": 157,
+      "source_round": 15,
+      "labels": 813,
+      "pool_rows": 2517,
+      "source_receipt_hash": "20f714d172eed2fcad2f26156f94dfe8de68bec7b21be43c61b8debb72052fb8",
+      "source_checkpoint_sha256": "e528d0424b97217caf307c8ca3f84b1d3ddb8496f3b5aaa0f66fe72e0b8b2f88",
+      "source_checkpoint_state_hash": "0b2c07bec2ed3cb2b6d0b53b428a02a8e4a27adb9b6a5651317ac3a52ba47ab8",
+      "L_t_ids_hash": "a3413c97f5e66d4b8c05cd87fd7ce9e82027d7701067bbf873a9eb36ea94771e",
+      "U_t_ids_hash": "e512a303d2d917806b01dc109c739433496a2f12cbd7973f61e0bd58ff6e33b5",
+      "ordered_L_t_hash": "bb39be78855681672e7144f82ba68af8ba04662c3bb8138cd8450e40d25a8e13",
+      "ordered_U_t_hash": "59184440bf3b93f9d626add6da4e38450828cf629cf01bc23b95c65028190759",
+      "source_data_sha256": "6cbe81311177ae178d10ff75a8f07c41c99a18648ec6104d2ffedca6e912d51c",
+      "graph_cache_sha256": "a48f8ea1ce4f89c5a1ea6d17466e7c7ffa0439edb8ec79bd8b765bad3a97c3ee",
+      "endpoint_scales": {
+        "V1": 6.502957820892334,
+        "V2": 13.158523559570312
+      },
+      "test_truth_access_count": 0,
+      "stage_b_window_contract_sha256": "ea7bb876cdb0fce32266295fd0643981caf1e8e9a743d2001d6ae2cc833fbcee",
+      "stage_b_round_receipt_sha256": "b94ea272a2896ecb99416e27476ae2a4ddb79f82276b4b8ad353e19d5aed9306",
+      "stage_b_acquisition_contract_sha256": "e4cb2365aa3e3c52c16ff75004fd8651a043a156f32bf3f05ece4910cd552965",
+      "a100_member_predictions_sha256": "0b5390011705d9ed7eac4d900a8f3180a8265654452263104b2feb038929f5fe",
+      "cpu_gradient_arrays_sha256": "211e1795696dc2493fdfab108489f63031d6866d0a8632ddece73f1861fe4765",
+      "cpu_gradient_receipt_sha256": "b3c2ba3998b2dc3bd651a6e9e6055ac690392932610c270cc4fabd7daf8550c5",
+      "max_abs_member0_cpu_a100_q50_delta_ml": 0.0001068115234375,
+      "members": [
+        {
+          "member": 0,
+          "training_device": "historical RTX 3090",
+          "checkpoint_sha256": "e528d0424b97217caf307c8ca3f84b1d3ddb8496f3b5aaa0f66fe72e0b8b2f88",
+          "checkpoint_state_hash": "0b2c07bec2ed3cb2b6d0b53b428a02a8e4a27adb9b6a5651317ac3a52ba47ab8"
+        },
+        {
+          "member": 1,
+          "training_device": "NVIDIA A100-SXM4-80GB",
+          "fit_audit_sha256": "f49afffe02484fa2f01004793ee82b27d3e38ec7b1a02cef399181caa3a6f6c1",
+          "checkpoint_sha256": "b071640f73d720d09cbb19630f18b802e28b104df03492b8aca37acffc305652",
+          "checkpoint_state_hash": "60ebb323d36a2c6fa84afb3984c548442ef3dbbcd528b143f8d13c9d4da05a95",
+          "historical_fit_seconds": 50.627417157404125
+        },
+        {
+          "member": 2,
+          "training_device": "NVIDIA A100-SXM4-80GB",
+          "fit_audit_sha256": "b90493170a54740aabed358d4fda944ea669011abef9441bea43ac7cfb062a00",
+          "checkpoint_sha256": "2f000d94cbda64a2ec43926340caad91e2075295f76f85f721ec14d040195007",
+          "checkpoint_state_hash": "a76339f4ede2c60b9e6984a7ff5ee98934a2d919ffcf579a935ce7f0ffb00735",
+          "historical_fit_seconds": 72.2461714996025
+        }
+      ]
+    },
+    {
+      "seed": 887,
+      "source_round": 15,
+      "labels": 813,
+      "pool_rows": 2517,
+      "source_receipt_hash": "c2ce05e3cac51edf61db02d22b1ceeac4aabdfa588de81c93a319bfe018c834a",
+      "source_checkpoint_sha256": "887f92ee35ff38eb2b7b7f5fd7cb2dea594b2113303bc0d87810613d47c67917",
+      "source_checkpoint_state_hash": "89299aa2a011da3c8bdd5bdf1a0ec6832b12a265b28f75ed492d041d9f90b1d8",
+      "L_t_ids_hash": "0e1c71d5796d8b6580caa91d384a37986ae35b4b75734ab1d402e66a3ddf6318",
+      "U_t_ids_hash": "673e9127de006886b21ffea8daaf3f777db27c7737621956dfe8c0a55c81cecc",
+      "ordered_L_t_hash": "b469e7f1e5afe5662d8b40605c57778d66e50e767ee4462743a2f3357b1f2381",
+      "ordered_U_t_hash": "ed7b1aa464f3fe49e723d5a1f7e455e8d841bb1798e2ad99c88175a986ca57ae",
+      "source_data_sha256": "6cbe81311177ae178d10ff75a8f07c41c99a18648ec6104d2ffedca6e912d51c",
+      "graph_cache_sha256": "a48f8ea1ce4f89c5a1ea6d17466e7c7ffa0439edb8ec79bd8b765bad3a97c3ee",
+      "endpoint_scales": {
+        "V1": 8.277901649475098,
+        "V2": 17.182220458984375
+      },
+      "test_truth_access_count": 0,
+      "stage_b_window_contract_sha256": "9ef776e31b6d21a01a39de66dc6ce1126353669d1dcd0e820196abc998ba71ca",
+      "stage_b_round_receipt_sha256": "db09940d784d32e1fd941e3845fdcaa243658b4f4f43cbaacc0eb7bd382d83cb",
+      "stage_b_acquisition_contract_sha256": "f0aac31d2dd5b54047fb19ad712bcb9a91c56ae0177e8dbecab088b62aaab29f",
+      "a100_member_predictions_sha256": "745c9da49127b9a27cfad2239b067ee90db02c7a776b632dd95f8e392bd08d88",
+      "cpu_gradient_arrays_sha256": "2432b1cb1c69918815c32c4fad161274d28187dd62d8079e97086f7d3561dfec",
+      "cpu_gradient_receipt_sha256": "260360059f1db1177ef46a9507808fe394376404334ef5dd57a0845071cc247d",
+      "max_abs_member0_cpu_a100_q50_delta_ml": 0.0001373291015625,
+      "members": [
+        {
+          "member": 0,
+          "training_device": "historical RTX 3090",
+          "checkpoint_sha256": "887f92ee35ff38eb2b7b7f5fd7cb2dea594b2113303bc0d87810613d47c67917",
+          "checkpoint_state_hash": "89299aa2a011da3c8bdd5bdf1a0ec6832b12a265b28f75ed492d041d9f90b1d8"
+        },
+        {
+          "member": 1,
+          "training_device": "NVIDIA A100-SXM4-80GB",
+          "fit_audit_sha256": "59722c0fbef68aaa7180a563637b39bb0a3b7fdf0b3ca0b7636f11783ce48ad0",
+          "checkpoint_sha256": "c053bff9cdf1948333c30b04aa94770cece8c94031bc8e34405fbe12af4ef891",
+          "checkpoint_state_hash": "ebd2dedb83f6e5c0212f11e6f5c25435b85703402873e86f65e5a5435770b197",
+          "historical_fit_seconds": 46.223493948578835
+        },
+        {
+          "member": 2,
+          "training_device": "NVIDIA A100-SXM4-80GB",
+          "fit_audit_sha256": "33c666ad5c36db3454fe993e1e9b09e030c66c9fad65b5c537d420f8677623d6",
+          "checkpoint_sha256": "a0a2720ae229da4e32e4f21bded8eadfbf963fb80a0676adc8e738e58fe0827d",
+          "checkpoint_state_hash": "253c5742c27c45d03338c13ba888e115420efe9615bb42b9401e0842a92f668f",
+          "historical_fit_seconds": 39.30123679898679
+        }
+      ]
+    },
+    {
+      "seed": 2357,
+      "source_round": 15,
+      "labels": 813,
+      "pool_rows": 2517,
+      "source_receipt_hash": "fde0f1d6f4907c4012ab678d3308a7427b9eb0f62a41b32e742c20ce4b49e84a",
+      "source_checkpoint_sha256": "9e637ad5de5057fe98330f64dd327a85fea9720b6269a27a02e65c66e8ada167",
+      "source_checkpoint_state_hash": "1d230a416aab6d948f7421e670ba3723c2c985ab5b1d17acc4bd6799410fd4d1",
+      "L_t_ids_hash": "1c04a5d46d6eb683ab10833c98b2d14f58dab75b13aa328d7ba5e7f98fe95778",
+      "U_t_ids_hash": "e677fda022b24192dd50d264b9632ca6ca7b31df6d6915a2f8f8ce7c8c3351fa",
+      "ordered_L_t_hash": "3a68f93f8d28ef1dbb6faa588298d8a594f3bc94e2555738347df672fb95a829",
+      "ordered_U_t_hash": "1aef257699d088fc9e113f5f5c051128284052d3948b4a787b120e2724ad85cc",
+      "source_data_sha256": "6cbe81311177ae178d10ff75a8f07c41c99a18648ec6104d2ffedca6e912d51c",
+      "graph_cache_sha256": "a48f8ea1ce4f89c5a1ea6d17466e7c7ffa0439edb8ec79bd8b765bad3a97c3ee",
+      "endpoint_scales": {
+        "V1": 7.703535079956055,
+        "V2": 15.301406860351562
+      },
+      "test_truth_access_count": 0,
+      "stage_b_window_contract_sha256": "3f6811b6e8bef57f9bef0a15095549e7a8099c89b328a60f1bacb20b40ccc7c2",
+      "stage_b_round_receipt_sha256": "001c2071ebd3c1f53c4bf3068fa9592a951d9047eef827149fcd17838c75d1a0",
+      "stage_b_acquisition_contract_sha256": "50d8f0a1595e189f97fa53392db26d484923204608bc795f4eb45e326a1e00f5",
+      "a100_member_predictions_sha256": "2d847c844c69136e78da0d8d815e762f40e5cada99741510ee7c8090221b0838",
+      "cpu_gradient_arrays_sha256": "7e1c7d83feadf59268c4837ff52bef72af9b1922d7f9bf47b8144459c43d2317",
+      "cpu_gradient_receipt_sha256": "ad1e2bb60382c24c6a881ecc4492df0ebaa53ced14bd6ff667930d7936739d83",
+      "max_abs_member0_cpu_a100_q50_delta_ml": 0.0001220703125,
+      "members": [
+        {
+          "member": 0,
+          "training_device": "historical RTX 3090",
+          "checkpoint_sha256": "9e637ad5de5057fe98330f64dd327a85fea9720b6269a27a02e65c66e8ada167",
+          "checkpoint_state_hash": "1d230a416aab6d948f7421e670ba3723c2c985ab5b1d17acc4bd6799410fd4d1"
+        },
+        {
+          "member": 1,
+          "training_device": "NVIDIA A100-SXM4-80GB",
+          "fit_audit_sha256": "3ab0a624f86c4383add2c46686dd2e3df575970fa68861f99bc5c036e505af98",
+          "checkpoint_sha256": "eedcedfe105d3fbb202cb692ab8d887a7b7e611d8e146fceee3500891d7dd7ec",
+          "checkpoint_state_hash": "789e90d7fcea857b65d24ab8954c480be042179de9e9d6ec54e9ad830047875c",
+          "historical_fit_seconds": 56.74980457313359
+        },
+        {
+          "member": 2,
+          "training_device": "NVIDIA A100-SXM4-80GB",
+          "fit_audit_sha256": "34ffc3f39322756be9e8016128f97689ff31e5a465e3e19d525c43388c47d80e",
+          "checkpoint_sha256": "1c0ac7caa6a2abf4c524f5408ec51ea0d12916d03526e29ff638d74f40957a68",
+          "checkpoint_state_hash": "5a052efdbcc114dc985b7e7df0520470229520b402084111b66cb16979bce033",
+          "historical_fit_seconds": 39.89600009750575
+        }
+      ]
+    },
+    {
+      "seed": 6101,
+      "source_round": 15,
+      "labels": 813,
+      "pool_rows": 2517,
+      "source_receipt_hash": "42ecff3fdaa943391a5a93ff1c201cb82898f26a706e8b1bd9c33a38b21ad16d",
+      "source_checkpoint_sha256": "e68f7ef1da9f27207b0258ed721c3448f8c3ba2a356d1d77f4baa7eeb62bddc8",
+      "source_checkpoint_state_hash": "ae60309b4ad419a4a422b05ccb804951ac52ba6fd9e8446116e9b0eeaacd8af1",
+      "L_t_ids_hash": "11e06016eb9b5fc17dc0c6da5d553bbb0242bb6cc075a1991645b8dd25fce897",
+      "U_t_ids_hash": "62fb7baf8108715f893b49b84d6298511f50e74895b47a538d9598b3f6a9a54c",
+      "ordered_L_t_hash": "d2693b7ebfd563ce68bf5c132379b81a1e72d76d78942aa357d58d92caa99eb7",
+      "ordered_U_t_hash": "4d06d9ab7e4d835d4194b6c4b59acd11dc92442bc6517eaf7015d14c88d93274",
+      "source_data_sha256": "6cbe81311177ae178d10ff75a8f07c41c99a18648ec6104d2ffedca6e912d51c",
+      "graph_cache_sha256": "a48f8ea1ce4f89c5a1ea6d17466e7c7ffa0439edb8ec79bd8b765bad3a97c3ee",
+      "endpoint_scales": {
+        "V1": 5.462151050567627,
+        "V2": 12.266972541809082
+      },
+      "test_truth_access_count": 0,
+      "stage_b_window_contract_sha256": "2bb83b3ef7365d43af29ea52ee69878c675dcecb326bfae983a7f1bbcdaa8214",
+      "stage_b_round_receipt_sha256": "4c11600505409f6c643e1047b7706cdfbb4118a4f7cc2935c8fee7019a61381f",
+      "stage_b_acquisition_contract_sha256": "1a1d7096f04889a34b2069b019d78b4ff4a1b952b2997fc959ce6fcb78b2a87f",
+      "a100_member_predictions_sha256": "6a60eb5f356d5bbb42e5f3a01ceb70dd38d4fae92496802526e6a9971b30761d",
+      "cpu_gradient_arrays_sha256": "0dd5b9ef66891fd772a4931b392127b8b256ed3a70cf544fa5dcab7fd85c05a2",
+      "cpu_gradient_receipt_sha256": "2811cb4ba0e910ac092b3bc6758819abf7e399110bac6c1bf9932af2edcb14b2",
+      "max_abs_member0_cpu_a100_q50_delta_ml": 8.392333984375e-05,
+      "members": [
+        {
+          "member": 0,
+          "training_device": "historical RTX 3090",
+          "checkpoint_sha256": "e68f7ef1da9f27207b0258ed721c3448f8c3ba2a356d1d77f4baa7eeb62bddc8",
+          "checkpoint_state_hash": "ae60309b4ad419a4a422b05ccb804951ac52ba6fd9e8446116e9b0eeaacd8af1"
+        },
+        {
+          "member": 1,
+          "training_device": "NVIDIA A100-SXM4-80GB",
+          "fit_audit_sha256": "6af802d59e1779d000211d902e134adcfecbb01d68343baeb58dc2f210882fc5",
+          "checkpoint_sha256": "5d74d2f1ad5013b051cb08a7befa5474e3f392c9e5794fd26bf164028b95877c",
+          "checkpoint_state_hash": "fdcc7aac19a54176a0868ff2baed9abdac4dacbd018d3b1a4dbbaaa29c865e53",
+          "historical_fit_seconds": 46.062872535549104
+        },
+        {
+          "member": 2,
+          "training_device": "NVIDIA A100-SXM4-80GB",
+          "fit_audit_sha256": "c1a2fd0b243b8c3112c2c5d8f6ce2df4b6908fbdffe8b2ccdc49286c08be6609",
+          "checkpoint_sha256": "9ed792ebc0f462d27aa497a7e1b86259504ed450ebf2c96c963ebb2e2d53e08b",
+          "checkpoint_state_hash": "c5769a9e8d4f36f66b8363eac42fc2b208a1679eddc957ec34644ae18ce483b7",
+          "historical_fit_seconds": 53.32989632431418
+        }
+      ]
+    },
+    {
+      "seed": 12203,
+      "source_round": 15,
+      "labels": 813,
+      "pool_rows": 2517,
+      "source_receipt_hash": "e8804b72901bcd4e78674b89c87940164c4ce9ef4ace9ffd45e8d17d62a3fcdb",
+      "source_checkpoint_sha256": "4465e5d28d604819f18f98dc519bf05ac4fc8d9f26e6fa4fadefc94fb8b0116c",
+      "source_checkpoint_state_hash": "a8eb0c438b222fee0113d47fdc93fe21bd11854e30dd695189d3b3aa033aa61d",
+      "L_t_ids_hash": "1cfea08231a2cac0f2eb89adbd98247c1f630e5c02d3ab283ca29aabd05731af",
+      "U_t_ids_hash": "3ce6755495cbe836c6496641d3ab89543a914ff888b41c441922d04d939e8767",
+      "ordered_L_t_hash": "1862e07aa28101357b8b0d98430393de710e2bd7a49582c4ea2660eda547a4de",
+      "ordered_U_t_hash": "281a9eb6a3bd2875bbd8259649001bb5c3d2c84c8aab5dcf615a065d42ef7ffd",
+      "source_data_sha256": "6cbe81311177ae178d10ff75a8f07c41c99a18648ec6104d2ffedca6e912d51c",
+      "graph_cache_sha256": "a48f8ea1ce4f89c5a1ea6d17466e7c7ffa0439edb8ec79bd8b765bad3a97c3ee",
+      "endpoint_scales": {
+        "V1": 7.939393997192383,
+        "V2": 16.41832160949707
+      },
+      "test_truth_access_count": 0,
+      "stage_b_window_contract_sha256": "3595646df96326668cc771f3a614f2e0881b8659277069b0791eb5c316b72cb6",
+      "stage_b_round_receipt_sha256": "8d2b468b392e74ea1a451da5f5809b4a677b06b0200be5f9714c1ee051c0f175",
+      "stage_b_acquisition_contract_sha256": "4af287b0781e06d0900ea72a6d6766d461a77f062725df7f2394a5f35487561f",
+      "a100_member_predictions_sha256": "570092932951ee69df4f3b84f5b328cf062fab3e55596bf2e9fc5aae5e565de4",
+      "cpu_gradient_arrays_sha256": "6aad31f8aaa647235f547d198d2f2934af81544e9eb4dc28403d13cc863d7745",
+      "cpu_gradient_receipt_sha256": "3193d96962f14966e12ce2f552029fe1b78e710e30d1432f8fe0f82bb9799cdd",
+      "max_abs_member0_cpu_a100_q50_delta_ml": 0.000118255615234375,
+      "members": [
+        {
+          "member": 0,
+          "training_device": "historical RTX 3090",
+          "checkpoint_sha256": "4465e5d28d604819f18f98dc519bf05ac4fc8d9f26e6fa4fadefc94fb8b0116c",
+          "checkpoint_state_hash": "a8eb0c438b222fee0113d47fdc93fe21bd11854e30dd695189d3b3aa033aa61d"
+        },
+        {
+          "member": 1,
+          "training_device": "NVIDIA A100-SXM4-80GB",
+          "fit_audit_sha256": "a04ae701c994616c634e58baf68df9032c5d04c3358a2a1b5ce9f8f968ea52a0",
+          "checkpoint_sha256": "3dd85660362c7883f6d234eb3aa9f2c1a384aab04a0ed4b606a60f2ab182521b",
+          "checkpoint_state_hash": "f9596a119d51266126ffc88b913995addbac07adb9616faaba63cac33a135712",
+          "historical_fit_seconds": 178.56359206326306
+        },
+        {
+          "member": 2,
+          "training_device": "NVIDIA A100-SXM4-80GB",
+          "fit_audit_sha256": "c31a676ab539d496bcf64a655f2cc52689f7480561d154a24adadaf3f20d7474",
+          "checkpoint_sha256": "32aa5644be6fdf3958d07e2fd696d50b285e9ee449f541c5513e3b878b0a4886",
+          "checkpoint_state_hash": "1993fe44f0a0ffbee4e719ef2139c6054316820d30eb472947446e6ae570122f",
+          "historical_fit_seconds": 200.7261137291789
+        }
+      ]
+    }
+  ],
+  "a100_stage_a_queue_contract_sha256": "02dec3b9675bb8d8cdc59faf7e48ac1f52c31eb7fc506d41ab15a7599eae9b50",
+  "a100_stage_b_queue_contract_sha256": "7b933fee8db833f6f328e568803ee0fdde5fe0ea080c6e52602d9e9ac94016ae",
+  "artifact_sha256": {
+    "spectrum_and_stability.csv": "a2bfa3f316dccbf16a508959623e05f57074ee77248c76036ceb0f6a09b8cdce",
+    "pool_rankings.csv": "49955581f19d5fd12e24a79edb5d5383042e06d020aa980aa9cf1dc5a92935df",
+    "selected_batches.csv": "ff7b9b9e0b6a0add19d1b873e42e13a5c978ba49e27cc9f4adcadfb81ccd4dae",
+    "same_posterior_batch_risk.csv": "8c58ea6a3b5ff0350e9460489eaf5dcc6736f2d1c2483ab8984f8bb8846e271c",
+    "development_folds.csv": "67430496c238df4b6040b9fc8c87ac6e19fed6fbe769ef449747f87295cfd21b",
+    "development_folds_joint.csv": "257ed71d52879908aac794a59cc82fb1a48fbd34487c4b1490e61c885126e04c",
+    "selected_emcm_directions.npz": "303fc7792fb45dcba4ac61b78d50f423a1b2fb26cc7b15fe562505f1d2b74124"
+  },
+  "source_sha256": {
+    "replay_stage_b_l813_pool.py": "03b9b27a1b4eedd1b3fae3025781aa6bcd26ea432cf0219d0f2462878ec8d649",
+    "diagnose_late_emcm.py": "282561bfd0b74ff51978e944c1fe13544d98fca83862fbda24de82e275432d6d",
+    "diagnose_late_posteriors.py": "437a7d4851ff33ec38e306d077cd321652d367d2f2f1292a6068fa843b483bf3",
+    "run_a100_ensemble_diagnostics.py": "b92069de1dea0eed9ffe43fa8b9b9cc431c217e05fd9ad36ad3830aaf8bb465a",
+    "ensemble_diagnostics.py": "857e476f00ff599a78355a7f311b7fd41079cfbb405d062e41a4b2160e42fe36",
+    "posterior.py": "770d6294703c94acb31f7f8f9bf989f8bf0abc0888a4c5e8cea59d20e40b1818",
+    "emcm.py": "cb153ddf8e80597c6c038c2d685b627cd37d642c46ac5fee9910948e94698db8",
+    "LATE_POSTERIOR_CONFIG.json": "0ed0706f1eebee077fa09946612181b2b329798fa321dee971253d6eb4956d3c"
+  }
+}

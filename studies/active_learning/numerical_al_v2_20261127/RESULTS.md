@@ -30,7 +30,7 @@ Huang 的下游损失方差下降、Hübotter 的预测参考任务、Ash 的 ba
 
 概率资格全部未通过。K3 名义 80% 覆盖实测约 94%–95%，原始 Gradient-IVR 为 99.62%，且全网梯度条件化在五个 seed 均提高了两个端点的预测 RMSE。冻结 latent BLR 的一些开发对照更稳定，完整 encoder 仍没有独立验证。现有数值得分适合做明确标注的探索性代理。[冻结状态诊断](FROZEN_STATE_DIAGNOSTICS.md) · [后验资格](POSTERIOR_QUALIFICATION.md)
 
-已补齐五 seed 在 L525、L813 和 L1005 的 15 个冻结状态诊断。全网梯度和 latent BLR 通过数值重放检查，原始梯度的名义 80% 区间覆盖率仍为 98.70%–99.28%。真实 K5/K10 辅助训练排在 A100 Stage B 后。[较晚状态报告](LATE_POSTERIOR_DIAGNOSTICS.md)
+已补齐五 seed 在 L525、L813 和 L1005 的 15 个冻结状态诊断。全网梯度和 latent BLR 通过数值重放检查，原始梯度的名义 80% 区间覆盖率仍为 98.70%–99.28%。真实 K5/K10 补训等待独占 A100。L813 已用封存的 Stage B 成员完成五个种子的经验后验和 EMCM-MSE 零拟合复算。[较晚状态报告](LATE_POSTERIOR_DIAGNOSTICS.md)
 
 ## 新方法是否改善预测，下一步跑哪两条
 
@@ -65,9 +65,19 @@ Huang 的下游损失方差下降、Hübotter 的预测参考任务、Ash 的 ba
 | EMCM-MSE | 0.71597 | 0.65507 | 0/5 | 1/5 |
 | Random | 0.72779 | 0.71322 | 0/5 | 0/5 |
 
-Gradient-IVR 达到冻结的 Stage A 推进标准。 Gradient-IVR 相对 Hybrid 的平均配对 AULC 差为 -0.02704，L429 NRMSE 差为 -0.03334。Core-set 的两个平均指标均低于 Hybrid，AULC 改善覆盖 3/5 个 seed。以同卡 Random 的平均 L429 NRMSE 0.71322 为标签阈值，Gradient-IVR 有 5/5 个 seed 达到，达到者的首次预算中位数是 333。Stage B 已启动，Stage C 长轨迹尚未运行。[逐 seed 配对](receipts/a100_stage_a/full/paired_metrics.csv) · [验证曲线](receipts/a100_stage_a/full/validation_and_paired_aulc.png) · [筛查判定](receipts/a100_stage_a/full/a100_screening_decision.json)
+Gradient-IVR 达到冻结的 Stage A 推进标准。 Gradient-IVR 相对 Hybrid 的平均配对 AULC 差为 -0.02704，L429 NRMSE 差为 -0.03334。Core-set 的两个平均指标均低于 Hybrid，AULC 改善覆盖 3/5 个 seed。以同卡 Random 的平均 L429 NRMSE 0.71322 为标签阈值，Gradient-IVR 有 5/5 个 seed 达到，达到者的首次预算中位数是 333。Stage B 结果和长轨迹判定见下节。[逐 seed 配对](receipts/a100_stage_a/full/paired_metrics.csv) · [验证曲线](receipts/a100_stage_a/full/validation_and_paired_aulc.png) · [筛查判定](receipts/a100_stage_a/full/a100_screening_decision.json)
 
-Stage B 自五个冻结 Random L813 状态分支。Gradient-IVR、Hybrid、CW-LCMD 统一在 42095 A100 跑至 L909，结果单独评价。[运行合同](receipts/a100_stage_b/queue_contract.json)
+### A100 同卡 Stage B
+
+11 月 29 日 01:58:48 封存 15/15 条中期窗口，02:03:10 完成局部响应审计。五个 seed 各自从冻结 Random L813 分支，共 60 个验证点、45 次主拟合、30 次辅助拟合，零测试真值读取。以下均值按 seed 等权，Stage A 和 Stage B 使用各自独立的起点。
+
+| 方法 | L813–L909 AULC ↓ | L909 NRMSE ↓ | AULC 低于 Hybrid 的 seed | L909 低于 Hybrid 的 seed |
+| --- | ---: | ---: | ---: | ---: |
+| Hybrid | 0.48441 | 0.43956 | 0/5 | 0/5 |
+| Gradient-IVR | 0.48706 | 0.43062 | 2/5 | 3/5 |
+| CW-LCMD | 0.49969 | 0.45081 | 1/5 | 2/5 |
+
+Gradient-IVR 相对 Hybrid 的平均配对 AULC 差为 +0.00265，L909 NRMSE 差为 -0.00894，分别在 2/5 和 3/5 个 seed 改善。相对 CW-LCMD 的两项平均差分别为 -0.01263 和 -0.02019。同卡 Hybrid 的平均 L909 NRMSE 为 0.43956，用作统一标签阈值。Stage C 为 **NO-GO**。平均 AULC 高于 Hybrid，AULC 仅 2/5 个 seed 改善，低于 4/5 门槛。 [逐 seed 配对](receipts/a100_stage_b/full/same_card_pairs.csv) · [原始曲线](receipts/a100_stage_b/full/summary/validation_and_paired_aulc.png) · [逐轮成本](receipts/a100_stage_b/full/local_response/window_round_mechanisms.csv) · [推进判定](receipts/a100_stage_b/full/stage_c_proposal.json)
 
 ## 哪些信号可用于评估 PureLLM
 

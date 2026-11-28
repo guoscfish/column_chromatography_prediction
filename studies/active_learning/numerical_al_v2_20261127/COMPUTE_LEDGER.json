@@ -1,5 +1,5 @@
 {
-  "as_of_local_date": "2026-11-28",
+  "as_of_local_date": "2026-11-29",
   "timezone": "Asia/Shanghai",
   "baseline_and_artifact_reuse": {
     "historical_cuda_trajectories_checked": 15,
@@ -14,8 +14,8 @@
     "paid_llm_api_calls": 0,
     "test_truth_accesses": 0,
     "unrevealed_u_truth_accesses": 0,
-    "new_qgeognn_main_fits": 156,
-    "new_qgeognn_ensemble_fits": 100,
+    "new_qgeognn_main_fits": 201,
+    "new_qgeognn_ensemble_fits": 130,
     "new_cross_fitted_encoder_fits": 0,
     "diagnostic_latent_blr_solves_in_published_replay": 20,
     "new_gpu_rental_orders": 0,
@@ -110,6 +110,49 @@
       "test_truth_accesses": 0,
       "unrevealed_candidate_label_accesses": 0,
       "receipt": "late_posteriors/receipt.json"
+    },
+    "a100_same_card_stage_b": {
+      "status": "COMPLETE",
+      "scope": "same A100 L813-L909 branches",
+      "windows": 15,
+      "candidate_methods": [
+        "gradient_ivr32"
+      ],
+      "comparators": [
+        "hybrid",
+        "cw_lcmd"
+      ],
+      "authorized_queue_main_fits": 45,
+      "authorized_queue_new_auxiliary_fits": 30,
+      "projected_gpu_hours": [
+        3.7,
+        4.2
+      ],
+      "lease_expiry": "not published in accessible instance metadata",
+      "gpfs_root": "/1/column_chromatography_prediction/numerical_al_v2_20261127/a100_sxm_42095/stage_b_same_card",
+      "release_sha256": "a2f1cbbe3e4fb3051106f3a75ab8023846d8f8332cdda8e56ae984715fe90975",
+      "receipt": "receipts/a100_stage_b/queue_contract.json",
+      "accepted_main_fits": 45,
+      "accepted_new_auxiliary_fits": 30,
+      "elapsed_training_seconds": 17380,
+      "audit_wall_seconds": 262,
+      "main_fit_seconds": 3151.84,
+      "auxiliary_fit_seconds": 1930.33,
+      "instrumented_main_and_acquisition_seconds": 17197.96,
+      "test_truth_access_count": 0,
+      "summary": "receipts/a100_stage_b/full/method_summary.csv"
+    },
+    "a100_l813_pool_replay": {
+      "status": "COMPLETE_EXPLORATORY",
+      "frozen_states": 5,
+      "fresh_gpu_or_cpu_fits": 0,
+      "stage_b_auxiliary_checkpoints_reused": 10,
+      "cpu_auxiliary_validation_forwards": 10,
+      "candidate_predictions_runtime": "sealed A100 Stage B Hybrid outputs",
+      "validation_runtime": "local CPU forward on frozen checkpoints",
+      "test_truth_access_count": 0,
+      "unrevealed_candidate_truth_access_count": 0,
+      "receipt": "receipts/a100_stage_b/l813_pool_replay/receipt.json"
     }
   },
   "eit_execution": {
@@ -170,30 +213,8 @@
         "diagnosis": "Both 3090 workers failed in a first-epoch forward on the same host after the affected B32 was sealed. A fresh retry reached CUDA initialization and failed on both devices; NVML still listed the devices. No new fit receipt was produced."
       }
     },
-    "stage_b": {
-      "status": "RUNNING",
-      "scope": "same A100 L813-L909 branches",
-      "windows": 15,
-      "candidate_methods": [
-        "gradient_ivr32"
-      ],
-      "comparators": [
-        "hybrid",
-        "cw_lcmd"
-      ],
-      "authorized_queue_main_fits": 45,
-      "authorized_queue_new_auxiliary_fits": 30,
-      "projected_gpu_hours": [
-        3.7,
-        4.2
-      ],
-      "lease_expiry": "not published in accessible instance metadata",
-      "gpfs_root": "/1/column_chromatography_prediction/numerical_al_v2_20261127/a100_sxm_42095/stage_b_same_card",
-      "release_sha256": "a2f1cbbe3e4fb3051106f3a75ab8023846d8f8332cdda8e56ae984715fe90975",
-      "receipt": "receipts/a100_stage_b/queue_contract.json"
-    },
     "stage_c": {
-      "status": "PENDING_STAGE_B / NOT RUN",
+      "status": "NO-GO / NOT RUN",
       "stage_a_candidate": "gradient_ivr32",
       "separate_resource_authorization_required": true,
       "gross_main_fits": 180,
@@ -217,10 +238,22 @@
         "ideal_two_slot_estimated_cost_cny": 90.3,
         "projection_basis": "Historical Hybrid and CW-LCMD observed proxies. No resource was ordered.",
         "candidate_status": "illustrative sizing scenarios only; no arm qualifies while stage A is incomplete"
+      },
+      "eligible_methods": [],
+      "receipt": "receipts/a100_stage_b/full/stage_c_proposal.json",
+      "projection_at_measured_stage_b_pace": {
+        "gross_main_fits": 180,
+        "gross_gradient_extractions": 180,
+        "auxiliary_fits": 0,
+        "incremental_main_fits_with_verified_a100_stage_a_reuse": 165,
+        "incremental_gradient_extractions_with_verified_a100_stage_a_reuse": 165,
+        "gpu_hours_gross": 22.25,
+        "gpu_hours_incremental": 20.4,
+        "billing": "GPU hours multiplied by the confirmed A100 hourly instance price; no A100 price receipt available."
       }
     },
     "same_a100_ensemble_diagnostics": {
-      "status": "QUEUED_AFTER_STAGE_B",
+      "status": "WAITING_FOR_IDLE_A100",
       "L333_first_ten_members": 45,
       "L525_and_L1005_fresh_members": 20,
       "L813_reused_stage_b_members": 10,
@@ -229,7 +262,12 @@
       "gpu_root": "/1/column_chromatography_prediction/numerical_al_v2_20261127/a100_sxm_42095/ensemble_diagnostics_a100",
       "gpu_release_sha256": "960076c2b702435b743f6ef74dde870ec321d3a2c341f81b6de62e35c06c8557",
       "frozen_plan": "A100_ENSEMBLE_DIAGNOSTIC_PLAN.json",
-      "frozen_k_prefix_comparison": "NESTED_ENSEMBLE_PROTOCOL.json"
+      "frozen_k_prefix_comparison": "NESTED_ENSEMBLE_PROTOCOL.json",
+      "first_wait_elapsed_to_failure_asia_shanghai": "2026-11-29T02:14:07+08:00",
+      "last_confirmed_busy_asia_shanghai": "2026-11-29T02:43:39+08:00",
+      "new_accepted_auxiliary_fits": 0,
+      "blocked_reason": "another NVML compute context on the registered A100, so the exclusive physical lease is unavailable",
+      "completion_requirement": "real L333 K3/K5/K10, L525 and L1005 A100 K3, and sealed A100 L813 member export independent of fulfilled CPU fallback"
     }
   }
 }

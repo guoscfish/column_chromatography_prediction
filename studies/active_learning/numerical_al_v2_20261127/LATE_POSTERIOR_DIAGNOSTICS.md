@@ -49,3 +49,7 @@ python -m studies.active_learning.numerical_al_v2_20261127.diagnose_late_emcm \
   --ensemble-root /path/to/matched-k3-captures \
   --output /path/to/late-emcm
 ```
+
+## L813 的 Stage B 成员复算
+
+五个 L813 状态均已用封存的 Stage B Hybrid 成员完成补充诊断。当前 U 使用实际 A100 预测，验证使用同权重的 CPU 推理。五 seed 的同后验 B32 代理风险降幅为 Ensemble-IVR 95.54%、EMCM-MSE 94.71%、实际 Hybrid 批次 91.20%。EMCM-MSE 与 QBC 的单点秩相关为 0.900。名义中央 80% 区间的 V1/V2 覆盖为 96.44%/97.26%。本次无新拟合、无候选揭示或测试真值读取。较晚 L525/L1005 的配套真实成员仍待空闲 GPU。 [来源和计算回执](receipts/a100_stage_b/l813_pool_replay/receipt.json) · [同后验风险](receipts/a100_stage_b/l813_pool_replay/same_posterior_batch_risk.csv) · [复现入口](replay_stage_b_l813_pool.py)

@@ -81,8 +81,12 @@ python -m studies.active_learning.numerical_al_v2_20261127.run_a100_stage_b \
   --output "$A100_RESULTS/stage_b_same_card"
 ```
 
-真实集成诊断使用固定 Random checkpoint 作为成员 0。L333 的 K3、K5、K10 是同一有序成员列表的前 3、5、10 个。L525 和 L1005 各补两个 A100 成员，L813 校验并复用 Stage B 同状态 Hybrid 成员。最多新增 65 次辅助拟合，GPU 作业已排在 Stage B 后。[成员冻结计划](A100_ENSEMBLE_DIAGNOSTIC_PLAN.json) · [集成比较协议](NESTED_ENSEMBLE_PROTOCOL.json)
+真实集成诊断使用固定 Random checkpoint 作为成员 0。L333 的 K3、K5、K10 是同一有序成员列表的前 3、5、10 个。L525 和 L1005 各补两个 A100 成员，L813 校验并复用 Stage B 同状态 Hybrid 成员。最多新增 65 次辅助拟合，首次接续因其他计算进程占用 A100 超时，真实成员训练等待独占卡。[成员冻结计划](A100_ENSEMBLE_DIAGNOSTIC_PLAN.json) · [集成比较协议](NESTED_ENSEMBLE_PROTOCOL.json)
 
 已完成的 15 个较晚冻结状态可用 `capture_frozen --round 6 --round 15 --round 21 --gradient-mode full-sketch` 和 [较晚后验入口](diagnose_late_posteriors.py)复现。同状态 K3 成员齐备后，传入 `--ensemble-root` 加入经验协方差、IVR 和 EMCM 的联合诊断。[较晚状态报告](LATE_POSTERIOR_DIAGNOSTICS.md)
 
-较晚状态的 Expected Model Change 使用 [EMCM-MSE 重放入口](diagnose_late_emcm.py)。它读取同状态 K3 预测和既有全网梯度，不增加拟合或揭示候选标签。当前回收流程等待 A100 成员包，随后运行后验与 EMCM 两项 CPU 重放。
+较晚状态的 Expected Model Change 使用 [EMCM-MSE 重放入口](diagnose_late_emcm.py)。它读取同状态 K3 预测和既有全网梯度，不增加拟合或揭示候选标签。L813 已从 Stage B 封存工件运行后验与 EMCM-MSE 零拟合重放。
+
+[Stage B 中期同卡配对](receipts/a100_stage_b/full/same_card_pairs.csv) · [Stage C 判定与预算](receipts/a100_stage_b/full/stage_c_proposal.json)
+
+[L813 同状态零拟合诊断回执](receipts/a100_stage_b/l813_pool_replay/receipt.json)
