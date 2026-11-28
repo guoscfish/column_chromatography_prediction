@@ -69,3 +69,5 @@ python -m studies.active_learning.numerical_al_v2_20261127.run_a100_stage_a \
 ```
 
 同卡局部响应可使用 `summarize_local_response --stage A --include-stage-a-controls` 审计。该批使用复训的 A100 Random 计算共同阈值，并使用复训的 A100 Hybrid 计算配对差异。[运行合同](receipts/a100_stage_a/queue_contract.json)
+
+11 月 28 日封存全部 A100 窗口和审计。可使用 `python -m studies.active_learning.numerical_al_v2_20261127.summarize_a100_stage_a --summary "${A100_EXPORT}"` 复核同卡汇总与入围判定。[封存结果](receipts/a100_stage_a/full/method_summary.csv)

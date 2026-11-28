@@ -14,8 +14,8 @@
     "paid_llm_api_calls": 0,
     "test_truth_accesses": 0,
     "unrevealed_u_truth_accesses": 0,
-    "new_qgeognn_main_fits": 42,
-    "new_qgeognn_ensemble_fits": 28,
+    "new_qgeognn_main_fits": 156,
+    "new_qgeognn_ensemble_fits": 100,
     "new_cross_fitted_encoder_fits": 0,
     "diagnostic_latent_blr_solves_in_published_replay": 20,
     "new_gpu_rental_orders": 0,
@@ -54,6 +54,38 @@
       "auxiliary_fit_seconds": 270.16,
       "test_truth_access_count": 0,
       "receipt": "receipts/a100_sxm_42095/pilot_contract.json"
+    },
+    "a100_same_card_stage_a": {
+      "status_at_dispatch": "RUNNING",
+      "reason": "Current A100 Hybrid seed 157 same-label L365 absolute drift 0.008888227274377103 exceeds 0.005.",
+      "worklist_windows": 40,
+      "seed_count": 5,
+      "candidate_arms": 5,
+      "control_arms": 3,
+      "planned_total_main_fits": 120,
+      "planned_total_new_auxiliary_fits": 80,
+      "pilot_windows_accepted": 2,
+      "new_main_fits_after_pilot": 114,
+      "new_auxiliary_fits_after_pilot": 72,
+      "projected_remaining_gpu_hours": 5.2,
+      "estimate_basis": "Measured A100 pilot fits and archived 3090 gradient and CW acquisition times; actual A100 gradient timings pending.",
+      "gpfs_root": "/1/column_chromatography_prediction/numerical_al_v2_20261127/a100_sxm_42095/stage_a_same_card",
+      "release_sha256": "57042d0ff0bcf0b43f1884a0a925fc712e4dd744ebc479c50ef71a7143cd8fb1",
+      "drift_receipt": "receipts/a100_stage_a/matched_l365_drift.json",
+      "queue_contract": "receipts/a100_stage_a/queue_contract.json",
+      "status": "COMPLETE",
+      "complete_windows": 40,
+      "accepted_total_main_fits": 120,
+      "accepted_total_new_auxiliary_fits": 80,
+      "logical_reused_auxiliary_fits": 40,
+      "main_fit_seconds": 4669.07,
+      "auxiliary_fit_seconds": 2942.76,
+      "instrumented_main_and_acquisition_seconds": 21427.12,
+      "elapsed_dispatch_hours_without_pilot": 5.9217,
+      "audit_wall_seconds": 268,
+      "test_truth_access_count": 0,
+      "final_status_receipt": "receipts/a100_stage_a/full/status.json",
+      "screening_decision": "receipts/a100_stage_a/full/a100_screening_decision.json"
     }
   },
   "eit_execution": {
@@ -115,9 +147,10 @@
       }
     },
     "stage_b": {
-      "status": "NO-GO / NOT RUN",
+      "status": "NOT RUN",
       "main_fit_cap": 75,
-      "maximum_new_auxiliary_fits": 120
+      "maximum_new_auxiliary_fits": 120,
+      "candidate_status": "A100 Stage A candidates: Gradient-IVR"
     },
     "stage_c": {
       "status": "NO-GO / NOT RUN",
@@ -132,25 +165,6 @@
       "ideal_two_slot_estimated_cost_cny": 90.3,
       "projection_basis": "Historical Hybrid and CW-LCMD observed proxies. No resource was ordered.",
       "candidate_status": "illustrative sizing scenarios only; no arm qualifies while stage A is incomplete"
-    },
-    "a100_same_card_stage_a": {
-      "status_at_dispatch": "RUNNING",
-      "reason": "Current A100 Hybrid seed 157 same-label L365 absolute drift 0.008888227274377103 exceeds 0.005.",
-      "worklist_windows": 40,
-      "seed_count": 5,
-      "candidate_arms": 5,
-      "control_arms": 3,
-      "planned_total_main_fits": 120,
-      "planned_total_new_auxiliary_fits": 80,
-      "pilot_windows_accepted": 2,
-      "new_main_fits_after_pilot": 114,
-      "new_auxiliary_fits_after_pilot": 72,
-      "projected_remaining_gpu_hours": 5.2,
-      "estimate_basis": "Measured A100 pilot fits and archived 3090 gradient and CW acquisition times; actual A100 gradient timings pending.",
-      "gpfs_root": "/1/column_chromatography_prediction/numerical_al_v2_20261127/a100_sxm_42095/stage_a_same_card",
-      "release_sha256": "57042d0ff0bcf0b43f1884a0a925fc712e4dd744ebc479c50ef71a7143cd8fb1",
-      "drift_receipt": "receipts/a100_stage_a/matched_l365_drift.json",
-      "queue_contract": "receipts/a100_stage_a/queue_contract.json"
     }
   }
 }

@@ -29,3 +29,10 @@
 ## 可复现范围
 
 `audit_purellm.py` 读取冻结 commit 中的已接受选点和验证导出，读取 [CUDA 归档](historical_cuda/audit_receipt.json)核查的初始状态和本次捕获的、带 receipt 的数组。梯度程序只使用 q50 Jacobian、合法委员会伪标签和已经封存的批次，本次五个 seed、20 个批次均完成两种梯度代理的计算。详见[运行回执](purellm_l333/receipt.json)。数据支持未来优先比较化学覆盖、显式单因素覆盖和条件化风险是否提供相互独立的评价。未以这些历史关联筛选新方法或训练 LLM critic。
+
+
+## 同卡 A100 短窗的选批与局部响应
+
+五 seed 的 15 个 B32 中，Gradient-IVR 每批平均覆盖 29.4 个分子，其中 6.13 个此前未标注。Hybrid 分别为 26.7 和 4.93，Ensemble-IVR 为 13.3 和 3.33。两种 IVR 使用的风险代理不同，分子数和验证增益之间的关系仍需配对验证。
+
+L429 上严格只变 EA 比例的验证对，Gradient-IVR 与 Hybrid 的 V1 差分 MAE 分别为 2.46 和 2.50 mL，V2 分别为 4.83 和 4.84 mL。两者对上样体积的预测幅度仍很弱。Gradient-IVR 的 V1/V2 平均差分幅度比分别为 0.012 和 0.007，Hybrid 为 0.018 和 0.009。五 seed 的主拟合加采集实测分别约为 5,329 秒和 1,302 秒，采集计时已经包含辅助拟合。[局部响应](receipts/a100_stage_a/full/local_response/validation_local_response.csv) · [选批几何](receipts/a100_stage_a/full/local_response/outgoing_batch_geometry.csv) · [逐轮成本](receipts/a100_stage_a/full/local_response/window_round_mechanisms.csv)

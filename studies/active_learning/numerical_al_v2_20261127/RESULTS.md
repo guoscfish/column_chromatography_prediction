@@ -1,6 +1,6 @@
 # Numerical Active Learning V2 中文总报告
 
-截至 2026 年 11 月 27 日，完成了历史源码和归档核查、新数值方法实现、五 seed 的冻结状态重放与本地测试。原实例的 PureLLM 仍占用 GPU。独立 A100 的跨卡复训未通过。新双 3090 的五 seed 资格复训精确复现历史 Random。Stage A 完成 12/25 条窗口后遇到实例 CUDA 故障。新增付费 LLM API 调用 **0 次**，研究方法未提前揭示候选或读取原测试真值。[CUDA 硬件证据](HARDWARE_COMPATIBILITY.md)
+截至 2026 年 11 月 27 日，完成了历史源码和归档核查、新数值方法实现、五 seed 的冻结状态重放与本地测试。原实例的 PureLLM 仍占用 GPU。独立 A100 的跨卡复训未通过。新双 3090 的五 seed 资格复训精确复现历史 Random。3090 批次完成 12/25 条窗口后遇到实例 CUDA 故障。11 月 28 日，独立 A100 同卡 Stage A 已完成 40/40 条窗口。新增付费 LLM API 调用 **0 次**，研究方法未提前揭示候选或读取原测试真值。[CUDA 硬件证据](HARDWARE_COMPATIBILITY.md)
 
 ## 正式 CUDA 改写了哪些历史结论
 
@@ -46,7 +46,24 @@ Huang 的下游损失方差下降、Hübotter 的预测参考任务、Ash 的 ba
 
 11 月 28 日在 42095 的 A100 上完成 seed 157 的独立配对。Hybrid 与 Ensemble-IVR 共用冻结的 L333 主模型、L/U 和两个辅助成员，首批 B32 交集为 5，随后各自在 A100 上拟合至 L429。Ensemble-IVR 在 L365 的验证 NRMSE 低 0.00714，L333–L429 验证 AULC 和 L429 NRMSE 分别高 0.04113 和 0.07735。试跑覆盖一个 seed，3090 正式推进判定仍为 PENDING。[逐轮验证点](receipts/a100_sxm_42095/validation_points.csv) · [配对指标](receipts/a100_sxm_42095/paired_metrics.csv)
 
-42095 的同标签复训核查显示，Hybrid seed 157 的 L365 验证 NRMSE 从历史 3090 的 0.82334 变为当前 A100 的 0.81446，绝对差超过预冻的 0.005。随后在 42095 启动同卡 Stage A，五个候选方法和 Random、Hybrid、CW-LCMD 各跑五个种子。两条已封存的 A100 窗口通过复用核查。A100 全量效能判定等待其余窗口和局部响应审计。[同标签核查](receipts/a100_stage_a/matched_l365_drift.json) · [同卡运行合同](receipts/a100_stage_a/queue_contract.json)
+42095 的同标签复训核查显示，Hybrid seed 157 的 L365 验证 NRMSE 从历史 3090 的 0.82334 变为当前 A100 的 0.81446，绝对差超过预冻的 0.005。随后在 42095 启动同卡 Stage A，五个候选方法和 Random、Hybrid、CW-LCMD 各跑五个种子。两条已封存的 A100 窗口通过复用核查。完整同卡结果见下表。[同标签核查](receipts/a100_stage_a/matched_l365_drift.json) · [同卡运行合同](receipts/a100_stage_a/queue_contract.json)
+
+### A100 同卡 Stage A
+
+11 月 28 日 18:41:50 完成全部 40 条窗口，18:46:18 完成局部响应审计。五个固定 seed 和八个方法共封存 160 个验证点和 120 个 B32，接受 120 次主拟合和 80 次新增辅助拟合。每个 seed 的八臂共用 L333，随后全部在同一 A100 上执行。以下为各 seed 等权均值。
+
+| 方法 | 平均 AULC ↓ | L429 NRMSE ↓ | AULC 改善 seed 数 | L429 改善 seed 数 |
+| --- | ---: | ---: | ---: | ---: |
+| Gradient-IVR | 0.64681 | 0.55541 | 5/5 | 3/5 |
+| CW-LCMD | 0.66752 | 0.59049 | 3/5 | 3/5 |
+| Core-set | 0.67130 | 0.57008 | 3/5 | 4/5 |
+| Hybrid | 0.67385 | 0.58876 | 0/5 | 0/5 |
+| Ensemble-IVR | 0.68802 | 0.63330 | 2/5 | 0/5 |
+| QBC | 0.71102 | 0.66536 | 2/5 | 1/5 |
+| EMCM-MSE | 0.71597 | 0.65507 | 0/5 | 1/5 |
+| Random | 0.72779 | 0.71322 | 0/5 | 0/5 |
+
+Gradient-IVR 达到冻结的 Stage A 推进标准。 Gradient-IVR 相对 Hybrid 的平均配对 AULC 差为 -0.02704，L429 NRMSE 差为 -0.03334。Core-set 的两个平均指标均低于 Hybrid，AULC 改善覆盖 3/5 个 seed。以同卡 Random 的平均 L429 NRMSE 0.71322 为标签阈值，Gradient-IVR 有 5/5 个 seed 达到，达到者的首次预算中位数是 333。Stage B 和 C 尚未运行。[逐 seed 配对](receipts/a100_stage_a/full/paired_metrics.csv) · [验证曲线](receipts/a100_stage_a/full/validation_and_paired_aulc.png) · [筛查判定](receipts/a100_stage_a/full/a100_screening_decision.json)
 
 ## 哪些信号可用于评估 PureLLM
 
