@@ -46,3 +46,14 @@ python -m studies.active_learning.numerical_al_v2_20261127.run_cuda \
 遍历 [25 个待运行任务](STAGE_A_WORKLIST.csv) 前应取得可用租期与通过 CUDA smoke。Stage B 的新方法依赖冻结规则生成的推进回执；Stage C 没有自动入口。
 
 42041 的 12 条完整窗口和两条 L333 封存批次已保留在 GPFS。使用新 3090 的五 seed 资格回执和各物理卡 smoke 回执，以同一 `--output`、两路分片和 `--continue-verified-hardware` 启动队列。该路径核对训练、学习预算、数据、固定起点及采集数学依赖，并单独封存物理 UUID 和代码变化。已经完整的窗口跳过。没有完整拟合回执的训练工件需要审计确认，队列拒绝静默重复拟合。[当前运行状态](stage_a_status/new_window_status.csv) · [CUDA 事件证据](HARDWARE_COMPATIBILITY.md)
+
+42095 的 A100 单 seed 配对试跑使用独立入口。先在同一物理卡上运行 `cuda_vjp_smoke`，将回执写入 `$A100_RESULTS/qualification/smoke.json`。随后运行下列命令。两个方法共用冻结的 L333 主模型和两份归档辅助权重，之后都在 A100 上拟合至 L429。
+
+```bash
+python -m studies.active_learning.numerical_al_v2_20261127.run_a100_pilot \
+  --gpu "$FREE_GPU" --anchor-root "$HISTORICAL_SUITE/trajectories" --lease-root "$A100_LEASE" \
+  --smoke "$A100_RESULTS/qualification/smoke.json" \
+  --output "$A100_RESULTS/ensemble_ivr_hybrid_seed_157"
+```
+
+该入口将验证点、配对指标和 CUDA 回执写入 A100 试跑目录。正式 3090 进度依照原 Stage A 清单统计。

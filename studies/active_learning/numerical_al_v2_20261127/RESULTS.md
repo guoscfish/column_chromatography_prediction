@@ -41,8 +41,10 @@ Huang 的下游损失方差下降、Hübotter 的预测参考任务、Ash 的 ba
 | Core-set32 | 5 | 0.6638 | 0.5707 | 2/5 |
 | Gradient-IVR | 2 | 0.5988 | 0.5338 | 2/2 |
 
-表末行仅覆盖 seed 157 和 887。它们相对各自 Hybrid 的 AULC 分别降低 0.0289 和 0.0170，L429 误差反而高 0.0158 和 0.0171。Core-set 的均值优势未达到 4/5 一致性门槛。以这两条轨迹无法确定 Gradient-IVR 的五 seed 表现。Ensemble-IVR、EMCM-MSE 未启动 CUDA 顺序重训。Stage B/C 均为 **NOT RUN**。现阶段没有两条已入围的长轨迹。运行清单还余 39 个正式主 fit 和约 40 个辅助 fit。[当前验证清单](stage_a_status/validation_points.csv) · [配对图](stage_a_status/validation_and_paired_aulc.png) · [逐轮局部响应](stage_a_status/local_response/validation_local_response.csv) · [计算台账](COMPUTE_LEDGER.json)
+表末行仅覆盖 seed 157 和 887。它们相对各自 Hybrid 的 AULC 分别降低 0.0289 和 0.0170，L429 误差反而高 0.0158 和 0.0171。Core-set 的均值优势未达到 4/5 一致性门槛。以这两条轨迹无法确定 Gradient-IVR 的五 seed 表现。3090 的 Ensemble-IVR、EMCM-MSE 正式窗口尚未启动。Stage B/C 均为 **NOT RUN**。现阶段没有两条已入围的长轨迹。运行清单还余 39 个正式主 fit 和约 40 个辅助 fit。[当前验证清单](stage_a_status/validation_points.csv) · [配对图](stage_a_status/validation_and_paired_aulc.png) · [逐轮局部响应](stage_a_status/local_response/validation_local_response.csv) · [计算台账](COMPUTE_LEDGER.json)
 
+
+11 月 28 日在 42095 的 A100 上完成 seed 157 的独立配对。Hybrid 与 Ensemble-IVR 共用冻结的 L333 主模型、L/U 和两个辅助成员，首批 B32 交集为 5，随后各自在 A100 上拟合至 L429。Ensemble-IVR 在 L365 的验证 NRMSE 低 0.00714，L333–L429 验证 AULC 和 L429 NRMSE 分别高 0.04113 和 0.07735。试跑覆盖一个 seed，3090 正式推进判定仍为 PENDING。[逐轮验证点](receipts/a100_sxm_42095/validation_points.csv) · [配对指标](receipts/a100_sxm_42095/paired_metrics.csv)
 
 ## 哪些信号可用于评估 PureLLM
 

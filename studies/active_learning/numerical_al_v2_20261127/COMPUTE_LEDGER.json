@@ -1,5 +1,5 @@
 {
-  "as_of_local_date": "2026-11-27",
+  "as_of_local_date": "2026-11-28",
   "timezone": "Asia/Shanghai",
   "baseline_and_artifact_reuse": {
     "historical_cuda_trajectories_checked": 15,
@@ -14,8 +14,8 @@
     "paid_llm_api_calls": 0,
     "test_truth_accesses": 0,
     "unrevealed_u_truth_accesses": 0,
-    "new_qgeognn_main_fits": 36,
-    "new_qgeognn_ensemble_fits": 20,
+    "new_qgeognn_main_fits": 42,
+    "new_qgeognn_ensemble_fits": 28,
     "new_cross_fitted_encoder_fits": 0,
     "diagnostic_latent_blr_solves_in_published_replay": 20,
     "new_gpu_rental_orders": 0,
@@ -31,7 +31,7 @@
       "a100": 5,
       "new_rtx3090": 5
     },
-    "cuda_vjp_smoke_sessions": 3,
+    "cuda_vjp_smoke_sessions": 4,
     "gpu_full_pool_vjp_qualification": {
       "status": "NO_GO",
       "states": 2,
@@ -40,7 +40,21 @@
       "utc_host_session": "rtx3090_42041",
       "receipt": "receipts/RTX3090_POOL_VJP.json"
     },
-    "incomplete_stage_a_main_fit_attempts_before_epoch_1_receipt": 2
+    "incomplete_stage_a_main_fit_attempts_before_epoch_1_receipt": 2,
+    "matched_a100_pilot": {
+      "seed": 157,
+      "methods": [
+        "hybrid",
+        "ensemble_ivr32"
+      ],
+      "new_main_fits": 6,
+      "new_auxiliary_fits": 8,
+      "reused_archived_auxiliary_fits_logical": 4,
+      "main_fit_seconds": 252.31,
+      "auxiliary_fit_seconds": 270.16,
+      "test_truth_access_count": 0,
+      "receipt": "receipts/a100_sxm_42095/pilot_contract.json"
+    }
   },
   "eit_execution": {
     "ssh_alias": "eit-hpc",
@@ -67,6 +81,13 @@
         "mean_absolute_nrmse_drift": 0,
         "historical_checkpoints_byte_identical": 5,
         "receipt": "receipts/rtx3090_qualification/parity/hardware_parity.json"
+      },
+      "a100_sxm_42095": {
+        "status": "COMPLETE_MATCHED_ONE_SEED_PILOT",
+        "gpu": "NVIDIA A100-SXM4-80GB",
+        "gpfs_root": "/1/column_chromatography_prediction/numerical_al_v2_20261127/a100_sxm_42095/ensemble_ivr_hybrid_seed_157",
+        "paired_metrics": "receipts/a100_sxm_42095/paired_metrics.csv",
+        "release_sha256": "81f589fd209524c7d49a301b8622b01034fa2b10e1352e59b7983da05d44f04c"
       }
     }
   },

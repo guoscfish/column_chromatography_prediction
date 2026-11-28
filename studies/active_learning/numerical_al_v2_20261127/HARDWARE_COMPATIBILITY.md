@@ -27,3 +27,7 @@ EIT 初始 42004 实例的两张 3090 上有 PureLLM 计算进程。短验证申
 ## 实例故障与保留边界
 
 42041 的两个 worker 在 22:31 和 22:33 分别失去 CUDA，发生在 Gradient-IVR seed 2357 和 6101 的 L365 首 epoch 前向。L333 的两个采集批已合法封存。23:39 用新进程、原发布包和正确物理 UUID 单次重试。NVML 仍列出两个 GPU，CUDA 初始化在两个进程均返回 unknown error。未重置 GPU，未重跑已完成窗口。新同规格硬件可凭精确训练资格回执和保留的 L/U、模型及选择回执继续。 [原失败日志](receipts/stage_a_rtx3090/shard-0.txt) · [复试回执](receipts/stage_a_rtx3090/retry_status.txt)
+
+## 42095 A100 SXM 同卡试跑
+
+11 月 28 日，42095 的独立 A100 80 GB SXM 实例可访问原 GPFS。固定 checkpoint 的 8 行梯度短测逐行重复逐位一致。随后在同一物理 UUID 上完成 seed 157 的 Hybrid 和 Ensemble-IVR。两个 L333 回执的主模型、L/U、两份辅助权重和三成员预测哈希一致。六个 B32 均在揭示标签前封存。接受 6 个新主模型拟合及 8 个新辅助拟合，拟合计时分别约 252.31 秒和 270.16 秒。[CUDA 短测](receipts/a100_sxm_42095/smoke.json) · [试跑合同](receipts/a100_sxm_42095/pilot_contract.json) · [配对指标](receipts/a100_sxm_42095/paired_metrics.csv)
