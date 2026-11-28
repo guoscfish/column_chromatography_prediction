@@ -21,7 +21,10 @@ FILES = (
 )
 ANALYSIS_FILES = (
     "capture_frozen.py", "summarize_cuda_windows.py", "summarize_local_response.py", "audit_purellm.py",
-    "audit_archived_cuda.py", "historical_cuda/stage_a_validation_points.csv",
+    "audit_archived_cuda.py", "historical_cuda/stage_a_validation_points.csv", "plot_cuda_windows.py",
+    "run_a100_pilot.py", "run_a100_stage_a.py", "summarize_a100_stage_a.py",
+    "run_a100_stage_b.py", "summarize_a100_stage_b.py", "A100_STAGE_B_CONFIG.json",
+    "receipts/a100_stage_a/full/a100_screening_decision.json",
 )
 
 

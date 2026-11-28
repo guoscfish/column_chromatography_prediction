@@ -1,0 +1,17 @@
+{
+  "scope": "A100 same-device intermediate branches, distinct from Stage A",
+  "stage_a_candidates": ["gradient_ivr32"],
+  "primary_comparator": "hybrid",
+  "secondary_comparator": "cw_lcmd",
+  "common_threshold": "Mean validation combined NRMSE of the five same-A100 Hybrid windows at L909",
+  "stage_c_eligibility": {
+    "requires_favorable_stage_a": true,
+    "max_mean_paired_aulc_delta_vs_hybrid": 0.0,
+    "max_mean_paired_final_nrmse_delta_vs_hybrid": 0.0,
+    "min_strict_aulc_improving_seeds": 4,
+    "require_complete_local_response_and_cost_audit": true,
+    "review": "Report same-seed CW-LCMD comparisons, strict local response and acquisition mechanisms, and measured costs for the decision. Rank eligible methods by paired AULC, paired endpoint, then cost.",
+    "launch_requires_separate_resource_authorization": true
+  },
+  "test_truth_access_count": 0
+}

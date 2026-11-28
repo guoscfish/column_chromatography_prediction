@@ -71,3 +71,12 @@ python -m studies.active_learning.numerical_al_v2_20261127.run_a100_stage_a \
 同卡局部响应可使用 `summarize_local_response --stage A --include-stage-a-controls` 审计。该批使用复训的 A100 Random 计算共同阈值，并使用复训的 A100 Hybrid 计算配对差异。[运行合同](receipts/a100_stage_a/queue_contract.json)
 
 11 月 28 日封存全部 A100 窗口和审计。可使用 `python -m studies.active_learning.numerical_al_v2_20261127.summarize_a100_stage_a --summary "${A100_EXPORT}"` 复核同卡汇总与入围判定。[封存结果](receipts/a100_stage_a/full/method_summary.csv)
+
+同卡 Stage B 入口读取 [A100 筛查判定](receipts/a100_stage_a/full/a100_screening_decision.json)，核对同设备 Stage A 汇总及其局部响应审计，再从冻结 Random L813 状态执行 15 个窗口。预算、阈值和后续推进规则见 [Stage B 合同](receipts/a100_stage_b/queue_contract.json) 与 [冻结规则](A100_STAGE_B_CONFIG.json)。
+
+```bash
+python -m studies.active_learning.numerical_al_v2_20261127.run_a100_stage_b \
+  --gpu "$FREE_GPU" --anchor-root "$HISTORICAL_SUITE/trajectories" --lease-root "$A100_LEASE" \
+  --stage-a "$A100_RESULTS/stage_a_same_card" --decision "$A100_A_DECISION" \
+  --output "$A100_RESULTS/stage_b_same_card"
+```

@@ -147,10 +147,26 @@
       }
     },
     "stage_b": {
-      "status": "NOT RUN",
-      "main_fit_cap": 75,
-      "maximum_new_auxiliary_fits": 120,
-      "candidate_status": "A100 Stage A candidates: Gradient-IVR"
+      "status": "RUNNING",
+      "scope": "same A100 L813-L909 branches",
+      "windows": 15,
+      "candidate_methods": [
+        "gradient_ivr32"
+      ],
+      "comparators": [
+        "hybrid",
+        "cw_lcmd"
+      ],
+      "authorized_queue_main_fits": 45,
+      "authorized_queue_new_auxiliary_fits": 30,
+      "projected_gpu_hours": [
+        3.7,
+        4.2
+      ],
+      "lease_expiry": "not published in accessible instance metadata",
+      "gpfs_root": "/1/column_chromatography_prediction/numerical_al_v2_20261127/a100_sxm_42095/stage_b_same_card",
+      "release_sha256": "a2f1cbbe3e4fb3051106f3a75ab8023846d8f8332cdda8e56ae984715fe90975",
+      "receipt": "receipts/a100_stage_b/queue_contract.json"
     },
     "stage_c": {
       "status": "NO-GO / NOT RUN",

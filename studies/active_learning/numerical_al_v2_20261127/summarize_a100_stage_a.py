@@ -29,7 +29,9 @@ def read_json(path):
     return json.loads(path.read_text())
 
 
-def verify_windows(root, contract, raw):
+def verify_windows(root, contract, raw, stage="A"):
+    setup = CONFIG[f"stage_{stage.lower()}"]
+    source_round = setup["source_round"]
     verified = {}
     fit_counts = []
     for key in contract["worklist"]:
@@ -43,24 +45,29 @@ def verify_windows(root, contract, raw):
                 or run["cuda_environment"] != contract["packages"]
                 or run["source_checkpoint_sha256"] != contract["anchor_checkpoint_sha256"][seed_text]
                 or run["protocol_sha256"] != contract["frozen_config_sha256"]
-                or run["budgets"] != SETUP["budgets"] or run["test_label_access_count"]):
+                or run["stage"] != stage or run["budgets"] != setup["budgets"] or run["test_label_access_count"]):
             raise RuntimeError(f"window does not match the same-device contract: {key}")
-        if key in contract["reused_pilot_contracts"] and (
-                sha256_file(directory / "run_contract.json") != contract["reused_pilot_contracts"][key]):
+        reused = contract.get("reused_pilot_contracts", {})
+        if key in reused and sha256_file(directory / "run_contract.json") != reused[key]:
             raise RuntimeError(f"reused pilot contract changed: {key}")
         points = raw[(raw.method == method) & (raw.seed == seed)].sort_values("budget")
         counts = [done[name] for name in ("main_fits", "auxiliary_new_fits", "auxiliary_reused_fits")]
-        if counts != ([3, 4, 2] if method in ENSEMBLES else [3, 0, 0]):
+        auxiliary = [4, 2] if stage == "A" else [6, 0]
+        if counts != [3, *(auxiliary if method in ENSEMBLES else [0, 0])]:
             raise RuntimeError(f"unexpected main, auxiliary or reused fit count: {key}")
         fit_counts.append(counts)
-        if points.budget.tolist() != SETUP["budgets"]:
+        if points.budget.tolist() != setup["budgets"]:
             raise RuntimeError(f"window is missing frozen budget points: {key}")
         audit = done["label_access_audit"]
-        if [item["roles"] for item in audit] != ["l0", "validation", "u0", "u0", "u0"]:
+        if [item["roles"] for item in audit] != ["l0", "validation", *(["u0"] * (3 + bool(source_round)))]:
             raise RuntimeError(f"unexpected label access: {key}")
+        revealed_offset = 3 if source_round else 2
+        if source_round and (audit[2]["requested_rows"] != source_round * SETUP["batch_size"]
+                             or not audit[2]["acquisitions_frozen"]):
+            raise RuntimeError(f"historical label replay differs: {key}")
         hashes = []
         for index, point in enumerate(points.itertuples(index=False)):
-            path = directory / f"round_{index:02d}/round_receipt.json"
+            path = directory / f"round_{source_round + index:02d}/round_receipt.json"
             receipt = read_json(path)
             digest = sha256_file(path)
             if ((receipt["method"], receipt["seed"], receipt["active_labels"]) != (method, seed, point.budget)
@@ -70,8 +77,8 @@ def verify_windows(root, contract, raw):
                                        [getattr(point, name) for name in VALIDATION_METRICS], atol=1e-12, rtol=0)):
                 raise RuntimeError(f"validation point differs from its receipt: {key} L{point.budget}")
             ids = receipt["outgoing_ids"]
-            if index < len(SETUP["budgets"]) - 1:
-                revealed = audit[index + 2]
+            if index < len(setup["budgets"]) - 1:
+                revealed = audit[index + revealed_offset]
                 if (len(ids) != SETUP["batch_size"] or len(set(ids)) != len(ids)
                         or revealed["requested_rows"] != len(ids) or not revealed["acquisitions_frozen"]
                         or revealed["requested_ids_hash"] != ids_hash(ids)):
@@ -80,10 +87,11 @@ def verify_windows(root, contract, raw):
                 raise RuntimeError(f"terminal budget has an outgoing batch: {key}")
             hashes.append(digest)
         verified[key] = hashes
-    if np.sum(fit_counts, axis=0).tolist() != [120, 80, 40]:
+    expected_counts = [120, 80, 40] if stage == "A" else [45, 30, 0]
+    if np.sum(fit_counts, axis=0).tolist() != expected_counts:
         raise RuntimeError("main, auxiliary or reused fit counts differ from the frozen block")
-    if (raw[raw.budget == SETUP["budgets"][0]].groupby("seed")[METRIC].agg(np.ptp) > 1e-12).any():
-        raise RuntimeError("methods do not share the same L333 metric within each seed")
+    if (raw[raw.budget == setup["budgets"][0]].groupby("seed")[METRIC].agg(np.ptp) > 1e-12).any():
+        raise RuntimeError("methods do not share the same frozen anchor validation within each seed")
     return verified
 
 
