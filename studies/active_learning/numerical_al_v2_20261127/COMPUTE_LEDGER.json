@@ -15,7 +15,7 @@
     "test_truth_accesses": 0,
     "unrevealed_u_truth_accesses": 0,
     "new_qgeognn_main_fits": 201,
-    "new_qgeognn_ensemble_fits": 130,
+    "new_qgeognn_ensemble_fits": 195,
     "new_cross_fitted_encoder_fits": 0,
     "diagnostic_latent_blr_solves_in_published_replay": 20,
     "new_gpu_rental_orders": 0,
@@ -153,6 +153,35 @@
       "test_truth_access_count": 0,
       "unrevealed_candidate_truth_access_count": 0,
       "receipt": "receipts/a100_stage_b/l813_pool_replay/receipt.json"
+    },
+    "a100_ensemble_diagnostics": {
+      "status": "COMPLETE",
+      "L333_first_ten_members": 45,
+      "L525_and_L1005_fresh_members": 20,
+      "L813_reused_stage_b_members": 10,
+      "new_auxiliary_fits": 65,
+      "new_main_fits": 0,
+      "gpu_root": "/1/column_chromatography_prediction/numerical_al_v2_20261127/a100_sxm_42095/ensemble_diagnostics_a100",
+      "gpu_release_sha256": "960076c2b702435b743f6ef74dde870ec321d3a2c341f81b6de62e35c06c8557",
+      "frozen_plan": "A100_ENSEMBLE_DIAGNOSTIC_PLAN.json",
+      "frozen_k_prefix_comparison": "NESTED_ENSEMBLE_PROTOCOL.json",
+      "first_wait_elapsed_to_failure_asia_shanghai": "2026-11-29T02:14:07+08:00",
+      "last_confirmed_busy_asia_shanghai": "2026-11-29T02:43:39+08:00",
+      "new_accepted_auxiliary_fits": 0,
+      "blocked_reason": "another NVML compute context on the registered A100, so the exclusive physical lease is unavailable",
+      "completion_requirement": "real L333 K3/K5/K10, L525 and L1005 A100 K3, and sealed A100 L813 member export independent of fulfilled CPU fallback",
+      "frozen_states": 20,
+      "a100_fresh_member_state_packs": 15,
+      "l813_stage_b_pool_a100_validation_cpu_states": 5,
+      "reused_stage_b_auxiliary_fits": 10,
+      "charged_training_seconds": 3158.644124981016,
+      "fit_phase_wall_seconds": 3245.095489611849,
+      "nested_cpu_analysis_seconds": 10.243925583083183,
+      "late_k3_cpu_analysis_seconds": 4.047427876852453,
+      "late_emcm_cpu_seconds": 1.4881512909196317,
+      "test_truth_access_count": 0,
+      "late_emcm_receipt": "receipts/a100_ensemble/late_emcm/receipt.json",
+      "nested_receipt": "receipts/a100_ensemble/nested/receipt.json"
     }
   },
   "eit_execution": {
@@ -251,23 +280,6 @@
         "gpu_hours_incremental": 20.4,
         "billing": "GPU hours multiplied by the confirmed A100 hourly instance price; no A100 price receipt available."
       }
-    },
-    "same_a100_ensemble_diagnostics": {
-      "status": "WAITING_FOR_IDLE_A100",
-      "L333_first_ten_members": 45,
-      "L525_and_L1005_fresh_members": 20,
-      "L813_reused_stage_b_members": 10,
-      "new_auxiliary_fits": 65,
-      "new_main_fits": 0,
-      "gpu_root": "/1/column_chromatography_prediction/numerical_al_v2_20261127/a100_sxm_42095/ensemble_diagnostics_a100",
-      "gpu_release_sha256": "960076c2b702435b743f6ef74dde870ec321d3a2c341f81b6de62e35c06c8557",
-      "frozen_plan": "A100_ENSEMBLE_DIAGNOSTIC_PLAN.json",
-      "frozen_k_prefix_comparison": "NESTED_ENSEMBLE_PROTOCOL.json",
-      "first_wait_elapsed_to_failure_asia_shanghai": "2026-11-29T02:14:07+08:00",
-      "last_confirmed_busy_asia_shanghai": "2026-11-29T02:43:39+08:00",
-      "new_accepted_auxiliary_fits": 0,
-      "blocked_reason": "another NVML compute context on the registered A100, so the exclusive physical lease is unavailable",
-      "completion_requirement": "real L333 K3/K5/K10, L525 and L1005 A100 K3, and sealed A100 L813 member export independent of fulfilled CPU fallback"
     }
   }
 }

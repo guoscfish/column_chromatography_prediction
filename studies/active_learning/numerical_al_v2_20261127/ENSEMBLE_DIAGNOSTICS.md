@@ -41,3 +41,5 @@ python -m studies.active_learning.numerical_al_v2_20261127.ensemble_diagnostics 
 ```
 
 研究未新增 QGeoGNN fit 或 CUDA 使用量。历史 CUDA 主成员的五 seed 训练合计 153.22 秒，两个辅助成员分别合计 168.29 和 156.26 秒，这些 GPU 成本属于历史基线。BLR 只进行了 CPU 共轭求解。结果和输入绑定见 [运行收据](ensemble_diagnostics/receipt.json)。
+
+以上为原历史 K3 档案。独立同卡 A100 的[真实 K3/K5/K10 与晚期 K3 结果](NESTED_A100_DIAGNOSTICS.md)已独立封存。
