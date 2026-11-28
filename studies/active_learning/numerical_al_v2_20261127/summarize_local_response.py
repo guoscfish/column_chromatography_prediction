@@ -36,7 +36,10 @@ def main():
     parser.add_argument("--run-root", type=Path, required=True)
     parser.add_argument("--capture", type=Path, required=True, help="freeze the stage's anchor predictions on CPU")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--include-stage-a-controls", action="store_true")
     args = parser.parse_args()
+    if args.include_stage_a_controls and args.stage != "A":
+        parser.error("Stage A controls are only supported for an all-new Stage A block")
     args.output.mkdir(parents=True, exist_ok=True)
     if sha256_file(SOURCE_DATA) != CONFIG["source_sha256"]:
         raise RuntimeError("canonical data does not match the frozen acquisition states")
@@ -46,6 +49,8 @@ def main():
     methods = list(CONFIG["stage_a"]["methods"])
     if args.stage == "B":
         methods.extend(setup["comparators"])
+    if args.include_stage_a_controls:
+        methods.extend(("random", "hybrid", "cw_lcmd"))
     costs, responses, geometries, complete, sealed_rounds = {}, [], [], [], []
     verified_windows = {}
     with (args.output / "scope.txt").open("w") as scope:
@@ -151,8 +156,10 @@ def main():
                         current["acquisition_and_auxiliary_seconds"] = chosen_receipt["elapsed_seconds"]
                         costs[method] += chosen_receipt["elapsed_seconds"]
                     else:
-                        costs[method] += sum(chosen_receipt["metadata"][name]
-                                             for name in ("gradient_extraction_seconds", "selector_seconds"))
+                        seconds = sum(chosen_receipt["metadata"][name]
+                                      for name in ("gradient_extraction_seconds", "selector_seconds"))
+                        current["acquisition_and_auxiliary_seconds"] = seconds
+                        costs[method] += seconds
                     next_labeled = np.r_[labeled, chosen]
                     next_pool = pool[~np.isin(pool, chosen)]
                     validate_trajectory_transition(

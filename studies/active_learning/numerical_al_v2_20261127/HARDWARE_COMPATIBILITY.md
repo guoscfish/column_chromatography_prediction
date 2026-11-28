@@ -31,3 +31,5 @@ EIT 初始 42004 实例的两张 3090 上有 PureLLM 计算进程。短验证申
 ## 42095 A100 SXM 同卡试跑
 
 11 月 28 日，42095 的独立 A100 80 GB SXM 实例可访问原 GPFS。固定 checkpoint 的 8 行梯度短测逐行重复逐位一致。随后在同一物理 UUID 上完成 seed 157 的 Hybrid 和 Ensemble-IVR。两个 L333 回执的主模型、L/U、两份辅助权重和三成员预测哈希一致。六个 B32 均在揭示标签前封存。接受 6 个新主模型拟合及 8 个新辅助拟合，拟合计时分别约 252.31 秒和 270.16 秒。[CUDA 短测](receipts/a100_sxm_42095/smoke.json) · [试跑合同](receipts/a100_sxm_42095/pilot_contract.json) · [配对指标](receipts/a100_sxm_42095/paired_metrics.csv)
+
+42095 的 Hybrid seed 157 与历史 3090 共用 L333 checkpoint 和同一有序首批 B32，L365 的训练与验证 ID、训练配置和初始化一致。验证 NRMSE 为 0.81446 和 0.82334，绝对差 0.00889，超过预冻的单次复训门槛 0.005。这支持在当前 A100 上重跑全部候选和对照。后续批次已分叉，后续预算点的差值同时反映选样和训练变化。[同标签复训核查](receipts/a100_stage_a/matched_l365_drift.json)

@@ -46,6 +46,8 @@ Huang 的下游损失方差下降、Hübotter 的预测参考任务、Ash 的 ba
 
 11 月 28 日在 42095 的 A100 上完成 seed 157 的独立配对。Hybrid 与 Ensemble-IVR 共用冻结的 L333 主模型、L/U 和两个辅助成员，首批 B32 交集为 5，随后各自在 A100 上拟合至 L429。Ensemble-IVR 在 L365 的验证 NRMSE 低 0.00714，L333–L429 验证 AULC 和 L429 NRMSE 分别高 0.04113 和 0.07735。试跑覆盖一个 seed，3090 正式推进判定仍为 PENDING。[逐轮验证点](receipts/a100_sxm_42095/validation_points.csv) · [配对指标](receipts/a100_sxm_42095/paired_metrics.csv)
 
+42095 的同标签复训核查显示，Hybrid seed 157 的 L365 验证 NRMSE 从历史 3090 的 0.82334 变为当前 A100 的 0.81446，绝对差超过预冻的 0.005。随后在 42095 启动同卡 Stage A，五个候选方法和 Random、Hybrid、CW-LCMD 各跑五个种子。两条已封存的 A100 窗口通过复用核查。A100 全量效能判定等待其余窗口和局部响应审计。[同标签核查](receipts/a100_stage_a/matched_l365_drift.json) · [同卡运行合同](receipts/a100_stage_a/queue_contract.json)
+
 ## 哪些信号可用于评估 PureLLM
 
 在五个共同 L333 状态上，20 个已封存批次可以做同状态比较。PureLLM 首批后实际验证 NRMSE 平均下降 0.0774，Hybrid 0.0339，CW-LCMD 0.0431，Random 0.0170。固定化学覆盖的同 seed 四批排序相关中位数为 0.8，latent 与 Ensemble-IVR 为 0.4，Gradient-IVR、EMCM 和 QBC 为 0。每个相关只有四批。固定化学覆盖和严格单因素实验对适合优先核验，梯度与集成风险适合作互补冗余指标。这些历史关联尚不足以配置 LLM critic 或决定融合权重。[PureLLM 同状态机制证据](MECHANISM_ANALYSIS.md)

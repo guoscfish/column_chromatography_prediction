@@ -132,6 +132,25 @@
       "ideal_two_slot_estimated_cost_cny": 90.3,
       "projection_basis": "Historical Hybrid and CW-LCMD observed proxies. No resource was ordered.",
       "candidate_status": "illustrative sizing scenarios only; no arm qualifies while stage A is incomplete"
+    },
+    "a100_same_card_stage_a": {
+      "status_at_dispatch": "RUNNING",
+      "reason": "Current A100 Hybrid seed 157 same-label L365 absolute drift 0.008888227274377103 exceeds 0.005.",
+      "worklist_windows": 40,
+      "seed_count": 5,
+      "candidate_arms": 5,
+      "control_arms": 3,
+      "planned_total_main_fits": 120,
+      "planned_total_new_auxiliary_fits": 80,
+      "pilot_windows_accepted": 2,
+      "new_main_fits_after_pilot": 114,
+      "new_auxiliary_fits_after_pilot": 72,
+      "projected_remaining_gpu_hours": 5.2,
+      "estimate_basis": "Measured A100 pilot fits and archived 3090 gradient and CW acquisition times; actual A100 gradient timings pending.",
+      "gpfs_root": "/1/column_chromatography_prediction/numerical_al_v2_20261127/a100_sxm_42095/stage_a_same_card",
+      "release_sha256": "57042d0ff0bcf0b43f1884a0a925fc712e4dd744ebc479c50ef71a7143cd8fb1",
+      "drift_receipt": "receipts/a100_stage_a/matched_l365_drift.json",
+      "queue_contract": "receipts/a100_stage_a/queue_contract.json"
     }
   }
 }

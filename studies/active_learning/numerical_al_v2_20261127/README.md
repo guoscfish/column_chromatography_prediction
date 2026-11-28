@@ -57,3 +57,15 @@ python -m studies.active_learning.numerical_al_v2_20261127.run_a100_pilot \
 ```
 
 该入口将验证点、配对指标和 CUDA 回执写入 A100 试跑目录。正式 3090 进度依照原 Stage A 清单统计。
+
+42095 的全量同卡 Stage A 入口复用两个已验证的 seed 157 A100 窗口。它锁定同一 A100 物理 UUID 和软件环境，调度五种候选方法与三个对照，保留每条轨迹的运行合同和逐轮回执。
+
+```bash
+python -m studies.active_learning.numerical_al_v2_20261127.run_a100_stage_a \
+  --gpu "$FREE_GPU" --anchor-root "$HISTORICAL_SUITE/trajectories" --lease-root "$A100_LEASE" \
+  --smoke "$A100_RESULTS/qualification/smoke.json" \
+  --pilot "$A100_RESULTS/ensemble_ivr_hybrid_seed_157" \
+  --output "$A100_RESULTS/stage_a_same_card"
+```
+
+同卡局部响应可使用 `summarize_local_response --stage A --include-stage-a-controls` 审计。该批使用复训的 A100 Random 计算共同阈值，并使用复训的 A100 Hybrid 计算配对差异。[运行合同](receipts/a100_stage_a/queue_contract.json)

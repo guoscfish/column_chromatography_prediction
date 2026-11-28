@@ -20,7 +20,7 @@ import torch
 
 from src.qgeognn_al.active_learning_v2 import coverage, runner, sequential_runner as seq
 from src.qgeognn_al.active_learning_v2.protocol import ids_hash, stable_hash
-from src.qgeognn_al.active_learning_v2.sequential_acquisition import validate_trajectory_transition
+from src.qgeognn_al.active_learning_v2.sequential_acquisition import random_round_batch, validate_trajectory_transition
 from src.qgeognn_al.artifacts import sha256_file
 from src.qgeognn_al.evaluation.point import point_metrics
 from src.qgeognn_al.training.predictor import atomic_json
@@ -222,7 +222,13 @@ def acquire(context, args, round_index, labeled, pool, truth, checkpoint, fit, d
         audit.update({"gradient_cache_reused": reused, "gradient_backend": backend,
                       "gradient_bank_seconds": time.perf_counter() - gradient_started})
         np.save(artifacts / "gradient_bank.npy", bank)
-    if args.method == "qbc32":
+    if args.method == "random":
+        pool_ids = context.ids(pool)
+        random_ids = random_round_batch(context.ids(context.roles["u0"]), pool_ids, context.seed, round_index + 1)
+        position_by_id = {sample_id: position for position, sample_id in enumerate(pool_ids)}
+        positions = [position_by_id[sample_id] for sample_id in random_ids]
+        scores = None
+    elif args.method == "qbc32":
         scores = population_qbc(outputs, scale)
         positions = np.argsort(-scores, kind="stable")[:batch_size]
     elif args.method in {"core_set32", "hybrid"}:
@@ -310,8 +316,13 @@ def fit_recovery_status(directory):
     return "unstarted"
 
 
-def archive_unsealed_round(directory, output):
+def archive_unsealed_round(directory, output, anchor_checkpoint=None):
     recoverable = [path for path in interrupted_fit_directories(directory) if path.is_dir()]
+    anchor_link = directory / "model/best.pt"
+    if (anchor_checkpoint is not None and anchor_link.is_symlink()
+            and anchor_link.resolve() == anchor_checkpoint.resolve()
+            and list(anchor_link.parent.iterdir()) == [anchor_link]):
+        recoverable.remove(anchor_link.parent)
     if any(fit_recovery_status(path) == "partial" for path in recoverable):
         raise RuntimeError("unsealed fit has training artifacts but no complete fit receipt")
     complete = [path.relative_to(directory) for path in recoverable if fit_recovery_status(path) == "complete"]
@@ -400,7 +411,8 @@ def window(args, device, packages):
                 raise RuntimeError("resumed checkpoint changed")
         else:
             if directory.exists():
-                archive_unsealed_round(directory, args.output)
+                anchor_link_target = checkpoint if offset == 0 and args.method == "cw_lcmd" else None
+                archive_unsealed_round(directory, args.output, anchor_link_target)
             else:
                 directory.mkdir()
             if offset:
