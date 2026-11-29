@@ -9,6 +9,7 @@
 | [NoCW 与 CW-gradient LCMD32](nocw_vs_cw_lcmd_five_to1485_20261112/README.md) | 两臂各五条轨迹完成至 L1485。[配对结果](nocw_vs_cw_lcmd_five_to1485_20261112/reports/paired_summary.json)和[验收记录](nocw_vs_cw_lcmd_five_to1485_20261112/reports/final_export_acceptance_20261116.json)已归档。 |
 | [CW-visible Free32](../../reports/free_cw_final_20261112/README.md) | Sol 6.1 / xhigh 五条轨迹完成至 L1485，附逐种子配对曲线和原始回执。 |
 | [EPIG v2 与 IVR](epig_prediction_oriented_v2_20261117/RESULTS.md) | 两臂各五条轨迹完成至 L1005。探索性验证中 EPIG 的全程平均 AULC 较低，原概率资格门槛仍未通过。 |
+| [数值主动学习 V2](numerical_al_v2_20261127/RESULTS.md) | A100 同卡完成 Stage A、Stage B 及后续诊断。Gradient-IVR 通过 Stage A，未达到 Stage B 晋级门槛。 |
 | [历史混合模型 Free32 与原梯度 LCMD32](../../reports/free_lcmd_five_seeds_to1485_20261026/REPORT.md) | 两臂各五条轨迹完成至 L1485，保留历史模型配置与授权记录。 |
 | [连续 B32](qgeognn_v2_row_sequential_b32/FINAL_REPORT.md) | 在 L333–L1005，LCMD 和 Numerical Hybrid 的平均 AULC 相比 Random 均低约 23%，各五个种子占优。 |
 

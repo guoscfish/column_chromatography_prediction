@@ -1,0 +1,73 @@
+{
+  "status": "NO_GO",
+  "results": [
+    {
+      "seed": 157,
+      "anchor_checkpoint_sha256": "affd5fc2c046beb35a666ba2d81bce6e5293244d8e0e0e58deaf5b7879ca8e46",
+      "oracle_bank_sha256": "976f5924619c2eb1b52e310ee4b0bdb749a07445c32af70505b01d3e42d6e019",
+      "oracle_round_receipt_sha256": "7fcea5ff7d51a460e4afd82e44e9da9061949a47b8d49ef3c4bd91df9b20e50d",
+      "canonical_rows": 3330,
+      "relative_frobenius_error": 0.0011215985034688843,
+      "max_absolute_error": 0.8284147221109528,
+      "historical_row_oracle_seconds": 247.12775364425033,
+      "batched_vjp_seconds": 90.49784722877666,
+      "peak_cuda_allocated_bytes": 128842240,
+      "selectors": [
+        {
+          "method": "gradient_ivr32",
+          "ordered_b32_equal": true,
+          "overlap_count": 32,
+          "singleton_relative_frobenius_error": 0.0006022833209674586
+        },
+        {
+          "method": "emcm_mse32",
+          "ordered_b32_equal": false,
+          "overlap_count": 32,
+          "singleton_relative_frobenius_error": 9.03309431578909e-05
+        }
+      ],
+      "pass": false
+    },
+    {
+      "seed": 887,
+      "anchor_checkpoint_sha256": "78e6a2fc8edcdd6fa11361e6b2ca28342ce17640babd4a85a95098c5678ed588",
+      "oracle_bank_sha256": "ed6ec33a7cda4abdbb948b1cbcc91463ae144967a446c708e15cb647f125b28d",
+      "oracle_round_receipt_sha256": "5d6079dcb060269ca5b301394d9ab21ca774e5e641b3e244732296eccd843cda",
+      "canonical_rows": 3330,
+      "relative_frobenius_error": 0.00013778590471999534,
+      "max_absolute_error": 0.06652711996035876,
+      "historical_row_oracle_seconds": 263.4780078851618,
+      "batched_vjp_seconds": 90.49182087555528,
+      "peak_cuda_allocated_bytes": 128842240,
+      "selectors": [
+        {
+          "method": "gradient_ivr32",
+          "ordered_b32_equal": false,
+          "overlap_count": 30,
+          "singleton_relative_frobenius_error": 0.00035385614987595523
+        },
+        {
+          "method": "emcm_mse32",
+          "ordered_b32_equal": true,
+          "overlap_count": 32,
+          "singleton_relative_frobenius_error": 9.602373926813382e-06
+        }
+      ],
+      "pass": false
+    }
+  ],
+  "seeds": [
+    157,
+    887
+  ],
+  "gpu_model": "NVIDIA GeForce RTX 3090",
+  "config_sha256": "b0c7440f3a3afeef2f7180434ca92a6a5fbedd54fb15006ed5ee32370b672194",
+  "gradients_sha256": "7a9eddd90f1ad0e7cfcb02c421e2e7e84be56a66eec9be1fc80a5546de718199",
+  "engine": "batched_vjp",
+  "forward_rows": 4,
+  "vjp_block_size": 4,
+  "relative_frobenius_max": 1e-05,
+  "singleton_relative_max": 1e-05,
+  "new_fits": 0,
+  "test_truth_access_count": 0
+}

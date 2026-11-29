@@ -1,0 +1,209 @@
+{
+  "plan_sha256": "ed8b7eb5ec75fa80f5f165c40a574dbb1e66d13b633d6890ca167f7983d7c2ad",
+  "frozen_config_sha256": "b0c7440f3a3afeef2f7180434ca92a6a5fbedd54fb15006ed5ee32370b672194",
+  "gpu_name": "NVIDIA A100-SXM4-80GB",
+  "gpu_uuid": "GPU-d7f510b8-0381-d595-9a74-3e331f9c4b32",
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.5",
+    "torch": "2.10.0+cu128",
+    "torch-geometric": "2.7.0",
+    "rdkit": "2025.9.3",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.0"
+  },
+  "deterministic_algorithms": true,
+  "a100_stage_a_queue_contract_sha256": "02dec3b9675bb8d8cdc59faf7e48ac1f52c31eb7fc506d41ab15a7599eae9b50",
+  "diagnostic_driver_sha256": "b92069de1dea0eed9ffe43fa8b9b9cc431c217e05fd9ad36ad3830aaf8bb465a",
+  "runtime_dependencies_sha256": {
+    "run_cuda.py": "4b620b45ae3d02fcc3579e127325e263bf2960681e4fb1a334723065c27f6657",
+    "states.py": "4b06799cb8194c5c4b1f9c2941fd934880343b64573e47625c62189fa3c1c193"
+  },
+  "seed": 12203,
+  "source_round": 21,
+  "labels": 1005,
+  "pool_rows": 2325,
+  "validation_rows": 416,
+  "source_receipt_hash": "f84f1e72090e107bfa5ff549bcb1f19cefb9c0933ce1fb734cae3240155c13ef",
+  "source_checkpoint_sha256": "6c3e8d3026bca866e27a289f00997b1d51aed00dabe107ed945ff0927e031a33",
+  "source_checkpoint_state_hash": "77aae813f943937173eeb3d265e82fcb4a8c425da7190231819a55719d7f88f8",
+  "L_t_ids_hash": "bc13e884d95c58774aba94b0d0c1cc268aa3aa4f704c5fe7a9a7e30518aa2bd6",
+  "U_t_ids_hash": "2adaf35e24fe817aa7467e45773860a44a02bc17c84bb6274067997ce9af69e9",
+  "ordered_L_t_hash": "b4a4acb9159cce90d43d0502a54bf995579938a19a2cb8b7a9806a840339965f",
+  "ordered_U_t_hash": "ce0bccf37881d67634e06bdb7ae08e3e704be91387f52ea474893d2bace15472",
+  "validation_ids_hash": "a17378c88592bc6117515c9305a6e9536da627388ce6c275eb143ff3a6d3a491",
+  "ordered_validation_ids_hash": "6db22adbc5dbb2da72b0592ca81f5f11decfdc12d6277d9a1d77e75e5e87f407",
+  "split_file_sha256": "48f674a428b2c05d788074753105c3bba9bd3e3764f32c1c633d87d228961d35",
+  "source_data_sha256": "6cbe81311177ae178d10ff75a8f07c41c99a18648ec6104d2ffedca6e912d51c",
+  "graph_cache_sha256": "a48f8ea1ce4f89c5a1ea6d17466e7c7ffa0439edb8ec79bd8b765bad3a97c3ee",
+  "sequential_code_hash": "5dd283bcb32e0da86ce913f000df5b96b20e87ad143792a5a18a04afd3c27410",
+  "normalization": {
+    "loading_amount_min": 30.0,
+    "loading_amount_max": 327.29998779296875,
+    "loading_volume_min": 200.0,
+    "loading_volume_max": 2000.0,
+    "fit_dataset": "4g",
+    "fit_role": "source_train",
+    "fit_row_count": 3330,
+    "fit_ids_hash": "acf44371023d92172d7e19e3545c66062548e5d310568e3501d07acbc7a7e160",
+    "eluent_scaler_sha256": "858d5afa5b5861427031dfea1f3d82189070af8f61b7710337de9e08b13e8266"
+  },
+  "endpoint_scales": {
+    "V1": 7.939393997192383,
+    "V2": 16.41832160949707
+  },
+  "evaluate_prefixes": [
+    3
+  ],
+  "ensemble_size": 3,
+  "prediction_columns": [
+    "V1_q10",
+    "V1_q50",
+    "V1_q90",
+    "V2_q10",
+    "V2_q50",
+    "V2_q90"
+  ],
+  "prediction_units": "mL",
+  "prediction_role": "current_U_t_then_validation",
+  "test_truth_access_count": 0,
+  "arrays_sha256": "36a2df23e727b3af9aa9bdca28cf91ea5e41ca250c3bdb2e8f2a16d657fe2ca6",
+  "members": [
+    {
+      "member": 0,
+      "origin": "historical_random_cuda_anchor",
+      "reused": true,
+      "seed": 12203,
+      "source_round": 21,
+      "training_seed": 3012220,
+      "train_ids_hash": "bc13e884d95c58774aba94b0d0c1cc268aa3aa4f704c5fe7a9a7e30518aa2bd6",
+      "validation_ids_hash": "a17378c88592bc6117515c9305a6e9536da627388ce6c275eb143ff3a6d3a491",
+      "ordered_prediction_ids_hash": "388479c109a39fdd332159c4b6360781ae2ec3d38990e75a7fba3f0fdcbacea9",
+      "prediction_role": "current_U_t_then_validation",
+      "initialization_seed": 2012206,
+      "initialization_hash": "55c4f0a50df1a2836d1f1319de2ffe0fb6810d085764fbb6368246d326cd7410",
+      "checkpoint_sha256": "6c3e8d3026bca866e27a289f00997b1d51aed00dabe107ed945ff0927e031a33",
+      "checkpoint_state_hash": "77aae813f943937173eeb3d265e82fcb4a8c425da7190231819a55719d7f88f8",
+      "fit_contract_hash": "c5eb44ece2d14707a3abd990957e33680d8bdaae0adb78ce5593f7672ba4944b",
+      "training_seconds": 43.61260341713205,
+      "best_epoch": 81,
+      "epochs_run": 181,
+      "fit_audit_sha256": "3a1a96eeac96f5120d732a512fe5f56d51a494228245215cc0a01f0d3da86de9",
+      "prediction_sha256": "214f0a66529f90a61929d742a3ff83406cd40051d97b33188dae67f64ad4bd15",
+      "charged_training_seconds": 0.0,
+      "inference_seconds": 0.389735234901309,
+      "test_truth_access_count": 0,
+      "files": {
+        "predictions.npy": "d98b756f0e8fe4e7fd5ce0a8cf34a5e54d805dc90e795580dfe4bc98242d3cf3"
+      }
+    },
+    {
+      "member": 1,
+      "origin": "diagnostic_a100_fit",
+      "reused": false,
+      "seed": 12203,
+      "source_round": 21,
+      "training_seed": 4012253,
+      "train_ids_hash": "bc13e884d95c58774aba94b0d0c1cc268aa3aa4f704c5fe7a9a7e30518aa2bd6",
+      "validation_ids_hash": "a17378c88592bc6117515c9305a6e9536da627388ce6c275eb143ff3a6d3a491",
+      "ordered_prediction_ids_hash": "388479c109a39fdd332159c4b6360781ae2ec3d38990e75a7fba3f0fdcbacea9",
+      "prediction_role": "current_U_t_then_validation",
+      "initialization_seed": 3012239,
+      "initialization_hash": "75b71e020b4b4532cddb6b46baa06835bee65362cf7455de303c9cb8cfca0af1",
+      "checkpoint_sha256": "1ef2eef1fa90dacded1d7e7d19133103f17fade8195561a93d422c924ceeae8d",
+      "checkpoint_state_hash": "481a93ef373f816be178e2362de3f518a9e194ba4d9e96e4df10609290c2bac2",
+      "fit_contract_hash": "bf6a62d9c53cbf90478e8dc62726c515a936966fa5e6ef8cfbaaf4403fe4ea0c",
+      "training_seconds": 58.529089998453856,
+      "best_epoch": 125,
+      "epochs_run": 225,
+      "fit_audit_sha256": "91804457ce4cd1fd8be671de433a4c03a408364d5fda255d2f92facc918d0d0c",
+      "prediction_sha256": "585967c2bc78a0460cb54ceedac27948b03d5e574de98030a68c4d81574b9e39",
+      "charged_training_seconds": 58.529089998453856,
+      "inference_seconds": 0.0,
+      "test_truth_access_count": 0,
+      "files": {
+        "predictions.npy": "54b55f805ca324acd93d416853eb1added75d116d030b91e080f863f35401c6f",
+        "fit/best.pt": "1ef2eef1fa90dacded1d7e7d19133103f17fade8195561a93d422c924ceeae8d",
+        "fit/fit_audit.json": "91804457ce4cd1fd8be671de433a4c03a408364d5fda255d2f92facc918d0d0c",
+        "fit/predictions.csv.gz": "4bb6a07676cd67da7c1ada2f7828a16230c08f7e05e6e9cc52ddb257752a71bc",
+        "fit/history.csv": "a6056e96c5981497b6157fb0db829fa31abc6b7fc5296deb1c746cc95da61203",
+        "fit/timing.json": "54bb14231308bf3e8cd45ab2a29916d0f7c76bf2df9e2d97f280ddfcf5918850"
+      }
+    },
+    {
+      "member": 2,
+      "origin": "diagnostic_a100_fit",
+      "reused": false,
+      "seed": 12203,
+      "source_round": 21,
+      "training_seed": 5012286,
+      "train_ids_hash": "bc13e884d95c58774aba94b0d0c1cc268aa3aa4f704c5fe7a9a7e30518aa2bd6",
+      "validation_ids_hash": "a17378c88592bc6117515c9305a6e9536da627388ce6c275eb143ff3a6d3a491",
+      "ordered_prediction_ids_hash": "388479c109a39fdd332159c4b6360781ae2ec3d38990e75a7fba3f0fdcbacea9",
+      "prediction_role": "current_U_t_then_validation",
+      "initialization_seed": 4012272,
+      "initialization_hash": "35ff4fb43debc1914c4161514860d9af157570b3042a1abb50da2b9e6853bc48",
+      "checkpoint_sha256": "559a6f71534fa5a56aa1212ab1cf160015aa21427de69a21062cd4e852096a6e",
+      "checkpoint_state_hash": "259facd9f92bfc9e200bf3cce5897a593add19c4b167c760232c92a1c70d90ea",
+      "fit_contract_hash": "54256eefe427dd5e5febd4fcc5b1a3a5b8d0bd734334634bd0f86b6fa0ace227",
+      "training_seconds": 97.06728182081133,
+      "best_epoch": 75,
+      "epochs_run": 175,
+      "fit_audit_sha256": "cd0a3edafc35d852b6a0d8b00b5e73050a3c5ca4029956d056957376de710452",
+      "prediction_sha256": "70d2aa52f28732023c99f1080cc75a035e395f30c74d3bf5c106033c68c05d19",
+      "charged_training_seconds": 97.06728182081133,
+      "inference_seconds": 0.0,
+      "test_truth_access_count": 0,
+      "files": {
+        "predictions.npy": "e3bff3cc5a985eb6140f8addfc42fca04919ea00dd24d32b4bfe0e2f345ec57e",
+        "fit/best.pt": "559a6f71534fa5a56aa1212ab1cf160015aa21427de69a21062cd4e852096a6e",
+        "fit/fit_audit.json": "cd0a3edafc35d852b6a0d8b00b5e73050a3c5ca4029956d056957376de710452",
+        "fit/predictions.csv.gz": "135ffbd3e4aa3f77c6645457d237d7d1feb6f2be5038b61573d313ba375de6d0",
+        "fit/history.csv": "cf6322e0b616f492f16fb2060bde5c8c68828df44858415dcd2dbb1e0df1cbc8",
+        "fit/timing.json": "d740c0ca3311afe5cb33722ae80ec012df479034b8c4ca0c8d89fce2ca0362ca"
+      }
+    }
+  ],
+  "member_checkpoint_sha256": [
+    "6c3e8d3026bca866e27a289f00997b1d51aed00dabe107ed945ff0927e031a33",
+    "1ef2eef1fa90dacded1d7e7d19133103f17fade8195561a93d422c924ceeae8d",
+    "559a6f71534fa5a56aa1212ab1cf160015aa21427de69a21062cd4e852096a6e"
+  ],
+  "member_receipt_sha256": [
+    "72a33a0de15a4a66cdd59ebd9c1aaaf131f48dc1897b105d3567df42d5b43a8d",
+    "d926f8d736df22c78d825af4359738dd23bb27ac69f7f5ad2471808509b2fc03",
+    "aa46a0496c3a8f162fe83d3993627c08f5099964a0fc228093fae63b3475686c"
+  ],
+  "label_access_audit": [
+    {
+      "purpose": "initial_fit",
+      "requested_rows": 333,
+      "requested_ids_hash": "71385392dba35d74a79610ae88dddc15c44ad740e0d34c59466888febddf24cb",
+      "roles": "l0",
+      "acquisitions_frozen": false,
+      "predictions_frozen": false
+    },
+    {
+      "purpose": "initial_fit",
+      "requested_rows": 416,
+      "requested_ids_hash": "a17378c88592bc6117515c9305a6e9536da627388ce6c275eb143ff3a6d3a491",
+      "roles": "validation",
+      "acquisitions_frozen": false,
+      "predictions_frozen": false
+    },
+    {
+      "purpose": "after_acquisition_fit",
+      "requested_rows": 672,
+      "requested_ids_hash": "297fb72d3d9b7f7c59f503c5ed4938d03dfc445f695f9b9112dc04197c019463",
+      "roles": "u0",
+      "acquisitions_frozen": true,
+      "predictions_frozen": false
+    }
+  ],
+  "new_main_fits": 0,
+  "new_auxiliary_fits": 2,
+  "reused_stage_b_auxiliary_fits": 0,
+  "charged_training_seconds": 155.5963718192652,
+  "prediction_and_latent_seconds": 1.3330508964136243,
+  "runtime": "A100 inference; historical RTX main checkpoint; other members match the registered origin"
+}

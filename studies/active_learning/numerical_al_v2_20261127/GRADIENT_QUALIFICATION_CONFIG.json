@@ -1,0 +1,113 @@
+{
+  "scope": "five common L333 checkpoints, same full-network CountSketch projection as the registered selector; CPU inference on CUDA-trained checkpoints",
+  "candidate_or_reference_truth_for_acquisition": "none",
+  "target_scale_and_rms": "two L333 endpoint population SD; historical and PureLLM sensitivity rules share gradient RMS from current U; Stage A uses raw standardized J/s without RMS",
+  "scenarios": {
+    "stage_a_raw_no_rms": {
+      "prior_precision": 1.0,
+      "noise": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "normalization": "none"
+    },
+    "rms_unit": {
+      "prior_precision": 1.0,
+      "noise": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "normalization": "current_U_rms"
+    },
+    "low_noise": {
+      "prior_precision": 1.0,
+      "noise": [
+        [
+          0.25,
+          0.0
+        ],
+        [
+          0.0,
+          0.25
+        ]
+      ],
+      "normalization": "current_U_rms"
+    },
+    "high_noise": {
+      "prior_precision": 1.0,
+      "noise": [
+        [
+          4.0,
+          0.0
+        ],
+        [
+          0.0,
+          4.0
+        ]
+      ],
+      "normalization": "current_U_rms"
+    },
+    "correlated_noise": {
+      "prior_precision": 1.0,
+      "noise": [
+        [
+          1.0,
+          0.5
+        ],
+        [
+          0.5,
+          1.0
+        ]
+      ],
+      "normalization": "current_U_rms"
+    },
+    "low_prior_precision": {
+      "prior_precision": 0.25,
+      "noise": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "normalization": "current_U_rms"
+    },
+    "high_prior_precision": {
+      "prior_precision": 4.0,
+      "noise": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "normalization": "current_U_rms"
+    }
+  },
+  "marginal_endpoints": [
+    0.8,
+    0.95
+  ],
+  "reference_mean": "registered single main model q50",
+  "cross_row": "Stage A raw and matched RMS unit settings; five canonical-SMILES group-fold development conditioning and prediction-size controls common to ensemble diagnostics",
+  "probability_admission": "none, checkpoint-selected validation reused for exploratory development evaluation",
+  "post hoc scenario choice": "disallowed; evaluate all frozen scenarios descriptively"
+}

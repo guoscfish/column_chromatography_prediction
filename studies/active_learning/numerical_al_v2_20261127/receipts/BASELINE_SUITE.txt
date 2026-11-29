@@ -1,0 +1,182 @@
+....................................................F................... [  8%]
+....FFF..............................FFF..................F............. [ 16%]
+........................................................................ [ 24%]
+..............................................................EEEEEEEEEE [ 32%]
+EEEEEEEEEEEEEEEEE.EEEEEEE..............................F................ [ 40%]
+............FFFFF...FFF................................................. [ 48%]
+.......F.............FF.............FFFFF...........................F... [ 56%]
+...........F...............F.....F.................FFFF................. [ 64%]
+....FFF................................................................. [ 72%]
+............FFFFFFFFFFFFF.................FFFFFFFFFFFFF................. [ 80%]
+FFFFFFFFFFFFF........................FFFFFFFF.....................FF.... [ 88%]
+........................................................................ [ 96%]
+..........................F                                              [100%]
+=============================== warnings summary ===============================
+../../../Users/fish/miniforge3/envs/fish/lib/python3.11/site-packages/torch_geometric/llm/utils/backend_utils.py:26
+  /Users/fish/miniforge3/envs/fish/lib/python3.11/site-packages/torch_geometric/llm/utils/backend_utils.py:26: DeprecationWarning: `torch_geometric.distributed` has been deprecated since 2.7.0 and will no longer be maintained. For distributed training, refer to our tutorials on distributed training at https://pytorch-geometric.readthedocs.io/en/latest/tutorial/distributed.html or cuGraph examples at https://github.com/rapidsai/cugraph-gnn/tree/main/python/cugraph-pyg/cugraph_pyg/examples
+    from torch_geometric.distributed import (
+
+../../../Users/fish/miniforge3/envs/fish/lib/python3.11/site-packages/torch/jit/_script.py:1480
+../../../Users/fish/miniforge3/envs/fish/lib/python3.11/site-packages/torch/jit/_script.py:1480
+  /Users/fish/miniforge3/envs/fish/lib/python3.11/site-packages/torch/jit/_script.py:1480: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+../../../Users/fish/miniforge3/envs/fish/lib/python3.11/site-packages/requests/__init__.py:86
+  /Users/fish/miniforge3/envs/fish/lib/python3.11/site-packages/requests/__init__.py:86: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+    warnings.warn(
+
+../../../Users/fish/miniforge3/envs/fish/lib/python3.11/site-packages/mordred/_base/descriptor.py:46: 111 warnings
+  /Users/fish/miniforge3/envs/fish/lib/python3.11/site-packages/mordred/_base/descriptor.py:46: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    dict["since"] = StrictVersion(dict["since"])
+
+../../../Users/fish/miniforge3/envs/fish/lib/python3.11/site-packages/mordred/AdjacencyMatrix.py:10
+  /Users/fish/miniforge3/envs/fish/lib/python3.11/site-packages/mordred/AdjacencyMatrix.py:10: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    _version_remove_SM1_A = StrictVersion("1.1.0")
+
+../../../Users/fish/miniforge3/envs/fish/lib/python3.11/site-packages/mordred/AtomCount.py:20
+  /Users/fish/miniforge3/envs/fish/lib/python3.11/site-packages/mordred/AtomCount.py:20: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    _version_add_Nhetero = StrictVersion("1.1.0")
+
+../../../Users/fish/miniforge3/envs/fish/lib/python3.11/site-packages/mordred/DistanceMatrix.py:10
+  /Users/fish/miniforge3/envs/fish/lib/python3.11/site-packages/mordred/DistanceMatrix.py:10: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    _version_remove_SM1_D = StrictVersion("1.1.0")
+
+tests/active_learning_v2/test_center_width_performance.py::test_cw_hidden_truth_mutation_leaves_actual_gradient_and_selection_unchanged
+  /private/tmp/column-numerical-al-v2-20261127/src/qgeognn_al/active_learning_v2/runner.py:109: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/torch/csrc/utils/tensor_new.cpp:256.)
+    item.y = torch.tensor([target], dtype=torch.float32)
+
+tests/active_learning_v2/test_center_width_performance.py: 6 warnings
+tests/active_learning_v2/test_no_label_leakage.py: 14 warnings
+tests/active_learning_v2/test_small_batch_benchmark.py: 50 warnings
+  /Users/fish/miniforge3/envs/fish/lib/python3.11/site-packages/torch_geometric/data/data.py:187: UserWarning: Unable to accurately infer 'num_nodes' from the attribute set '{'edge_attr', 'edge_index'}'. Please explicitly set 'num_nodes' as an attribute of 'data' to suppress this warning
+    return sum([v.num_nodes for v in self.node_stores])
+
+tests/active_learning_v2/test_center_width_performance.py: 6 warnings
+tests/active_learning_v2/test_no_label_leakage.py: 14 warnings
+tests/active_learning_v2/test_small_batch_benchmark.py: 50 warnings
+  /Users/fish/miniforge3/envs/fish/lib/python3.11/site-packages/torch_geometric/data/collate.py:142: UserWarning: Unable to accurately infer 'num_nodes' from the attribute set '{'edge_attr', 'edge_index'}'. Please explicitly set 'num_nodes' as an attribute of 'data' to suppress this warning
+    repeats = [store.num_nodes or 0 for store in stores]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/active_learning_v2/test_cw_ivr_portfolio.py::test_actual_l333_lineage_and_read_only_provenance
+FAILED tests/active_learning_v2/test_cw_lcmd_to_1005.py::test_actual_l653_lineage_and_checkpoint_are_exact[157]
+FAILED tests/active_learning_v2/test_cw_lcmd_to_1005.py::test_actual_l653_lineage_and_checkpoint_are_exact[6101]
+FAILED tests/active_learning_v2/test_cw_lcmd_to_1005.py::test_historical_comparators_are_complete_read_only
+FAILED tests/active_learning_v2/test_cw_lcmd_to_653.py::test_actual_l525_source_lineage_checkpoint_and_hashes_are_exact[157]
+FAILED tests/active_learning_v2/test_cw_lcmd_to_653.py::test_actual_l525_source_lineage_checkpoint_and_hashes_are_exact[6101]
+FAILED tests/active_learning_v2/test_cw_lcmd_to_653.py::test_comparators_are_read_only_complete_and_scale_matched
+FAILED tests/active_learning_v2/test_cw_lcmd_to_653.py::test_source_study_hash_guard_detects_no_current_modification
+FAILED tests/active_learning_v2/test_innovation_screen.py::test_historical_seed73_scaled_gradient_and_selected_id_regression
+FAILED tests/active_learning_v2/test_lcmd_to_ivr.py::test_real_frozen_L653_reconstruction[157]
+FAILED tests/active_learning_v2/test_lcmd_to_ivr.py::test_real_frozen_L653_reconstruction[887]
+FAILED tests/active_learning_v2/test_lcmd_to_ivr.py::test_real_frozen_L653_reconstruction[2357]
+FAILED tests/active_learning_v2/test_lcmd_to_ivr.py::test_real_frozen_L653_reconstruction[6101]
+FAILED tests/active_learning_v2/test_lcmd_to_ivr.py::test_real_frozen_L653_reconstruction[12203]
+FAILED tests/active_learning_v2/test_lcmd_to_ivr.py::test_reuse_failure_plans_only_L653_work[False]
+FAILED tests/active_learning_v2/test_lcmd_to_ivr.py::test_reuse_failure_plans_only_L653_work[True]
+FAILED tests/active_learning_v2/test_lcmd_to_ivr.py::test_actual_gradient_reindexing_matches_canonical_ids
+FAILED tests/active_learning_v2/test_nocw_ablation.py::test_real_l333_dry_run_never_opens_truth_network_or_fit
+FAILED tests/active_learning_v2/test_nocw_correction_resume.py::test_real_failed_prefix_replays_exactly_without_paid_call[887-3]
+FAILED tests/active_learning_v2/test_nocw_correction_resume.py::test_real_failed_prefix_replays_exactly_without_paid_call[6101-8]
+FAILED tests/active_learning_v2/test_nocw_five_seed.py::test_all_five_l333_catalogs_match_historical_free_order[157]
+FAILED tests/active_learning_v2/test_nocw_five_seed.py::test_all_five_l333_catalogs_match_historical_free_order[887]
+FAILED tests/active_learning_v2/test_nocw_five_seed.py::test_all_five_l333_catalogs_match_historical_free_order[2357]
+FAILED tests/active_learning_v2/test_nocw_five_seed.py::test_all_five_l333_catalogs_match_historical_free_order[6101]
+FAILED tests/active_learning_v2/test_nocw_five_seed.py::test_all_five_l333_catalogs_match_historical_free_order[12203]
+FAILED tests/active_learning_v2/test_nocw_resume_2357.py::test_real_round10_prefix_replays_without_provider_call
+FAILED tests/active_learning_v2/test_nocw_resume_6101_r10.py::test_real_round10_prefix_replays_without_provider_call
+FAILED tests/active_learning_v2/test_nocw_resume_6101_r11.py::test_real_round11_prefix_replays_without_provider_call
+FAILED tests/active_learning_v2/test_nocw_resume_6101_r11.py::test_same_malformed_real_answer_still_rejected_after_hint
+FAILED tests/active_learning_v2/test_nocw_resume_6101_r20.py::test_real_new_and_previous_hash_hint_prefixes_replay_without_provider[6101-20]
+FAILED tests/active_learning_v2/test_nocw_resume_6101_r20.py::test_real_new_and_previous_hash_hint_prefixes_replay_without_provider[887-9]
+FAILED tests/active_learning_v2/test_nocw_resume_6101_r20.py::test_real_new_and_previous_hash_hint_prefixes_replay_without_provider[6101-11]
+FAILED tests/active_learning_v2/test_nocw_resume_6101_r20.py::test_wrong_64_character_answer_is_still_rejected_after_reminder
+FAILED tests/active_learning_v2/test_nocw_resume_887_r09.py::test_real_new_and_previous_hash_hint_prefixes_replay_without_provider[887-9]
+FAILED tests/active_learning_v2/test_nocw_resume_887_r09.py::test_real_new_and_previous_hash_hint_prefixes_replay_without_provider[6101-11]
+FAILED tests/active_learning_v2/test_nocw_resume_887_r09.py::test_original_63_character_answer_is_still_rejected_after_reminder
+FAILED tests/active_learning_v2/test_nocw_unbounded.py::test_every_original_failure_and_six_previous_grants_replay_without_mutation[157-17]
+FAILED tests/active_learning_v2/test_nocw_unbounded.py::test_every_original_failure_and_six_previous_grants_replay_without_mutation[887-13]
+FAILED tests/active_learning_v2/test_nocw_unbounded.py::test_every_original_failure_and_six_previous_grants_replay_without_mutation[2357-15]
+FAILED tests/active_learning_v2/test_nocw_unbounded.py::test_every_original_failure_and_six_previous_grants_replay_without_mutation[6101-20]
+FAILED tests/active_learning_v2/test_nocw_unbounded.py::test_every_original_failure_and_six_previous_grants_replay_without_mutation[887-3]
+FAILED tests/active_learning_v2/test_nocw_unbounded.py::test_every_original_failure_and_six_previous_grants_replay_without_mutation[6101-8]
+FAILED tests/active_learning_v2/test_nocw_unbounded.py::test_every_original_failure_and_six_previous_grants_replay_without_mutation[2357-10]
+FAILED tests/active_learning_v2/test_nocw_unbounded.py::test_every_original_failure_and_six_previous_grants_replay_without_mutation[6101-10]
+FAILED tests/active_learning_v2/test_nocw_unbounded.py::test_every_original_failure_and_six_previous_grants_replay_without_mutation[6101-11]
+FAILED tests/active_learning_v2/test_nocw_unbounded.py::test_every_original_failure_and_six_previous_grants_replay_without_mutation[887-9]
+FAILED tests/active_learning_v2/test_nocw_unbounded.py::test_wrong_64_character_hashes_and_illegal_ids_stay_rejected_without_cap[0-binding mismatch]
+FAILED tests/active_learning_v2/test_nocw_unbounded.py::test_wrong_64_character_hashes_and_illegal_ids_stay_rejected_without_cap[1-distinct legal]
+FAILED tests/active_learning_v2/test_nocw_unbounded.py::test_wrong_64_character_hashes_and_illegal_ids_stay_rejected_without_cap[2-binding mismatch]
+FAILED tests/active_learning_v2/test_nocw_unbounded_v2.py::test_every_original_failure_and_six_previous_grants_replay_without_mutation[157-17]
+FAILED tests/active_learning_v2/test_nocw_unbounded_v2.py::test_every_original_failure_and_six_previous_grants_replay_without_mutation[887-13]
+FAILED tests/active_learning_v2/test_nocw_unbounded_v2.py::test_every_original_failure_and_six_previous_grants_replay_without_mutation[2357-15]
+FAILED tests/active_learning_v2/test_nocw_unbounded_v2.py::test_every_original_failure_and_six_previous_grants_replay_without_mutation[6101-20]
+FAILED tests/active_learning_v2/test_nocw_unbounded_v2.py::test_every_original_failure_and_six_previous_grants_replay_without_mutation[887-3]
+FAILED tests/active_learning_v2/test_nocw_unbounded_v2.py::test_every_original_failure_and_six_previous_grants_replay_without_mutation[6101-8]
+FAILED tests/active_learning_v2/test_nocw_unbounded_v2.py::test_every_original_failure_and_six_previous_grants_replay_without_mutation[2357-10]
+FAILED tests/active_learning_v2/test_nocw_unbounded_v2.py::test_every_original_failure_and_six_previous_grants_replay_without_mutation[6101-10]
+FAILED tests/active_learning_v2/test_nocw_unbounded_v2.py::test_every_original_failure_and_six_previous_grants_replay_without_mutation[6101-11]
+FAILED tests/active_learning_v2/test_nocw_unbounded_v2.py::test_every_original_failure_and_six_previous_grants_replay_without_mutation[887-9]
+FAILED tests/active_learning_v2/test_nocw_unbounded_v2.py::test_wrong_64_character_hashes_and_illegal_ids_stay_rejected_without_cap[0-binding mismatch]
+FAILED tests/active_learning_v2/test_nocw_unbounded_v2.py::test_wrong_64_character_hashes_and_illegal_ids_stay_rejected_without_cap[1-distinct legal]
+FAILED tests/active_learning_v2/test_nocw_unbounded_v2.py::test_wrong_64_character_hashes_and_illegal_ids_stay_rejected_without_cap[2-binding mismatch]
+FAILED tests/active_learning_v2/test_nocw_unbounded_v3.py::test_every_original_failure_and_six_previous_grants_replay_without_mutation[157-17]
+FAILED tests/active_learning_v2/test_nocw_unbounded_v3.py::test_every_original_failure_and_six_previous_grants_replay_without_mutation[887-13]
+FAILED tests/active_learning_v2/test_nocw_unbounded_v3.py::test_every_original_failure_and_six_previous_grants_replay_without_mutation[2357-15]
+FAILED tests/active_learning_v2/test_nocw_unbounded_v3.py::test_every_original_failure_and_six_previous_grants_replay_without_mutation[6101-20]
+FAILED tests/active_learning_v2/test_nocw_unbounded_v3.py::test_every_original_failure_and_six_previous_grants_replay_without_mutation[887-3]
+FAILED tests/active_learning_v2/test_nocw_unbounded_v3.py::test_every_original_failure_and_six_previous_grants_replay_without_mutation[6101-8]
+FAILED tests/active_learning_v2/test_nocw_unbounded_v3.py::test_every_original_failure_and_six_previous_grants_replay_without_mutation[2357-10]
+FAILED tests/active_learning_v2/test_nocw_unbounded_v3.py::test_every_original_failure_and_six_previous_grants_replay_without_mutation[6101-10]
+FAILED tests/active_learning_v2/test_nocw_unbounded_v3.py::test_every_original_failure_and_six_previous_grants_replay_without_mutation[6101-11]
+FAILED tests/active_learning_v2/test_nocw_unbounded_v3.py::test_every_original_failure_and_six_previous_grants_replay_without_mutation[887-9]
+FAILED tests/active_learning_v2/test_nocw_unbounded_v3.py::test_wrong_64_character_hashes_and_illegal_ids_stay_rejected_without_cap[0-binding mismatch]
+FAILED tests/active_learning_v2/test_nocw_unbounded_v3.py::test_wrong_64_character_hashes_and_illegal_ids_stay_rejected_without_cap[1-distinct legal]
+FAILED tests/active_learning_v2/test_nocw_unbounded_v3.py::test_wrong_64_character_hashes_and_illegal_ids_stay_rejected_without_cap[2-binding mismatch]
+FAILED tests/active_learning_v2/test_same_state_branching.py::test_actual_anchor_lineage_is_exact_and_test_blind[429-gradient_lcmd-157]
+FAILED tests/active_learning_v2/test_same_state_branching.py::test_actual_anchor_lineage_is_exact_and_test_blind[429-gradient_lcmd-6101]
+FAILED tests/active_learning_v2/test_same_state_branching.py::test_actual_anchor_lineage_is_exact_and_test_blind[429-kernel_ivr-157]
+FAILED tests/active_learning_v2/test_same_state_branching.py::test_actual_anchor_lineage_is_exact_and_test_blind[429-kernel_ivr-6101]
+FAILED tests/active_learning_v2/test_same_state_branching.py::test_actual_anchor_lineage_is_exact_and_test_blind[653-gradient_lcmd-157]
+FAILED tests/active_learning_v2/test_same_state_branching.py::test_actual_anchor_lineage_is_exact_and_test_blind[653-gradient_lcmd-6101]
+FAILED tests/active_learning_v2/test_same_state_branching.py::test_actual_anchor_lineage_is_exact_and_test_blind[653-kernel_ivr-157]
+FAILED tests/active_learning_v2/test_same_state_branching.py::test_actual_anchor_lineage_is_exact_and_test_blind[653-kernel_ivr-6101]
+FAILED tests/active_learning_v2/test_same_state_branching_cw_hybrid.py::test_actual_branch_context_uses_historical_cw_context_without_training[157]
+FAILED tests/active_learning_v2/test_same_state_branching_cw_hybrid.py::test_actual_branch_context_uses_historical_cw_context_without_training[6101]
+FAILED tests/active_learning_v2/test_small_batch_benchmark.py::test_frozen_333_lcmd_selected_ids_regression
+ERROR tests/active_learning_v2/test_free_cw_parallel.py::test_five_existing_keys_are_distinct_without_disclosure
+ERROR tests/active_learning_v2/test_free_cw_parallel.py::test_same_frozen_model_body_and_bounded_caps
+ERROR tests/active_learning_v2/test_free_cw_parallel.py::test_old_522_receipt_preserved_then_success_reused
+ERROR tests/active_learning_v2/test_free_cw_parallel.py::test_ambiguous_request_not_resent
+ERROR tests/active_learning_v2/test_free_cw_parallel.py::test_gateway_retries_finite_across_restarts
+ERROR tests/active_learning_v2/test_free_cw_parallel.py::test_model_or_credential_failures_never_retried
+ERROR tests/active_learning_v2/test_free_cw_persistent.py::test_transport_exceeds_old_cap_without_reset_and_reuses_success
+ERROR tests/active_learning_v2/test_free_cw_persistent.py::test_legacy_receipts_and_higher_attempt_indices_retained
+ERROR tests/active_learning_v2/test_free_cw_persistent.py::test_configuration_failures_never_retried_or_downgraded[provider HTTP 401]
+ERROR tests/active_learning_v2/test_free_cw_persistent.py::test_configuration_failures_never_retried_or_downgraded[provider HTTP 402]
+ERROR tests/active_learning_v2/test_free_cw_persistent.py::test_configuration_failures_never_retried_or_downgraded[wrong-model response]
+ERROR tests/active_learning_v2/test_free_cw_persistent.py::test_configuration_failures_never_retried_or_downgraded[unsupported reasoning effort]
+ERROR tests/active_learning_v2/test_free_cw_persistent.py::test_durable_response_recovered_and_live_owner_preserved
+ERROR tests/active_learning_v2/test_free_cw_persistent.py::test_dead_owner_without_response_accounted_then_retried
+ERROR tests/active_learning_v2/test_free_cw_persistent.py::test_answer_corrections_exceed_eight_and_keep_original_messages
+ERROR tests/active_learning_v2/test_free_cw_persistent.py::test_healthy_stream_not_paused_by_monitor
+ERROR tests/active_learning_v2/test_free_cw_persistent.py::test_stale_watchdog_preserves_durable_completion[False]
+ERROR tests/active_learning_v2/test_free_cw_persistent.py::test_stale_watchdog_preserves_durable_completion[True]
+ERROR tests/active_learning_v2/test_free_cw_persistent.py::test_fatal_state_not_restarted_but_exhausted_legacy_is
+ERROR tests/active_learning_v2/test_free_cw_persistent.py::test_cli_supervise_dispatches_controller
+ERROR tests/active_learning_v2/test_free_cw_sol61_five.py::test_frozen_initial_protocol_and_packet_diffs
+ERROR tests/active_learning_v2/test_free_cw_sol61_five.py::test_cached_success_is_reused_without_call
+ERROR tests/active_learning_v2/test_free_cw_sol61_five.py::test_ambiguous_request_never_replayed
+ERROR tests/active_learning_v2/test_free_cw_sol61_five.py::test_durable_stream_completion_recovered_without_call
+ERROR tests/active_learning_v2/test_free_cw_sol61_five.py::test_wrong_or_changed_model_stops_without_retry
+ERROR tests/active_learning_v2/test_free_cw_sol61_five.py::test_transient_transport_has_fixed_persistent_bound
+ERROR tests/active_learning_v2/test_free_cw_sol61_five.py::test_completed_training_receipt_skips_retraining
+ERROR tests/active_learning_v2/test_free_cw_sol61_five.py::test_api_body_matches_nocw_and_no_fallback
+ERROR tests/active_learning_v2/test_free_cw_upstream_h2_recovery.py::test_saved_failure_retained_and_next_attempt_reused
+ERROR tests/active_learning_v2/test_free_cw_upstream_h2_recovery.py::test_other_fatal_errors_still_stop[provider HTTP 401]
+ERROR tests/active_learning_v2/test_free_cw_upstream_h2_recovery.py::test_other_fatal_errors_still_stop[provider HTTP 402]
+ERROR tests/active_learning_v2/test_free_cw_upstream_h2_recovery.py::test_other_fatal_errors_still_stop[wrong-model response]
+ERROR tests/active_learning_v2/test_free_cw_upstream_h2_recovery.py::test_other_fatal_errors_still_stop[unsupported reasoning effort]
+ERROR tests/active_learning_v2/test_free_cw_upstream_h2_recovery.py::test_other_fatal_errors_still_stop[provider terminal code: unknown]
+86 failed, 771 passed, 259 warnings, 34 errors in 28.62s

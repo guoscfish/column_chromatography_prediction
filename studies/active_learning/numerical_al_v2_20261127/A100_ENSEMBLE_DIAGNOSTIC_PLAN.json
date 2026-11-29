@@ -1,0 +1,23 @@
+{
+  "purpose": "Frozen-state development diagnostics of nested real QGeoGNN committees; separate from Stage A/B main fitting",
+  "seeds": [157, 887, 2357, 6101, 12203],
+  "source_arm": "random",
+  "states": [
+    {"round": 0, "labels": 333, "members": 10, "mode": "fit", "evaluate_prefixes": [3, 5, 10]},
+    {"round": 6, "labels": 525, "members": 3, "mode": "fit", "evaluate_prefixes": [3]},
+    {"round": 15, "labels": 813, "members": 3, "mode": "reuse-stage-b", "evaluate_prefixes": [3]},
+    {"round": 21, "labels": 1005, "members": 3, "mode": "fit", "evaluate_prefixes": [3]}
+  ],
+  "main_member": "Exact historical Random checkpoint (RTX 3090) for each seed and state, inference on this A100",
+  "auxiliary_seed_rule": "Unchanged benchmark_protocol.seed_config and initialization_seed; members 1 to 9 form fixed ordered prefixes",
+  "auxiliary_inference_role": "Ordered current U followed by fixed 416 validation X; validation outcomes are already visible for training checkpoint selection and development scoring",
+  "fresh_auxiliary_fits": 65,
+  "reused_stage_b_auxiliary_fits": 10,
+  "new_main_fits": 0,
+  "test_truth_access_count": 0,
+  "gpu_model": "NVIDIA A100-SXM4-80GB",
+  "gpu_uuid": "GPU-d7f510b8-0381-d595-9a74-3e331f9c4b32",
+  "stage_a_queue_contract_sha256": "02dec3b9675bb8d8cdc59faf7e48ac1f52c31eb7fc506d41ab15a7599eae9b50",
+  "stage_a_decision_sha256": "6b861be3fcf62ba23e821374f15b38cecf82826fd1b01ee1b357548e330f09f1",
+  "stage_b_rules_sha256": "baae383eb1c6a2b92308ecfb963e5f8935fe0b04da920f8bce03a44fb11bd280"
+}

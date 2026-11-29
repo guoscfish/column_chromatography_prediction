@@ -1,0 +1,62 @@
+{
+  "scope": "A100 same-device intermediate branches, distinct from Stage A",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "gpu_uuid": "GPU-d7f510b8-0381-d595-9a74-3e331f9c4b32",
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.5",
+    "torch": "2.10.0+cu128",
+    "torch-geometric": "2.7.0",
+    "rdkit": "2025.9.3",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.0"
+  },
+  "seeds": [
+    157,
+    887,
+    2357,
+    6101,
+    12203
+  ],
+  "methods": [
+    "hybrid",
+    "cw_lcmd",
+    "gradient_ivr32"
+  ],
+  "worklist": [
+    "hybrid-157",
+    "cw_lcmd-157",
+    "gradient_ivr32-157",
+    "hybrid-887",
+    "cw_lcmd-887",
+    "gradient_ivr32-887",
+    "hybrid-2357",
+    "cw_lcmd-2357",
+    "gradient_ivr32-2357",
+    "hybrid-6101",
+    "cw_lcmd-6101",
+    "gradient_ivr32-6101",
+    "hybrid-12203",
+    "cw_lcmd-12203",
+    "gradient_ivr32-12203"
+  ],
+  "budgets": [
+    813,
+    845,
+    877,
+    909
+  ],
+  "frozen_config_sha256": "b0c7440f3a3afeef2f7180434ca92a6a5fbedd54fb15006ed5ee32370b672194",
+  "stage_b_rules_sha256": "baae383eb1c6a2b92308ecfb963e5f8935fe0b04da920f8bce03a44fb11bd280",
+  "a100_stage_a_decision_sha256": "6b861be3fcf62ba23e821374f15b38cecf82826fd1b01ee1b357548e330f09f1",
+  "anchor_checkpoint_sha256": {
+    "157": "e528d0424b97217caf307c8ca3f84b1d3ddb8496f3b5aaa0f66fe72e0b8b2f88",
+    "887": "887f92ee35ff38eb2b7b7f5fd7cb2dea594b2113303bc0d87810613d47c67917",
+    "2357": "9e637ad5de5057fe98330f64dd327a85fea9720b6269a27a02e65c66e8ada167",
+    "6101": "e68f7ef1da9f27207b0258ed721c3448f8c3ba2a356d1d77f4baa7eeb62bddc8",
+    "12203": "4465e5d28d604819f18f98dc519bf05ac4fc8d9f26e6fa4fadefc94fb8b0116c"
+  },
+  "main_fit_limit": 45,
+  "new_auxiliary_fit_limit": 30,
+  "test_truth_access_count": 0
+}

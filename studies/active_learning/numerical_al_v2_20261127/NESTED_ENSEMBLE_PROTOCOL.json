@@ -1,0 +1,15 @@
+{
+  "scope": "Frozen Random CUDA L333 checkpoints and real A100 initialization committees",
+  "seeds": [157, 887, 2357, 6101, 12203],
+  "source_round": 0,
+  "prefixes": [3, 5, 10],
+  "bootstrap_repetitions": 128,
+  "bootstrap_seed_offset": 8300029,
+  "max_balanced_partitions": 24,
+  "split_seed_offset": 8400031,
+  "probe_quantiles": [0.1, 0.5, 0.9],
+  "ranking": "Descending full-U score, stable candidate identity order for tied selections. Spearman uses average tied ranks. A constant ranking has undefined agreement.",
+  "bootstrap": "Resample member indices with replacement within each fixed prefix. Recompute QBC and mark constant ranks separately. Quantiles describe perturbations of this finite committee.",
+  "split": "K3 compares each leave-one-out K2 ranking with K3; K5 and K10 compare disjoint nearly equal halves across fixed sampled partitions.",
+  "outcome_policy": "No U or test truth. The existing molecule-grouped validation diagnostic has already been exposed to checkpoint selection. No posterior or acquisition efficacy qualification."
+}

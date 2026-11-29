@@ -1,0 +1,55 @@
+{
+  "protocol_id": "row4g-numerical-v2-20261127",
+  "origin_main": "3f1d9aee73dcbb4e9c92e5ce5a0f24f846175c70",
+  "purellm_export_commit": "c63ef50bde4da2ce44aaa36b2e3d68052f3b7577",
+  "source_sha256": "6cbe81311177ae178d10ff75a8f07c41c99a18648ec6104d2ffedca6e912d51c",
+  "graph_cache_sha256": "a48f8ea1ce4f89c5a1ea6d17466e7c7ffa0439edb8ec79bd8b765bad3a97c3ee",
+  "stage_a": {
+    "seeds": [157, 887, 2357, 6101, 12203],
+    "source_arm": "random",
+    "source_round": 0,
+    "budgets": [333, 365, 397, 429],
+    "batch_size": 32,
+    "methods": ["qbc32", "core_set32", "gradient_ivr32", "ensemble_ivr32", "emcm_mse32"],
+    "ensemble_size": 3,
+    "max_main_fits": 75,
+    "max_auxiliary_fits_before_anchor_reuse": 90
+  },
+  "stage_b": {
+    "source_arm": "random",
+    "source_round": 15,
+    "budgets": [813, 845, 877, 909],
+    "max_new_methods": 3,
+    "comparators": ["hybrid", "cw_lcmd"]
+  },
+  "stage_c": {"launch": false, "max_new_methods": 2, "final_budget": 1485},
+  "frozen_states": {"random_rounds": [0, 6, 15, 21], "ensemble_ks": [3, 5, 10]},
+  "diagnostics": {
+    "projection_dimensions": [512, 1024, 2048],
+    "projection_seed_offsets": [4000037, 5000081, 6000103],
+    "exact_gradient_sample": {"labeled": 16, "unlabeled": 64, "row_seed_offset": 7000003},
+    "hybrid_shortlist_fraction": 0.25
+  },
+  "acquisition": {
+    "reference": "uniform current U rows, fixed for the entire proposed B32",
+    "endpoint_weights_on_standardized_q50": [0.5, 0.5],
+    "scale": "initial L333 population endpoint SD",
+    "gradient": {"sketch_dimension": 512, "projection_seed_offset": 4000037, "prior_precision": 1.0},
+    "observation_noise_standardized": [[1.0, 0.0], [0.0, 1.0]],
+    "ensemble_covariance": "empirical sample covariance",
+    "clarification": "Unit noise is a proxy scale. The ensemble spread is an epistemic proxy. No method treats quantile width as cross-row covariance."
+  },
+  "qualification": {
+    "absolute_psd_tolerance_relative_to_max_eigenvalue": 1e-10,
+    "unit_noise_oracle_relative_score_tolerance": 1e-8,
+    "legal_id_gate": "unique B32, all in current U, sealed before reveal, exact source binding",
+    "probability_calibration": "Requires untouched development confirmation or cross-fitted end-to-end residuals. Compare NLL against homoscedastic and prediction-magnitude references and report each seed. Central 80% coverage target requires interval [0.75, 0.85] per endpoint pooled and at least four seeds within [0.70, 0.90]. Cross-row conditioning must improve held-out conditional loss over marginal under group-safe split.",
+    "failure_action": "Numerical or leakage failure blocks formal screening. Proxy methods without calibrated observation noise retain exploratory labels."
+  },
+  "advancement": {
+    "comparison": "vs Hybrid on paired complete Stage A validation results",
+    "requirements": "Mean paired normalized AULC and final combined NRMSE differences <= 0; paired AULC improvement in at least four of five seeds; complete local response audit; compare proxy redundancy and measured selection plus fit cost without seed removal.",
+    "tie_break": "Mean paired AULC, final paired NRMSE, then total cost. Stage B is reported independently. Two complete favorable windows and explicit resource authorization are required for Stage C."
+  },
+  "test_policy": "No original test truth used by this study. Independent confirmation requires a separately frozen split or second dataset."
+}
