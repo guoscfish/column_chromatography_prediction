@@ -1,0 +1,295 @@
+{
+  "captured_shanghai": "2026-11-25T23:18:31+08:00",
+  "status": "complete",
+  "seeds": [
+    157,
+    887,
+    2357,
+    6101,
+    12203
+  ],
+  "target": 1485,
+  "all_four_method_matched_horizon": 1485,
+  "five_seed_matched_horizons": {
+    "random": 1485,
+    "numerical_hybrid32": 1485,
+    "cw_lcmd": 1485,
+    "free_llm": 1485
+  },
+  "seeds_completed_at_L1485": {
+    "random": 5,
+    "numerical_hybrid32": 5,
+    "cw_lcmd": 5,
+    "free_llm": 5
+  },
+  "verified_point_counts": {
+    "random": {
+      "reused": 110,
+      "new": 75
+    },
+    "numerical_hybrid32": {
+      "reused": 110,
+      "new": 75
+    },
+    "cw_lcmd": {
+      "reused": 185,
+      "new": 0
+    },
+    "free_llm": {
+      "reused": 185,
+      "new": 0
+    }
+  },
+  "stages": [
+    {
+      "method": "random",
+      "display_name": "Random",
+      "matched_horizon": "L1485",
+      "mean_nrmse_1005": 0.5139403051662537,
+      "mean_nrmse_1453": 0.4449144616200204,
+      "mean_nrmse_1485": 0.4486050915891394,
+      "aulc_333_1005": 0.6147421067082471,
+      "aulc_333_1453": 0.5586320090899211,
+      "aulc_333_1485": 0.5555244470764393,
+      "seeds_completed": 5,
+      "seeds_total": 5,
+      "notes": "Original sequential B32 history and verified continuation"
+    },
+    {
+      "method": "numerical_hybrid32",
+      "display_name": "Numerical Hybrid",
+      "matched_horizon": "L1485",
+      "mean_nrmse_1005": 0.35191828309745127,
+      "mean_nrmse_1453": 0.34102806130164115,
+      "mean_nrmse_1485": 0.34218755125986,
+      "aulc_333_1005": 0.4384195162692139,
+      "aulc_333_1453": 0.4028614192995388,
+      "aulc_333_1485": 0.40115993004901684,
+      "seeds_completed": 5,
+      "seeds_total": 5,
+      "notes": "Original sequential B32 history and verified continuation"
+    },
+    {
+      "method": "cw_lcmd",
+      "display_name": "CW-LCMD",
+      "matched_horizon": "L1485",
+      "mean_nrmse_1005": 0.3548780846900069,
+      "mean_nrmse_1453": 0.3378164901670859,
+      "mean_nrmse_1485": 0.3390608841233039,
+      "aulc_333_1005": 0.4506438041735202,
+      "aulc_333_1453": 0.40844533480828366,
+      "aulc_333_1485": 0.4065007057065312,
+      "seeds_completed": 5,
+      "seeds_total": 5,
+      "notes": "Published CW-gradient LCMD, 2026-11-16"
+    },
+    {
+      "method": "free_llm",
+      "display_name": "Free LLM",
+      "matched_horizon": "L1485",
+      "mean_nrmse_1005": 0.37875204536383655,
+      "mean_nrmse_1453": 0.32124127455670215,
+      "mean_nrmse_1485": 0.3227027878519006,
+      "aulc_333_1005": 0.5328764967728259,
+      "aulc_333_1453": 0.45797251597677135,
+      "aulc_333_1485": 0.4541947247330916,
+      "seeds_completed": 5,
+      "seeds_total": 5,
+      "notes": "Published CW-visible Free32 Sol 6.1/xhigh, 2026-11-12"
+    }
+  ],
+  "trajectories": [
+    {
+      "method": "random",
+      "seed": 157,
+      "last_verified_budget": 1485,
+      "status": "complete",
+      "next_budget": null,
+      "phase": "complete",
+      "failure": null
+    },
+    {
+      "method": "random",
+      "seed": 887,
+      "last_verified_budget": 1485,
+      "status": "complete",
+      "next_budget": null,
+      "phase": "complete",
+      "failure": null
+    },
+    {
+      "method": "random",
+      "seed": 2357,
+      "last_verified_budget": 1485,
+      "status": "complete",
+      "next_budget": null,
+      "phase": "complete",
+      "failure": null
+    },
+    {
+      "method": "random",
+      "seed": 6101,
+      "last_verified_budget": 1485,
+      "status": "complete",
+      "next_budget": null,
+      "phase": "complete",
+      "failure": null
+    },
+    {
+      "method": "random",
+      "seed": 12203,
+      "last_verified_budget": 1485,
+      "status": "complete",
+      "next_budget": null,
+      "phase": "complete",
+      "failure": null
+    },
+    {
+      "method": "numerical_hybrid32",
+      "seed": 157,
+      "last_verified_budget": 1485,
+      "status": "complete",
+      "next_budget": null,
+      "phase": "complete",
+      "failure": null
+    },
+    {
+      "method": "numerical_hybrid32",
+      "seed": 887,
+      "last_verified_budget": 1485,
+      "status": "complete",
+      "next_budget": null,
+      "phase": "complete",
+      "failure": null
+    },
+    {
+      "method": "numerical_hybrid32",
+      "seed": 2357,
+      "last_verified_budget": 1485,
+      "status": "complete",
+      "next_budget": null,
+      "phase": "complete",
+      "failure": null
+    },
+    {
+      "method": "numerical_hybrid32",
+      "seed": 6101,
+      "last_verified_budget": 1485,
+      "status": "complete",
+      "next_budget": null,
+      "phase": "complete",
+      "failure": null
+    },
+    {
+      "method": "numerical_hybrid32",
+      "seed": 12203,
+      "last_verified_budget": 1485,
+      "status": "complete",
+      "next_budget": null,
+      "phase": "complete",
+      "failure": null
+    },
+    {
+      "method": "cw_lcmd",
+      "seed": 157,
+      "last_verified_budget": 1485,
+      "status": "published",
+      "next_budget": null,
+      "phase": null,
+      "failure": null
+    },
+    {
+      "method": "cw_lcmd",
+      "seed": 887,
+      "last_verified_budget": 1485,
+      "status": "published",
+      "next_budget": null,
+      "phase": null,
+      "failure": null
+    },
+    {
+      "method": "cw_lcmd",
+      "seed": 2357,
+      "last_verified_budget": 1485,
+      "status": "published",
+      "next_budget": null,
+      "phase": null,
+      "failure": null
+    },
+    {
+      "method": "cw_lcmd",
+      "seed": 6101,
+      "last_verified_budget": 1485,
+      "status": "published",
+      "next_budget": null,
+      "phase": null,
+      "failure": null
+    },
+    {
+      "method": "cw_lcmd",
+      "seed": 12203,
+      "last_verified_budget": 1485,
+      "status": "published",
+      "next_budget": null,
+      "phase": null,
+      "failure": null
+    },
+    {
+      "method": "free_llm",
+      "seed": 157,
+      "last_verified_budget": 1485,
+      "status": "published",
+      "next_budget": null,
+      "phase": null,
+      "failure": null
+    },
+    {
+      "method": "free_llm",
+      "seed": 887,
+      "last_verified_budget": 1485,
+      "status": "published",
+      "next_budget": null,
+      "phase": null,
+      "failure": null
+    },
+    {
+      "method": "free_llm",
+      "seed": 2357,
+      "last_verified_budget": 1485,
+      "status": "published",
+      "next_budget": null,
+      "phase": null,
+      "failure": null
+    },
+    {
+      "method": "free_llm",
+      "seed": 6101,
+      "last_verified_budget": 1485,
+      "status": "published",
+      "next_budget": null,
+      "phase": null,
+      "failure": null
+    },
+    {
+      "method": "free_llm",
+      "seed": 12203,
+      "last_verified_budget": 1485,
+      "status": "published",
+      "next_budget": null,
+      "phase": null,
+      "failure": null
+    }
+  ],
+  "auc_definition": "trapezoidal area over all observed NRMSE points divided by end minus 333",
+  "comparison": "same fixed five seeds, row split, budgets, validation IDs, initialization and NRMSE scales",
+  "reference_methods": {
+    "cw_lcmd": {
+      "source_method": "cw",
+      "path": "studies/active_learning/nocw_vs_cw_lcmd_five_to1485_20261112/reports/final_five_seed_L1485_20261116/validation_curves.csv"
+    },
+    "free_llm": {
+      "source_method": "new_free_cw_sol61_xhigh",
+      "path": "reports/free_cw_final_20261112/final_curves_20261112/validation_curves.csv"
+    }
+  }
+}

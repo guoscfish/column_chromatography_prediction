@@ -4,13 +4,13 @@
 
 本审计读取源码、协议、既有报告和白名单状态/拟合元数据；没有读取全量响应标签表、含真值的候选/测试预测文件，没有揭示标签、调用付费 LLM、训练 QGeoGNN 或发出进程控制指令。历史报告中已有的测试评估只用于识别证据等级与历史曝光事实，未读取测试逐行真值，也不用于本研究选状态、定阈值或优化 GP。进程枚举 `ps` 被当前沙箱拒绝，因此下文将持久化状态与进程存活分开表述。
 
-## 1. 最新实验状态：必须区别新旧快照与陈旧进度
+## 1. 2026-11-03 实验状态
 
 ### 1.1 CW-Free 重跑
 
 权威研究目录为 `studies/active_learning/free_cw_sol61_xhigh_five_to1485_20261101/`。`README.md` 指明实际入口为 `immediate_retry_20261102/controller_overlay.py`；不能仅根据最初的 `PROTOCOL.md` 或 `config.json` 推断当前调度与重试。有限重试、并行执行、持久化恢复、HTTP/2、HTTP403 和立即重试授权存在按时间叠加的修订。模型/科学协议变化不属于传输恢复。
 
-已提交的固定报告 `reports/free_cw_progress_20261103/REPORT.md` 截于 **11-03 10:39:22 +08:00**，为 **84 个接受批次、84 次完成拟合**，五 seed 分别到 L813/L941/L909/L845/L845。它不是 L1485 终局。
+已提交的固定报告 `dff586d0d:reports/free_cw_progress_20261103/REPORT.md` 截于 **11-03 10:39:22 +08:00**，为 **84 个接受批次、84 次完成拟合**，五 seed 分别到 L813/L941/L909/L845/L845。它不是 L1485 终局。
 
 本次 **11-03 12:08:39 +08:00** 只读本地 `progress/completed_seed_*_round_*.json`、冻结批次文件名及 `fit_audit.json` 元数据，得到更新的持久化状态：
 
@@ -162,7 +162,7 @@ Phase 0 的最小增量是：对安全冻结的已观测数据与同状态 raw/C
 - 已提交源码：`src/qgeognn_al/active_learning_v2/{scientist_selector,scientist_full_delivery,nocw_inputs,ivr,gradient_transforms,cw_ivr_portfolio,dual_expert_selector,same_state_branching}.py`。
 - 实际 adapter：`scripts/studies/run_qgeognn_v2_row_llm_nocw_five.py`、`run_free_cw_sol61_five_20261101.py`；CW-Free 运行冻结副本见该研究 `frozen_source/`。
 - 冻结可比性：CW-Free 的 `PROTOCOL.md`、`SCHEMA_DIFF.md`、`CODE_AUDIT.md`、`README.md`、初始 offline checks 与后续授权修订；NoCW 原 paired 协议与 five-seed 实际 runner 必须分别读。
-- 发布状态：`reports/free_cw_progress_20261103/REPORT.md`、`reports/five_methods_cw_gradient_20261103/README.md`；本地最新状态来自各研究 progress/receipt 与 fit audit，未修改发布快照。
+- 发布状态：`dff586d0d:reports/free_cw_progress_20261103/REPORT.md`、`reports/five_methods_cw_gradient_20261103/README.md`；本地最新状态来自各研究 progress/receipt 与 fit audit，未修改发布快照。
 - 已有负/有限证据：`qgeognn_v2_ivr_mechanism_audit/FINAL_REPORT.md`、`qgeognn_v2_row_lcmd_to_ivr_b32/DEVELOPMENT_REPORT.md`、两套 `qgeognn_v2_same_state_branching*/FINAL_REPORT.md`。
 - 本地未跟踪研究：`nocw_free_selection_diagnostics_20261101/{REPORT,PROTOCOL_AUDIT}.md`；`verifiable_scientific_agent_20261030/{REPORT,NUMERICAL_CRITIC_INTERFACE}.md` 及 `numerical_critic.py`。
 

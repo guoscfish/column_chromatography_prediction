@@ -19,21 +19,38 @@
 
 ## 复现
 
-仓库根目录，解释器`/Users/fish/miniforge3/envs/chromatography/bin/python`，使用`-B`和`PYTHONDONTWRITEBYTECODE=1`，OMP/BLAS/MKL/VECLIB线程环境均1；无训练入口：
+从仓库根目录用 Conda `fish` 环境运行。先设置运行环境。
 
 ```sh
-python -B studies/predictor/full_training_volume_response_audit_20261117/data_boundary.py
-python -B studies/predictor/full_training_volume_response_audit_20261117/checkpoint_audit.py
-python -B studies/predictor/full_training_volume_response_audit_20261117/al_checkpoint_audit.py
-python -B studies/predictor/full_training_volume_response_audit_20261117/predict_formal.py
-python -B studies/predictor/full_training_volume_response_audit_20261117/analyze_formal.py
-python -B studies/predictor/full_training_volume_response_audit_20261117/matched_and_curves.py
-python -B studies/predictor/full_training_volume_response_audit_20261117/matched_summary.py
-python -B studies/predictor/full_training_volume_response_audit_20261117/make_figures.py
-python -B studies/predictor/full_training_volume_response_audit_20261117/qa_results.py
-python -B studies/predictor/full_training_volume_response_audit_20261117/delivery.py --check
+export PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 KMP_DUPLICATE_LIB_OK=TRUE
 ```
 
-此处`python`须指上述科学环境。正式与AL checkpoint、图cache及历史原日志为现有本地依赖；缺失时停止，不自动训练替代。全测试命令、实际结果和SHA在`TEST_RESULT.json`，输入/输出SHA在`VERIFICATION.json`。重复生成脚本会重写本目录派生表与时间戳，核验旧封存时只用`--check`，不要重生成后覆盖旧身份。
+用以下命令核验已有封存。
+
+```sh
+conda run --no-capture-output -n fish python -B studies/predictor/full_training_volume_response_audit_20261117/delivery.py --check
+```
+
+在独立副本中按顺序执行下面的复算命令。这些脚本复用已有模型和数据，会重写副本中的派生表与时间戳。正式与 AL checkpoint、图缓存及历史原日志为现有本地依赖，缺失时停止。
+
+```sh
+conda run --no-capture-output -n fish python -B studies/predictor/full_training_volume_response_audit_20261117/data_boundary.py
+conda run --no-capture-output -n fish python -B studies/predictor/full_training_volume_response_audit_20261117/checkpoint_audit.py
+conda run --no-capture-output -n fish python -B studies/predictor/full_training_volume_response_audit_20261117/al_checkpoint_audit.py
+conda run --no-capture-output -n fish python -B studies/predictor/full_training_volume_response_audit_20261117/predict_formal.py
+conda run --no-capture-output -n fish python -B studies/predictor/full_training_volume_response_audit_20261117/analyze_formal.py
+conda run --no-capture-output -n fish python -B studies/predictor/full_training_volume_response_audit_20261117/matched_and_curves.py
+conda run --no-capture-output -n fish python -B studies/predictor/full_training_volume_response_audit_20261117/matched_summary.py
+conda run --no-capture-output -n fish python -B studies/predictor/full_training_volume_response_audit_20261117/make_figures.py
+conda run --no-capture-output -n fish python -B studies/predictor/full_training_volume_response_audit_20261117/qa_results.py
+```
+
+以下命令使用当前环境运行测试。
+
+```sh
+conda run --no-capture-output -n fish python -B -m pytest -q --disable-warnings -p no:cacheprovider studies/predictor/full_training_volume_response_audit_20261117/tests
+```
+
+历史测试结果和 SHA 见 `TEST_RESULT.json`，输入和输出 SHA 见 `VERIFICATION.json`。其中 `current_sha256` 记录复现命令迁移后文件的校验值。
 
 主要数据：`formal_response_per_model.csv`、`formal_response_per_series.csv`、`formal_response_per_molecule.csv`、`formal_row_metrics.csv`、`matched_seed_metrics.csv`、`matched_paired_improvements.csv`、`controlled_volume_curves.csv`。未请求source-test凑pair，未打开历史含test truth的predictions.csv.gz用于分析。Row NRMSE初期派生公式从算术均值改为官方RMS，完整21指标重现核验与R1修复审计保留；局部差分未受该修正影响。原始split与checkpoint未变。

@@ -37,4 +37,4 @@ Every historical experiment directory has exactly one navigation row above. Stag
 
 ## Current studies outside `experiments/`
 
-Use the [study index](../studies/README.md) for standalone V2, current active learning and cross-column transfer. Kernel-IVR is complete; its result and the ongoing matched-budget control are indexed under [active learning](../studies/active_learning/README.md).
+See the [study index](../studies/README.md) for QGeoGNN-V2 qualification and later 4g active-learning studies. The [current findings](../docs/NEXT_STAGE_DECISION.md) link to completed comparisons and their evidence. Cross-column transfer is available from the [frozen archive](../docs/README.md#迁移学习归档).

@@ -103,8 +103,8 @@ H3 可以支持为“Free 更常把一个批次用于同一分子的多维条件
 复现：
 
 ```bash
-MPLCONFIGDIR=/tmp/free_lcmd_diagnostics_mpl /Users/fish/miniforge3/envs/chromatography/bin/python studies/active_learning/free_lcmd_mechanism_diagnostics_20261029/selection_behavior_analysis.py
-MPLCONFIGDIR=/tmp/free_lcmd_diagnostics_mpl /Users/fish/miniforge3/envs/chromatography/bin/python -m unittest discover -s studies/active_learning/free_lcmd_mechanism_diagnostics_20261029 -p 'test_selection_behavior.py' -v
+MPLCONFIGDIR=/tmp/free_lcmd_diagnostics_mpl conda run --no-capture-output -n fish python studies/active_learning/free_lcmd_mechanism_diagnostics_20261029/selection_behavior_analysis.py
+MPLCONFIGDIR=/tmp/free_lcmd_diagnostics_mpl conda run --no-capture-output -n fish python -m unittest discover -s studies/active_learning/free_lcmd_mechanism_diagnostics_20261029 -p 'test_selection_behavior.py' -v
 ```
 
 轻量检查验证：完整 360 批/11520 行、每批 source 中真实 ID 顺序、输出无真值列、历史计数等于32×已完成批数、matched 条件约束、interpolation 时间边界、重复 tuple 不冒充补全、schema 键不冒充文本证据、物理 failure 不冒充模型错误。图为 `chemical_condition_behavior.png`、`historical_error_neighborhoods.png`，均已人工检查。

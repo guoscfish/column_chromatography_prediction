@@ -4,12 +4,12 @@
 
 ## 复现
 
-从仓库根目录执行。本机已验证的Python为 `/Users/fish/miniforge3/envs/chromatography/bin/python`，含Python3.11、NumPy2.4.6、pandas3.0.5、SciPy1.17.1、RDKit2025.09.6、matplotlib、pytest；默认Python没有RDKit。其他环境须安装对应分析依赖，NumPy需支持`trapezoid`（2.x）。不需要LLM凭据、GPU或模型推理。
+从仓库根目录执行。使用已有 Conda `fish` 环境，含Python3.11、NumPy2.4.6、pandas3.0.5、SciPy1.17.1、RDKit2025.09.6、matplotlib、pytest；默认Python没有RDKit。其他环境须安装对应分析依赖，NumPy需支持`trapezoid`（2.x）。不需要LLM凭据、GPU或模型推理。
 
 仅合并已有CSV、重算描述性相关与总审计摘要：
 
 ```sh
-python studies/active_learning/free_lcmd_mechanism_diagnostics_20261029/assemble_diagnostics.py
+conda run --no-capture-output -n fish python studies/active_learning/free_lcmd_mechanism_diagnostics_20261029/assemble_diagnostics.py
 ```
 
 完整重新读取冻结证据、计算指标及绘图（仍然不训练/不调用模型）：
@@ -18,14 +18,14 @@ python studies/active_learning/free_lcmd_mechanism_diagnostics_20261029/assemble
 MPLCONFIGDIR=/tmp/free_lcmd_diagnostics_mpl \
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
 PYTHONDONTWRITEBYTECODE=1 \
-/Users/fish/miniforge3/envs/chromatography/bin/python \
+conda run --no-capture-output -n fish python \
   studies/active_learning/free_lcmd_mechanism_diagnostics_20261029/assemble_diagnostics.py --recompute
 ```
 
 完整分析要求本地gitignored runtime中的checkpoint、bank、catalog和fit_audit。本次文件齐全；新克隆缺失时脚本会失败/明确缺项，绝不自动训练或重建梯度。只复现已提交曲线的数值和图可用：
 
 ```sh
-python studies/active_learning/free_lcmd_mechanism_diagnostics_20261029/learning_curve_analysis.py --snapshot-only
+conda run --no-capture-output -n fish python studies/active_learning/free_lcmd_mechanism_diagnostics_20261029/learning_curve_analysis.py --snapshot-only
 ```
 
 snapshot-only不等于runtime完整性审计，并会在该模块的新输出中明确注明跳过runtime校验；本次交付使用完整元数据核验模式。重算只写本目录的派生文件；报告叙述与H1–H6是人工整合的研究解释，不由脚本生成因果结论。
@@ -34,7 +34,7 @@ snapshot-only不等于runtime完整性审计，并会在该模块的新输出中
 
 ```sh
 MPLCONFIGDIR=/tmp/free_lcmd_diagnostics_mpl PYTHONDONTWRITEBYTECODE=1 \
-/Users/fish/miniforge3/envs/chromatography/bin/python \
+conda run --no-capture-output -n fish python \
   studies/active_learning/free_lcmd_mechanism_diagnostics_20261029/verify_diagnostics.py
 ```
 

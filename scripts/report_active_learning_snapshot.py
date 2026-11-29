@@ -156,7 +156,7 @@ def report(snapshot, output):
     dual_note = f"双专家状态为{dual_status.get('status', '未记录')}。"
     if dual_status.get("target_labels") is not None:
         dual_note += f"目标为{dual_status['target_labels']}标签；完成点以表中冻结拟合为准。"
-    lines = ["# 最新主动学习结果", "", f"快照时间：{snapshot['captured_at']}（Asia/Shanghai）。",
+    lines = ["# 主动学习两种子历史快照", "", f"快照时间：{snapshot['captured_at']}（Asia/Shanghai）。",
              "本页统一汇总已完成的 validation 拟合；运行中的选样或未完成训练不计作结果。", "",
              "![LLM comparison](llm_validation.png)", "",
              "## LLM 与匹配对照", "", "| Seed | 方法 | 已完成标签数 | 端点 validation NRMSE |",
@@ -190,15 +190,15 @@ def report(snapshot, output):
               "原333–525确认门槛与1005探索性扩展分开解释。", "",
               "## 证据与复现", "", "[snapshot.json](snapshot.json)保留完整曲线、拟合摘要与原始文件SHA-256。"
               "checkpoint、完整请求和训练缓存仍在本地忽略的runtime目录；新克隆可直接读取或重绘快照。", "",
-              "```bash", "python scripts/report_active_learning_snapshot.py --from-snapshot reports/active_learning_latest/snapshot.json",
-              "```", "", "报告不打开测试真值、不训练、不调用LLM。两seed及历史修复后的曲线属于探索性开发证据，"
+              "可将本目录的 `snapshot.json` 通过 `--from-snapshot` 传给 `scripts/report_active_learning_snapshot.py` 重新绘图。", "",
+              "报告不打开测试真值、不训练、不调用LLM。两seed及历史修复后的曲线属于探索性开发证据，"
               "不能识别化学知识或额外模型调用的独立因果贡献。"]
     (output / "REPORT.md").write_text("\n".join(lines) + "\n")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=ROOT / "reports/active_learning_latest")
+    parser.add_argument("--output", type=Path, default=ROOT / "reports/runtime/active_learning_snapshot")
     parser.add_argument("--from-snapshot", type=Path, help="redraw without local training runtime")
     parser.add_argument("--dual-revision", default=DUAL_REVISION)
     parser.add_argument("--scientist-revision", default=SCIENTIST_REVISION)

@@ -19,14 +19,20 @@
 
 ## 复现
 
-从仓库根目录执行。历史审计和细诊断使用Python标准库；Critic及其指标对齐测试额外使用NumPy。当前完整测试环境为已有 `chromatography` conda环境，无需安装或训练模型。
+从仓库根目录执行。历史审计和细诊断使用Python标准库；Critic及其指标对齐测试额外使用NumPy。测试使用已有 Conda `fish` 环境，无需安装或训练模型。
 
 ```bash
-python studies/active_learning/verifiable_scientific_agent_20261030/audit_history.py
-python studies/active_learning/verifiable_scientific_agent_20261030/offline_benchmark.py
-python studies/active_learning/verifiable_scientific_agent_20261030/scientific_issue_review.py
-/Users/fish/miniforge3/envs/chromatography/bin/python -B studies/active_learning/verifiable_scientific_agent_20261030/repair_geometry_analysis.py
-/Users/fish/miniforge3/envs/chromatography/bin/python -B studies/active_learning/verifiable_scientific_agent_20261030/verify_study.py
+conda run --no-capture-output -n fish python studies/active_learning/verifiable_scientific_agent_20261030/audit_history.py
+conda run --no-capture-output -n fish python studies/active_learning/verifiable_scientific_agent_20261030/offline_benchmark.py
+conda run --no-capture-output -n fish python studies/active_learning/verifiable_scientific_agent_20261030/scientific_issue_review.py
+conda run --no-capture-output -n fish python -B studies/active_learning/verifiable_scientific_agent_20261030/repair_geometry_analysis.py
+conda run --no-capture-output -n fish python -B studies/active_learning/verifiable_scientific_agent_20261030/verify_study.py
+```
+
+完整封存核验在含原始数据的隔离副本中运行。以 [preflight_initial.json](preflight_initial.json) 的 SHA 为准：`docs/NEXT_STAGE_DECISION.md` 对应修订 `fbf4efa9e`，`reports/nocw_progress_20261030/REPORT.md` 对应修订 `05f66d66`。当前工作树中的后续修订可用下面的测试检查运行环境。
+
+```sh
+conda run --no-capture-output -n fish python -B -m unittest discover -s studies/active_learning/verifiable_scientific_agent_20261030 -p 'test_*.py' -v
 ```
 
 默认审计重放已固定manifest；`--snapshot`只用于首次创建，已有清单时拒绝覆盖，不追逐运行中的NoCW。离线benchmark核验同一snapshot中的response/input/contract/batch_freeze字节哈希。源码漂移会报错，不能静默重定口径。

@@ -43,7 +43,7 @@
 当前工程测试可重放：
 
 ```bash
-export PYTHON_BIN=/Users/fish/miniforge3/envs/chromatography/bin/python
+export PYTHON_BIN="$(conda run -n fish python -c 'import sys; print(sys.executable)')"
 export KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 "$PYTHON_BIN" -m pytest -q studies/active_learning/gollum_adaptation_fusion_20261106/phase2/tests/test_phase2.py
 "$PYTHON_BIN" studies/active_learning/gollum_adaptation_fusion_20261106/phase2/preflight.py --toy --steps 3 --output studies/active_learning/gollum_adaptation_fusion_20261106/phase2/toy_gradient_flow_rerun.json

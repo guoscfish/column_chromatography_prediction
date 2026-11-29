@@ -20,7 +20,7 @@
 
 ## 可复现记录
 
-完整检查命令见[README.md](README.md)。当前Python：`/Users/fish/miniforge3/envs/chromatography/bin/python`。派生文件与脚本SHA见[artifact_hashes.json](artifact_hashes.json)；历史输入SHA另见source_hashes/behavior_summary/geometry_audit。
+完整检查命令见[README.md](README.md)。原核验解释器为 `/Users/fish/miniforge3/envs/chromatography/bin/python`。派生文件与脚本SHA见[artifact_hashes.json](artifact_hashes.json)；历史输入SHA另见source_hashes/behavior_summary/geometry_audit。
 
 ```text
 .........................................                           [100%]

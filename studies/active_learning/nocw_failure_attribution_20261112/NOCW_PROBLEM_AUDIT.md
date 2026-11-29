@@ -90,4 +90,4 @@ NoCW首完整答合法率35.24%，新CW共同窗口47.62%，但完整回答总�
 
 主要竞争解释H1/H2/H3尚未被彼此排除：科学命题和几何诊断可有不足，但模型不敏感会限制科学标签转化，训练/验证检查点选择亦可改变gain。下一步依据本轮C/D的结果再决定E1或E2，不能仅用本表拼接新Agent。
 
-复现与核验：`scripts/nocw_hypotheses.py`→`review_nocw_science.py`→`verify_nocw_hypotheses.py`；在仓库根用已有chromatography Python和`-B`运行。`nocw_inputs.json`锁定1012项源；固定20批独立枚举154pair、累计gain望远镜和、76个partial的null-space复算通过。先前59批审计精确复现33首答合法/99完整响应，说明本次重放与旧真实规则一致。缺失未来轮次保持右删失，未补跑。
+复现与核验：`scripts/nocw_hypotheses.py`→`review_nocw_science.py`→`verify_nocw_hypotheses.py`；从仓库根目录用 `conda run --no-capture-output -n fish python -B` 运行。`nocw_inputs.json`锁定1012项源；固定20批独立枚举154pair、累计gain望远镜和、76个partial的null-space复算通过。先前59批审计精确复现33首答合法/99完整响应，说明本次重放与旧真实规则一致。缺失未来轮次保持右删失，未补跑。

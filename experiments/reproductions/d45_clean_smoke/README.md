@@ -22,10 +22,8 @@ Every member resets from its frozen 4g source with the same candidate-independen
 Baseline-minus-after V1 NRMSE, V2 NRMSE, and frozen E4 combined NRMSE; bounded adds fixed-seed bootstrap Spearman 95% CIs, representative-subset AUROC/enrichment, and challenge summaries.
 
 ## H. Exact commands
-```bash
-KMP_DUPLICATE_LIB_OK=TRUE conda run --no-capture-output -n chromatography python scripts/run_d45_oracle_marginal_utility.py --mode smoke
-KMP_DUPLICATE_LIB_OK=TRUE conda run --no-capture-output -n chromatography python scripts/run_d45_oracle_marginal_utility.py --mode bounded
-```
+
+Follow the [D45 reproduction commands](../../d45_oracle_marginal_utility/README.md#h-exact-commands) to run from the historical checkout in Conda `fish`. The smoke run writes its results to `$repro_root/d45-smoke`.
 
 ## I. Outputs
 Config/environment/decision JSON, candidate/baseline/utility/audit CSVs, bounded analysis tables, and plots. Runtime checkpoints are gitignored and removed after compact extraction.

@@ -59,4 +59,4 @@
 
 同条件不一致既可能是实验变异，也可能来自未记录条件、批次或记录误差；当前数据无法区分。重复对的多个组合相关，量级只作参考，不能把该差值直接当作不可约噪声或证明条件输入无效。严格因素pair不会把同水平重复当作变化，但跨水平重复产生的多个ID组合保留，并在系列等权补充中降低多重性的影响。
 
-复现：`/Users/fish/miniforge3/envs/chromatography/bin/python -B studies/predictor/full_training_volume_response_audit_20261117/analyze_formal.py`。需要先运行coverage与正式预测脚本；全部label receipts、scoring子集、预测/源码SHA写入`formal_response_inputs.json`与`formal_label_access_receipts.json`。0新训练、0LLM/API。
+复现：`conda run --no-capture-output -n fish python -B studies/predictor/full_training_volume_response_audit_20261117/analyze_formal.py`。需要先运行coverage与正式预测脚本；全部label receipts、scoring子集、预测/源码SHA写入`formal_response_inputs.json`与`formal_label_access_receipts.json`。0新训练、0LLM/API。

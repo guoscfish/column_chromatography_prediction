@@ -1,0 +1,165 @@
+[
+  {
+    "id": "P20_literature_mechanism_map",
+    "ppt_page": "P20",
+    "title_cn": "语言模型在哪一层影响实验决策？",
+    "source_paths": [
+      "附件/01_32页PPT完整学术内容稿.md",
+      "附件/03_图表论文素材与数值核对清单.md",
+      "https://pubs.acs.org/jcisd8/article/66/15/8833/5207735/Adaptive-human-in-the-loop-optimization-using",
+      "https://arxiv.org/pdf/2505.14756v1",
+      "https://proceedings.iclr.cc/paper_files/paper/2026/file/85381f4549b5ddf1d48e2e287d7d3d15-Paper-Conference.pdf",
+      "https://proceedings.iclr.cc/paper_files/paper/2026/file/f1b7a29fe9759d4c9d23f78738e40b42-Paper-Conference.pdf",
+      "https://doi.org/10.1038/s42256-026-01283-z",
+      "https://arxiv.org/pdf/2610.25747"
+    ],
+    "protocol": "论文机制与任务对照",
+    "seeds": "无",
+    "budget": "无",
+    "metric": "任务与接口归类",
+    "denominator": "六篇文献 / 三类机制",
+    "what_claim_supported": "通过文献对读说明语言知识、采集选择、表示或模型假设可在不同层协同。",
+    "what_claim_not_supported": "论文间时间继承、统一性能排名或向 Row 直接迁移。",
+    "status": "verified",
+    "disposition": "新增可编辑机制图",
+    "files": [
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P20_literature_mechanism_map.png",
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P20_literature_mechanism_map.svg",
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P20_literature_mechanism_map.pdf"
+    ],
+    "data_paths": [
+      "studies/reporting/advisor_ppt_assets_20261119/source_audit/PROPOSAL_READOUTS.md"
+    ],
+    "script_paths": [
+      "studies/reporting/advisor_ppt_assets_20261119/scripts/plot_research_mechanisms.py"
+    ],
+    "qa": "人工查读 PDF 预览，三行机制、两类原任务和 Row 目标均可辨；与论文版次及图源清单复核。"
+  },
+  {
+    "id": "P26_research_routes_map",
+    "ppt_page": "P26",
+    "title_cn": "四条研究路线及各自的可证伪问题",
+    "source_paths": [
+      "附件/01_32页PPT完整学术内容稿.md",
+      "附件/03_图表论文素材与数值核对清单.md",
+      "studies/active_learning/comprehensive_history_diagnostics_20261112/RESEARCH_DIRECTIONS.md"
+    ],
+    "protocol": "拟议研究地图",
+    "seeds": "无",
+    "budget": "无",
+    "metric": "依据、待检验问题、文献接口",
+    "denominator": "13 条阅读笔记",
+    "what_claim_supported": "四个研究问题、已有动机和 13 条笔记映射。",
+    "what_claim_not_supported": "研究路线已实施、因果收益或四路线均必做。",
+    "status": "proposed",
+    "disposition": "新增可编辑机制图",
+    "files": [
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P26_research_routes_map.png",
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P26_research_routes_map.svg",
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P26_research_routes_map.pdf"
+    ],
+    "data_paths": [
+      "studies/reporting/advisor_ppt_assets_20261119/source_audit/PROPOSAL_READOUTS.md"
+    ],
+    "script_paths": [
+      "studies/reporting/advisor_ppt_assets_20261119/scripts/plot_research_mechanisms.py"
+    ],
+    "qa": "人工查读 PDF 预览，检查 A–D、投影正文与笔记 1–13 顺序及映射。"
+  },
+  {
+    "id": "P27_critic_loop",
+    "ppt_page": "P27",
+    "title_cn": "数值 Critic 如何帮助定向修订？",
+    "source_paths": [
+      "附件/01_32页PPT完整学术内容稿.md",
+      "附件/03_图表论文素材与数值核对清单.md",
+      "studies/active_learning/comprehensive_history_diagnostics_20261112/RESEARCH_DIRECTIONS.md"
+    ],
+    "protocol": "拟议同状态四臂，先记录决策再得标签",
+    "seeds": "拟议五 seed",
+    "budget": "L525/L1005；B32 计划筛查",
+    "metric": "主评 Row NRMSE；辅助方案保真、覆盖与成本",
+    "denominator": "5 seed × 2 状态 × 4 臂 = 40 计划 fits",
+    "what_claim_supported": "可分别对比 Free 与等额外推理预算 Placebo。",
+    "what_claim_not_supported": "局部修订或几何诊断已得到预测效益。",
+    "status": "proposed",
+    "disposition": "新增可编辑机制图",
+    "files": [
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P27_critic_loop.png",
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P27_critic_loop.svg",
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P27_critic_loop.pdf"
+    ],
+    "data_paths": [
+      "studies/reporting/advisor_ppt_assets_20261119/source_audit/PROPOSAL_READOUTS.md"
+    ],
+    "script_paths": [
+      "studies/reporting/advisor_ppt_assets_20261119/scripts/plot_research_mechanisms.py"
+    ],
+    "qa": "人工核查 PDF 提案分流、定向修订、冻结重训与对照四臂，验证计划乘法。"
+  },
+  {
+    "id": "P28_hypothesis_feedback_loop",
+    "ppt_page": "P28",
+    "title_cn": "科学假设与数值证据的双向反馈",
+    "source_paths": [
+      "附件/01_32页PPT完整学术内容稿.md",
+      "附件/03_图表论文素材与数值核对清单.md",
+      "studies/active_learning/comprehensive_history_diagnostics_20261112/SCIENTIFIC_REASONING_AUDIT.md",
+      "studies/active_learning/comprehensive_history_diagnostics_20261112/tables/reasoning_case_evidence.csv",
+      "studies/reporting/advisor_ppt_assets_20261119/source_audit/P07_m117_prediction_observation_plot_data.csv"
+    ],
+    "protocol": "拟议证据化假设闭环，右侧 m117 为历史已观察记录",
+    "seeds": "案例 seed 887；拟议五 seed",
+    "budget": "案例 r10 选前冻结 / 选后揭示；2×2 计划 B32",
+    "metric": "案例 V1 差分（mL）；计划 Row NRMSE 及 AULC",
+    "denominator": "案例两个固定条件的 PE/EA 比例；信息 2×2 计划 20 fits",
+    "what_claim_supported": "可将历史观察与预测差异编码为待检验的科学主张。",
+    "what_claim_not_supported": "示例竞争解释是 LLM 历史逐字答复或已解决的误差成因。",
+    "status": "proposed",
+    "disposition": "新增可编辑机制图",
+    "files": [
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P28_hypothesis_feedback_loop.png",
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P28_hypothesis_feedback_loop.svg",
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P28_hypothesis_feedback_loop.pdf"
+    ],
+    "data_paths": [
+      "studies/reporting/advisor_ppt_assets_20261119/source_audit/PROPOSAL_READOUTS.md",
+      "studies/reporting/advisor_ppt_assets_20261119/source_audit/P07_m117_prediction_observation_plot_data.csv"
+    ],
+    "script_paths": [
+      "studies/reporting/advisor_ppt_assets_20261119/scripts/plot_research_mechanisms.py"
+    ],
+    "qa": "人工查读 PDF 中已观察案例和 Proposed 节点，核对 P07 全精度差的方向、单位和三位小数。"
+  },
+  {
+    "id": "P31_qualification_roadmap",
+    "ppt_page": "P31",
+    "title_cn": "先识别有效机制，再验证全程学习收益",
+    "source_paths": [
+      "附件/01_32页PPT完整学术内容稿.md",
+      "附件/03_图表论文素材与数值核对清单.md",
+      "studies/active_learning/comprehensive_history_diagnostics_20261112/RESEARCH_DIRECTIONS.md"
+    ],
+    "protocol": "阶段 0–3 与并行模型机制对照",
+    "seeds": "拟议五 seed 起步",
+    "budget": "Critic 40 计划 fits；信息消融 20 计划 fits；长程待放行",
+    "metric": "身份/证据保真、Row NRMSE、raw AULC 与成本",
+    "denominator": "40 = 5×2×4；20 = 5×2×2",
+    "what_claim_supported": "资格门槛、对照与量级安排。",
+    "what_claim_not_supported": "已使用的算力、已执行拟合或时间承诺。",
+    "status": "proposed",
+    "disposition": "新增可编辑机制图",
+    "files": [
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P31_qualification_roadmap.png",
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P31_qualification_roadmap.svg",
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P31_qualification_roadmap.pdf"
+    ],
+    "data_paths": [
+      "studies/reporting/advisor_ppt_assets_20261119/source_audit/PROPOSAL_READOUTS.md"
+    ],
+    "script_paths": [
+      "studies/reporting/advisor_ppt_assets_20261119/scripts/plot_research_mechanisms.py"
+    ],
+    "qa": "人工查读 PDF，确认阶段顺序、拟议预算、门槛与并行 D 均可辨。"
+  }
+]

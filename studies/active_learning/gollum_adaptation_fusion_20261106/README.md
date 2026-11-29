@@ -17,10 +17,10 @@
 
 模块边界：`data_boundary.py`校验历史状态及权限；`gp_training.py`实现受控Exact GP和校准；`text_embeddings.py`本地离线文本编码；`lora_adaptation.py`全批可微MLL与rsLoRA；`kernel_fusion.py`加性核；`summarize_phase1.py`与`write_phase1_reports.py`只汇总结果。GNN隐藏/梯度提取和采集代数直接复用旧研究的`representations.py`、`gp_models.py`，未重复训练或重写一套GNN/采集器。`run_phase1.py`中的采集包装只增加覆盖统计，底层MaxVar/conditionalIVR/BatchIG来自已审计实现。
 
-项目根目录下使用现有环境，或将 `PYTHON_BIN` 改为具备相同依赖的已有环境。以下命令不会下载模型/安装依赖。完成条目复用，不覆盖旧研究；主配置/代码哈希漂移会拒绝继续。
+从仓库根目录使用已有 Conda `fish` 环境。以下命令不会下载模型/安装依赖。完成条目复用，不覆盖旧研究；主配置/代码哈希漂移会拒绝继续。
 
 ```bash
-export PYTHON_BIN=/Users/fish/miniforge3/envs/chromatography/bin/python
+export PYTHON_BIN="$(conda run -n fish python -c 'import sys; print(sys.executable)')"
 export KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 "$PYTHON_BIN" studies/active_learning/gollum_adaptation_fusion_20261106/run_phase1.py

@@ -1,0 +1,9 @@
+timeout
+--kill-after=15
+20
+/1/column_chromatography_prediction/environment/venv/bin/python
+-u
+-c
+import os,sys; from pathlib import Path; print(sys.argv[1], os.environ["CUDA_VISIBLE_DEVICES"]); p=Path(sys.argv[2]); p.mkdir(); (p/"gpu.txt").write_text(os.environ["CUDA_VISIBLE_DEVICES"]+"\n")
+887
+/1/column_chromatography_prediction/benchmarks/workflow_probe_20261124/seed_887/output

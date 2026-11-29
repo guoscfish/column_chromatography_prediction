@@ -1,0 +1,208 @@
+[
+  {
+    "id": "P03_al_loop_editable",
+    "ppt_page": "P03",
+    "title_cn": "4g 柱色谱预测的离线主动学习闭环",
+    "source_paths": [
+      "studies/active_learning/comprehensive_history_diagnostics_20261112/PROTOCOL_AND_FAIRNESS_AUDIT.md",
+      "src/qgeognn_al/active_learning_v2/sequential_runner.py",
+      "src/qgeognn_al/active_learning_v2/sequential_acquisition.py"
+    ],
+    "protocol": "历史 4g Row 开发集离线主动学习；训练集、候选集、冻结选择、揭示、固定设置重训和验证评价分步",
+    "seeds": "历史主协议 157 / 887 / 2357 / 6101 / 12203；本图为机制示意",
+    "budget": "L333；每轮 +32",
+    "metric": "combined validation NRMSE；raw AULC",
+    "denominator": "NRMSE 使用每种子 L333 固定目标尺度；AULC 为区间梯形面积除以 L 跨度",
+    "what_claim_supported": "冻结选点后才读取已选响应；训练和评价随累计标签推进",
+    "what_claim_not_supported": "现场新增实验、未揭示候选或测试标签、找到最优色谱条件",
+    "status": "verified",
+    "files": [
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P03_al_loop_editable.png",
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P03_al_loop_editable.svg",
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P03_al_loop_editable.pdf"
+    ],
+    "data_paths": [
+      "studies/reporting/advisor_ppt_assets_20261119/source_audit/IMPLEMENTED_MECHANISM_READOUTS.md"
+    ],
+    "script_paths": [
+      "studies/reporting/advisor_ppt_assets_20261119/scripts/plot_mechanisms.py"
+    ],
+    "qa": "人工检查 H/L 与 U 各自输入、冻结顺序、按 ID 揭示移入 L、从同一初始化重拟合和回流箭头；NRMSE/AULC 区别与协议一致；画面无溢出。",
+    "disposition": "新增可编辑科研图"
+  },
+  {
+    "id": "P07_m117_prediction_observation",
+    "ppt_page": "P07",
+    "title_cn": "m117：选前预测与实测的变化方向相反",
+    "source_paths": [
+      "studies/active_learning/comprehensive_history_diagnostics_20261112/tables/reasoning_case_evidence.csv",
+      "studies/active_learning/comprehensive_history_diagnostics_20261112/tables/batch_gains.csv",
+      "studies/active_learning/comprehensive_history_diagnostics_20261112/SCIENTIFIC_REASONING_AUDIT.md",
+      "studies/active_learning/comprehensive_history_diagnostics_20261112/figures/reasoning_states_and_discriminating_case.png",
+      "studies/active_learning/free_cw_sol61_xhigh_five_to1485_20261101/selections/seed_887/free_cw_sol61_xhigh_rerun32/round_10/batch_freeze.json",
+      "studies/active_learning/free_cw_sol61_xhigh_five_to1485_20261101/selections/seed_887/free_cw_sol61_xhigh_rerun32/round_10/selection.json",
+      "studies/active_learning/free_cw_sol61_xhigh_five_to1485_20261101/selections/seed_887/free_cw_sol61_xhigh_rerun32/round_10/feedback.json",
+      "studies/active_learning/free_cw_sol61_xhigh_five_to1485_20261101/selections/seed_887/free_cw_sol61_xhigh_rerun32/round_11/batch_freeze.json",
+      "studies/active_learning/free_cw_sol61_xhigh_five_to1485_20261101/selections/seed_887/free_cw_sol61_xhigh_rerun32/round_11/selection.json",
+      "studies/active_learning/free_cw_sol61_xhigh_five_to1485_20261101/selections/seed_887/free_cw_sol61_xhigh_rerun32/round_11/feedback.json"
+    ],
+    "protocol": "New CW-Free32；r10 两条同一冻结 checkpoint 预测及其已揭示实测；r11 已选两个配比只作文字旁注",
+    "seeds": "887",
+    "budget": "r10 选前 L653 / r11 选前 L685；另示 r9–r11 整批验证变化",
+    "metric": "V1/V2 选前 q50 与选后实测（mL）；验证 NRMSE 下降量",
+    "denominator": "r10 两个 PE/EA 条件；r11 两个延续条件；整批验证变化单独计算",
+    "what_claim_supported": "选前 q50 与实测方向相反，r11 延续同一分子配比条件",
+    "what_claim_not_supported": "局部独立重复、局部因果学习收益、跨 checkpoint 的连续预测曲线",
+    "status": "verified",
+    "files": [
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P07_m117_prediction_observation.png",
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P07_m117_prediction_observation.svg",
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P07_m117_prediction_observation.pdf"
+    ],
+    "data_paths": [
+      "studies/reporting/advisor_ppt_assets_20261119/source_audit/P07_m117_prediction_observation_plot_data.csv"
+    ],
+    "script_paths": [
+      "studies/reporting/advisor_ppt_assets_20261119/scripts/plot_mechanisms.py"
+    ],
+    "qa": "逐 ID 对齐 freeze、selection、feedback 及已发表病例；冻结 SHA 与 feedback 回执一致；r10/r11 checkpoint 不同；对照旧图右侧，端点三位小数吻合并以原精度差分；文字和线型清晰。",
+    "disposition": "新增可编辑科研图"
+  },
+  {
+    "id": "P08_free_decision_failure",
+    "ppt_page": "P08",
+    "title_cn": "Free LLM 的选择、证据与执行保真",
+    "source_paths": [
+      "studies/active_learning/comprehensive_history_diagnostics_20261112/tables/behavior_batches.csv",
+      "studies/active_learning/comprehensive_history_diagnostics_20261112/ACQUISITION_BEHAVIOR.md",
+      "studies/active_learning/comprehensive_history_diagnostics_20261112/tables/reasoning_batches.csv",
+      "studies/active_learning/comprehensive_history_diagnostics_20261112/verification/reasoning_manual_review.json",
+      "studies/active_learning/comprehensive_history_diagnostics_20261112/SCIENTIFIC_REASONING_AUDIT.md",
+      "studies/reporting/advisor_ppt_20261118/sources/f05_prefix_batches.csv",
+      "studies/reporting/advisor_ppt_20261118/plots/F05_free_prefix_and_repair.png",
+      "studies/active_learning/volume_response_retry_audit_20261117/retry_audit_verification.json",
+      "studies/active_learning/volume_response_retry_audit_20261117/PREFIX_FAILURE_ANALYSIS.md"
+    ],
+    "protocol": "历史策略选择行为；New CW-Free 科学审计；三个 Free32 的已接受批次纠错审计",
+    "seeds": "157 / 887 / 2357 / 6101 / 12203",
+    "budget": "行为 L333–1005；科学证据与纠错 L333–1485",
+    "metric": "批内严格单因素名额；身份误写下界；结构化反例；前缀与留存",
+    "denominator": "每方法 3360 个名额；5760 个已选事件；871 条假设；540 个已接受批；127 前缀批初案 3634 个合法事件",
+    "what_claim_supported": "批内历史观察行为差异；已确认身份误写；结构化反例与完整重答后的 ID 留存",
+    "what_claim_not_supported": "服务商降级、上下文丢失、程序自动回退、提示的因果学习效应",
+    "status": "verified",
+    "files": [
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P08_free_decision_failure.png",
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P08_free_decision_failure.svg",
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P08_free_decision_failure.pdf"
+    ],
+    "data_paths": [
+      "studies/reporting/advisor_ppt_assets_20261119/source_audit/P08_free_decision_failure_plot_data.csv"
+    ],
+    "script_paths": [
+      "studies/reporting/advisor_ppt_assets_20261119/scripts/plot_mechanisms.py"
+    ],
+    "qa": "逐批复算 793/3360 和 186/3360；历史 L 匹配另列数据；证据计数与科学审计相符；对照 F05 与源验证，全部 127 批有首错，440/3634，清楚区分分母并注明人工例外。",
+    "disposition": "新增可编辑科研图"
+  },
+  {
+    "id": "P10_representation_pipeline",
+    "ppt_page": "P10",
+    "title_cn": "从预测输出到模型状态依赖的实验表示",
+    "source_paths": [
+      "src/qgeognn_al/models/qgeognn_v2.py",
+      "src/qgeognn_al/active_learning_v2/gradient_transforms.py",
+      "src/qgeognn_al/active_learning_v2/gradient_features.py",
+      "src/qgeognn_al/active_learning_v2/sequential_runner.py",
+      "studies/active_learning/comprehensive_history_diagnostics_20261112/PROTOCOL_AND_FAIRNESS_AUDIT.md"
+    ],
+    "protocol": "历史 Raw 与 CW full-network q50 柱色谱表示；每轮冻结 checkpoint；目标尺度来自 L333",
+    "seeds": "历史主协议 157 / 887 / 2357 / 6101 / 12203；图为表示示意",
+    "budget": "冻结任意已审计状态",
+    "metric": "q50 两路输出敏感度；512D CountSketch",
+    "denominator": "Raw s1/s2 来自每种子冻结 L333；CW 为 L333 C/W 总体标准差，ddof=0",
+    "what_claim_supported": "C/W 确切变换、区间位置与跨度、预测梯度的带符号哈希",
+    "what_claim_not_supported": "把输出梯度解释成候选的标签误差梯度，或把图上距离解释成真实学习收益",
+    "status": "verified",
+    "files": [
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P10_representation_pipeline.png",
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P10_representation_pipeline.svg",
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P10_representation_pipeline.pdf"
+    ],
+    "data_paths": [
+      "studies/reporting/advisor_ppt_assets_20261119/source_audit/IMPLEMENTED_MECHANISM_READOUTS.md"
+    ],
+    "script_paths": [
+      "studies/reporting/advisor_ppt_assets_20261119/scripts/plot_mechanisms.py"
+    ],
+    "qa": "人工核对中心、跨度符号、冻结尺度与 q50 输出索引；核对两输出全网雅可比压为 512 维；流程箭头和文本可读。",
+    "disposition": "新增可编辑科研图"
+  },
+  {
+    "id": "P11_acquisition_comparison",
+    "ppt_page": "P11",
+    "title_cn": "数值采集策略各自衡量什么",
+    "source_paths": [
+      "src/qgeognn_al/active_learning_v2/lcmd.py",
+      "src/qgeognn_al/active_learning_v2/maxdet.py",
+      "src/qgeognn_al/active_learning_v2/ivr.py",
+      "src/qgeognn_al/active_learning_v2/epig.py",
+      "src/qgeognn_al/active_learning_v2/sequential_acquisition.py",
+      "studies/active_learning/epig_prediction_oriented_v2_20261117/acquisition_v2.py",
+      "studies/active_learning/epig_prediction_oriented_v2_20261117/LIMITATIONS.md"
+    ],
+    "protocol": "源码和 EPIG 原论文支持的分类概念示意；二维几何和方差符号为示意",
+    "seeds": "不适用",
+    "budget": "不适用",
+    "metric": "几何覆盖、条件 log-det、积分方差、潜在函数信息、目标预测互信息",
+    "denominator": "示意无实验统计分母",
+    "what_claim_supported": "LCMD、MaxDet、Kernel-/GP-IVR、BALD 与 EPIG 各自的代理目标；Numerical Hybrid 的分歧筛选与 latent 覆盖",
+    "what_claim_not_supported": "实验性能曲线、BALD 五种子 Row 结果、两种 IVR 的代理可互换或同排名",
+    "status": "verified",
+    "files": [
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P11_acquisition_comparison.png",
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P11_acquisition_comparison.svg",
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P11_acquisition_comparison.pdf"
+    ],
+    "data_paths": [
+      "studies/reporting/advisor_ppt_assets_20261119/source_audit/IMPLEMENTED_MECHANISM_READOUTS.md"
+    ],
+    "script_paths": [
+      "studies/reporting/advisor_ppt_assets_20261119/scripts/plot_mechanisms.py"
+    ],
+    "qa": "对照本地目标定义及 Bickford Smith et al., AISTATS 2023（https://proceedings.mlr.press/v206/bickfordsmith23a.html）；五个图例均为示意；无性能坐标或臆造统计量。",
+    "disposition": "新增可编辑科研图"
+  },
+  {
+    "id": "P18_qgeognn_condition_path",
+    "ppt_page": "P18",
+    "title_cn": "QGeoGNN-V2 的条件补充与分位数输出",
+    "source_paths": [
+      "src/qgeognn_al/data.py",
+      "src/qgeognn_al/models/qgeognn_v2.py",
+      "src/qgeognn_al/schemas/conditions.py",
+      "studies/active_learning/volume_response_retry_audit_20261117/MODEL_ARCHITECTURE_AUDIT.md"
+    ],
+    "protocol": "当前主分支 QGeoGNN-V2 结构，原始成立的模型拓扑与输入字段",
+    "seeds": "模型结构示意",
+    "budget": "不适用",
+    "metric": "Density × Sample Volume；加法融合；每端点三个分位数",
+    "denominator": "八维条件输入；二维响应；共用线性层的六个通道",
+    "what_claim_supported": "上样量经线性 8→16→128 条件支路，与图池化输出逐元素相加，接共享头和 eval clamp",
+    "what_claim_not_supported": "样品体积有独立原始通路、串联融合、唯一因果瓶颈、分位数联合置信",
+    "status": "verified",
+    "files": [
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P18_qgeognn_condition_path.png",
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P18_qgeognn_condition_path.svg",
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P18_qgeognn_condition_path.pdf"
+    ],
+    "data_paths": [
+      "studies/reporting/advisor_ppt_assets_20261119/source_audit/IMPLEMENTED_MECHANISM_READOUTS.md"
+    ],
+    "script_paths": [
+      "studies/reporting/advisor_ppt_assets_20261119/scripts/plot_mechanisms.py"
+    ],
+    "qa": "逐字段核对 edge_attr 与 typed_inputs；核对源码 pooled + residual、Linear(128,6)→ReLU、推理截断和输出顺序；两个通路和同一预测头清楚。",
+    "disposition": "新增可编辑科研图"
+  }
+]

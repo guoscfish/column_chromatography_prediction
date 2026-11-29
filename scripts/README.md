@@ -2,15 +2,14 @@
 
 从仓库根目录使用 Conda `fish` 环境。入口存在并不意味着需要重新启动实验；复现先核对冻结协议和输出目录。
 
-## 当前报告与续跑
+## 已完成研究的报告入口
 
-- NoCW 当前控制器为 `studies/run_qgeognn_v2_row_llm_nocw_resume_887_r09.py`。只读预检：`KMP_DUPLICATE_LIB_OK=TRUE python scripts/studies/run_qgeognn_v2_row_llm_nocw_resume_887_r09.py validate`。监督器已运行，勿重复启动；它兼容六种历史/当前 worker 入口；887 使用 resume_887_r09，其他在飞 worker 保持原入口，2357 round15 等待单独授权。
-- [NoCW 最新报告](../reports/nocw_progress_20261030/REPORT.md)集中给出进度、修订哈希和曲线。`python reports/nocw_progress_20261030/plot_comparison.py` 只读取本地冻结拟合与监控快照，无训练或 API 调用；新克隆可直接读取已提交曲线 JSON/图。
-- NoCW 全部到 L1005 后须通过 resume 适配器 `activate(); validate(); retry.report(1005)` 审计，保留六轮六答案例外，以及仅 6101 round11、887 round09 新增请求的完整哈希提示；不能用旧三答案入口代替。
-
-- `report_free_lcmd.py`：五种子 Free / LCMD 的最终验证结果与三组图。`--from-snapshot reports/free_llm_five_seeds_to1485_20261024/figures` 可离线重绘；`--output` 指定独立输出；`--require-complete` 拒绝不完整轨迹。
-- 正在运行的监督器和冻结续跑入口见[当前报告](../reports/free_lcmd_five_seeds_to1485_20261026/REPORT.md)及其清单。保持单一进程所有权，避免重复启动。
-- `report_active_learning_snapshot.py`：10 月 13 日两种子和双专家的历史快照读取器，不维护当前五种子进度。
+| 研究 | 报告与复现入口 |
+| --- | --- |
+| NoCW 与 CW-gradient LCMD | 五种子均已完成至 L1485。可直接核对[配对结果](../studies/active_learning/nocw_vs_cw_lcmd_five_to1485_20261112/reports/paired_summary.json)和[逐预算曲线](../studies/active_learning/nocw_vs_cw_lcmd_five_to1485_20261112/reports/validation_curves.csv)。 |
+| CW-visible Free32 | 五种子均已完成至 L1485。原始运行回执的再导出命令见[最终报告](../reports/free_cw_final_20261112/README.md)。 |
+| 历史混合模型 Free32 与原梯度 LCMD32 | `report_free_lcmd.py` 可从已提交的数值快照离线重绘，命令见[历史对照报告](../reports/free_lcmd_five_seeds_to1485_20261026/REPORT.md#重绘与复现)。 |
+| EPIG v2 与 IVR | 五种子均已完成至 L1005。[研究说明](../studies/active_learning/epig_prediction_oriented_v2_20261117/README.md)提供封存检查、科学证据核验和报告刷新命令。 |
 
 ## 研究入口
 

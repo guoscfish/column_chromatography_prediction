@@ -89,7 +89,9 @@ def test_free_llm_and_active_learning_files_remain_versioned() -> None:
     original = set(subprocess.check_output(["git", "ls-tree", "-r", "--name-only", base, "--", *roots], cwd=ROOT).decode().splitlines())
     moved_docs = {record["path"] for record in scope["document_merges"]}
     archived_transfer = {record["path"] for record in scope["removed_files"] if record["path"].startswith(("studies/active_learning/transfer/", "reports/a1_a2_audit_20261013/"))}
-    expected = original - moved_docs - archived_transfer
+    retirements = json.loads((ROOT / "docs/repository/RETIREMENTS.json").read_text())
+    retired_reports = {record["path"] for record in retirements["records"] if record["path"].startswith("reports/")}
+    expected = original - moved_docs - archived_transfer - retired_reports
     current = set(_tracked())
     assert expected <= current, sorted(expected - current)
     assert all((ROOT / name).is_file() for name in expected)

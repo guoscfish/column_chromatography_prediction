@@ -88,7 +88,7 @@ learned λ逐状态/端点为：
 
 ## 资源、测试与可复现性
 
-本机现有chromatography环境、CPU单线程、float64。32fit合计55.13秒（含condition计算），A采集合计3.66秒、B采集合计2.77秒；这些是分项计算时间，不含全部文件哈希/I/O。按方法fit时间为GNN11.81、fixed1 13.33、learned16.91、容量control13.09秒。额外32个冻结posterior精确重建与B诊断耗时16.58秒，不优化参数。无模型下载、依赖安装、付费API或新编码器forward。
+原实验使用 Conda `chromatography` 环境，CPU 单线程，float64。32fit合计55.13秒（含condition计算），A采集合计3.66秒、B采集合计2.77秒；这些是分项计算时间，不含全部文件哈希/I/O。按方法fit时间为GNN11.81、fixed1 13.33、learned16.91、容量control13.09秒。额外32个冻结posterior精确重建与B诊断耗时16.58秒，不优化参数。无模型下载、依赖安装、付费API或新编码器forward。
 
 `test_kernel_fusion.py`共12项通过（7.10秒），覆盖λ0与旧GNN严格嵌套、单位对角PSD、五个MLL标量有限差分、latent/observation分离、容量control语言独立、训练专属变换、非法输入、重复行、state/feature身份、test索引拒绝、cache哈希篡改拒绝、posterior恢复一致及seed元数据回归。`phase3/reproduction.json`确认32个posterior按冻结参数重建后，416行均值/方差与已存结果差异不超过1e-10；无重拟合。
 
@@ -97,9 +97,9 @@ learned λ逐状态/端点为：
 可重运行命令（项目根目录执行；runner复用已完成条目，不覆盖旧研究）：
 
 ```bash
-env KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 /Users/fish/miniforge3/envs/chromatography/bin/python studies/active_learning/gollum_adaptation_fusion_20261106/run_phase3.py
-env KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 /Users/fish/miniforge3/envs/chromatography/bin/python studies/active_learning/gollum_adaptation_fusion_20261106/reproduce_phase3.py
-env KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 /Users/fish/miniforge3/envs/chromatography/bin/python -m pytest -q studies/active_learning/gollum_adaptation_fusion_20261106/test_kernel_fusion.py
+env KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 conda run --no-capture-output -n fish python studies/active_learning/gollum_adaptation_fusion_20261106/run_phase3.py
+env KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 conda run --no-capture-output -n fish python studies/active_learning/gollum_adaptation_fusion_20261106/reproduce_phase3.py
+env KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 conda run --no-capture-output -n fish python -m pytest -q studies/active_learning/gollum_adaptation_fusion_20261106/test_kernel_fusion.py
 ```
 
 决定：本轮加性核实现和数值测试通过，科学概率门槛未通过。对“比Frozen concat更稳定/更优”“语言核有可靠增量”“可直接进入正式QGeoGNN AL”均为No-Go。保留候选排序探索的条件性用途，但需先改善表示/模板鲁棒性并在合法训练外数据验证概率或排名信息价值。Residual为Not Yet Testable，Factorized仅设计；不自动增加融合结构或启动AL。

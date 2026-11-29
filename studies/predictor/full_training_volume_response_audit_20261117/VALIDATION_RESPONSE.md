@@ -65,4 +65,4 @@
 
 混合对一个端点曾用于训练，不能当作两端未见泛化；不并入上面的validation结果。
 
-复现：`/Users/fish/miniforge3/envs/chromatography/bin/python -B studies/predictor/full_training_volume_response_audit_20261117/analyze_formal.py`。需要先运行coverage与正式预测脚本；全部label receipts、scoring子集、预测/源码SHA写入`formal_response_inputs.json`与`formal_label_access_receipts.json`。0新训练、0LLM/API。
+复现：`conda run --no-capture-output -n fish python -B studies/predictor/full_training_volume_response_audit_20261117/analyze_formal.py`。需要先运行coverage与正式预测脚本；全部label receipts、scoring子集、预测/源码SHA写入`formal_response_inputs.json`与`formal_label_access_receipts.json`。0新训练、0LLM/API。

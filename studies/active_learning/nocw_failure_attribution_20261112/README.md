@@ -35,10 +35,10 @@
 | E | `next_al_precheck.py`、`verify_next_al_independent.py` | `next_al_precheck.csv` |
 | 封存 | `finalize_attribution.py` | `INPUT_MANIFEST.json`、`verification/output_manifest.json` |
 
-现有环境：`/Users/fish/miniforge3/envs/chromatography/bin/python`，使用`-B`避免向历史目录写pyc。numpy/pandas/scipy/torch/torch-geometric/RDKit均为本地已有依赖，没有下载模型或安装新库。正式重放前先验证源锁：
+使用已有 Conda `fish` 环境，使用`-B`避免向历史目录写pyc。numpy/pandas/scipy/torch/torch-geometric/RDKit均为本地已有依赖，没有下载模型或安装新库。正式重放前先验证源锁：
 
 ```sh
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /Users/fish/miniforge3/envs/chromatography/bin/python -B studies/active_learning/nocw_failure_attribution_20261112/scripts/finalize_attribution.py --check
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 conda run --no-capture-output -n fish python -B studies/active_learning/nocw_failure_attribution_20261112/scripts/finalize_attribution.py --check
 ```
 
 重新计算A/B/C/E分析需原本地hash绑定的input/catalog/feedback/缓存；缺失时应停止并报告，不重建新标签。D的脚本采用write-once协议冻结和不覆盖已有fit的执行槽，上限16；不要以复现为由删除runtime后追加训练或扩成60fits。未来重训需要新授权/新版本目录。本次已有成功fit应只读复核。

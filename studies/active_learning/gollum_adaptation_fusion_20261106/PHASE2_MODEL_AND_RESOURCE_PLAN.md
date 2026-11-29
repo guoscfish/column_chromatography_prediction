@@ -23,7 +23,7 @@ Qwen3 pooling、EOS及训练目标有[官方技术报告](https://arxiv.org/html
 
 ## 已检查的本地资源
 
-硬件为 Apple M4 MacBook Air、24 GB统一内存，Metal硬件存在。当前受控 Python 运行时 CUDA不可用，MPS已编译但 `is_available=False`，因此本轮按CPU规划。默认系统python缺少研究库；复用现有 `chromatography` conda环境（Python3.11.14），不创建新环境。
+硬件为 Apple M4 MacBook Air、24 GB统一内存，Metal硬件存在。当前受控 Python 运行时 CUDA不可用，MPS已编译但 `is_available=False`，因此本轮按CPU规划。默认系统python缺少研究库；原预飞复用了 Conda `chromatography` 环境（Python 3.11.14）。下方复现命令使用 Conda `fish`。
 
 已安装 Torch2.13.0、Transformers5.4.0、safetensors0.7.0、NumPy2.4.6、SciPy1.17.1、pytest9.1.1；**PEFT、GPyTorch、BoTorch、sentencepiece缺失**。Transformers满足Qwen3官方最低4.51要求。`tokenizer.json` 快速实现可能不需要sentencepiece，但需真权重/本地完整快tokenizer文件验证后才能确认。原生Torch LoRA/GP实现可用于工程预飞；正式官方库一致性对照仍需要经授权安装/锁定依赖。
 
@@ -44,7 +44,7 @@ GP单个float64密集矩阵大小仅为8*N² bytes（L333约0.85MiB，L1005约7.
 ## 恢复命令（只读取已获授权准备好的本地文件）
 
 ```bash
-export PYTHON_BIN=/Users/fish/miniforge3/envs/chromatography/bin/python
+export PYTHON_BIN="$(conda run -n fish python -c 'import sys; print(sys.executable)')"
 export KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 "$PYTHON_BIN" studies/active_learning/gollum_adaptation_fusion_20261106/phase2/preflight.py --model-id google-t5/t5-base --kind t5 --revision a9723ea7f1b39c1eae772870f3b547bf6ef7e6c1 --steps 3 --output studies/active_learning/gollum_adaptation_fusion_20261106/phase2/t5_authorized_preflight.json
 "$PYTHON_BIN" studies/active_learning/gollum_adaptation_fusion_20261106/phase2/preflight.py --model-id Qwen/Qwen3-Embedding-0.6B --kind qwen3_embedding --revision 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3 --steps 3 --output studies/active_learning/gollum_adaptation_fusion_20261106/phase2/qwen3_authorized_preflight.json

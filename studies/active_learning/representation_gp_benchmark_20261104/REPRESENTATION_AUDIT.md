@@ -51,4 +51,4 @@ L333、L525、L813 的 Raw 特征位于同状态的 `acquisition_artifacts/curre
 
 已执行 4 项合成单元测试，全部通过：拒绝 test/未知及重复 indices；标准化只用当前训练行；拒绝响应列；同分子条件变化可改变结构化表示。另对真实 seed157/L333 的 2 个 L 行与 1 个 validation 行执行冻结 hidden 预检，输出 3×128 与 q50 的 3×2，全 finite；3 行提取耗时约 0.023 秒，不含模型及图缓存加载。未运行大规模梯度计算，未训练 GNN。
 
-现有 chromatography 环境具备依赖。独立进程遇到重复 libomp 初始化时，采用仓库 README 已有的 `KMP_DUPLICATE_LIB_OK=TRUE` 调用设置，不安装或修改依赖环境。
+上述历史验证使用 `chromatography` 环境。现在从 [README 的复现入口](README.md#运行) 使用 Conda `fish`，其中保留了处理重复 libomp 初始化的 `KMP_DUPLICATE_LIB_OK=TRUE` 设置。

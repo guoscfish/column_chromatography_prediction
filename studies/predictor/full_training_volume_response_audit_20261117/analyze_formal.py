@@ -150,7 +150,7 @@ def write_reports(per_model: pd.DataFrame, equal: pd.DataFrame, row_metrics: pd.
                 "整体combined NRMSE严格沿用官方`sqrt(0.5*((RMSE_V1/scale_V1)^2+(RMSE_V2/scale_V2)^2))`，不是两个normalized RMSE的算术均值。完整416行validation与历史记录的逐指标核验见`formal_validation_metric_checks.csv`（容差1e-6）；R1公式修复审计保存在`formal_row_metric_R1_fix.json`。原validation用于best checkpoint选择，因此这里是原冻结validation的条件泛化描述，不是新独立test；不同Row seed的validation组成也不同。V strict pairs仅44–48对、35–39个分子、39–42个系列，足以作本域描述，但仍不支持把所有pair视为独立重复。没有放宽条件、借test凑样本或按结果筛选分子。",
                 "## 部分已见的混合对（单列）", "", markdown(main[main.exposure.eq("train_validation")][measures]), "",
                 "混合对一个端点曾用于训练，不能当作两端未见泛化；不并入上面的validation结果。"])
-        lines.extend(["", "复现：`/Users/fish/miniforge3/envs/chromatography/bin/python -B studies/predictor/full_training_volume_response_audit_20261117/analyze_formal.py`。需要先运行coverage与正式预测脚本；全部label receipts、scoring子集、预测/源码SHA写入`formal_response_inputs.json`与`formal_label_access_receipts.json`。0新训练、0LLM/API。"])
+        lines.extend(["", "复现：`conda run --no-capture-output -n fish python -B studies/predictor/full_training_volume_response_audit_20261117/analyze_formal.py`。需要先运行coverage与正式预测脚本；全部label receipts、scoring子集、预测/源码SHA写入`formal_response_inputs.json`与`formal_label_access_receipts.json`。0新训练、0LLM/API。"])
         (OUT / path).write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 

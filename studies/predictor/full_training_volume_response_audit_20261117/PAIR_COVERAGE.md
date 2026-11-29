@@ -64,8 +64,8 @@ train_train 衡量已见端点上的拟合；validation_validation 才是两端�
 ## 复现与范围
 
 ```bash
-/Users/fish/miniforge3/envs/chromatography/bin/python studies/predictor/full_training_volume_response_audit_20261117/data_boundary.py
-/Users/fish/miniforge3/envs/chromatography/bin/python -m pytest -q studies/predictor/full_training_volume_response_audit_20261117/tests/test_data_boundary.py
+conda run --no-capture-output -n fish python studies/predictor/full_training_volume_response_audit_20261117/data_boundary.py
+conda run --no-capture-output -n fish python -m pytest -q studies/predictor/full_training_volume_response_audit_20261117/tests/test_data_boundary.py
 ```
 
 覆盖表只回答哪些身份可比，不替代预测响应评价。AL共同对由独立模块按相同pair身份及每个正式seed的角色再分层；不同Row seed共享数据，不能当作独立随机种子配对实验。

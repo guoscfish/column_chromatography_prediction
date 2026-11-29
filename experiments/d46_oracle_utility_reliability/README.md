@@ -22,9 +22,12 @@ Mode `bounded`. Bounded uses target optimization seeds 4601/4602/4603, and each 
 Sign consistency, all pairwise ranking Spearman values, balanced one-way random-effects variance/ICC(1,1), paired 2000-resample test-row bootstrap, D45/D46 Spearman/MAE/sign agreement, and strata summaries.
 
 ## H. Exact commands
+
+Use the [D45 historical checkout setup](../d45_oracle_marginal_utility/README.md#h-exact-commands) through the `export` commands. From that checkout, run D46 in Conda `fish` with separate output directories for the two modes.
+
 ```bash
-KMP_DUPLICATE_LIB_OK=TRUE conda run --no-capture-output -n chromatography python scripts/run_d46_oracle_utility_reliability.py --mode smoke --output experiments/reproductions/d46_oracle_reliability_smoke
-KMP_DUPLICATE_LIB_OK=TRUE conda run --no-capture-output -n chromatography python scripts/run_d46_oracle_utility_reliability.py --mode bounded
+conda run --no-capture-output -n fish python -B scripts/run_d46_oracle_utility_reliability.py --mode smoke --output "$repro_root/d46-smoke"
+conda run --no-capture-output -n fish python -B scripts/run_d46_oracle_utility_reliability.py --mode bounded --output "$repro_root/d46-bounded"
 ```
 
 ## I. Outputs

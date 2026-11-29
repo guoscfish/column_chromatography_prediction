@@ -221,7 +221,7 @@ def write_audit() -> None:
         '## 执行边界与下游隔离', '',
         '本loader程序及14项契约测试不读取任何target CSV、标签或正式predictions.gz。初始人工式shell检查曾误把qualification_dataset_manifest.csv列为sed的第二个文件参数；sed行号跨文件累计，工具实际只返回第一个row split的4行元数据，没有返回目标值或该manifest中的ID，但进程确打开并顺读了目标承载文件。该范围失误已向主审计披露，不能把整个工具历史描述为从未打开过目标文件；它未进入loader、标签或评分输入。', '',
         '主审计另有事故预览ID的全局quarantine；后续所有新评分须先排除该集合，独立结果QA也以此为硬门。排除评分行不改变原模型3330行训练事实、任何原始source split或权重。本报告仅核验原模型身份，不把排除后的评分子集重新称为其训练清单。', '',
-        '复现：`PYTHONDONTWRITEBYTECODE=1 /Users/fish/miniforge3/envs/chromatography/bin/python -B studies/predictor/full_training_volume_response_audit_20261117/checkpoint_audit.py`。新manifest记录loader实际读取的配置、split、权重及源码SHA，并在结束时再次核对未变化。自动审计与测试均0新训练、0模型forward、0LLM/API、0标签数组访问；不更改旧checkpoint或报告。']
+        '复现：`PYTHONDONTWRITEBYTECODE=1 conda run --no-capture-output -n fish python -B studies/predictor/full_training_volume_response_audit_20261117/checkpoint_audit.py`。新manifest记录loader实际读取的配置、split、权重及源码SHA，并在结束时再次核对未变化。自动审计与测试均0新训练、0模型forward、0LLM/API、0标签数组访问；不更改旧checkpoint或报告。']
     (OUT/'CHECKPOINT_AUDIT.md').write_text('\n'.join(lines)+'\n')
     print(json.dumps(dict(status='PASS', seeds=list(EXPECTED_SHA256), source_files=len(SOURCES), native_v2=True,
                          training_rows=[i['training_rows'] for i in identities], conversion_performed=False)))

@@ -82,14 +82,20 @@ studies/**/*.lock
 .pytest_cache/
 
 # Monitor console streams and kernel locks are local process state.
+reports/runtime/
 reports/**/*.log
 reports/**/*.lock
 reports/**/matplotlib_cache/
+reports/remote_random_hybrid_gpu_20261124/evidence/remote/benchmarks/**/*.pt
+
+# Regenerate presentation bundles from the tracked assets.
+studies/reporting/advisor_ppt_20261118/PPT_ASSETS.zip
+studies/reporting/advisor_ppt_assets_20261119/PPT_ASSETS.zip
 
 # Recomputable acquisition feature arrays; keep contracts and feature hashes.
 studies/**/current_center_width_gradient_features.npz
 
-# High-volume CW retry sidecars are exported losslessly in reports/cw_retry_evidence_*.
+# High-volume CW retry sidecars are exported losslessly in reports/free_cw_final_20261112/.
 # Keep originals locally for cumulative accounting and worker recovery.
 studies/active_learning/free_cw_sol61_xhigh_five_to1485_20261101/selections/**/attempt_*.json
 studies/active_learning/free_cw_sol61_xhigh_five_to1485_20261101/selections/**/stream_*.json

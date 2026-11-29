@@ -4,33 +4,33 @@
 
 ## 复现
 
-从仓库根目录运行。已验证环境为`/Users/fish/miniforge3/envs/chromatography/bin/python`，需要NumPy2、pandas、SciPy、RDKit、matplotlib、pytest。无需LLM凭据、GPU或网络。所有脚本只写本目录派生产物，不运行训练或label store。
+从仓库根目录运行。使用已有 Conda `fish` 环境，需要NumPy2、pandas、SciPy、RDKit、matplotlib、pytest。无需LLM凭据、GPU或网络。所有脚本只写本目录派生产物，不运行训练或label store。
 
 只使用本目录派生CSV重新组装与绘图：
 
 ```sh
 MPLCONFIGDIR=/tmp/hybrid_loading_audit_mpl OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \
-/Users/fish/miniforge3/envs/chromatography/bin/python studies/active_learning/hybrid_loading_cap_audit_20261029/assemble_audit.py
+conda run --no-capture-output -n fish python studies/active_learning/hybrid_loading_cap_audit_20261029/assemble_audit.py
 MPLCONFIGDIR=/tmp/hybrid_loading_audit_mpl OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \
-/Users/fish/miniforge3/envs/chromatography/bin/python studies/active_learning/hybrid_loading_cap_audit_20261029/render_report.py
+conda run --no-capture-output -n fish python studies/active_learning/hybrid_loading_cap_audit_20261029/render_report.py
 ```
 
 完整读取历史冻结来源（要求本机gitignored runtime齐全；缺失会报错，不自动训练/重建）：
 
 ```sh
 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \
-/Users/fish/miniforge3/envs/chromatography/bin/python studies/active_learning/hybrid_loading_cap_audit_20261029/provenance_analysis.py
+conda run --no-capture-output -n fish python studies/active_learning/hybrid_loading_cap_audit_20261029/provenance_analysis.py
 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \
-/Users/fish/miniforge3/envs/chromatography/bin/python studies/active_learning/hybrid_loading_cap_audit_20261029/selection_analysis.py
+conda run --no-capture-output -n fish python studies/active_learning/hybrid_loading_cap_audit_20261029/selection_analysis.py
 MPLCONFIGDIR=/tmp/hybrid_loading_audit_mpl OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \
-/Users/fish/miniforge3/envs/chromatography/bin/python studies/active_learning/hybrid_loading_cap_audit_20261029/geometry_analysis.py
+conda run --no-capture-output -n fish python studies/active_learning/hybrid_loading_cap_audit_20261029/geometry_analysis.py
 ```
 
 按上述顺序后再运行组装、报告；测试和最终产物哈希：
 
 ```sh
 MPLCONFIGDIR=/tmp/hybrid_loading_audit_mpl OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \
-/Users/fish/miniforge3/envs/chromatography/bin/python studies/active_learning/hybrid_loading_cap_audit_20261029/verify_audit.py
+conda run --no-capture-output -n fish python studies/active_learning/hybrid_loading_cap_audit_20261029/verify_audit.py
 ```
 
 这属于离线历史分析重放，不是阶段B的mock选择dry-run。B实现、B约束单元测试和B dry-run均按反证门暂停，不能把分析测试冒称B已通过。

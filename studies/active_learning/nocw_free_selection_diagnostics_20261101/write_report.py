@@ -243,7 +243,7 @@ L525 NoCW低于Free，5/5seed同向；L813为4/5更高，L973为5/5更高。三s
 从仓库根目录复现本快照（不需要LLM凭据、GPU或训练入口）：
 
 ```sh
-PY=/Users/fish/miniforge3/envs/chromatography/bin/python
+PY="$(conda run -n fish python -c 'import sys; print(sys.executable)')"
 D=studies/active_learning/nocw_free_selection_diagnostics_20261101
 export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 "$PY" "$D/analyze.py"

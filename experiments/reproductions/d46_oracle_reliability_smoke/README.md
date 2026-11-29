@@ -22,10 +22,8 @@ Mode `smoke`. Bounded uses target optimization seeds 4601/4602/4603, and each re
 Sign consistency, all pairwise ranking Spearman values, balanced one-way random-effects variance/ICC(1,1), paired 2000-resample test-row bootstrap, D45/D46 Spearman/MAE/sign agreement, and strata summaries.
 
 ## H. Exact commands
-```bash
-KMP_DUPLICATE_LIB_OK=TRUE conda run --no-capture-output -n chromatography python scripts/run_d46_oracle_utility_reliability.py --mode smoke --output experiments/reproductions/d46_oracle_reliability_smoke
-KMP_DUPLICATE_LIB_OK=TRUE conda run --no-capture-output -n chromatography python scripts/run_d46_oracle_utility_reliability.py --mode bounded
-```
+
+Follow the [D46 reproduction commands](../../d46_oracle_utility_reliability/README.md#h-exact-commands) to run from the historical checkout in Conda `fish`. The smoke run writes its results to `$repro_root/d46-smoke`.
 
 ## I. Outputs
 Compact metrics/audits, per-test-row predictions, reliability tables, variance JSON, five plots, and a hash-guarded gitignored runtime/progress tree.

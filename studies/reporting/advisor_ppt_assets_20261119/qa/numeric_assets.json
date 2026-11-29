@@ -1,0 +1,158 @@
+[
+  {
+    "id": "P06_combined_learning_curves",
+    "ppt_page": "P06",
+    "title_cn": "Free LLM、CW-LCMD 与随机采样的学习曲线",
+    "source_paths": [
+      "studies/reporting/advisor_ppt_20261118/sources/performance_curves.csv",
+      "studies/reporting/advisor_ppt_20261118/sources/PERFORMANCE_NOTES.md",
+      "studies/reporting/advisor_ppt_20261118/scripts/plot_performance.py",
+      "studies/active_learning/llm_decision_behavior_audit_20261116/row_curves.csv",
+      "studies/active_learning/nocw_vs_cw_lcmd_five_to1485_20261112/reports/final_five_seed_L1485_20261116/validation_curves.csv",
+      "reports/free_cw_final_20261112/validation_curves.csv",
+      "reports/six_methods_both_free_20261112/validation_curves.csv",
+      "studies/active_learning/comprehensive_history_diagnostics_20261112/tables/round_metrics.csv",
+      "studies/active_learning/comprehensive_history_diagnostics_20261112/EXPERIMENT_INVENTORY.md"
+    ],
+    "protocol": "4g Row 开发验证。QGeoGNN-V2，L333 冻结端点尺度，B32 历史轨迹，五 seed 等权原始检查点。",
+    "seeds": "157, 887, 2357, 6101, 12203",
+    "budget": "四条历史长窗 L333–L1485。Random32 五 seed 共同比较到 L1005。",
+    "metric": "combined validation NRMSE（越低越好）。均值与 ±1 seed 样本标准差。",
+    "denominator": "四方法 × 5 seed × 37 点，加 Random32 5 seed × 22 点，共 850 个逐 seed 原始档点。每个 seed 的验证集 416 行。",
+    "what_claim_supported": "同一轴上观察共同窗内五策略的误差变化，以及四条长窗轨迹到 L1485 的表现。",
+    "what_claim_not_supported": "五 seed Random32 长窗比较、跨预算窗 AULC 排名或纯 Prompt 消融。",
+    "status": "verified",
+    "files": [
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P06_combined_learning_curves.png",
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P06_combined_learning_curves.svg",
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P06_combined_learning_curves.pdf"
+    ],
+    "data_paths": [
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P06_combined_learning_curves_plot_data.csv"
+    ],
+    "script_paths": [
+      "studies/reporting/advisor_ppt_assets_20261119/scripts/audit_numeric_learning.py",
+      "studies/reporting/advisor_ppt_assets_20261119/scripts/plot_numeric_learning.py"
+    ],
+    "qa": "人工查读 PDF 投影预览，五条曲线、离散度带和 Random32 终点可辨。核对 850 个原始点及每预算的固定五 seed。图上 Random32 五 seed 均值在 L1005 截止。",
+    "disposition": "P06 新版主图"
+  },
+  {
+    "id": "F02_five_seed_auc_vs_endpoint",
+    "ppt_page": "P06",
+    "title_cn": "长期面积与终点误差给出不同排名",
+    "source_paths": [
+      "studies/reporting/advisor_ppt_20261118/sources/performance_seed_metrics.csv",
+      "studies/reporting/advisor_ppt_20261118/sources/performance_summary.csv",
+      "studies/reporting/advisor_ppt_20261118/sources/PERFORMANCE_NOTES.md",
+      "studies/reporting/advisor_ppt_20261118/scripts/plot_performance.py",
+      "studies/active_learning/llm_decision_behavior_audit_20261116/row_curves.csv"
+    ],
+    "protocol": "4g Row；QGeoGNN-V2；历史观察性轨迹；seed 内配对，seed 间等权。",
+    "seeds": "157, 887, 2357, 6101, 12203",
+    "budget": "L333–L1485，分母 1152 训练行；终点 L1485",
+    "metric": "raw AULC 和 combined validation NRMSE",
+    "denominator": "4 策略 × 5 seed；AULC 按每个 seed 的实际预算梯形积分后除以 1152。",
+    "what_claim_supported": "CW-LCMD 的长窗 AULC 更低，New CW-Free 的单一末端均值更低。",
+    "what_claim_not_supported": "依据终点推定长窗标签效率，或将历史差异归因于一种 Prompt 配置。",
+    "status": "verified",
+    "files": [
+      "studies/reporting/advisor_ppt_20261118/plots/F02_five_seed_auc_vs_endpoint.png",
+      "studies/reporting/advisor_ppt_20261118/plots/F02_five_seed_auc_vs_endpoint.svg",
+      "studies/reporting/advisor_ppt_20261118/plots/F02_five_seed_auc_vs_endpoint.pdf"
+    ],
+    "data_paths": [
+      "studies/reporting/advisor_ppt_assets_20261119/source_audit/numeric_P06_long_curve_data.csv",
+      "studies/reporting/advisor_ppt_assets_20261119/source_audit/numeric_learning_seed_metrics.csv"
+    ],
+    "script_paths": [
+      "studies/reporting/advisor_ppt_assets_20261119/scripts/audit_numeric_learning.py",
+      "studies/reporting/advisor_ppt_assets_20261119/scripts/replot_reused_assets.py",
+      "studies/reporting/advisor_ppt_20261118/scripts/plot_performance.py"
+    ],
+    "qa": "人工核对原 PNG 预览中左右读数、同 seed 灰线和空心均值符号，投影值是原始逐点复算后的 3 位小数。原 SVG 使用字体轮廓。",
+    "disposition": "直接复用 20261118 封存图"
+  },
+  {
+    "id": "P12_combined_numeric_panels",
+    "ppt_page": "P12",
+    "title_cn": "两项研究中的数值采集策略学习曲线",
+    "source_paths": [
+      "studies/active_learning/comprehensive_history_diagnostics_20261112/tables/round_metrics.csv",
+      "studies/active_learning/comprehensive_history_diagnostics_20261112/tables/normalization_scales.csv",
+      "studies/active_learning/comprehensive_history_diagnostics_20261112/tables/additional_round_metrics.csv",
+      "studies/active_learning/comprehensive_history_diagnostics_20261112/PROTOCOL_AND_FAIRNESS_AUDIT.md",
+      "studies/active_learning/qgeognn_v2_row_kernel_ivr_b32/PROTOCOL.md",
+      "studies/active_learning/epig_prediction_oriented_v2_20261117/validation_curves.csv",
+      "studies/active_learning/epig_prediction_oriented_v2_20261117/seed_metrics.csv",
+      "studies/active_learning/epig_prediction_oriented_v2_20261117/reporting_manifest.json",
+      "studies/active_learning/epig_prediction_oriented_v2_20261117/EXPERIMENT_PROTOCOL.md",
+      "studies/active_learning/epig_prediction_oriented_v2_20261117/LIMITATIONS.md",
+      "studies/active_learning/epig_prediction_oriented_v2_20261117/reference/report/reference_comparisons.csv"
+    ],
+    "protocol": "双面板。左为原历史 Row 采集轨迹，右为固定 F0 Matérn-3/2 GP、P1 全参考与 conditional greedy B32 的配对开发实验。共用已核对 L333 初态、固定尺度、验证选模和 scratch 配置。",
+    "seeds": "157, 887, 2357, 6101, 12203",
+    "budget": "L333–L1005、22 档点，每步 32 行。GP 每臂 21 次后续拟合/seed。",
+    "metric": "4g Row combined validation NRMSE；梯形 raw AULC；L1005 NRMSE",
+    "denominator": "每策略 5 seed × 22 档点；每 seed 416 验证行；AULC 预算跨度 672；GP 5 seed × 2 臂 × 21 后续拟合。",
+    "what_claim_supported": "历史基线显示观察到的学习收益。GP 配对中 EPIG 五 seed 的 AULC 均较低，终点 2/5 较低。",
+    "what_claim_not_supported": "跨研究统一冠军排序、GP 原概率资格通过、MaxDet 五 seed 到 L1005 或正式 BALD 学习轨迹。",
+    "status": "exploratory",
+    "files": [
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P12_combined_numeric_panels.png",
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P12_combined_numeric_panels.svg",
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P12_combined_numeric_panels.pdf"
+    ],
+    "data_paths": [
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P12_combined_numeric_panels_plot_data.csv",
+      "studies/reporting/advisor_ppt_assets_20261119/source_audit/numeric_learning_seed_metrics.csv",
+      "studies/reporting/advisor_ppt_assets_20261119/source_audit/numeric_GP_paired_differences.csv",
+      "studies/reporting/advisor_ppt_assets_20261119/source_audit/numeric_GP_initial_alignment.csv",
+      "studies/reporting/advisor_ppt_assets_20261119/source_audit/numeric_GP_L333_reference_diagnostic.csv",
+      "studies/reporting/advisor_ppt_assets_20261119/source_audit/numeric_additional_validation_curves.csv",
+      "studies/reporting/advisor_ppt_assets_20261119/source_audit/numeric_learning_provenance.json"
+    ],
+    "script_paths": [
+      "studies/reporting/advisor_ppt_assets_20261119/scripts/audit_numeric_learning.py",
+      "studies/reporting/advisor_ppt_assets_20261119/scripts/plot_numeric_learning.py"
+    ],
+    "qa": "人工查看 PNG 及 PDF 独立渲染，确认双面板各有轴标签、粗细线可辨、逐点非单调和四对二方法读数表无重叠。核对左 440、右 220 个原始档点，SVG 含 53 个文本节点。PDF 单页，PNG 4000×2250。",
+    "disposition": "新增可编辑科研图"
+  },
+  {
+    "id": "P13_same_state_winner_heatmap",
+    "ppt_page": "P13",
+    "title_cn": "八个冻结锚点的策略赢家随状态改变",
+    "source_paths": [
+      "studies/active_learning/qgeognn_v2_same_state_branching/results/branch_results.csv",
+      "studies/active_learning/qgeognn_v2_same_state_branching/results/winner_matrix.csv",
+      "studies/active_learning/qgeognn_v2_same_state_branching/results/validation_metrics.csv",
+      "studies/active_learning/qgeognn_v2_same_state_branching/anchor_lineage_audit.csv",
+      "studies/active_learning/qgeognn_v2_same_state_branching/postfreeze_artifact_manifest.json",
+      "studies/active_learning/qgeognn_v2_same_state_branching/FINAL_REPORT.md"
+    ],
+    "protocol": "同一锚点冻结 L/U/checkpoint 的 24 条独立短分支，基于冻结后已公布测试聚合指标。",
+    "seeds": "157, 6101",
+    "budget": "锚点 L429 或 L653，各延伸 +32 和 +64 两个已完成档点",
+    "metric": "+32 / +64 combined test NRMSE 与两批 short-AULC；越低越好",
+    "denominator": "8 锚点 × 3 策略 × 2 后续拟合；每个锚点的 short-AULC 按 64 行归一化。",
+    "what_claim_supported": "已冻结锚点存在赢家的状态依赖，第一批与第二批端点赢家变化 5/8，两批 short-AULC 胜数 4/4/0。",
+    "what_claim_not_supported": "固定预算切换、已训练门控或一般化收益。",
+    "status": "exploratory",
+    "files": [
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P13_same_state_winner_heatmap.png",
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P13_same_state_winner_heatmap.svg",
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P13_same_state_winner_heatmap.pdf"
+    ],
+    "data_paths": [
+      "studies/reporting/advisor_ppt_assets_20261119/plots/P13_same_state_winner_heatmap_plot_data.csv",
+      "studies/reporting/advisor_ppt_assets_20261119/source_audit/numeric_learning_provenance.json"
+    ],
+    "script_paths": [
+      "studies/reporting/advisor_ppt_assets_20261119/scripts/audit_numeric_learning.py",
+      "studies/reporting/advisor_ppt_assets_20261119/scripts/plot_numeric_learning.py"
+    ],
+    "qa": "人工查看 PNG 和 PDF，8 行按种子/预算/来源可读，前三组各 8×3、每组每行仅一项红色胜者。72 数字和 24 个胜者来自主汇总，变更标记逐行与归档 winner_matrix 一致；SVG 125 个文本节点。PDF 单页，PNG 4000×2250。",
+    "disposition": "新增可编辑科研图"
+  }
+]

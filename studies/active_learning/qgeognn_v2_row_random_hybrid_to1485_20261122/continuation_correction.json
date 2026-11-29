@@ -1,0 +1,28 @@
+{
+  "recorded_shanghai": "2026-11-22T17:14:51+08:00",
+  "previous_entrypoint_sha256": "e62a7ff11efe696a45477791186c75bf1a512fe29bcea3b7605dff19f83ef6a2",
+  "entrypoint_sha256": "b7b99a6d9a9c1b3e90695bf84b020f88134516795b31807658e2a63d199f2227",
+  "original_protocol_audit_sha256": "90f2908d76c5b113ba875966f1f0bd520081be381a943eae0c26c25ce1a78652",
+  "first_failure": {
+    "method": "random",
+    "seed": 157,
+    "started": "2026-11-22T17:08:23+08:00",
+    "pid": 77215,
+    "status": "paused",
+    "last_verified_budget": 1005,
+    "next_budget": 1037,
+    "phase": "evaluation_fit",
+    "failure": "ValueError: active label count is outside the frozen budget schedule",
+    "ended": "2026-11-22T17:13:25+08:00",
+    "updated": "2026-11-22T17:13:25+08:00"
+  },
+  "preserved_fit_files": {
+    "best.pt": "8361d32ee87aa2f703a291652679204e26df89a5e05bce80bc82c510bd702f54",
+    "fit_audit.json": "0b5f7805e87ca9c6491f07bc22b6aa113f6170d60e9f4fed7a3c57134fe48d30",
+    "predictions.csv.gz": "df99adc236742105045d70b3cff51d28a377cee590a8c598883674c21b345ff5",
+    "history.csv": "7841d45f54fe71d3ffafb2074422e49f7a7885e37804a3e7741db7ef26d6a287"
+  },
+  "correction": "Apply the registered L333–L1485 extension schedule to the original label_budget guard in continuation workers. The counter formulas, training, and acquisition are unchanged. Validate and commit the existing Random seed 157 L1037 fit via the original cache logic. The restarted supervisor adopts active original workers and retries this known post-fit receipt failure after they release their arm locks.",
+  "supervisor_entrypoint_sha256": "8d3d2b6b97e90bd91b7397fc9f5ea85044f5588a36b99960309e0f726e861445",
+  "seal_existing_only": "Admit only existing complete fit and acquisition caches under the arm lock; leave the next fit queued."
+}

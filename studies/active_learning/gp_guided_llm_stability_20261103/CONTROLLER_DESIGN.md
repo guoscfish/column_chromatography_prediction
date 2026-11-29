@@ -143,8 +143,8 @@ diagnose_batch(posterior_covariance, noise_variance, batch_indices,
 从仓库根目录运行（当前系统 `python3` 没有 numpy；现有 Miniforge 的 `python` 可运行，无需安装）：
 
 ```sh
-/Users/fish/miniforge3/envs/chromatography/bin/python -B -m unittest discover -s studies/active_learning/gp_guided_llm_stability_20261103 -p test_controller.py -v
-/Users/fish/miniforge3/envs/chromatography/bin/python -B studies/active_learning/gp_guided_llm_stability_20261103/mock_controller_demo.py
+conda run --no-capture-output -n fish python -B -m unittest discover -s studies/active_learning/gp_guided_llm_stability_20261103 -p test_controller.py -v
+conda run --no-capture-output -n fish python -B studies/active_learning/gp_guided_llm_stability_20261103/mock_controller_demo.py
 ```
 
 当前 23 项测试覆盖联合 logdet 与边际求和的区别、异方差噪声、float64、无效矩阵/噪声、完整 496 对、同大小参考、参考域缺失/局部全局冲突不触发、严格单因素与假设引用、checkpoint 风险门禁、无全局距离门槛、逐组件输入漂移、B/C GP 漂移、内存队列无网络回退、完整 32 个提案修正、失败与未解决记录。

@@ -20,7 +20,7 @@ feedback, with at most three plan responses. Each correction still includes the
 complete catalog; no model-generated rationale is silently rewritten. Network
 failures have bounded retries and no automatic model or algorithmic fallback.
 
-## Run six cycles and evaluate
+## Reproduce the original six-cycle run
 
 From the repository root:
 
@@ -78,7 +78,7 @@ directories. These snapshots require their frozen source versions for exact repl
 trial runner for a previously frozen catalog (`--live` enables the actual request).
 It does not perform training and does not replace the formal six-cycle runner above.
 
-## Current completed results (2026-10-11)
+## L813 extension record (2026-10-11)
 
 CW16+LLM16 completed both seeds at 813 labels (15 batches each). Validation
 NRMSE is 0.322792/0.380292 for seeds 157/6101. Free completed 525/653 labels,
@@ -86,10 +86,8 @@ with validation NRMSE 0.645484/0.520703. The October 1 quota stop and October 9
 stop-after-621 request are historical; later authorization resumed the hybrid
 trajectory. These records do not authorize a new run.
 
-See the [latest matched-budget snapshot](../../../reports/active_learning_latest/REPORT.md)
-and [813-label comparison](../../../reports/llm_hybrid_complete_20261010/same_budget_metrics.json).
-The completed extension result and compatibility/cost receipts remain under
-`revisions/astra_high_full_pool_20261001/extension_authorized_to813/`.
+The extension's protocol, compatibility checks and cost receipts are archived with
+its [L813 records](revisions/astra_high_full_pool_20261001/extension_authorized_to813/).
 Historical Free correction deviations remain part of interpretation; two seeds
 and previously exposed splits provide development evidence, not confirmation.
 
@@ -106,8 +104,10 @@ tar -xzf studies/active_learning/qgeognn_v2_row_llm_scientist_v2/historical_runt
 
 Historical replay still needs the original code revision and local checkpoints.
 
-## Latest completed continuation (2026-10-13)
+## Two-seed continuation to L1005
 
-Free completed both seeds to813 in `free_sol_xhigh_continuation_20261012`; the later `sol_xhigh_hybrid_free_to1005_20261013` revision retains the inherited prefix and targets1005. Completed frozen endpoints are Hybrid845/813 and Free845/845 for seeds157/6101. The1005 target is incomplete; the pause receipt requires no recovery before2026-10-13 18:30 Asia/Shanghai. See the [current validation snapshot](../../../reports/active_learning_latest/REPORT.md) for same-budget comparisons.
+Free reached L813 on both seeds in `free_sol_xhigh_continuation_20261012`. The next revision reused those starts. Free32 and CW16+LLM16 each reached L1005 on seeds 157 and 6101. The L1005 validation NRMSE values were 0.345461 and 0.381487 for Free32, and 0.323092 and 0.373339 for CW16+LLM16, in seed order. [Completion record](revisions/sol_xhigh_hybrid_free_to1005_20261013/result.json), [per-seed result files](revisions/sol_xhigh_hybrid_free_to1005_20261013/)
 
 Free changed from Astra/high to Sol/xhigh after525/653 respectively; Hybrid changed after813. These mixed-model development trajectories do not isolate a model-only effect. Full requests and locks stay local; protocols, selections, measured feedback, costs and hashes remain versioned. Historical source files and frozen revisions remain immutable.
+
+The later five-seed Free32 comparison at L1485 is documented in the [historical Free32 and Gradient-LCMD32 final report](../../../reports/free_lcmd_five_seeds_to1485_20261026/REPORT.md).

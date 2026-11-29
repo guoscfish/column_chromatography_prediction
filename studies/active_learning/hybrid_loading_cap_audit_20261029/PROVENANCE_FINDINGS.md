@@ -101,8 +101,8 @@ Hybrid的整个333–813 AULC和813端点均在两个seed优于CW32，但**不�
 以上为未来条件性成本核算，不构成启动正式实验的授权。复现命令：
 
 ```bash
-/Users/fish/miniforge3/envs/chromatography/bin/python studies/active_learning/hybrid_loading_cap_audit_20261029/provenance_analysis.py
-/Users/fish/miniforge3/envs/chromatography/bin/python -m unittest discover -s studies/active_learning/hybrid_loading_cap_audit_20261029 -p test_provenance_analysis.py -v
+conda run --no-capture-output -n fish python studies/active_learning/hybrid_loading_cap_audit_20261029/provenance_analysis.py
+conda run --no-capture-output -n fish python -m unittest discover -s studies/active_learning/hybrid_loading_cap_audit_20261029 -p test_provenance_analysis.py -v
 ```
 
 12个测试覆盖阶段积分不重定标、缺点拒绝、owner边界、候选真值注入、非已观测证据ID、未冻结/提前揭示、数据包漏行、重复ID及实际输出完整性；全部通过。

@@ -69,7 +69,7 @@ kind 是本接口的语义类型，生产数据可用 `current_full_network_q50_
 运行：
 
 ```bash
-/Users/fish/miniforge3/envs/chromatography/bin/python -m unittest discover \
+conda run --no-capture-output -n fish python -m unittest discover \
   -s studies/active_learning/verifiable_scientific_agent_20261030 \
   -p test_numerical_critic.py -v
 ```

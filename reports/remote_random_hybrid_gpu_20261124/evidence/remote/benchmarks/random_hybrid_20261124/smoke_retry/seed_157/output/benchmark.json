@@ -1,0 +1,154 @@
+{
+  "scope": "isolated frozen L1005 workload; no formal trajectory was extended",
+  "method": "random",
+  "seed": 157,
+  "source_round": 21,
+  "training_config": {
+    "model_variant": "qgeognn_v2",
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "batch_size": 2048,
+    "maximum_epochs": 3,
+    "patience": 100,
+    "shuffle": "deterministic_each_epoch",
+    "loss_weights": {
+      "V1": 1.0,
+      "V2": 1.0
+    },
+    "checkpoint_selection": "validation_combined_normalized_rmse",
+    "test_during_training": false,
+    "architecture_changed": false,
+    "head_changed": false,
+    "condition_branch_changed": false,
+    "seed": 3000174,
+    "outer_seed": 157,
+    "cpu_threads": 2,
+    "split_sha256": "04c95c597835cc930f318d0f05177f274aec3112212ea39ab6ab62472cab5969"
+  },
+  "device": "cuda:0",
+  "cpu_threads": 2,
+  "source_sha256": "6cbe81311177ae178d10ff75a8f07c41c99a18648ec6104d2ffedca6e912d51c",
+  "graph_cache_sha256": "a48f8ea1ce4f89c5a1ea6d17466e7c7ffa0439edb8ec79bd8b765bad3a97c3ee",
+  "package_versions": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.5",
+    "torch": "2.10.0+cu128",
+    "torch-geometric": "2.7.0",
+    "rdkit": "2025.9.3",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.0"
+  },
+  "python": "3.12.3",
+  "setup_seconds": 5.4059736779890954,
+  "main_fit_wall_seconds": 1.560074237640947,
+  "acquisition_wall_seconds": 0.009617534931749105,
+  "round_wall_seconds": 1.5697757080197334,
+  "end_to_end_wall_seconds": 7.423106270842254,
+  "cpu_process_seconds": 7.276760840999998,
+  "peak_process_rss_bytes": 1953075200,
+  "main_fit": {
+    "outer_seed": 157,
+    "method": "random",
+    "round": 21,
+    "member": 0,
+    "fit_contract_hash": "64d75588926486078c5a8aa9eec61ce1f76485966521c59d5640fb223da96d56",
+    "initialization_seed": 2000160,
+    "initialization_hash": "27933d44c40fa421228312c0940f971cf44564d39c1cf128e0b3b1acf85d75f6",
+    "train_ids_hash": "e99a5f0d4a43b37963baaaec1833a06e3c2be0ce0554ef0253ec46ebc983a2b4",
+    "validation_ids_hash": "1c7360ea30a5bb2bbc04c1160ce749a6592ce89a5314acb6d1aa7bd7ce5d6ead",
+    "train_rows": 1005,
+    "validation_rows": 416,
+    "best_epoch": 3,
+    "epochs_run": 3,
+    "best_validation_combined_normalized_rmse": 1.9181380235998555,
+    "checkpoint_sha256": "20311d15a3ba5bbd515fe7ed9564ff922430c6bab78b1c1f6807c6dd3455892b",
+    "checkpoint_state_hash": "a2445ef69063486161641eb64fb277a6c844a96f387f46867548aa5fb7b18a55",
+    "prediction_sha256": "df984abdada1ef64b30809cd2646e85a83ecc1897601f10539d042a77dd3d8cf",
+    "prediction_rows": 417,
+    "training_seconds": 1.3756577488966286,
+    "test_labels_used_for_fit_or_checkpoint_selection": 0,
+    "test_graph_label_state": "zero_sentinel",
+    "model_variant": "qgeognn_v2",
+    "parameter_count": 458952,
+    "active_label_count": 1005,
+    "active_label_fraction_outer_train": 0.30180180180180183,
+    "shared_validation_label_count": 416,
+    "total_observed_non_test_labels": 1421,
+    "total_observed_fraction_full_dataset": 0.34134037953398993
+  },
+  "additional_fits": [],
+  "fit_timings": [
+    {
+      "training_seed": 3000174,
+      "epochs": 3,
+      "best_epoch": 3,
+      "epoch_wall_seconds_through_validation_prediction": [
+        0.8044904763810337,
+        0.2132187499664724,
+        0.20535216201096773
+      ],
+      "train_validation_checkpoint_seconds": 1.2376296883448958,
+      "first_parameter_max_abs_update": 0.003004087135195732
+    }
+  ],
+  "selected_count": 32,
+  "acquisition_contract_input": {
+    "outer_seed": 157,
+    "method": "random",
+    "source_round": 21,
+    "acquisition_round": 22,
+    "L_t_ids_hash": "e99a5f0d4a43b37963baaaec1833a06e3c2be0ce0554ef0253ec46ebc983a2b4",
+    "U_t_ids_hash": "3d95779f465a19de2b13538c2019362471aa9909b1c19d87e965b4d0360456f4",
+    "evaluation_checkpoint_sha256": "20311d15a3ba5bbd515fe7ed9564ff922430c6bab78b1c1f6807c6dd3455892b",
+    "evaluation_checkpoint_state_hash": "a2445ef69063486161641eb64fb277a6c844a96f387f46867548aa5fb7b18a55",
+    "endpoint_scales": {
+      "V1": 6.502957820892334,
+      "V2": 13.158523559570312
+    },
+    "batch_size": 32,
+    "feature_recomputed_from_current_model": false,
+    "centers_are_current_L_t": false,
+    "test_truth_access_count": 0
+  },
+  "label_access_audit": [
+    {
+      "purpose": "initial_fit",
+      "requested_rows": 333,
+      "requested_ids_hash": "1171988daf4e91eb3d866b44b1ba07f04a36e6f88eb953eda831b9c64c66854d",
+      "roles": "l0",
+      "acquisitions_frozen": false,
+      "predictions_frozen": false
+    },
+    {
+      "purpose": "initial_fit",
+      "requested_rows": 416,
+      "requested_ids_hash": "1c7360ea30a5bb2bbc04c1160ce749a6592ce89a5314acb6d1aa7bd7ce5d6ead",
+      "roles": "validation",
+      "acquisitions_frozen": false,
+      "predictions_frozen": false
+    },
+    {
+      "purpose": "after_acquisition_fit",
+      "requested_rows": 1005,
+      "requested_ids_hash": "e99a5f0d4a43b37963baaaec1833a06e3c2be0ce0554ef0253ec46ebc983a2b4",
+      "roles": "l0+u0",
+      "acquisitions_frozen": true,
+      "predictions_frozen": false
+    }
+  ],
+  "same_checkpoint_cpu_device_parity": {
+    "cpu_and_device_same_checkpoint_validation_rows": 416,
+    "max_abs_difference": 2.5033950805664062e-06,
+    "mean_abs_difference": 7.469385820968455e-08,
+    "rtol": 0.0003,
+    "atol": 0.0003,
+    "within_tolerance": true
+  },
+  "cuda_device_name": "NVIDIA GeForce RTX 3090",
+  "cuda": "12.8",
+  "tf32_matmul": "ieee",
+  "tf32_cudnn": "ieee",
+  "peak_allocated_cuda_bytes": 1125220864,
+  "peak_reserved_cuda_bytes": 1277165568
+}

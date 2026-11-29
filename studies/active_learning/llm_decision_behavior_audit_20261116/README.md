@@ -22,18 +22,18 @@
 
 ## 离线复现
 
-使用本机既有`/Users/fish/miniforge3/envs/chromatography/bin/python`，依赖NumPy、pandas、SciPy、Matplotlib、RDKit及测试用pytest。不联网、不安装依赖、不导入训练runner。当前无pyarrow/fastparquet，逐候选表以CSV交付；`PARQUET_UNAVAILABLE.txt`记录原因，不使用假Parquet扩展名。
+使用已有 Conda `fish` 环境，依赖NumPy、pandas、SciPy、Matplotlib、RDKit及测试用pytest。不联网、不安装依赖、不导入训练runner。当前无pyarrow/fastparquet，逐候选表以CSV交付；`PARQUET_UNAVAILABLE.txt`记录原因，不使用假Parquet扩展名。
 
 从仓库根目录运行只读检查：
 
 ```sh
-PYTHONDONTWRITEBYTECODE=1 /Users/fish/miniforge3/envs/chromatography/bin/python -B studies/active_learning/llm_decision_behavior_audit_20261116/run.py --check
+PYTHONDONTWRITEBYTECODE=1 conda run --no-capture-output -n fish python -B studies/active_learning/llm_decision_behavior_audit_20261116/run.py --check
 ```
 
 显式配置与完整重新计算入口（只重写本研究派生文件，先验证旧封存与本研究输入）：
 
 ```sh
-PYTHONDONTWRITEBYTECODE=1 /Users/fish/miniforge3/envs/chromatography/bin/python -B studies/active_learning/llm_decision_behavior_audit_20261116/run.py --config studies/active_learning/llm_decision_behavior_audit_20261116/config.json --recompute
+PYTHONDONTWRITEBYTECODE=1 conda run --no-capture-output -n fish python -B studies/active_learning/llm_decision_behavior_audit_20261116/run.py --config studies/active_learning/llm_decision_behavior_audit_20261116/config.json --recompute
 ```
 
 `config.json`固定来源、snapshot、方法、预算上限、500随机批、分箱与参考数。`collect.py`按这些路径逐文件绑定freeze/contract，不自动接入未来运行。协议盘点、Hybrid与偏好模块保留各自显式冻结解析路径及输入manifest；偏好参数为`--states ... --bootstrap 100 --negative-seeds 7001 7002 7003`。完整重算只做既存缓存距离、轻量Logit和统计，不重算GNN梯度或预测。全部原始本地缓存并非都随Git追踪；新clone缺输入会明确失败，不能自动生成不存在的状态。

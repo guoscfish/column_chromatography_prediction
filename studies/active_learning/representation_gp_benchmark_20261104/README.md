@@ -6,27 +6,27 @@
 
 ## 运行
 
-在仓库根目录使用已有、包含 torch / torch-geometric / RDKit / scipy / transformers 的 Python 3.11 或更新环境。模型仅从本地缓存加载，依赖和权重均不自动安装或下载。下列 `python` 指向该环境；数据使用相对路径，另可通过 `--project-root` 配置根目录。
+从仓库根目录使用 Conda `fish` 环境。模型仅从本地缓存加载，依赖和权重均不自动安装或下载。数据使用相对路径，也可通过 `--project-root` 配置根目录。
 
 ```bash
 export PYTHONPATH=src
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 # Repository-compatible workaround when its installed OpenMP runtimes conflict.
 export KMP_DUPLICATE_LIB_OK=TRUE
-python -B -m pytest -q studies/active_learning/representation_gp_benchmark_20261104
-python -B studies/active_learning/representation_gp_benchmark_20261104/run_benchmark.py --phase audit
-python -B studies/active_learning/representation_gp_benchmark_20261104/run_benchmark.py --phase preflight
-python -B studies/active_learning/representation_gp_benchmark_20261104/run_benchmark.py --phase full
-python -B studies/active_learning/representation_gp_benchmark_20261104/summarize_results.py
-python -B studies/active_learning/representation_gp_benchmark_20261104/residual_diagnostics.py
-python -B studies/active_learning/representation_gp_benchmark_20261104/write_reports.py
-python -B studies/active_learning/representation_gp_benchmark_20261104/write_decision.py
-python -B studies/active_learning/representation_gp_benchmark_20261104/finalize_artifacts.py
-python -B studies/active_learning/representation_gp_benchmark_20261104/verify_study.py
-python -B studies/active_learning/representation_gp_benchmark_20261104/audit_text_cache.py
-python -B studies/active_learning/representation_gp_benchmark_20261104/reproduce_gp.py
-python -B studies/active_learning/representation_gp_benchmark_20261104/seal_artifacts.py
-python -B studies/active_learning/representation_gp_benchmark_20261104/seal_artifacts.py --check
+conda run --no-capture-output -n fish python -B -m pytest -q studies/active_learning/representation_gp_benchmark_20261104
+conda run --no-capture-output -n fish python -B studies/active_learning/representation_gp_benchmark_20261104/run_benchmark.py --phase audit
+conda run --no-capture-output -n fish python -B studies/active_learning/representation_gp_benchmark_20261104/run_benchmark.py --phase preflight
+conda run --no-capture-output -n fish python -B studies/active_learning/representation_gp_benchmark_20261104/run_benchmark.py --phase full
+conda run --no-capture-output -n fish python -B studies/active_learning/representation_gp_benchmark_20261104/summarize_results.py
+conda run --no-capture-output -n fish python -B studies/active_learning/representation_gp_benchmark_20261104/residual_diagnostics.py
+conda run --no-capture-output -n fish python -B studies/active_learning/representation_gp_benchmark_20261104/write_reports.py
+conda run --no-capture-output -n fish python -B studies/active_learning/representation_gp_benchmark_20261104/write_decision.py
+conda run --no-capture-output -n fish python -B studies/active_learning/representation_gp_benchmark_20261104/finalize_artifacts.py
+conda run --no-capture-output -n fish python -B studies/active_learning/representation_gp_benchmark_20261104/verify_study.py
+conda run --no-capture-output -n fish python -B studies/active_learning/representation_gp_benchmark_20261104/audit_text_cache.py
+conda run --no-capture-output -n fish python -B studies/active_learning/representation_gp_benchmark_20261104/reproduce_gp.py
+conda run --no-capture-output -n fish python -B studies/active_learning/representation_gp_benchmark_20261104/seal_artifacts.py
+conda run --no-capture-output -n fish python -B studies/active_learning/representation_gp_benchmark_20261104/seal_artifacts.py --check
 ```
 
 已有状态缓存仅在 SHA256、checkpoint、L/U、索引顺序和源数据身份一致时复用；完整结果有 `complete.json`，重复运行不会重新拟合这些状态。保留预检状态后，full 只补充其余状态与缺失语言向量，同状态只汇总一次。运行顺序固定为 seed 157/887/2357/6101/12203，预算 333/525/813/1005；每状态固定表示、linear 控制、三个 Projection 初始化依次执行。任何有限但未收敛的拟合仍保留，不因 validation 成绩增加起点或优化步数。

@@ -22,9 +22,18 @@ Every member resets from its frozen 4g source with the same candidate-independen
 Baseline-minus-after V1 NRMSE, V2 NRMSE, and frozen E4 combined NRMSE; bounded adds fixed-seed bootstrap Spearman 95% CIs, representative-subset AUROC/enrichment, and challenge summaries.
 
 ## H. Exact commands
+
+The runner and its frozen inputs are available in the historical checkout below. From the current repository root, create a temporary checkout and run the experiment in Conda `fish`. Each mode writes to a separate temporary output directory.
+
 ```bash
-KMP_DUPLICATE_LIB_OK=TRUE conda run --no-capture-output -n chromatography python scripts/run_d45_oracle_marginal_utility.py --mode smoke
-KMP_DUPLICATE_LIB_OK=TRUE conda run --no-capture-output -n chromatography python scripts/run_d45_oracle_marginal_utility.py --mode bounded
+repro_root="$(mktemp -d)"
+git clone --shared --no-checkout . "$repro_root/repo"
+git -C "$repro_root/repo" checkout --detach 0e7b2ee940e3f71c6dbc7400c420694855eec597
+cd "$repro_root/repo"
+export KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export MPLCONFIGDIR="$repro_root/mplconfig"
+conda run --no-capture-output -n fish python -B scripts/run_d45_oracle_marginal_utility.py --mode smoke --output "$repro_root/d45-smoke"
+conda run --no-capture-output -n fish python -B scripts/run_d45_oracle_marginal_utility.py --mode bounded --output "$repro_root/d45-bounded"
 ```
 
 ## I. Outputs

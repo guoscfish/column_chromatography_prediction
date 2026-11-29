@@ -45,7 +45,7 @@
 ## 运行与轻量核验
 
 ```bash
-/Users/fish/miniforge3/envs/chromatography/bin/python \
+conda run --no-capture-output -n fish python \
   studies/active_learning/verifiable_scientific_agent_20261030/repair_geometry_analysis.py
 ```
 

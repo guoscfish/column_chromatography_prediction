@@ -1,0 +1,148 @@
+{
+  "scope": "isolated frozen L1005 workload; no formal trajectory was extended",
+  "method": "random",
+  "seed": 157,
+  "source_round": 21,
+  "training_config": {
+    "model_variant": "qgeognn_v2",
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "batch_size": 2048,
+    "maximum_epochs": 3,
+    "patience": 100,
+    "shuffle": "deterministic_each_epoch",
+    "loss_weights": {
+      "V1": 1.0,
+      "V2": 1.0
+    },
+    "checkpoint_selection": "validation_combined_normalized_rmse",
+    "test_during_training": false,
+    "architecture_changed": false,
+    "head_changed": false,
+    "condition_branch_changed": false,
+    "seed": 3000174,
+    "outer_seed": 157,
+    "cpu_threads": 2,
+    "split_sha256": "04c95c597835cc930f318d0f05177f274aec3112212ea39ab6ab62472cab5969"
+  },
+  "device": "mps",
+  "cpu_threads": 2,
+  "source_sha256": "6cbe81311177ae178d10ff75a8f07c41c99a18648ec6104d2ffedca6e912d51c",
+  "graph_cache_sha256": "a48f8ea1ce4f89c5a1ea6d17466e7c7ffa0439edb8ec79bd8b765bad3a97c3ee",
+  "package_versions": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.5",
+    "torch": "2.10.0",
+    "torch-geometric": "2.7.0",
+    "rdkit": "2025.9.3",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.0"
+  },
+  "python": "3.11.14",
+  "setup_seconds": 6.939747583121061,
+  "main_fit_wall_seconds": 18.70422845799476,
+  "acquisition_wall_seconds": 0.04440849996171892,
+  "round_wall_seconds": 18.748765666037798,
+  "end_to_end_wall_seconds": 26.84348875004798,
+  "cpu_process_seconds": 13.977360000000001,
+  "peak_process_rss_bytes": 715669504,
+  "main_fit": {
+    "outer_seed": 157,
+    "method": "random",
+    "round": 21,
+    "member": 0,
+    "fit_contract_hash": "64d75588926486078c5a8aa9eec61ce1f76485966521c59d5640fb223da96d56",
+    "initialization_seed": 2000160,
+    "initialization_hash": "27933d44c40fa421228312c0940f971cf44564d39c1cf128e0b3b1acf85d75f6",
+    "train_ids_hash": "e99a5f0d4a43b37963baaaec1833a06e3c2be0ce0554ef0253ec46ebc983a2b4",
+    "validation_ids_hash": "1c7360ea30a5bb2bbc04c1160ce749a6592ce89a5314acb6d1aa7bd7ce5d6ead",
+    "train_rows": 1005,
+    "validation_rows": 416,
+    "best_epoch": 3,
+    "epochs_run": 3,
+    "best_validation_combined_normalized_rmse": 1.9176597814886278,
+    "checkpoint_sha256": "b2cabdcd79d391bb75dae899055dfce593d05b36f91931640859949868b04ff6",
+    "checkpoint_state_hash": "6068d5e83c4db4b3f6070b4d041fee065a948f9722fe214cfc186cb31d2f4dc7",
+    "prediction_sha256": "cc830baa41467ab4d18dd5df6ea396fd407cae61fed3e07d05ccf8a0f7de9a34",
+    "prediction_rows": 417,
+    "training_seconds": 18.190063416026533,
+    "test_labels_used_for_fit_or_checkpoint_selection": 0,
+    "test_graph_label_state": "zero_sentinel",
+    "model_variant": "qgeognn_v2",
+    "parameter_count": 458952,
+    "active_label_count": 1005,
+    "active_label_fraction_outer_train": 0.30180180180180183,
+    "shared_validation_label_count": 416,
+    "total_observed_non_test_labels": 1421,
+    "total_observed_fraction_full_dataset": 0.34134037953398993
+  },
+  "additional_fits": [],
+  "fit_timings": [
+    {
+      "training_seed": 3000174,
+      "epochs": 3,
+      "best_epoch": 3,
+      "epoch_wall_seconds_through_validation_prediction": [
+        13.05659137503244,
+        1.1562897090334445,
+        1.9838887078221887
+      ],
+      "train_validation_checkpoint_seconds": 16.823330542072654,
+      "first_parameter_max_abs_update": 0.003004375845193863
+    }
+  ],
+  "selected_count": 32,
+  "acquisition_contract_input": {
+    "outer_seed": 157,
+    "method": "random",
+    "source_round": 21,
+    "acquisition_round": 22,
+    "L_t_ids_hash": "e99a5f0d4a43b37963baaaec1833a06e3c2be0ce0554ef0253ec46ebc983a2b4",
+    "U_t_ids_hash": "3d95779f465a19de2b13538c2019362471aa9909b1c19d87e965b4d0360456f4",
+    "evaluation_checkpoint_sha256": "b2cabdcd79d391bb75dae899055dfce593d05b36f91931640859949868b04ff6",
+    "evaluation_checkpoint_state_hash": "6068d5e83c4db4b3f6070b4d041fee065a948f9722fe214cfc186cb31d2f4dc7",
+    "endpoint_scales": {
+      "V1": 6.502957820892334,
+      "V2": 13.158523559570312
+    },
+    "batch_size": 32,
+    "feature_recomputed_from_current_model": false,
+    "centers_are_current_L_t": false,
+    "test_truth_access_count": 0
+  },
+  "label_access_audit": [
+    {
+      "purpose": "initial_fit",
+      "requested_rows": 333,
+      "requested_ids_hash": "1171988daf4e91eb3d866b44b1ba07f04a36e6f88eb953eda831b9c64c66854d",
+      "roles": "l0",
+      "acquisitions_frozen": false,
+      "predictions_frozen": false
+    },
+    {
+      "purpose": "initial_fit",
+      "requested_rows": 416,
+      "requested_ids_hash": "1c7360ea30a5bb2bbc04c1160ce749a6592ce89a5314acb6d1aa7bd7ce5d6ead",
+      "roles": "validation",
+      "acquisitions_frozen": false,
+      "predictions_frozen": false
+    },
+    {
+      "purpose": "after_acquisition_fit",
+      "requested_rows": 1005,
+      "requested_ids_hash": "e99a5f0d4a43b37963baaaec1833a06e3c2be0ce0554ef0253ec46ebc983a2b4",
+      "roles": "l0+u0",
+      "acquisitions_frozen": true,
+      "predictions_frozen": false
+    }
+  ],
+  "same_checkpoint_cpu_device_parity": {
+    "cpu_and_device_same_checkpoint_validation_rows": 416,
+    "max_abs_difference": 3.5762786865234375e-06,
+    "mean_abs_difference": 1.0512578541010953e-07,
+    "rtol": 0.0003,
+    "atol": 0.0003,
+    "within_tolerance": true
+  }
+}

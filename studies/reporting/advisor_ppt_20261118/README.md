@@ -2,7 +2,7 @@
 
 2026-11-18 · 4g Row validation · 历史证据终审
 
-从 [PPT_ASSETS.zip](PPT_ASSETS.zip) 取素材。[逐页讲法](PPT_FACT_SHEET.md) 给出 P01–P12 的建议排法。[逐图清单](FIGURE_MANIFEST.md) 标注每幅图的口径、适用结论、来源及局限。[指标核验](METRICS_AUDIT.md) 和 [统一指标 CSV](metrics_source.csv) 可供追查数字。
+素材在 [plots/](plots/) 中，可用下面的打包命令生成完整 ZIP。[逐页讲法](PPT_FACT_SHEET.md) 给出 P01–P12 的建议排法。[逐图清单](FIGURE_MANIFEST.md) 标注每幅图的口径、适用结论、来源及局限。[指标核验](METRICS_AUDIT.md) 和 [统一指标 CSV](metrics_source.csv) 可供追查数字。
 
 - `plots/`　9 张图，每张含 4000 × 2250 PNG、SVG 和矢量 PDF。
 - `rendered_previews/`　经 Poppler 从交付 PDF 直接渲染的预览。
