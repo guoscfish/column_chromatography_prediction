@@ -1,0 +1,48 @@
+{
+  "archive_scope": "PureLLM-A7 formal GPFS folders including discarded retries, local archive replays, and v1–v3 historical transport failures",
+  "canonical_accepted_decision_alignment": "all 180 legal decision directories match the exact L1485-to-L333 checkpoint and freeze lineage",
+  "files": {
+    "additional_transport_records.jsonl": {
+      "bytes": 27453,
+      "rows": 12,
+      "sha256": "f4623a49bb13f0cfac8181e4578b6801eb65812f8cd89e447831e8a52fa9a6fa"
+    },
+    "native_response_parity.jsonl": {
+      "bytes": 143887,
+      "rows": 265,
+      "sha256": "11cb51e146aefe2fed41825a089834ca4f7a7b55975d90b0e882e763614ac0de"
+    },
+    "replayed_scientific_replies.jsonl": {
+      "bytes": 562708,
+      "rows": 29,
+      "sha256": "fe89efcfe1c3ff4d6c0fa5b35b03f3236afad5dcdbc59406cbcadd7baf29b501"
+    },
+    "validator_decisions.jsonl": {
+      "bytes": 268387,
+      "rows": 284,
+      "sha256": "de513d5249645ceafae89212db44d917026ac65a485305b6c57ff142ad4df5d5"
+    }
+  },
+  "format_version": 1,
+  "gpfs_distinct_attempt_records": 804,
+  "gpfs_formal_run_directories": 440,
+  "gpfs_native_response_parity_verified": "exact canonical SHA-256 for all 265 responses",
+  "gpfs_native_response_records": 265,
+  "gpfs_native_response_records_not_already_in_mac_archive": 0,
+  "gpfs_only_outbox_without_result_records": 8,
+  "gpfs_only_replayed_scientific_reply_records": 29,
+  "gpfs_only_replayed_scientific_reply_unique_texts": 25,
+  "gpfs_result_envelopes": 765,
+  "mac_astra_attempt_records": 763,
+  "original_provider_bodies_deduplication_key": "canonical SHA-256; one provider response ID repeats across independent calls",
+  "reused_provider_response_ids": 1,
+  "source_root": "/1/column_chromatography_prediction/purellm_a7/runs",
+  "sse_or_http_transport_rejected_but_completed_provider_bodies_retained": 8,
+  "supplement_historical_pre_astra_transport_failures": 4,
+  "validator_decisions_by_state": {
+    "legal": 180,
+    "malformed_complete_response": 1,
+    "patch_rejected": 10,
+    "rejected": 93
+  }
+}

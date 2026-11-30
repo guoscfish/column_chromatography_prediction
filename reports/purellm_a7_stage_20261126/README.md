@@ -1,5 +1,7 @@
 # PureLLM-A7/M2 与 Hybrid 五 seed 阶段对比
 
+[五 seed L1485 正式归档](../purellm_a7_final_20261130/README.md)已收录完整阶段之后的回复和数据。
+
 验证数据快照的核验时间为北京时间 2026 年 11 月 27 日 10:26:22。PureLLM 已完成 64 轮 CUDA 训练，记录了 2,048 条冻结选点及其理由。Hybrid 为正式 CUDA Uncertainty + Diversity Hybrid32，五条轨迹均已到 L1485。
 
 两种方法在每个 seed 上共用同一份 L333 CUDA checkpoint、验证划分和 QGeoGNN 训练协议，每轮新增 32 个实验。图中数值来自各预算选定 checkpoint 的验证记录。左侧放大截至 L1421 的阶段性曲线，右侧展示完整预算范围。实线止于各 seed 最后一次已完成的 PureLLM 训练。颜色和标记配对同一个 seed。 [L333 配对核验](paired_l333_anchor_receipts.json) · [Hybrid 正式归档](../eit_cuda_three_methods_20261124/README.md)
