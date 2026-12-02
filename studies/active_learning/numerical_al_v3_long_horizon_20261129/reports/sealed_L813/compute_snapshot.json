@@ -1,0 +1,103 @@
+{
+  "scope": "sealed receipts only",
+  "labels_through": 813,
+  "frozen_config_sha256": "6adec0107ed81b9b4f0f42b6e8e8be4ff751ace61dd8964368f9c10eedbbc4be",
+  "wall_time_definition": "All timings come from the exclusive CUDA worker. Pipeline wall time sums fit artifact, diagnostic and acquisition time and includes CPU/I/O. It excludes GPU lease waits, queue start/restore, unsealed attempts and uninstrumented overhead. Auxiliary training is already included in selection wall time. This is not a GPU kernel-time measure.",
+  "by_method": [
+    {
+      "phase": "phase_1",
+      "method": "core_set32",
+      "fits_sealed": 65,
+      "reused_start_fits": 5,
+      "main_fits": 60,
+      "auxiliary_fits": 0,
+      "main_training_seconds": 3501.6957454644144,
+      "main_fit_artifact_wall_seconds": 3508.4398224772885,
+      "auxiliary_training_seconds": 0.0,
+      "fit_diagnostic_seconds": 33.46393798291683,
+      "selection_including_auxiliary_wall_seconds": 37.94929403811693,
+      "instrumented_pipeline_wall_seconds": 3579.8530544983223,
+      "main_peak_cuda_bytes": 1020460544
+    },
+    {
+      "phase": "phase_1",
+      "method": "cw_lcmd",
+      "fits_sealed": 65,
+      "reused_start_fits": 5,
+      "main_fits": 60,
+      "auxiliary_fits": 0,
+      "main_training_seconds": 2995.9141419157386,
+      "main_fit_artifact_wall_seconds": 3004.298158712685,
+      "auxiliary_training_seconds": 0.0,
+      "fit_diagnostic_seconds": 33.537123538553715,
+      "selection_including_auxiliary_wall_seconds": 22154.361952672713,
+      "instrumented_pipeline_wall_seconds": 25192.19723492395,
+      "main_peak_cuda_bytes": 999249920
+    },
+    {
+      "phase": "phase_1",
+      "method": "fixed_chemical32",
+      "fits_sealed": 80,
+      "reused_start_fits": 5,
+      "main_fits": 75,
+      "auxiliary_fits": 0,
+      "main_training_seconds": 3047.5105122467503,
+      "main_fit_artifact_wall_seconds": 3055.8393310131505,
+      "auxiliary_training_seconds": 0.0,
+      "fit_diagnostic_seconds": 42.27093082014471,
+      "selection_including_auxiliary_wall_seconds": 70.98243947699666,
+      "instrumented_pipeline_wall_seconds": 3169.092701310292,
+      "main_peak_cuda_bytes": 975070720
+    },
+    {
+      "phase": "phase_1",
+      "method": "gradient_ivr32",
+      "fits_sealed": 65,
+      "reused_start_fits": 5,
+      "main_fits": 60,
+      "auxiliary_fits": 0,
+      "main_training_seconds": 2890.4310978446156,
+      "main_fit_artifact_wall_seconds": 2901.729715266265,
+      "auxiliary_training_seconds": 0.0,
+      "fit_diagnostic_seconds": 34.08602004684508,
+      "selection_including_auxiliary_wall_seconds": 18626.42117726337,
+      "instrumented_pipeline_wall_seconds": 21562.23691257648,
+      "main_peak_cuda_bytes": 1007675392
+    },
+    {
+      "phase": "phase_1",
+      "method": "hybrid",
+      "fits_sealed": 65,
+      "reused_start_fits": 5,
+      "main_fits": 60,
+      "auxiliary_fits": 120,
+      "main_training_seconds": 3306.9854970825836,
+      "main_fit_artifact_wall_seconds": 3312.6941816248,
+      "auxiliary_training_seconds": 6227.87727879826,
+      "fit_diagnostic_seconds": 33.70794413052499,
+      "selection_including_auxiliary_wall_seconds": 6353.418157964945,
+      "instrumented_pipeline_wall_seconds": 9699.82028372027,
+      "main_peak_cuda_bytes": 1010236928
+    },
+    {
+      "phase": "phase_1",
+      "method": "random",
+      "fits_sealed": 65,
+      "reused_start_fits": 5,
+      "main_fits": 60,
+      "auxiliary_fits": 0,
+      "main_training_seconds": 2651.2151236906648,
+      "main_fit_artifact_wall_seconds": 2657.982323801145,
+      "auxiliary_training_seconds": 0.0,
+      "fit_diagnostic_seconds": 34.50864415522665,
+      "selection_including_auxiliary_wall_seconds": 11.886333076283336,
+      "instrumented_pipeline_wall_seconds": 2704.377301032655,
+      "main_peak_cuda_bytes": 983376896
+    }
+  ],
+  "counts": {
+    "main_fits": 375,
+    "auxiliary_fits": 120,
+    "reused_start_fits": 30
+  }
+}

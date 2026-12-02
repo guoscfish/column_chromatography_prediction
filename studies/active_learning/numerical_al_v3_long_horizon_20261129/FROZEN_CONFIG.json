@@ -1,0 +1,123 @@
+{
+  "protocol_id": "row4g-numerical-v3-long-horizon-20261129",
+  "source_main_commit": "1f991ffc57f6653b9b0d57d22d5dfea168a719c3",
+  "v2_config_sha256": "b0c7440f3a3afeef2f7180434ca92a6a5fbedd54fb15006ed5ee32370b672194",
+  "source_data_sha256": "6cbe81311177ae178d10ff75a8f07c41c99a18648ec6104d2ffedca6e912d51c",
+  "graph_cache_sha256": "a48f8ea1ce4f89c5a1ea6d17466e7c7ffa0439edb8ec79bd8b765bad3a97c3ee",
+  "seeds": [
+    157,
+    887,
+    2357,
+    6101,
+    12203
+  ],
+  "batch_size": 32,
+  "common_initial_labels": 333,
+  "methods": [
+    {
+      "id": "gradient_ivr32",
+      "start_labels": 429,
+      "auxiliary_fits_per_new_batch": 0
+    },
+    {
+      "id": "hybrid",
+      "start_labels": 429,
+      "auxiliary_fits_per_new_batch": 2
+    },
+    {
+      "id": "random",
+      "start_labels": 429,
+      "auxiliary_fits_per_new_batch": 0
+    },
+    {
+      "id": "fixed_chemical32",
+      "start_labels": 333,
+      "auxiliary_fits_per_new_batch": 0
+    },
+    {
+      "id": "core_set32",
+      "start_labels": 429,
+      "auxiliary_fits_per_new_batch": 0
+    },
+    {
+      "id": "cw_lcmd",
+      "start_labels": 429,
+      "auxiliary_fits_per_new_batch": 0
+    }
+  ],
+  "phase_1": {
+    "terminal_labels": 813,
+    "new_main_fit_limit": 375,
+    "new_auxiliary_fit_limit": 120
+  },
+  "phase_2": {
+    "terminal_labels": 1005,
+    "new_main_fit_limit": 180,
+    "new_auxiliary_fit_limit": 60,
+    "resource_priority_methods": [
+      "gradient_ivr32",
+      "hybrid",
+      "random",
+      "fixed_chemical32"
+    ]
+  },
+  "later_l1485_launch_authorized": false,
+  "cuda": {
+    "preferred_model": "NVIDIA A100-SXM4-80GB",
+    "preferred_uuid": "GPU-d7f510b8-0381-d595-9a74-3e331f9c4b32",
+    "allow_unqualified_device": false,
+    "exclusive_physical_gpu": true,
+    "allow_paid_resource_orders": false
+  },
+  "validation": {
+    "metric": "combined_normalized_rmse",
+    "endpoint_scale": "initial L333 population endpoint standard deviations held fixed per seed",
+    "aulc_windows": [
+      [
+        333,
+        525
+      ],
+      [
+        525,
+        813
+      ],
+      [
+        813,
+        1005
+      ],
+      [
+        333,
+        1005
+      ]
+    ],
+    "common_nrmse_thresholds": [
+      0.6,
+      0.55,
+      0.5,
+      0.45
+    ],
+    "threshold_crossing": "first observed budget at or below threshold, without interpolation",
+    "aulc_rule": "trapezoid on actual complete equally spaced development curve divided by label-span, paired by seed",
+    "no_interpolation_of_missing_budgets": true
+  },
+  "acquisition": {
+    "inherited_methods": "unchanged V2 A100 Stage A acquisition and training contracts",
+    "fixed_chemical_scale": "current L population standard deviation",
+    "fixed_chemical_sensitivity_scale": "L333 only, offline, never used in production",
+    "fixed_chemical_components": [
+      "morgan_radius2_2048_tanimoto",
+      "six_RDKit_descriptors",
+      "observable_numeric_and_category_conditions"
+    ],
+    "geometry_comparison_scale": "initial L333 fitted distance basis per seed for longitudinal fixed chemical coverage",
+    "batch_state": "every ID in prior ordered U, unique B32 sealed before reveal, preserve both orders",
+    "use_original_test_truth": false,
+    "use_unrevealed_candidate_truth": false
+  },
+  "comparison_scope": "paired development evidence. V2 Random-anchored late counterfactuals are separate historical diagnostics.",
+  "purellm": {
+    "read_only": true,
+    "new_api_calls": 0,
+    "modify_runtime": false
+  }
+}

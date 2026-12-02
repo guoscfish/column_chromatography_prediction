@@ -1,0 +1,86 @@
+{
+  "observed_at": "2026-11-30T14:51:13+08:00",
+  "state": "TWO_PHYSICAL_A100_SHARDS_RUNNING_L813",
+  "bridge_completion_sha256": "0838ded09b3488f262bab9148361e4dfec444e83975d7e76af1a75953bb53e75",
+  "bridge_counts": {
+    "trajectories": 30,
+    "main_fits": 315,
+    "auxiliary_fits": 100
+  },
+  "plan_sha256": "40465dca0f88a80f1dbf3ac8c7ab23a09d5192059aff83449a8170846d7aede2",
+  "shards": [
+    {
+      "ssh_port": 42012,
+      "seeds": [
+        157,
+        887,
+        2357
+      ],
+      "evidence": {
+        "utc": "2026-11-30T06:51:13.856445+00:00",
+        "plan_sha256": "40465dca0f88a80f1dbf3ac8c7ab23a09d5192059aff83449a8170846d7aede2",
+        "watch": {
+          "state": "RUNNING_SHARD_CHUNK",
+          "shard": "original",
+          "gpu_uuid": "GPU-d7f510b8-0381-d595-9a74-3e331f9c4b32",
+          "utc": "2026-11-30T06:48:39.003553+00:00",
+          "target": 813,
+          "plan_sha256": "40465dca0f88a80f1dbf3ac8c7ab23a09d5192059aff83449a8170846d7aede2",
+          "max_fits": 5
+        },
+        "worker": {
+          "status": "RUNNING",
+          "active": {
+            "trajectory": "gradient_ivr32-157",
+            "source_round": 13
+          },
+          "gpu_uuid": "GPU-d7f510b8-0381-d595-9a74-3e331f9c4b32",
+          "new_main_fits": 0,
+          "new_auxiliary_fits": 0
+        },
+        "children": "3443 Sl   python",
+        "gpu": "GPU-d7f510b8-0381-d595-9a74-3e331f9c4b32, 11 %, 679 MiB",
+        "gpu_contexts": "3384396, 670 MiB",
+        "latest_epoch": null,
+        "recent_log": []
+      }
+    },
+    {
+      "ssh_port": 42002,
+      "seeds": [
+        6101,
+        12203
+      ],
+      "evidence": {
+        "utc": "2026-11-30T06:51:13.936682+00:00",
+        "plan_sha256": "40465dca0f88a80f1dbf3ac8c7ab23a09d5192059aff83449a8170846d7aede2",
+        "watch": {
+          "state": "RUNNING_SHARD_CHUNK",
+          "shard": "replacement",
+          "gpu_uuid": "GPU-87c1461e-d8c7-dff0-ca5e-5fd0f25ff5ae",
+          "utc": "2026-11-30T06:49:22.426353+00:00",
+          "target": 813,
+          "plan_sha256": "40465dca0f88a80f1dbf3ac8c7ab23a09d5192059aff83449a8170846d7aede2",
+          "max_fits": 5
+        },
+        "worker": {
+          "status": "RUNNING",
+          "active": {
+            "trajectory": "gradient_ivr32-6101",
+            "source_round": 13
+          },
+          "gpu_uuid": "GPU-87c1461e-d8c7-dff0-ca5e-5fd0f25ff5ae",
+          "new_main_fits": 0,
+          "new_auxiliary_fits": 0
+        },
+        "children": "355545 Sl   python",
+        "gpu": "GPU-87c1461e-d8c7-dff0-ca5e-5fd0f25ff5ae, 11 %, 679 MiB",
+        "gpu_contexts": "3386027, 670 MiB",
+        "latest_epoch": null,
+        "recent_log": [
+          "V3 SHARD BUSY: waiting for .plan.lock"
+        ]
+      }
+    }
+  ]
+}

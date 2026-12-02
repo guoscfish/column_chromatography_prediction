@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "authorized_by": "user",
+  "authorized_at_beijing_date": "2026-12-01",
+  "request": "\u6539\u8dd1\u52301485\u5427",
+  "decision": "CONTINUE_TO_L1485",
+  "boundary_labels": 1005,
+  "target": 1485,
+  "batch_size": 32,
+  "trajectories": 30,
+  "methods": [
+    "gradient_ivr32",
+    "hybrid",
+    "random",
+    "fixed_chemical32",
+    "core_set32",
+    "cw_lcmd"
+  ],
+  "seeds": [
+    157,
+    887,
+    2357,
+    6101,
+    12203
+  ],
+  "additional_fits": {
+    "main_fits": 450,
+    "auxiliary_fits": 150
+  },
+  "cumulative_fits": {
+    "main_fits": 1005,
+    "auxiliary_fits": 330
+  },
+  "frozen_config_sha256": "6adec0107ed81b9b4f0f42b6e8e8be4ff751ace61dd8964368f9c10eedbbc4be",
+  "source_queue_sha256": "b3356c8bc747f4aac173bd4979748db164fa289e2726d487a0820bd21ceb7d28",
+  "source_control": "/1/column_chromatography_prediction/numerical_al_v3_long_horizon_20261129/control/parallel_42012_42002_L749",
+  "source_plan_sha256": "a832599e0b995638cba751380c08bbb524e776d59b72a978e925aa721af3e606",
+  "source_completion_sha256": "bb78a038728a9e96cd847a9910957f9bdc4caefcf22661b2ccf5b2d21086427a",
+  "source_report_receipt_sha256": "d3e78f036b9773337f76c2d17f135269a97ceecb553441b4bce67d039434f2e6",
+  "shards": [
+    {
+      "name": "original",
+      "gpu_uuid": "GPU-d7f510b8-0381-d595-9a74-3e331f9c4b32",
+      "seeds": [
+        157,
+        887,
+        2357
+      ]
+    },
+    {
+      "name": "replacement",
+      "gpu_uuid": "GPU-87c1461e-d8c7-dff0-ca5e-5fd0f25ff5ae",
+      "seeds": [
+        6101,
+        12203
+      ]
+    }
+  ],
+  "test_truth_access_count": 0
+}

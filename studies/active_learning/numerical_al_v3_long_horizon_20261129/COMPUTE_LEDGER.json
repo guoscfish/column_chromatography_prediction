@@ -1,0 +1,186 @@
+{
+  "observed_at": "2026-12-02T10:23:48+08:00",
+  "timezone": "Asia/Shanghai",
+  "state": "L1485_COMPLETE_AND_VERIFIED",
+  "pause_receipt": "status_snapshots/lease_pause_20261130.json",
+  "same_device_reattachment": {
+    "previous_ssh_port": 42095,
+    "current_ssh_port": 42025,
+    "resumed_at": "2026-11-30T10:51:58+08:00",
+    "forward_receipt": "status_snapshots/reattach_forward_42025.json",
+    "forward_receipt_sha256": "622416865927a533b524e2aa47695a96a3920456898e49b88d12d2bada7f6a3f",
+    "verified_L685_checkpoint_forwards": 30,
+    "max_prediction_absolute_difference": 0,
+    "new_fits": 0
+  },
+  "resume_backup": {
+    "path": "/1/column_chromatography_prediction/numerical_al_v3_long_horizon_20261129/backups/lease_pause_20261130/v3_resume_bundle.tar.gz",
+    "bytes": 2456872736,
+    "sha256": "673fcf898004bf177c7a76d119791a3286e1f74d615aafb31a017869a6a8b9e7",
+    "local_full_backup": "runtime/lease_pause_20261130/v3_resume_bundle.tar.gz",
+    "local_full_sha256_verified": true,
+    "local_priority_backup": "runtime/lease_pause_20261130/v3_priority_backup.tar.gz",
+    "local_priority_sha256": "417afe2aa9c0277c48645d1d8f81a0a1b26059cb6705942913899b6064491d38"
+  },
+  "previous_gpu_wait_detail": {
+    "shared_file_lock": "free_at_probe",
+    "gpu_utilization_percent": 0,
+    "unidentified_nvml_contexts": 1,
+    "unidentified_context_memory_mib": 650
+  },
+  "release_sha256": "b0508b37f6d985d1bf88d7f8058d8af3417014d2c1326633844c0c63f6690813",
+  "gpu_uuid": "GPU-d7f510b8-0381-d595-9a74-3e331f9c4b32",
+  "admitted_starts": {
+    "same_card_L429": 25,
+    "shared_L333": 5
+  },
+  "cuda_supervisor": {
+    "phase_1_target": 813,
+    "poll_seconds": 30,
+    "gpfs_control": "/1/column_chromatography_prediction/numerical_al_v3_long_horizon_20261129/control/phase_1",
+    "gpfs_results": "/1/column_chromatography_prediction/numerical_al_v3_long_horizon_20261129/trajectories_a100",
+    "certificate_sha256": "ba9717a4ae650a72dea16789f7ba795937245e95c41eb734be9b593e21dc0a32"
+  },
+  "authorized_plan": {
+    "phase_1_new_main_fits": 375,
+    "phase_1_new_hybrid_auxiliary_fits": 120,
+    "phase_2_new_main_fits": 180,
+    "phase_2_new_hybrid_auxiliary_fits": 60
+  },
+  "confirmed_new_fits": {
+    "main": 1005,
+    "auxiliary": 330
+  },
+  "latest_trajectory_heads": {"1485": 30},
+  "l813_shards_sealed": {"42012": true, "42002": true},
+  "l813_completion_at": "2026-11-30T16:59:18+08:00",
+  "l813_review_decision": "CONTINUE_TO_L1005",
+  "l1005_run": {
+    "plan_sha256": "a832599e0b995638cba751380c08bbb524e776d59b72a978e925aa721af3e606",
+    "ports": [42012, 42002],
+    "phase_2_confirmed_fits": {"main": 180, "auxiliary": 60},
+    "phase_2_completion_sha256": "bb78a038728a9e96cd847a9910957f9bdc4caefcf22661b2ccf5b2d21086427a",
+    "seal_at": "2026-12-01T00:06:03+08:00",
+    "report_sealed_at": "2026-12-01T00:26:58+08:00",
+    "remaining_forecast": {
+      "original_a100_observed_cohort_minutes": [63.35, 66.6],
+      "training_finish_beijing_interval": ["2026-11-30T23:30:00+08:00", "2026-12-01T00:30:00+08:00"],
+      "assumes_both_a100_remain_available": true
+    }
+  },
+  "l1485_extension": {
+    "user_authorized_on": "2026-12-01",
+    "source_budget": 1005,
+    "target_budget": 1485,
+    "new_rounds": 15,
+    "new_main_fit_limit": 450,
+    "new_auxiliary_fit_limit": 150,
+    "plan_sha256": "21a5b42822176f7157f092e99afe7ae377130bc267292538764227e8eaf1563f",
+    "authorization_sha256": "f4bcf6256a15ba6ed76251fd0189ff0b73ab92ec6f0aaba9e760d9d5e9ed49d4",
+    "worker_release_sha256": "332a35d2d718eb2a4bc05dba8a60ad28661b085d76c5a52cadcfbd8d5109bd2d",
+    "coordinator_release_sha256": "dc563ef4ff7165ca84bbda4bbc9b9855652b3ae90ea025b8c76d142f39f6975b",
+    "gpfs_control": "/1/column_chromatography_prediction/numerical_al_v3_long_horizon_20261129/control/extension_1485",
+    "initial_ports": [42012, 42002],
+    "first_active_round_destination": 1037,
+    "initial_remaining_hours_estimate_if_both_A100_available": [16, 19],
+    "phase_3_confirmed_fits": {"main": 450, "auxiliary": 150},
+    "main_fits_at_repartition_by_port": {"42012": 180, "42002": 180},
+    "previous_two_A100_training_finish_beijing_interval": ["2026-12-01T17:45:00+08:00", "2026-12-01T18:45:00+08:00"]
+  },
+  "l1485_repartition": {
+    "observed_at": "2026-12-02T10:23:48+08:00",
+    "state": "COMPLETE",
+    "third_port": 42035,
+    "third_gpu_uuid": "GPU-ddb75af5-60b6-2a55-cdb6-28a0087f182e",
+    "qualification_receipt": "status_snapshots/42035_hardware_parity_L685.json",
+    "qualification_sha256": "8fa140114fe0216d7e72d2423b8216cb8f6ae8f50b9e80b13cc0ed4967b793ec",
+    "qualification_refits": 5,
+    "qualification_mean_absolute_combined_nrmse_delta": 0,
+    "worker_release_sha256": "3753ce55ce90420cb8fdf8802b9fcbd9c149eba82ea6ea0e5e5338ad455fa666",
+    "coordinator_release_sha256": "bab9c9b2c6429ca3ea7e4ede0707234b4d9eb5fc2786982079885c6d6510b725",
+    "control_path": "/1/column_chromatography_prediction/numerical_al_v3_long_horizon_20261129/control/extension_1485_repartition",
+    "seed_by_port": {"42012": 157, "42002": 887, "42035": 2357},
+    "sealed_common_boundary": 1325,
+    "parent_plan_sha256": "21a5b42822176f7157f092e99afe7ae377130bc267292538764227e8eaf1563f",
+    "repartition_plan_sha256": "5b6bb9191eb0aa5a62ccdd84cad73c69b694045cd47d7568795530f287ee4605",
+    "previous_replacement_completion_sha256": "e53ab67387c9d522cee1c8a740a5c8ad540d89480d753897128aa9aac3bdc8df",
+    "fits_remaining_at_repartition": {"main": 90, "auxiliary": 30},
+    "training_finish_beijing_interval_if_three_A100_available": ["2026-12-01T14:30:00+08:00", "2026-12-01T15:30:00+08:00"]
+  },
+  "l1485_final": {
+    "training_sealed_at": "2026-12-01T14:39:01+08:00",
+    "report_verified_at": "2026-12-01T15:16:36+08:00",
+    "trajectories": 30,
+    "sealed_curve_rows": 1110,
+    "completion": "reports/evidence/phase_3_completed.json",
+    "completion_sha256": "13e6bdbe36d4b1453435947c81e87fdd2ba276c93cfc95e11e936ecfc987503a",
+    "report_receipt": "reports/sealed_L1485/report_receipt.json",
+    "report_receipt_sha256": "d378891a1288d21dde74963576ee7f31045e620cf7ff11aba55aa867477895f6",
+    "curve": "reports/sealed_L1485/curves.png",
+    "test_truth_access_count": 0
+  },
+  "dual_gpu_readiness": {
+    "original_last_heads": "status_snapshots/42025_last_verified_heads_20261130.json",
+    "original_last_heads_sha256": "8fffde1507b2b7e69e599ab3f63c472e9f4a3004aedf762e15c19b16a9d58b17",
+    "original_head_backup_local": "runtime/parallel_lease_snapshot_20261130/v3_42025_latest_heads.tar.gz",
+    "original_head_backup_sha256": "5b377bbace639732577ccafc8ef0f14a086a69afedadf4eb098e970642c856ad",
+    "replacement_port": 42002,
+    "replacement_gpu_uuid": "GPU-87c1461e-d8c7-dff0-ca5e-5fd0f25ff5ae",
+    "parity": "PASS",
+    "parity_refits_not_in_production_budget": 5,
+    "parity_receipt": "status_snapshots/42002_hardware_parity_L685.json",
+    "parity_receipt_sha256": "0bb8fb141695e9e9ae7a42a786f255ee92aed9ae8935dee96076f3441c6bd6dc",
+    "mean_absolute_combined_nrmse_delta": 0,
+    "common_bridge_target": 749,
+    "planned_bridge_main_fits": 16,
+    "observed_bridge_sealed_fits": 16,
+    "bridge_completion_sha256": "0838ded09b3488f262bab9148361e4dfec444e83975d7e76af1a75953bb53e75",
+    "bridge_completion_verified_at": "2026-11-30T14:47:48+08:00",
+    "bridge_release_sha256": "cd4f6a5048e3d3213d2491ccea1149d3e967a13034e678fb1beed21aa0681e35",
+    "bridge_gpfs_control": "/1/column_chromatography_prediction/numerical_al_v3_long_horizon_20261129/control/bridge_42002_L749",
+    "original_restored_port": 42012,
+    "original_restored_gpu_uuid": "GPU-d7f510b8-0381-d595-9a74-3e331f9c4b32",
+    "running_seeds_by_port": {
+      "42012": [157, 887, 2357],
+      "42002": [6101, 12203]
+    },
+    "dual_release_sha256": "8cecf7c2e5334008bfffbf909bf2a1968dc385842695e24d95bd10db62e757f0",
+    "dual_gpfs_control": "/1/column_chromatography_prediction/numerical_al_v3_long_horizon_20261129/control/parallel_42012_42002_L749",
+    "dual_l813_plan_sha256": "40465dca0f88a80f1dbf3ac8c7ab23a09d5192059aff83449a8170846d7aede2",
+    "actual_dual_cuda_snapshot": "status_snapshots/dual_a100_L813_start_20261130.json"
+  },
+  "forecast": {
+    "cohort_wall_minutes": [101.6, 100.96, 103.37],
+    "L813_beijing_interval": ["2026-11-30T17:45:00+08:00", "2026-11-30T19:30:00+08:00"],
+    "L1005_beijing_interval": ["2026-12-01T06:00:00+08:00", "2026-12-01T11:00:00+08:00"],
+    "superseded_by_dual_a100_queue": true,
+    "assumes_device_continuity_and_passed_L813_review": true
+  },
+  "gpu_lease_migration": {
+    "completed_at": "2026-11-30T11:18:37+08:00",
+    "legacy_lock_inode": 377964494088,
+    "uuid_lock_inode": 377964607387,
+    "exclusive_uuid_lock_verified_at": "2026-11-30T11:19:19+08:00",
+    "current_lease_root": "/1/column_chromatography_prediction/formal_cuda/row4g_b32_20261124/physical_gpu_leases/GPU-d7f510b8-0381-d595-9a74-3e331f9c4b32",
+    "unchanged_queue_contract_sha256": "b3356c8bc747f4aac173bd4979748db164fa289e2726d487a0820bd21ceb7d28",
+    "previous_lock_reacquired_on_port": 42002
+  },
+  "cuda_smoke": {
+    "status": "PASS",
+    "fit_receipt_sha256": "87da9ed9de2dc0365cc518cc811c5295fa28d1a3f3f6982f12958362f2e6b565"
+  },
+  "phase_handoff": {
+    "state": "LEGACY_HANDOFF_REPLACED_BY_DUAL_COORDINATOR",
+    "gpfs_control": "/1/column_chromatography_prediction/numerical_al_v3_long_horizon_20261129/control/handoff",
+    "release_sha256": "a48c22007b274aeed438f35f5cbd9e13cc964dbb9de758a8b590a8cef979a4f4",
+    "advance_requires_complete_and_verified_L813": true,
+    "last_target": 1005
+  },
+  "new_paid_api_calls": 0,
+  "new_gpu_rental_orders": 0,
+  "test_truth_accesses": 0,
+  "unrevealed_candidate_truth_accesses": 0,
+  "instrumented_pipeline_wall_seconds": 10370.61418207176,
+  "instrumented_compute_snapshot": "status_snapshots/phase_1_74_compute.json",
+  "slot_wait_wall_seconds_at_first_verified_snapshot": null
+}

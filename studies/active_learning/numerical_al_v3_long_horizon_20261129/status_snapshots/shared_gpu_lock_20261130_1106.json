@@ -1,0 +1,19 @@
+{
+  "checked_at": "2026-11-30T11:06:07+08:00",
+  "paths_share_gpfs_inode": 377964494088,
+  "lock_file": "formal_cuda/row4g_b32_20261124/physical-gpu-0.lock",
+  "lock_owner": {
+    "port": 42025,
+    "module": "run_v3",
+    "gpu_uuid": "GPU-d7f510b8-0381-d595-9a74-3e331f9c4b32",
+    "state": "FLOCK held"
+  },
+  "other_instance": {
+    "port": 42002,
+    "gpu_uuid": "GPU-87c1461e-d8c7-dff0-ca5e-5fd0f25ff5ae",
+    "shared_lock_state": "held",
+    "local_v3_workers": 0,
+    "reported_cuda_context_memory_mib": 656
+  },
+  "cause": "two distinct physical GPUs are both visible as index 0 and their instances use one GPFS lock file keyed by index"
+}

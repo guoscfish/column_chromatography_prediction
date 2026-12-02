@@ -1,0 +1,53 @@
+{
+  "reference_inputs_sha256": "deed6ea7b09dc792596bedea8cee84b7f0fd6c3495728b587abcdb5c33481bc8",
+  "config_sha256": "af6f3d8ce8111f1a420023129e191cb50d4b1d746326e16388aef18693990e88",
+  "program_sha256": "8fd12d6f95b6696dfbe792f67efcd87d3b52634aeaf223414d05f7ebd003185d",
+  "v3_config_sha256": "6adec0107ed81b9b4f0f42b6e8e8be4ff751ace61dd8964368f9c10eedbbc4be",
+  "source_queue_sha256": "b3356c8bc747f4aac173bd4979748db164fa289e2726d487a0820bd21ceb7d28",
+  "original_gpu_uuid": "GPU-d7f510b8-0381-d595-9a74-3e331f9c4b32",
+  "gpu_uuid": "GPU-87c1461e-d8c7-dff0-ca5e-5fd0f25ff5ae",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "device_capability": [
+    8,
+    0
+  ],
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.5",
+    "torch": "2.10.0+cu128",
+    "torch-geometric": "2.7.0",
+    "rdkit": "2025.9.3",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.0"
+  },
+  "deterministic_algorithms": true,
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "seeds": [
+    157,
+    887,
+    2357,
+    6101,
+    12203
+  ],
+  "budget": 685,
+  "status": "PASS",
+  "passed_seeds": [
+    157,
+    887,
+    2357,
+    6101,
+    12203
+  ],
+  "parity_refits": 5,
+  "newly_revealed_candidate_labels": 0,
+  "test_truth_access_count": 0,
+  "mean_absolute_combined_nrmse_delta": 0.0,
+  "per_seed_receipts": {
+    "157": "20950b41bd72447f049fed9bd8ff9f91b81402a1df95e90dff4920d9d57c53d3",
+    "887": "96a423f6f29407ecdf9406a4b2c8cb5adcf59b34d9f0e64a209afb4128170731",
+    "2357": "3c1be27c6f1782ae7915012917436e83362faa9597ffe5d5d79ca853ad5dcae6",
+    "6101": "3441bd9c14e964de4159f0e896c74826094032605672e6562bed991b5626e4a6",
+    "12203": "4bb25b8a13436613e8f85813929265368d9cf90c67288f8b86e43f319ad3e5bf"
+  }
+}
