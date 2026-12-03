@@ -9,7 +9,7 @@ import pytest
 
 from studies.active_learning.pure_llm_v3_20261124.pure_llm_v3.records import digest
 from studies.active_learning.pure_llm_v3_20261124.pure_llm_v3.transport_manager import (
-    TransportConfig, TransportFailure, make_request,
+    RESPONSES_JSON, TransportConfig, TransportFailure, make_request,
 )
 from studies.active_learning.pure_llm_v3_a7_gpu_20261124.a7_gpu import provider
 from studies.active_learning.pure_llm_v3_a7_gpu_20261124.a7_gpu.formal_contract import RequestTimeouts
@@ -170,9 +170,6 @@ def async_mock_provider(tmp_path, monkeypatch):
     openai = pytest.importorskip("openai")
     original_http_client = httpx.AsyncClient
     secret = "test-key-canary"
-    config = TransportConfig("offline", "mock-model", "mock-model", "max", "https://example.invalid/v1",
-                             15, 4096, sdk_version=openai.__version__)
-    request = make_request({"seed": 157, "round": 0}, 0, [], config)
     policy = RequestTimeouts(.1, .2, .9, 1, 1)
 
     @contextmanager
@@ -182,8 +179,12 @@ def async_mock_provider(tmp_path, monkeypatch):
     monkeypatch.setattr(provider, "api_key", fake_key)
 
     def call(source, *, proxy=False, resolver=None, close=None, before_response=None, with_progress=True,
-             fail_connect_tcp=False):
+             fail_connect_tcp=False, provider_name="offline", wire_mode="responses_stream", effort="max"):
+        config = TransportConfig(provider_name, "mock-model", "mock-model", effort, "https://example.invalid/v1",
+                                 15, 4096, wire_mode=wire_mode, sdk_version=openai.__version__)
+        request = make_request({"seed": 157, "round": 0}, 0, [], config)
         progress, receipt, raw, outcomes, requests = [], [], [], [], []
+        connection_options = {}
 
         class MockStream(httpx.AsyncByteStream):
             async def __aiter__(self):
@@ -205,13 +206,17 @@ def async_mock_provider(tmp_path, monkeypatch):
             for phase in ("connection.connect_tcp", f"{network}.start_tls", "http11.send_request_body"):
                 for state in ("started", "complete"):
                     await trace(f"{phase}.{state}", {"authorization": secret, "request": item})
-            return httpx.Response(200, stream=MockStream(), headers={
-                "content-type": "text/event-stream", "x-request-id": "req_stream", "authorization": secret,
-            })
+            headers = {"authorization": secret}
+            if wire_mode == RESPONSES_JSON:
+                headers.update({"content-type": "application/json", "x-oneapi-request-id": "req_gateway"})
+            else:
+                headers.update({"content-type": "text/event-stream", "x-request-id": "req_stream"})
+            return httpx.Response(200, stream=MockStream(), headers=headers)
 
         class MockClient(original_http_client):
             def __init__(self, **kwargs):
                 assert kwargs["follow_redirects"] is False
+                connection_options.update(kwargs)
                 transport = httpx.MockTransport(handler)
                 if fail_connect_tcp:
                     httpcore = pytest.importorskip("httpcore")
@@ -246,7 +251,8 @@ def async_mock_provider(tmp_path, monkeypatch):
         finally:
             provider.LEASE.reset(token)
         return SimpleNamespace(result=result, progress=progress, receipt=receipt, raw=raw, outcomes=outcomes,
-                               elapsed=time.monotonic() - started, requests=requests)
+                               elapsed=time.monotonic() - started, requests=requests,
+                               trust_env=connection_options.get("trust_env", True))
 
     return call
 
@@ -279,6 +285,7 @@ def test_async_completion_records_proxy_milestones_and_usage(async_mock_provider
         pytest.fail("read beyond the definitive terminal event")
 
     check = async_mock_provider(body, proxy=True)
+    assert check.trust_env is True
     assert check.result.response_id == "resp_stream"
     assert check.receipt[0]["raw_response_sha256"] == digest(check.raw[0])
     assert check.outcomes == ["completed"]
@@ -289,6 +296,51 @@ def test_async_completion_records_proxy_milestones_and_usage(async_mock_provider
     assert any(row.get("sse_event_count") == 2 and row["sse_interval_seconds"] >= 0 for row in check.progress)
     assert check.progress[-1]["usage"] == {"input_tokens": 3, "output_tokens": 2, "total_tokens": 5}
     assert "test-key-canary" not in json.dumps(check.progress)
+
+
+def test_tremend_stream_bypasses_system_proxy(async_mock_provider):
+    async def body():
+        yield _event("response.completed", status="completed")
+
+    check = async_mock_provider(body, provider_name="tremend")
+    assert check.trust_env is False
+    assert check.requests == ["POST"]
+    assert check.outcomes == ["completed"]
+
+
+@pytest.mark.parametrize("reported_effort", ["xhigh", None])
+def test_tremend_json_preserves_terminal_response_and_checks_effort(async_mock_provider, reported_effort):
+    terminal = json.loads(_event("response.completed", status="completed")[6:])["response"]
+    terminal["reasoning"] = {"effort": reported_effort}
+
+    async def body():
+        yield json.dumps(terminal).encode()
+
+    check = async_mock_provider(body, provider_name="tremend", wire_mode=RESPONSES_JSON, effort="xhigh")
+    assert check.trust_env is False and check.requests == ["POST"]
+    assert check.raw == [terminal]
+    assert check.receipt[0]["raw_response_sha256"] == digest(terminal)
+    assert check.receipt[0]["provider_request_id"] == "req_gateway"
+    if reported_effort is None:
+        assert check.result.code == "served_reasoning_effort_mismatch"
+        assert check.outcomes == ["served_reasoning_effort_mismatch"]
+    else:
+        assert check.result.text == "synthetic answer"
+        assert check.result.provider_request_id == "req_gateway"
+        assert check.outcomes == ["completed"]
+
+
+def test_truncated_tremend_json_stops_without_capture_or_retry(async_mock_provider):
+    import httpx
+
+    async def body():
+        yield b'{"object":"response"'
+        raise httpx.RemoteProtocolError("mock body interrupted after POST")
+
+    check = async_mock_provider(body, provider_name="tremend", wire_mode=RESPONSES_JSON)
+    assert (check.result.code, check.result.ambiguous, check.result.retryable) == ("json_response_error", True, False)
+    assert check.requests == ["POST"] and check.outcomes == ["json_response_error"]
+    assert not check.raw and not check.receipt
 
 
 def test_hard_total_does_not_drain_a_blocked_resolver_executor(async_mock_provider):

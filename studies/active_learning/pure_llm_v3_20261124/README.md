@@ -4,6 +4,8 @@
 
 [中文总报告](MASTER_REPORT.md) · [当前实现审计](CURRENT_IMPLEMENTATION_AUDIT.md) · [字段审计](DATA_FIELD_AUDIT.md) · [历史调用审计](HISTORICAL_LLM_AUDIT.md) · [离线验证](OFFLINE_TEST_REPORT.md) · [下一阶段](NEXT_STAGE_DECISION.md)
 
+`A7-baseline` 是审计后的独立运行选项，使用组合 NRMSE 目标、固定表头和按槽位重评的纠错协议。 [新版协议与示例](BASELINE_PROTOCOL.md) · [新版完整主 Prompt](PROMPT_PURE_LLM_BASELINE.md)
+
 ## 离线复现
 
 在仓库根目录运行。示例和静态 stage 使用历史请求、分割和既有观测。选择器不会打开真值存储。

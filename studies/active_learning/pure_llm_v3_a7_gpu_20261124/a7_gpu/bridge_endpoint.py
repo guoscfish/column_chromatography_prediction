@@ -9,7 +9,7 @@ import sys
 from studies.active_learning.pure_llm_v3_20261124.pure_llm_v3.records import digest, dumps, once, read
 
 from .compact_payload import AUTHORITATIVE_PACKET_FILE
-from .formal_contract import AUTH_KEYS, SSH_API
+from .formal_contract import AUTH_KEYS, BASELINE_ARM, BASELINE_RUN_BY_TRANSPORT, SSH_API
 
 SCHEMA = "purellm_a7_ssh_bridge_v1"
 ATTEMPT = re.compile(r"[a-f0-9]{32}\Z")
@@ -20,9 +20,15 @@ def info(run):
     record = read(run / "formal_contract.json")
     approval = read(run / "authorization.json")
     sha = digest(record)
+    profile = record.get("profile", {})
+    baseline = profile.get("arm") == BASELINE_ARM
+    transport = profile.get("transport", {})
+    baseline_run_name = BASELINE_RUN_BY_TRANSPORT.get((transport.get("provider"), transport.get("wire_mode")))
     if (
         record.get("api_execution") != SSH_API or record.get("run_directory") != str(run)
-        or not isinstance(record.get("predecessor"), dict) or set(approval) != AUTH_KEYS
+        or (baseline and (record.get("predecessor") is not None or run.name != baseline_run_name))
+        or (not baseline and not isinstance(record.get("predecessor"), dict))
+        or set(approval) != AUTH_KEYS
         or approval["scope"] != "pure_llm_v3_a7_formal" or approval["contract_sha256"] != sha
         or any(approval[k] is not True for k in (
             "authorize_paid_api", "authorize_label_reveal", "authorize_cuda_training"))
@@ -43,9 +49,10 @@ def _job(run, attempt_id, authority):
     contract = authority["contract"]
     profile = contract["profile"]
     representation = profile.get("wire_representation")
+    arm = profile.get("arm", "A7")
     rounds = (profile["target_labels"] - profile["initial_labels"]) // profile["batch_size"]
     verify_job(job, authorization_sha256=authority["authorization_sha256"],
-               contract_sha256=authority["contract_sha256"], wire_representation=representation)
+               contract_sha256=authority["contract_sha256"], wire_representation=representation, arm=arm)
     request, started = job["request"], job["started"]
     binding = request["binding"]
     scope = {"contract_sha256": authority["contract_sha256"],
@@ -65,7 +72,8 @@ def _job(run, attempt_id, authority):
         or read(turn / "formal_request_authorization.json") != expected_grant
     ):
         raise ValueError("job differs from the coordinator's staged physical attempt")
-    if representation is not None and digest(read(turn.parent / AUTHORITATIVE_PACKET_FILE)) != binding["packet_sha256"]:
+    if ((representation is not None or arm == BASELINE_ARM)
+            and digest(read(turn.parent / AUTHORITATIVE_PACKET_FILE)) != binding["packet_sha256"]):
         raise ValueError("authoritative A7 packet differs from the staged physical attempt")
     return job
 

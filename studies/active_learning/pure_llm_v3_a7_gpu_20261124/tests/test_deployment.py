@@ -17,9 +17,9 @@ def reviewed_transport_bytes():
     return deployment.reviewed_transport(root)
 
 
-def _write_bundle(path, inputs):
+def _write_bundle(path, inputs, *, baseline=False):
     records = {name: {"bytes": len(raw), "sha256": deployment.sha(raw),
-                      "origin": deployment.source_origin(name)} for name, raw in inputs.items()}
+                      "origin": deployment.source_origin(name, baseline=baseline)} for name, raw in inputs.items()}
     manifest = {"schema": deployment.RELEASE_SCHEMA, "published_git_commit": deployment.BASE,
                 "files": records}
     with tarfile.open(path, mode="w:gz") as bundle:
@@ -119,3 +119,52 @@ def test_archive_rejects_legacy_transport_with_self_consistent_manifest(tmp_path
     _write_bundle(release, inputs)
     with pytest.raises(ValueError, match="reviewed transport overlay differs"):
         deployment.read_archive(release)
+
+
+def test_baseline_release_is_opt_in_and_requires_its_complete_overlay(tmp_path, monkeypatch, reviewed_transport_bytes):
+    repo = tmp_path / "repo"
+    base = {name: name.encode() for name in deployment.ASSETS}
+    runner = f"{deployment.PUBLISHED}/pure_llm_v3/runner.py"
+    base[runner] = b"published runner"
+    monkeypatch.setattr(deployment, "committed_inputs", lambda repo: base)
+    local = {name: f"local {name}".encode() for name in
+             deployment.REQUIRED_FORMAL | deployment.BASELINE_OVERLAYS | {deployment.V4_ENCODER}}
+    local[deployment.REVIEWED_TRANSPORT] = reviewed_transport_bytes
+    for name, payload in local.items():
+        path = repo / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(payload)
+
+    ordinary_archive, baseline_archive = tmp_path / "ordinary.tar.gz", tmp_path / "baseline.tar.gz"
+    deployment.build(repo, ordinary_archive)
+    deployment.build(repo, baseline_archive, baseline=True)
+    ordinary = deployment.read_archive(ordinary_archive)
+    baseline = deployment.read_archive(baseline_archive)
+    assert ordinary[runner] == base[runner]
+    assert not deployment.BASELINE_ADDITIONS & ordinary.keys()
+    assert all(baseline[name] == local[name] for name in deployment.BASELINE_OVERLAYS)
+    assert baseline[deployment.REVIEWED_TRANSPORT] == ordinary[deployment.REVIEWED_TRANSPORT]
+
+    incomplete = tmp_path / "incomplete.tar.gz"
+    baseline = {name: raw for name, raw in baseline.items()
+                if name not in (deployment.RELEASE_MANIFEST, f"{deployment.PUBLISHED}/PROMPT_PURE_LLM_BASELINE.md")}
+    _write_bundle(incomplete, baseline, baseline=True)
+    with pytest.raises(ValueError, match="missing its profile or protocol"):
+        deployment.read_archive(incomplete)
+
+
+def test_tremend_astra_profile_requires_new_transport_but_old_archives_still_verify(tmp_path, monkeypatch):
+    old_transport = b"archived stream-only transport"
+    monkeypatch.setattr(deployment, "REVIEWED_TRANSPORT_SHA256", deployment.sha(old_transport))
+    files = {name: name.encode() for name in deployment.ASSETS | deployment.REQUIRED_FORMAL |
+             deployment.BASELINE_OVERLAYS | {deployment.V4_ENCODER}}
+    files[deployment.REVIEWED_TRANSPORT] = old_transport
+    old = tmp_path / "archived_sse.tar.gz"
+    _write_bundle(old, {name: raw for name, raw in files.items() if name != deployment.BASELINE_TREMEND_ASTRA_PROFILE},
+                  baseline=True)
+    assert deployment.read_archive(old)[deployment.REVIEWED_TRANSPORT] == old_transport
+
+    mismatched = tmp_path / "incompatible_json_profile.tar.gz"
+    _write_bundle(mismatched, files, baseline=True)
+    with pytest.raises(ValueError, match="reviewed transport overlay differs"):
+        deployment.read_archive(mismatched)

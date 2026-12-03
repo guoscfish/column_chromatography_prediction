@@ -13,6 +13,9 @@ from uuid import uuid4
 from .records import digest, once, read
 
 
+RESPONSES_JSON = "responses_json"
+
+
 class TransportStop(RuntimeError):
     pass
 
@@ -46,7 +49,7 @@ class TransportConfig:
     def __post_init__(self):
         endpoint = urlparse(self.base_url)
         if (endpoint.scheme != "https" or not endpoint.hostname or endpoint.username or endpoint.password
-                or endpoint.query or endpoint.fragment or self.wire_mode != "responses_stream"):
+                or endpoint.query or endpoint.fragment or self.wire_mode not in ("responses_stream", RESPONSES_JSON)):
             raise ValueError("unsupported Responses endpoint")
         budgets = (self.max_output_tokens, self.transport_attempts, self.logical_replies, self.rate_limit_threshold)
         if any(type(v) is not int or v < 1 for v in budgets) or not (
@@ -77,7 +80,8 @@ class ProviderReply:
 
 def wire_payload(messages, config):
     return {"model": config.requested_model, "reasoning": {"effort": config.reasoning_effort},
-            "input": messages, "max_output_tokens": config.max_output_tokens, "stream": True, "store": False}
+            "input": messages, "max_output_tokens": config.max_output_tokens,
+            "stream": config.wire_mode != RESPONSES_JSON, "store": False}
 
 
 def make_request(binding, logical_index, messages, config):
@@ -326,6 +330,8 @@ def collect_completed(events, *, deadline=None):
 
 
 def responses_call(request, config):
+    if config.wire_mode == RESPONSES_JSON:
+        raise TransportFailure("json_hard_wall_required")
     # Imported only on an explicitly authorized paid execution path.
     from importlib.metadata import version
     import openai

@@ -14,6 +14,7 @@ from studies.active_learning.pure_llm_v3_20261124.pure_llm_v3.transport_manager 
 )
 
 from .compact_payload import FORMAT_SUFFIX, WIDTHS, validate_wire_representation
+from .formal_contract import BASELINE_ARM
 from .provider import verify_reported_model
 
 
@@ -68,10 +69,13 @@ def _validate_binding(request, authorization_sha256, contract_sha256):
     scope = binding["a7_formal"]
     messages = request["payload"]["input"]
     roles = ["system", "user"] + (["user"] if request["logical_index"] else [])
+    baseline = binding.get("arm") == BASELINE_ARM
+    protocol = ((BASELINE_ARM, "pure-llm-a7-baseline-plan-1", "baseline")
+                if baseline else ("A7", SCHEMA_VERSION, "v3"))
     if (type(scope) is not dict
             or set(scope) != {"contract_sha256", "authorization_sha256", "seed", "mock"}
             or (binding.get("arm"), binding.get("schema_version"), binding.get("prompt_version"))
-            != ("A7", SCHEMA_VERSION, "v3") or type(binding.get("seed")) is not int
+            != protocol or type(binding.get("seed")) is not int
             or scope["seed"] != binding["seed"] or type(binding.get("round")) is not int or binding["round"] < 0
             or type(scope["mock"]) is not bool or type(request["logical_index"]) is not int
             or not all(_matches(SHA256, binding.get(key)) for key in (
@@ -92,6 +96,19 @@ def _validate_binding(request, authorization_sha256, contract_sha256):
     if type(packet) is not dict:
         raise ValueError("bridge packet differs from the staged A7/M2 input")
     prompt, packet_sha, compression = messages[0]["content"], binding["packet_sha256"], "lossless"
+    if baseline:
+        from studies.active_learning.pure_llm_v3_20261124.pure_llm_v3.baseline_wire import (
+            DISPLAY_PRECISION, unpack_baseline_packet,
+        )
+
+        wire_sha = binding.get("wire_packet_sha256")
+        packet_sha = binding.get("display_packet_sha256")
+        if ("wire_representation" in binding or not _matches(SHA256, wire_sha)
+                or not _matches(SHA256, packet_sha) or digest(packet) != wire_sha
+                or type(packet.get("feature_precision")) is not int
+                or packet["feature_precision"] != DISPLAY_PRECISION or packet.get("crossing_guard") is not True):
+            raise ValueError("bridge packet differs from the approved A7-baseline wire input")
+        packet = unpack_baseline_packet(packet)
     if "wire_representation" in binding:
         profile = validate_wire_representation(binding["wire_representation"])
         if (not prompt.endswith(FORMAT_SUFFIX) or not _matches(SHA256, binding.get("wire_packet_sha256"))
@@ -122,7 +139,7 @@ def make_job(request, config, started):
     return {**payload, "job_sha256": digest(payload)}
 
 
-def verify_job(job, *, authorization_sha256=None, contract_sha256=None, wire_representation=_UNSPECIFIED_WIRE):
+def verify_job(job, *, authorization_sha256=None, contract_sha256=None, wire_representation=_UNSPECIFIED_WIRE, arm=None):
     if type(job) is not dict or set(job) != JOB_FIELDS or job["version"] != JOB_VERSION:
         raise ValueError("unexpected bridge job envelope")
     request, started = job["request"], job["started"]
@@ -132,6 +149,8 @@ def verify_job(job, *, authorization_sha256=None, contract_sha256=None, wire_rep
     _validate_binding(request, authorization_sha256, contract_sha256)
     if wire_representation is not _UNSPECIFIED_WIRE and request["binding"].get("wire_representation") != wire_representation:
         raise ValueError("bridge job differs from the contract's wire representation")
+    if arm is not None and request["binding"]["arm"] != arm:
+        raise ValueError("bridge job differs from the contract's selection arm")
     return request, config, started
 
 
@@ -332,7 +351,7 @@ class BridgeCourier:
     """GPU-side handoff. The Mac is the only provider caller."""
 
     def __init__(self, directory, *, authorization_sha256, contract_sha256, model_lock=None,
-                 pause=None, wait_seconds=900, poll_seconds=0.25, wire_representation=None):
+                 pause=None, wait_seconds=900, poll_seconds=0.25, wire_representation=None, arm="A7"):
         if (not _matches(SHA256, authorization_sha256) or not _matches(SHA256, contract_sha256)
                 or not _duration(wait_seconds) or not _duration(poll_seconds) or poll_seconds == 0):
             raise ValueError("bridge courier needs exact approval hashes and finite wait settings")
@@ -343,6 +362,7 @@ class BridgeCourier:
         self.contract_sha256 = contract_sha256
         self.wire_representation = (None if wire_representation is None
                                     else dict(validate_wire_representation(wire_representation)))
+        self.arm = arm
         self.model_lock = Path(model_lock) if model_lock is not None else self.directory.parent / "provider_model_lock.json"
         self.pause = pause
         self.wait_seconds = wait_seconds
@@ -351,7 +371,7 @@ class BridgeCourier:
     def __call__(self, request, config, started):
         job = make_job(request, config, started)
         verify_job(job, authorization_sha256=self.authorization_sha256, contract_sha256=self.contract_sha256,
-                   wire_representation=self.wire_representation)
+                   wire_representation=self.wire_representation, arm=self.arm)
         name = f"{job['attempt_id']}.json"
         deadline = time.monotonic() + self.wait_seconds
         if self.pause is not None and self.pause():

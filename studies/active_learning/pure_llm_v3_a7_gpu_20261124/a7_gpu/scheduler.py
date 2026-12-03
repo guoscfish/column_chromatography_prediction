@@ -15,7 +15,8 @@ from studies.active_learning.pure_llm_v3_20261124.pure_llm_v3.records import dig
 from studies.active_learning.pure_llm_v3_20261124.pure_llm_v3.transport_manager import ProviderReply, TransportStop
 
 from .formal_contract import (
-    DIRECT_API, LEASE_ROOT, PROFILE, ROOT, SEEDS, SSH_API, load_contract, request_timeouts, verify_authorization,
+    BASELINE_ARM, DIRECT_API, LEASE_ROOT, PROFILE, ROOT, SEEDS, SSH_API, load_contract, request_timeouts,
+    verify_authorization,
 )
 from .key_pool import KeyPool, load_pool
 from .provider import call_responses, sdk_status, verify_reported_model
@@ -110,6 +111,7 @@ def _provider_wiring(run, contract, approval, pool_config, seed):
             model_lock=run / "provider_model_lock.json", pause=partial(_pause_requested, run, seed),
             wait_seconds=timeouts.bridge_wait_seconds if timeouts is not None else 1800,
             wire_representation=contract.profile.get("wire_representation"),
+            arm=contract.arm,
         )
         return _no_platform_api, {"managed_attempt": courier}
     pool = KeyPool(run / "api", pool_config)
@@ -133,7 +135,8 @@ def _seed_worker(root, run, contract, approval, pool_config, seed, gpu, stop, ge
             from .backend import TrainingBackend
 
             _atomic_status(payload, {"status": "initializing", "seed": seed, "pid": os.getpid(), "gpu": gpu})
-            backend = TrainingBackend(root, run / "public_graphs" / f"seed_{seed}", seed)
+            backend = TrainingBackend(root, run / "public_graphs" / f"seed_{seed}", seed,
+                                      cuda_devices=contract.profile.get("cuda_devices"))
             call, transport_options = _provider_wiring(run, contract, approval, pool_config, seed)
             anchor = Path(contract.anchor_root) / f"random-{seed}" if contract.anchor_root else None
             result = run_seed(
@@ -257,6 +260,7 @@ def _preflight(root, run, contract, pool, *, synthetic):
             raise ValueError("real no-fit preflight needs --gpus and --anchor-root")
     for seed in contract.seed_ids:
         backend = TrainingBackend(root, run / "public_graphs" / f"seed_{seed}", seed,
+            cuda_devices=contract.profile.get("cuda_devices"),
             **({} if synthetic else {"gpu_slot": partial(gpu_slot, run, seed, contract.gpu_slots[0],
                                                        contract.lease_root, wait=False)}))
         if synthetic:
@@ -265,7 +269,12 @@ def _preflight(root, run, contract, pool, *, synthetic):
         else:
             anchor = Path(contract.anchor_root) / f"random-{seed}"
             state = backend.initial_state(anchor, run / "preflight" / f"seed_{seed}", allow_fresh_fit=False)
-        stage = stage_state(root, state, arm="A7", memory_mode="M2")
+        if contract.arm == BASELINE_ARM:
+            from .seed_runner import _stage
+
+            stage = _stage(root, state, None, {"mock": synthetic}, contract, backend)
+        else:
+            stage = stage_state(root, state, arm="A7", memory_mode="M2")
         memory = stage.packet["memory"]
         counts = (len(stage.context.observed), len(stage.context.candidates))
         if (counts != (333, 2997) or state.history or memory.get("latest_feedback")

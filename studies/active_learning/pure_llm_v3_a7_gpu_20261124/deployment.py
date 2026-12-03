@@ -27,10 +27,14 @@ PROFILE = "execution_gpt62_ultra_a7.json"
 PROFILE_V3 = "execution_gpt62_a7_v3.json"
 PROFILE_V4 = "execution_gpt62_astra_xhigh_a7_v4.json"
 PROFILE_V4_PILOT = "execution_gpt62_astra_xhigh_a7_v4_pilot.json"
+BASELINE_PROFILE = f"{FORMAL}/execution_gpt62_astra_xhigh_a7_baseline.json"
+BASELINE_SOL_PROFILE = f"{FORMAL}/execution_gpt62_sol_max_a7_baseline_l493.json"
+BASELINE_TREMEND_ASTRA_PROFILE = f"{FORMAL}/execution_gpt62_astra_xhigh_tremend_a7_baseline_l493.json"
 RELEASE_MANIFEST = "release_manifest.json"
 RELEASE_SCHEMA = "purellm-v3-a7-gpu-release-v2"
 REVIEWED_TRANSPORT = f"{PUBLISHED}/pure_llm_v3/transport_manager.py"
 REVIEWED_TRANSPORT_SHA256 = "578d8a3c68ee73aa4b815fe65a0be5aadca3310627173932f5d8c9dbea21d2f4"
+REVIEWED_JSON_TRANSPORT_SHA256 = "4d27cdf7126761506601ceb98308deda2f3ec044d6e5fa18c30f3fdd7b3556cb"
 REMOTE_ROOT = Path("/1/column_chromatography_prediction")
 MAX_RELEASE_BYTES = 32 * 1024 * 1024
 
@@ -63,6 +67,18 @@ REQUIRED_FORMAL = {
 }
 V4_PROFILES = {f"{FORMAL}/{name}" for name in (PROFILE_V4, PROFILE_V4_PILOT)}
 V4_ENCODER = f"{FORMAL}/a7_gpu/compact_payload.py"
+BASELINE_ADDITIONS = {
+    BASELINE_PROFILE,
+    BASELINE_SOL_PROFILE,
+    BASELINE_TREMEND_ASTRA_PROFILE,
+    f"{PUBLISHED}/PROMPT_PURE_LLM_BASELINE.md",
+    f"{PUBLISHED}/pure_llm_v3/baseline_protocol.py",
+    f"{PUBLISHED}/pure_llm_v3/baseline_wire.py",
+}
+BASELINE_OVERLAYS = BASELINE_ADDITIONS | {
+    f"{PUBLISHED}/pure_llm_v3/{name}.py" for name in
+    ("runner", "response_schema", "repair_protocol", "prompt_builder")
+}
 
 
 def sha(raw):
@@ -87,7 +103,9 @@ def formal_name(name):
     )
 
 
-def source_origin(name):
+def source_origin(name, *, baseline=False):
+    if baseline and name in BASELINE_OVERLAYS:
+        return "a7_baseline_overlay"
     if name == REVIEWED_TRANSPORT:
         return "reviewed_transport_overlay"
     return "formal_overlay" if formal_name(name) else "published_git"
@@ -97,7 +115,8 @@ def safe_name(name):
     path = PurePosixPath(name)
     return bool(name and not path.is_absolute() and path.as_posix() == name
                 and all(part not in (".", "..") and not part.startswith(".") for part in path.parts)
-                and (name == RELEASE_MANIFEST or baseline_name(name) or formal_name(name)))
+                and (name == RELEASE_MANIFEST or name in BASELINE_ADDITIONS
+                     or baseline_name(name) or formal_name(name)))
 
 
 def committed_inputs(repo):
@@ -133,8 +152,11 @@ def formal_inputs(repo):
     return files
 
 
-def check_reviewed_transport(raw):
-    if sha(raw) != REVIEWED_TRANSPORT_SHA256:
+def check_reviewed_transport(raw, *, require_responses_json=False):
+    accepted = {REVIEWED_JSON_TRANSPORT_SHA256}
+    if not require_responses_json:
+        accepted.add(REVIEWED_TRANSPORT_SHA256)
+    if sha(raw) not in accepted:
         raise ValueError("the reviewed transport overlay differs from its pinned SHA256")
 
 
@@ -154,15 +176,24 @@ def add_member(archive, name, payload):
     archive.addfile(member, io.BytesIO(payload))
 
 
-def build(repo, output):
+def build(repo, output, *, baseline=False):
     repo = Path(repo).resolve()
     output = Path(output)
     files = {**committed_inputs(repo), **formal_inputs(repo), REVIEWED_TRANSPORT: reviewed_transport(repo)}
+    if baseline:
+        if V4_ENCODER not in files:
+            raise ValueError("the A7-baseline release is missing its compact encoder")
+        for name in sorted(BASELINE_OVERLAYS):
+            path = repo / name
+            if not path.is_file() or path.resolve() != path:
+                raise ValueError(f"invalid A7-baseline overlay source: {path}")
+            files[name] = path.read_bytes()
+        check_reviewed_transport(files[REVIEWED_TRANSPORT], require_responses_json=True)
     manifest = {
         "schema": RELEASE_SCHEMA,
         "published_git_commit": BASE,
         "files": {name: {"bytes": len(content), "sha256": sha(content),
-                         "origin": source_origin(name)}
+                         "origin": source_origin(name, baseline=baseline)}
                   for name, content in sorted(files.items())},
     }
     with output.open("xb") as stream, gzip.GzipFile(filename="", mode="wb", fileobj=stream, mtime=0) as compressed:
@@ -198,11 +229,17 @@ def read_archive(path):
         raise ValueError("archive manifest identity or coverage differs")
     if V4_PROFILES & files.keys() and V4_ENCODER not in files:
         raise ValueError("the Astra/xhigh release is missing its compact encoder")
-    check_reviewed_transport(files[REVIEWED_TRANSPORT])
+    baseline = BASELINE_PROFILE in files
+    archived_optional_profiles = {BASELINE_SOL_PROFILE, BASELINE_TREMEND_ASTRA_PROFILE}
+    if baseline and not ((BASELINE_OVERLAYS - archived_optional_profiles) | {V4_ENCODER}) <= files.keys():
+        raise ValueError("the A7-baseline release is missing its profile or protocol sources")
+    if not baseline and BASELINE_ADDITIONS & files.keys():
+        raise ValueError("A7-baseline files require the opt-in profile")
+    check_reviewed_transport(files[REVIEWED_TRANSPORT], require_responses_json=BASELINE_TREMEND_ASTRA_PROFILE in files)
     for name, record in records.items():
         payload = files[name]
         if (record["bytes"], record["sha256"], record["origin"]) != (
-            len(payload), sha(payload), source_origin(name)
+            len(payload), sha(payload), source_origin(name, baseline=baseline)
         ):
             raise ValueError(f"release file SHA or provenance mismatch: {name}")
     return files
@@ -297,6 +334,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
     make = actions.add_parser("build")
+    make.add_argument("--baseline", action="store_true", help="include the opt-in A7-baseline profile and source overlay")
     make.add_argument("--repo", type=Path, default=Path.cwd())
     make.add_argument("--output", type=Path, required=True)
     put = actions.add_parser("install")
@@ -308,7 +346,7 @@ def main():
     show.add_argument("--key-pool-config", type=Path, default=Path("~/.config/purellm/key_pool.json"))
     args = parser.parse_args()
     if args.action == "build":
-        value = build(args.repo, args.output)
+        value = build(args.repo, args.output, baseline=args.baseline)
     elif args.action == "install":
         value = install(args.archive, args.destination, args.sha256)
     else:

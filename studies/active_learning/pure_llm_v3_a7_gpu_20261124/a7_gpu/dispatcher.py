@@ -23,7 +23,7 @@ from studies.active_learning.pure_llm_v3_20261124.pure_llm_v3.transport_manager 
 
 from .bridge_protocol import _check_raw, make_result, private_directory, read_bridge_json, validate_result, verify_job
 from .compact_payload import validate_wire_representation
-from .formal_contract import OFFLINE, PROFILE, ROOT, STUDY, _profile, request_timeouts
+from .formal_contract import BASELINE_ARM, OFFLINE, PROFILE, ROOT, STUDY, _profile, request_timeouts
 from .key_pool import LEASE, KeyPool, load_pool
 from .provider import NETWORK_PHASES, PROGRESS_MILESTONES, call_responses, recover_completed_response, sdk_status
 from .ssh_courier import ATTEMPT_ID, GPU_PYTHON, SHA256, CourierUnavailable, SSHCourier, verify_info, verify_list
@@ -179,8 +179,12 @@ def verify_local_source(info, root=ROOT):
         "key_pool.py", "provider.py", "ssh_courier.py",
     )]
     needed.append(OFFLINE / "pure_llm_v3" / "transport_manager.py")
-    if info["contract"].get("profile", {}).get("wire_representation") is not None:
+    profile = info["contract"].get("profile", {})
+    baseline = profile.get("arm") == BASELINE_ARM
+    if baseline or profile.get("wire_representation") is not None:
         needed.append(STUDY / "a7_gpu" / "compact_payload.py")
+    if baseline:
+        needed.append(OFFLINE / "pure_llm_v3" / "baseline_wire.py")
     approved = info["contract"].get("source_sha256", {})
     for path in needed:
         if approved.get(path.as_posix()) != file_digest(Path(root) / path):
@@ -200,6 +204,7 @@ class Dispatcher:
             raise PermissionError("remote formal transport differs from the reviewed local A7 profile")
         self.transport = transport
         self.timeouts = request_timeouts(profile)
+        self.arm = profile.get("arm", "A7")
         representation = profile.get("wire_representation")
         self.wire_representation = None if representation is None else dict(validate_wire_representation(representation))
         self.mock = mock
@@ -232,7 +237,7 @@ class Dispatcher:
         request, config, started = verify_job(
             job, contract_sha256=self.info["contract_sha256"],
             authorization_sha256=self.info["authorization_sha256"],
-            wire_representation=self.wire_representation,
+            wire_representation=self.wire_representation, arm=self.arm,
         )
         if config != self.transport or request["binding"]["a7_formal"]["mock"] is not self.mock:
             raise PermissionError("bridge attempt uses foreign transport or mock mode")
@@ -547,6 +552,8 @@ def main():
     remote_profile = info["contract"].get("profile", {})
     if request_timeouts(profile) != request_timeouts(remote_profile):
         raise PermissionError("remote and local A7 timeout policies differ")
+    if profile.get("arm") != remote_profile.get("arm", "A7"):
+        raise PermissionError("remote and local A7 selection arms differ")
     if profile.get("wire_representation") != remote_profile.get("wire_representation"):
         raise PermissionError("remote and local A7 wire representations differ")
     mock_reply = ProviderReply(**read(args.mock_reply)) if args.mock_reply else None

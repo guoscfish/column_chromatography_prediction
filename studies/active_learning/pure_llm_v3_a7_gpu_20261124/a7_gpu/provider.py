@@ -5,9 +5,9 @@ from importlib.metadata import PackageNotFoundError, version
 import re
 import time
 
-from studies.active_learning.pure_llm_v3_20261124.pure_llm_v3.records import digest, once
+from studies.active_learning.pure_llm_v3_20261124.pure_llm_v3.records import digest, dumps, once
 from studies.active_learning.pure_llm_v3_20261124.pure_llm_v3.transport_manager import (
-    ProviderReply, TransportFailure, check_request, collect_completed, retry_http,
+    RESPONSES_JSON, ProviderReply, TransportFailure, check_request, collect_completed, retry_http,
 )
 
 from .credentials import api_key, key_text
@@ -188,7 +188,9 @@ async def _collect_async(stream, deadline, capture_response, capture_receipt, re
 def verify_reported_model(config, reply, declared):
     if reply.served_model != config.served_model:
         raise TransportFailure("served_model_mismatch")
-    if declared["reported_reasoning_effort"] not in (None, config.reasoning_effort):
+    reported_effort = declared["reported_reasoning_effort"]
+    require_effort = config.provider == "tremend"
+    if reported_effort != config.reasoning_effort and (require_effort or reported_effort is not None):
         raise TransportFailure("served_reasoning_effort_mismatch")
     version_id = declared["model_version"]
     if version_id is not None and (not isinstance(version_id, str) or not TOKEN.fullmatch(version_id)):
@@ -196,7 +198,7 @@ def verify_reported_model(config, reply, declared):
     return {"provider": config.provider, "requested_model": config.requested_model,
             "served_model": reply.served_model, "reported_model_version": version_id,
             "requested_reasoning_effort": config.reasoning_effort,
-            "reported_reasoning_effort": declared["reported_reasoning_effort"]}
+            "reported_reasoning_effort": reported_effort}
 
 
 def _lock_model(lock_path, config, reply, declared):
@@ -208,28 +210,17 @@ def _lock_model(lock_path, config, reply, declared):
     return lock
 
 
-def recover_completed_response(raw, config, *, model_lock, metadata=None):
-    """Recover the sole previously completed provider response using durable local evidence."""
+def _raw_response_metadata(raw, *, model_version=None):
     if not isinstance(raw, dict) or raw.get("status") != "completed":
         raise ValueError("local raw response does not prove completion")
     reasoning = raw.get("reasoning") or {}
     if not isinstance(reasoning, dict):
         raise ValueError("invalid provider reasoning evidence")
-    declared = {"model_version": raw.get("model_version"),
-                "reported_reasoning_effort": reasoning.get("effort")}
-    provider_request_id = None
-    if metadata is not None:
-        if (
-            type(metadata) is not dict or set(metadata) != {
-                "raw_response_sha256", "provider_request_id", "model_version", "reported_reasoning_effort"
-            }
-            or metadata["raw_response_sha256"] != digest(raw)
-            or any(declared[k] is not None and declared[k] != metadata[k] for k in declared)
-            or metadata["provider_request_id"] is not None and not isinstance(metadata["provider_request_id"], str)
-        ):
-            raise ValueError("local recovery metadata does not match the raw provider response")
-        provider_request_id = metadata["provider_request_id"]
-        declared = {key: metadata[key] for key in declared}
+    return {"model_version": raw["model_version"] if raw.get("model_version") is not None else model_version,
+            "reported_reasoning_effort": reasoning.get("effort")}
+
+
+def _reply_from_raw(raw, provider_request_id):
     output = raw.get("output")
     if not isinstance(output, list):
         raise ValueError("invalid raw provider output")
@@ -247,8 +238,74 @@ def recover_completed_response(raw, config, *, model_lock, metadata=None):
     if (not isinstance(raw.get("id"), str) or not raw["id"] or not answer.strip()
             or any(type(v) is not int or v < 0 for v in usage.values())):
         raise ValueError("raw provider completion is missing identity, answer, or consistent usage")
-    reply = ProviderReply(answer, raw["id"], raw["model"], usage, "completed", provider_request_id)
+    return ProviderReply(answer, raw["id"], raw["model"], usage, "completed", provider_request_id)
+
+
+def recover_completed_response(raw, config, *, model_lock, metadata=None):
+    """Recover the sole previously completed provider response using durable local evidence."""
+    declared = _raw_response_metadata(raw)
+    provider_request_id = None
+    if metadata is not None:
+        if (
+            type(metadata) is not dict or set(metadata) != {
+                "raw_response_sha256", "provider_request_id", "model_version", "reported_reasoning_effort"
+            }
+            or metadata["raw_response_sha256"] != digest(raw)
+            or any(declared[k] is not None and declared[k] != metadata[k] for k in declared)
+            or metadata["provider_request_id"] is not None and not isinstance(metadata["provider_request_id"], str)
+        ):
+            raise ValueError("local recovery metadata does not match the raw provider response")
+        provider_request_id = metadata["provider_request_id"]
+        declared = {key: metadata[key] for key in declared}
+    reply = _reply_from_raw(raw, provider_request_id)
     return reply, _lock_model(model_lock, config, reply, declared)
+
+
+async def _collect_json(response, deadline, key, capture_response, capture_receipt, report):
+    headers = response.headers
+    provider_request_id = _progress_token(headers.get("x-request-id")) or _progress_token(
+        headers.get("x-oneapi-request-id")
+    )
+    if report is not None:
+        details = {"http_status": response.http_response.status_code}
+        if provider_request_id is not None:
+            details["provider_request_id"] = provider_request_id
+        report("http_headers", **details)
+    media_type = headers.get("content-type", "").split(";", 1)[0].strip().lower()
+    if media_type != "application/json" and not media_type.endswith("+json"):
+        raise TransportFailure("json_response_content_type_mismatch", ambiguous=True)
+    raw = await response.json()
+    if time.monotonic() > deadline:
+        raise _WallDeadline()
+    if type(raw) is not dict or raw.get("object") != "response":
+        raise TransportFailure("invalid_json_response", ambiguous=True)
+    if raw.get("status") != "completed" or raw.get("error") is not None or raw.get("incomplete_details") is not None:
+        raise TransportFailure("incomplete_response", ambiguous=True)
+    if any(raw.get(field) is not None and raw[field] is not False for field in ("store", "background")):
+        raise TransportFailure("json_response_mode_mismatch", ambiguous=True)
+    if not _progress_token(raw.get("id")) or not _progress_token(raw.get("model")):
+        raise TransportFailure("missing_response_identity", ambiguous=True)
+    try:
+        reply = _reply_from_raw(raw, provider_request_id)
+        declared = _raw_response_metadata(raw, model_version=headers.get("x-model-version"))
+        if key in dumps((raw, declared, provider_request_id)):
+            raise TransportFailure("json_credential_echo", ambiguous=True)
+    except (AttributeError, KeyError, TypeError, ValueError) as error:
+        raise TransportFailure("invalid_json_response", ambiguous=True) from error
+    usage = reply.usage
+    if (not {"input_tokens", "output_tokens", "total_tokens"} <= usage.keys()
+            or usage["input_tokens"] + usage["output_tokens"] != usage["total_tokens"]
+            or usage.get("cached_tokens", 0) > usage["input_tokens"]
+            or usage.get("reasoning_tokens", 0) > usage["output_tokens"]):
+        raise TransportFailure("invalid_usage")
+    if capture_response is not None:
+        if capture_receipt is not None:
+            capture_receipt({"raw_response_sha256": digest(raw), "provider_request_id": provider_request_id,
+                             **declared})
+        capture_response(raw)
+    if report is not None:
+        report("transport_completed", response_id=reply.response_id, model=reply.served_model, usage=usage)
+    return reply, declared
 
 
 def call_responses(request, config, *, model_lock, capture_response=None, capture_receipt=None, progress=None,
@@ -305,7 +362,8 @@ def call_responses(request, config, *, model_lock, capture_response=None, captur
                    else TransportFailure("connection_interrupted", ambiguous=True))
         error_type = type(error.__cause__ or error).__name__
     except (ValueError, httpx.TransportError) as error:
-        failure = TransportFailure("sse_frame_error", ambiguous=True)
+        code = "json_response_error" if config.wire_mode == RESPONSES_JSON else "sse_frame_error"
+        failure = TransportFailure(code, ambiguous=True)
         error_type = type(error).__name__
     except openai.OpenAIError as error:
         failure = TransportFailure("sdk_error", ambiguous=True)
@@ -403,19 +461,30 @@ async def _hard_wall_call(key, request, config, lease, capture_response, capture
     reply = None
     deadline = time.monotonic() + timeouts.total_seconds
     alarm = asyncio.timeout(timeouts.total_seconds)
+    # Tremend has a verified direct route. Avoid the system proxy on these requests.
+    trust_env = config.provider != "tremend"
     try:
         async with alarm:
-            async with httpx.AsyncClient(timeout=sdk_timeout, follow_redirects=False, event_hooks=event_hooks) as http:
+            async with httpx.AsyncClient(timeout=sdk_timeout, follow_redirects=False,
+                                         trust_env=trust_env, event_hooks=event_hooks) as http:
                 async with openai.AsyncOpenAI(api_key=key, base_url=config.base_url, timeout=sdk_timeout,
                                               http_client=http, max_retries=0) as client:
                     lease.dispatched()
                     if report is not None:
                         report("request_dispatched")
-                    stream = await client.responses.create(
-                        **request["payload"], extra_headers={"X-Client-Request-Id": request["request_id"]})
-                    transmission.post_may_have_started = True
-                    async with stream:
-                        reply = await _collect_async(stream, deadline, capture_response, capture_receipt, report)
+                    headers = {"X-Client-Request-Id": request["request_id"]}
+                    if config.wire_mode == RESPONSES_JSON:
+                        async with client.responses.with_streaming_response.create(
+                            **request["payload"], extra_headers=headers
+                        ) as response:
+                            transmission.post_may_have_started = True
+                            reply = await _collect_json(response, deadline, key, capture_response, capture_receipt,
+                                                        report)
+                    else:
+                        stream = await client.responses.create(**request["payload"], extra_headers=headers)
+                        transmission.post_may_have_started = True
+                        async with stream:
+                            reply = await _collect_async(stream, deadline, capture_response, capture_receipt, report)
     except TimeoutError as error:
         if not alarm.expired():
             raise
@@ -428,6 +497,9 @@ async def _hard_wall_call(key, request, config, lease, capture_response, capture
             cause = error.__cause__ if isinstance(error, openai.APITimeoutError) else error
             if isinstance(cause, httpx.ConnectTimeout) and transmission.proves_pre_post_timeout(cause):
                 raise _PrePostConnectTimeout() from error
+            if config.wire_mode == RESPONSES_JSON and transmission.post_may_have_started:
+                if isinstance(error, openai.APIConnectionError) and isinstance(error.__cause__, httpx.ConnectError):
+                    raise TransportFailure("connection_interrupted", ambiguous=True) from error
             raise
         if report is not None:
             report("sse_event", event_type="close_after_completed", error_type=type(error).__name__)
@@ -466,6 +538,8 @@ def _call_with_key(key, request, config, model_lock, lease, capture_response, ca
             reply, declared = _run_hard_wall(key, request, config, lease, capture_response, capture_receipt,
                                              private_report if report is not None else None, timeouts)
         else:
+            if config.wire_mode == RESPONSES_JSON:
+                raise TransportFailure("json_hard_wall_required")
             with openai.OpenAI(api_key=key, base_url=config.base_url, timeout=config.timeout_seconds,
                                max_retries=0) as client:
                 lease.dispatched()

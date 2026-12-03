@@ -2,11 +2,15 @@
 import argparse
 import copy
 from dataclasses import dataclass
+import json
 import re
 from pathlib import Path
+from statistics import pstdev
 
+from . import baseline_protocol as baseline
+from .baseline_wire import baseline_display_packet, pack_baseline_packet, unpack_baseline_packet
 from .context_builder import (CONDITIONS, LEGACY_CONDITIONS, LEGACY_HYPOTHESIS_FIELDS,
-                              encode_context, make_context)
+                              encode_context, make_context, read_legacy_cards)
 from .deterministic_validator import ValidationResult, validate_plan
 from .frozen_state import FIRST, SEEDS, load_historical
 from .memory_manager import MEASUREMENT_FIELDS, MemoryManager
@@ -29,6 +33,7 @@ PRESETS = {
     "A5": ("v3_legacy", "short", "B", True, True, "M0", False),
     "A6": ("v3", "short", "B", True, True, "M0", False),
     "A7": ("v3", "short", "B", True, True, "M2", False),
+    baseline.ARM: ("baseline", "short", "B", True, True, "M2", False),
 }
 SAFE_ID = re.compile(r"(?:[CO]-[0-9]{1,12}|[0-9a-f]{20}|H-[A-Za-z0-9_-]{1,48})\Z")
 PROTOCOL_PATH = STUDY_PATH / "execution_config.json"
@@ -84,14 +89,16 @@ def _memory_view(memory, context, mode, *, use_legacy_history=False):
 
 
 def stage_state(root, state, *, arm="A7", memory_mode=None, layout_override=None,
-                identity_override=None, snapshot=None):
+                identity_override=None, snapshot=None, endpoint_scales=None):
     prompt, identity, layout, compress, metadata, default_mode, echo = PRESETS[arm]
     mode = memory_mode or default_mode
     if not isinstance(echo, bool):
         raise ValueError("invalid preset echo flag")
-    if (prompt != "v3" and (memory_mode not in (None, "M0") or snapshot is not None)
+    if (prompt not in ("v3", "baseline") and (memory_mode not in (None, "M0") or snapshot is not None)
             or echo and (layout_override or identity_override)):
         raise ValueError("legacy replay requires its registered layout, ID and memory")
+    if arm == baseline.ARM and (mode != "M2" or layout_override or identity_override):
+        raise ValueError("the baseline requires its fixed layout, IDs and M2 memory")
     identity = identity_override or identity
     layout = layout_override or layout
     context = make_context(state, load_4g_metadata(root), identity=identity,
@@ -105,21 +112,27 @@ def stage_state(root, state, *, arm="A7", memory_mode=None, layout_override=None
     else:
         packet = encode_context(context, layout=layout, compress=compress,
                                 memory=_memory_view(memory, context, mode, use_legacy_history=snapshot is None))
-    outgoing = messages(root, prompt, packet, full_metadata=metadata,
+    wire = pack_baseline_packet(packet, scales=endpoint_scales) if arm == baseline.ARM else packet
+    outgoing = messages(root, prompt, wire, full_metadata=metadata,
                         legacy_reference=state.messages if arm in ("A0", "A1") else None)
     schema = SCHEMA_VERSION if prompt == "v3" else "historical-scientist-plan"
+    if arm == baseline.ARM:
+        schema = baseline.SCHEMA
     binding = {"seed": state.seed, "round": state.round, "checkpoint_sha256": state.checkpoint,
                "packet_sha256": digest(packet), "mapping_sha256": context.mapping_digest,
                "prompt_version": prompt, "prompt_sha256": digest(outgoing[0]["content"]),
                "base_messages_sha256": digest(outgoing), "schema_version": schema, "arm": arm,
                "split_sha256": state.provenance["split_sha256"],
                "state_sha256": digest(state.provenance)}
+    if arm == baseline.ARM:
+        binding["wire_packet_sha256"] = digest(wire)
+        binding["display_packet_sha256"] = digest(unpack_baseline_packet(wire))
     return Stage(packet, outgoing, binding, context, memory, schema)
 
 
 def _validation(stage, proposal):
     ctx = stage.context
-    if stage.schema == SCHEMA_VERSION:
+    if stage.schema in (SCHEMA_VERSION, baseline.SCHEMA):
         hypotheses = stage.memory.hypothesis_view(observed=ctx.observed, all_row_ids=ctx.all_row_ids)
         visible = None
         if stage.packet["memory"]["mode"] == "M0":
@@ -234,6 +247,9 @@ def _safe_repair(contract, stage):
 def _next_messages(stage, repair=None):
     if repair is None:
         return stage.messages
+    if stage.schema == baseline.SCHEMA:
+        instruction, projected = baseline.repair_message(repair)
+        return [*stage.messages, {"role": "user", "content": instruction + "\n" + dumps(projected)}]
     projected = (_safe_repair(repair, stage) if "repair_id" in repair else repair)
     instruction = REPAIR_INSTRUCTIONS if repair["mode"] == "patch" else REPLAN_INSTRUCTIONS
     return [*stage.messages, {"role": "user", "content": instruction + "\n" + dumps(projected)}]
@@ -242,6 +258,7 @@ def _next_messages(stage, repair=None):
 def select_stage(stage, directory, config, call, *, mock, retry_options=None):
     """Persist each phase and resume deterministically from complete response receipts."""
     retry_options = retry_options or {}
+    new_protocol = stage.schema == baseline.SCHEMA
     with round_lock(directory):
         if digest(stage.packet) != stage.binding["packet_sha256"] or (
             digest(stage.messages) != stage.binding["base_messages_sha256"]
@@ -253,6 +270,12 @@ def select_stage(stage, directory, config, call, *, mock, retry_options=None):
             from .context_builder import decode_context
             if decode_context(stage.packet) != {role: getattr(stage.context, role) for role in ("observed", "candidates")}:
                 raise ValueError("staged role data differs from outbound packet")
+        if new_protocol:
+            wire = json.loads(stage.messages[1]["content"])
+            if (digest(wire) != stage.binding["wire_packet_sha256"]
+                    or digest(unpack_baseline_packet(wire)) != stage.binding["display_packet_sha256"]
+                    or digest(baseline_display_packet(stage.packet)) != stage.binding["display_packet_sha256"]):
+                raise ValueError("baseline wire does not reconstruct the frozen packet")
         frozen = directory / "batch_freeze.json"
         once(directory / "binding.json", {"binding": stage.binding, "configuration": config.__dict__, "mock": mock})
         if frozen.exists():
@@ -263,6 +286,10 @@ def select_stage(stage, directory, config, call, *, mock, retry_options=None):
                 raise ValueError("frozen selection hash drift")
             if saved.get("memory_file_sha256") and file_digest(directory / "memory.json") != saved["memory_file_sha256"]:
                 raise ValueError("frozen memory hash drift")
+            if new_protocol:
+                turn = directory / f"turn_{saved['accepted_logical_index']:02d}"
+                if file_digest(turn / "decision.json") != saved["baseline_decision_sha256"]:
+                    raise ValueError("frozen baseline decision hash drift")
             return saved
 
         proposal = repair = None
@@ -275,13 +302,30 @@ def select_stage(stage, directory, config, call, *, mock, retry_options=None):
                 raise TransportStop("provider reused an identity for a different logical request")
             seen_response_ids.add(answer["response_id"])
             turn = directory / f"turn_{index:02d}"
+            baseline_details = {}
             try:
                 response = parse_response(answer["text"])
-            except ResponseFormatError:
-                once(turn / "decision.json", {"state": "malformed_complete_response"})
-                repair = repair or {"mode": "full_replan", "errors": [{"code": "parse_error", "path": ""}]}
+                if new_protocol:
+                    if repair and repair["mode"] == "patch":
+                        patched = baseline.apply_patch(proposal, repair, response)
+                        baseline_details["repair_id"] = repair["repair_id"]
+                        baseline_details["reconsidered_slots"] = repair["reconsider_slots"]
+                        baseline_details["replacement_slots"] = [
+                            i for i in repair["replace_candidate_slots"]
+                            if proposal["choices"][i]["candidate_id"] != patched["choices"][i]["candidate_id"]
+                        ]
+                        response = patched
+                    else:
+                        response = baseline.decode_plan(response)
+            except ResponseFormatError as error:
+                if new_protocol and repair and repair["mode"] == "patch":
+                    once(turn / "decision.json", {"state": "patch_rejected", "reason": str(error)})
+                    repair = {**repair, "previous_patch_error": str(error)}
+                else:
+                    once(turn / "decision.json", {"state": "malformed_complete_response"})
+                    repair = repair or {"mode": "full_replan", "errors": [{"code": "parse_error", "path": ""}]}
                 continue
-            if repair is not None and repair["mode"] == "patch":
+            if not new_protocol and repair is not None and repair["mode"] == "patch":
                 try:
                     response = apply_repair(proposal, repair, response, binding=stage.binding,
                                             validator=lambda plan: _validation(stage, plan))
@@ -292,29 +336,49 @@ def select_stage(stage, directory, config, call, *, mock, retry_options=None):
                 except ValueError:
                     once(turn / "decision.json", {"state": "patch_rejected"})
                     continue
+            if new_protocol:
+                assessment = baseline.assess(response, candidates=stage.context.candidates,
+                                             observed=stage.context.observed,
+                                             validator=lambda plan: _validation(stage, plan))
+                plan, validation = assessment.plan, assessment.validation
+                baseline_details["comparison_facts"] = assessment.comparisons
+                if not validation.valid and repair and repair["mode"] == "patch":
+                    once(turn / "decision.json", {"state": "patch_rejected",
+                                                  "diagnosis": validation.as_dict(), **baseline_details})
+                    # Retry the original scope. A failed patch cannot open new positions.
+                    repair = {**repair, "previous_patch_errors": validation.errors}
+                    continue
+            else:
+                plan = response
+                validation = _validation(stage, plan)
             proposal = response
-            validation = _validation(stage, proposal)
             once(turn / "decision.json", {"state": "legal" if validation.valid else "rejected",
-                                          "diagnosis": validation.as_dict()})
+                                          "diagnosis": validation.as_dict(), **baseline_details})
             if validation.valid:
-                once(directory / "selection.json", proposal)
-                if stage.schema == SCHEMA_VERSION:
+                once(directory / "selection.json", plan)
+                structured = stage.schema in (SCHEMA_VERSION, baseline.SCHEMA)
+                if structured:
                     memory = MemoryManager.from_snapshot(stage.memory.snapshot(), seed=stage.context.seed)
-                    memory.record_round(stage.context.round, proposal, observed=stage.context.observed,
+                    memory.record_round(stage.context.round, plan, observed=stage.context.observed,
                         all_row_ids=stage.context.all_row_ids, checkpoint_sha256=stage.context.checkpoint,
                         facts=stage.context.facts, candidates=stage.context.candidates)
                     once(directory / "memory.json", memory.snapshot())
-                id_key = "candidate_id" if stage.schema == SCHEMA_VERSION else "id"
-                ids = [stage.context.all_row_ids[row[id_key]] for row in proposal["choices"]]
-                memory_hash = (file_digest(directory / "memory.json") if stage.schema == SCHEMA_VERSION else None)
+                id_key = "candidate_id" if structured else "id"
+                ids = [stage.context.all_row_ids[row[id_key]] for row in plan["choices"]]
+                memory_hash = file_digest(directory / "memory.json") if structured else None
                 record = {"binding": stage.binding, "request_id": request["request_id"],
                           "provider_response_id": answer["response_id"], "mock": mock,
                           "accepted_logical_index": index, "accepted_attempt": answer["attempt"],
                           "selection_file_sha256": file_digest(directory / "selection.json"),
                           "memory_file_sha256": memory_hash,
                           "batch_ids": ids, "label_access": False}
+                if new_protocol:
+                    record["baseline_decision_sha256"] = file_digest(turn / "decision.json")
                 once(frozen, record)
                 return record
+            if new_protocol:
+                repair = baseline.repair_scope(proposal, assessment, stage.binding)
+                continue
             repair = (build_repair_request(proposal, validation=validation, binding=stage.binding)
                       if stage.schema == SCHEMA_VERSION else {"mode": "full_replan",
                       "errors": [{"code": "legacy_validation_failure", "path": ""}]})
@@ -370,8 +434,13 @@ def main():
         source, snapshot = load_transition(ROOT, args.trajectory, args.seed, args.round)
     else:
         source = load_historical(ROOT, args.seed, args.round, args.revision)
+    endpoint_scales = None
+    if args.arm == baseline.ARM:
+        _, l0 = read_legacy_cards(load_historical(ROOT, args.seed, 0, FIRST))
+        endpoint_scales = {t: pstdev(row[f"{t}_ml"] for row in l0.values()) for t in ("V1", "V2")}
     stage = stage_state(ROOT, source, arm=args.arm, memory_mode=args.memory_mode,
-                        layout_override=args.layout, identity_override=args.identity, snapshot=snapshot)
+                        layout_override=args.layout, identity_override=args.identity, snapshot=snapshot,
+                        endpoint_scales=endpoint_scales)
     request = make_request(stage.binding, 0, stage.messages, config)
     if args.action == "stage":
         once(args.out / "staged_request.json", request)

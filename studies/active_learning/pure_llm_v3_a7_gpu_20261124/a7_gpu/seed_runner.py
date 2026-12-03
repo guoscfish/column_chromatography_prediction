@@ -20,7 +20,7 @@ from studies.active_learning.pure_llm_v3_20261124.pure_llm_v3.transport_manager 
 )
 
 from .compact_payload import AUTHORITATIVE_PACKET_FILE, formal_wire_messages
-from .formal_contract import OFFLINE, verify_authorization
+from .formal_contract import BASELINE_ARM, BASELINE_PROMPT, OFFLINE, verify_authorization
 from .metrics import record_batch_diagnostics
 
 FIT_ARTIFACTS = (
@@ -92,15 +92,17 @@ def _approved_assets(root, contract, scope):
     for relative, expected in contract.asset_sha256.items():
         if Path(relative).suffix != ".pt" and file_digest(root / relative) != expected:
             raise ValueError("a formal data, split or preprocessing asset changed on disk")
-    prompt = (root / PROMPT_PATH).read_bytes()
-    if hashlib.sha256(prompt).hexdigest() != contract.source_sha256[PROMPT_PATH.as_posix()]:
+    prompt_path = BASELINE_PROMPT if contract.arm == BASELINE_ARM else PROMPT_PATH
+    prompt = (root / prompt_path).read_bytes()
+    if hashlib.sha256(prompt).hexdigest() != contract.source_sha256[prompt_path.as_posix()]:
         raise ValueError("the authorized A7 system prompt changed on disk")
     return prompt.decode().replace("\r\n", "\n").replace("\r", "\n").strip()
 
 
-def _stage(root, state, snapshot, scope, contract):
+def _stage(root, state, snapshot, scope, contract, backend):
     prompt = _approved_assets(root, contract, scope)
-    stage = stage_state(root, state, arm="A7", memory_mode="M2", snapshot=snapshot)
+    options = {"endpoint_scales": backend.preprocessing["target_scales"]} if contract.arm == BASELINE_ARM else {}
+    stage = stage_state(root, state, arm=contract.arm, memory_mode="M2", snapshot=snapshot, **options)
     if prompt is not None and stage.messages[0] != {"role": "system", "content": prompt}:
         raise ValueError("system message differs from the approved A7 prompt")
     if (stage.packet["memory"]["mode"], stage.packet["layout"], stage.packet["compression"]) != (
@@ -112,6 +114,8 @@ def _stage(root, state, snapshot, scope, contract):
     )):
         raise ValueError("L333 memory must start empty")
     binding = {**stage.binding, "a7_formal": scope}
+    if contract.arm == BASELINE_ARM:
+        return replace(stage, binding=binding)
     representation = contract.profile.get("wire_representation")
     if representation is None:
         return replace(stage, binding=binding)
@@ -190,11 +194,11 @@ def _selection_grant(scope, request_id):
     return {"scope": "paid_selection_only", "formal_run": scope, "request_id": request_id}
 
 
-def _verify_selection(directory, state, scope, config, batch_size, *, stage=None):
+def _verify_selection(directory, state, scope, config, batch_size, *, arm="A7", stage=None):
     freeze = read(directory / "batch_freeze.json")
     binding, batch = freeze["binding"], freeze["batch_ids"]
     if (freeze["mock"] is not scope["mock"] or freeze["label_access"] is not False
-            or binding.get("a7_formal") != scope or binding["arm"] != "A7"
+            or binding.get("a7_formal") != scope or binding["arm"] != arm
             or (binding["seed"], binding["round"], binding["checkpoint_sha256"])
             != (state.seed, state.round, state.checkpoint)
             or binding["state_sha256"] != digest(state.provenance)
@@ -210,21 +214,28 @@ def _verify_selection(directory, state, scope, config, batch_size, *, stage=None
     turn = directory / f"turn_{freeze['accepted_logical_index']:02d}"
     request = read(turn / "request.json")
     check_request(request, binding, config)
-    if "wire_representation" in binding and (
+    if (arm == BASELINE_ARM or "wire_representation" in binding) and (
         digest(read(directory / AUTHORITATIVE_PACKET_FILE)) != binding["packet_sha256"]
         or any(digest(item["payload"]["input"][:2]) != binding["base_messages_sha256"] for item in (first, request))
+        or (arm == BASELINE_ARM and any(
+            digest(json.loads(item["payload"]["input"][1]["content"])) != binding["wire_packet_sha256"]
+            for item in (first, request)
+        ))
     ):
         raise ValueError("authoritative A7 packet or accepted compact wire input drift")
     attempt = freeze["accepted_attempt"]
     answer = terminal_record(turn, attempt)
     started = read(turn / f"attempt_{attempt:02d}.started.json")
+    decision_path = turn / "decision.json"
+    if arm == BASELINE_ARM and freeze.get("baseline_decision_sha256") != file_digest(decision_path):
+        raise ValueError("the frozen A7-baseline decision audit changed")
     if (request["request_id"] != freeze["request_id"] or answer["request_id"] != request["request_id"]
             or answer["status"] != "completed" or answer["served_model"] != config.served_model
             or answer["response_id"] != freeze["provider_response_id"]
             or answer["answer_sha256"] != digest(answer["text"])
             or any(answer.get(key) != value for key, value in started.items())
             or read(turn / "formal_request_authorization.json") != _selection_grant(scope, request["request_id"])
-            or read(turn / "decision.json")["state"] != "legal"):
+            or read(decision_path)["state"] != "legal"):
         raise ValueError("freeze is missing its accepted Responses receipt or legal plan")
     plan = read(directory / "selection.json")
     if stage is not None:
@@ -301,8 +312,8 @@ def _fit_grant(scope, freeze, device):
             "device": device, "selection_freeze_sha256": freeze["freeze_sha256"]}
 
 
-def _successor(directory, state, next_dir, scope, config, contract, backend):
-    freeze = _verify_selection(directory, state, scope, config, contract.batch_size)
+def _successor(directory, state, next_dir, scope, config, contract, backend, *, stage=None):
+    freeze = _verify_selection(directory, state, scope, config, contract.batch_size, arm=contract.arm, stage=stage)
     source = next_dir / "source.json"
     receipt = read(next_dir / "transition.json")
     feedback_file = next_dir / "authorized_feedback.json"
@@ -369,8 +380,8 @@ def qualification_status(run_directory, contract, authorization, *, mock=False):
     return record
 
 
-def _qualify(root, run, scope, contract, round_dir, state, snapshot):
-    stage = _stage(root, state, snapshot, scope, contract)
+def _qualify(root, run, scope, contract, round_dir, state, snapshot, backend):
+    stage = _stage(root, state, snapshot, scope, contract, backend)
     if (state.round != 1 or len(stage.context.observed) != contract.initial_labels + contract.batch_size
             or len(stage.packet["memory"]["latest_feedback"]) != contract.batch_size):
         raise ValueError("first formal round did not yield the expected next A7 state")
@@ -425,19 +436,22 @@ def run_seed(*, root, run_directory, contract, authorization, seed, backend, cal
                 round_dir, next_dir = (round_directory(directory, n) for n in (index, index + 1))
                 phase = "verify_prefix"
                 if (next_dir / "transition.json").exists():
-                    state, snapshot = _successor(round_dir, state, next_dir, scope, contract.transport, contract, backend)
+                    stage = _stage(root, state, snapshot, scope, contract, backend) if contract.arm == BASELINE_ARM else None
+                    state, snapshot = _successor(
+                        round_dir, state, next_dir, scope, contract.transport, contract, backend, stage=stage,
+                    )
                     completed = index + 1
                     if index == 0 and seed == gate_seed:
-                        _qualify(root, run, scope, contract, round_dir, state, snapshot)
+                        _qualify(root, run, scope, contract, round_dir, state, snapshot, backend)
                     continue
                 if _paused(run, directory) or index >= stop:
                     break
                 phase = "stage"
                 prior = _state_roles(state, backend, scope, index, contract.batch_size)
-                stage = _stage(root, state, snapshot, scope, contract)
+                stage = _stage(root, state, snapshot, scope, contract, backend)
                 if _paused(run, directory):
                     break
-                if "wire_representation" in stage.binding:
+                if contract.arm == BASELINE_ARM or "wire_representation" in stage.binding:
                     once(round_dir / AUTHORITATIVE_PACKET_FILE, stage.packet)
                 first = make_request(stage.binding, 0, stage.messages, contract.transport)
                 once(round_dir / "authorization.json", _selection_grant(scope, first["request_id"]))
@@ -475,8 +489,10 @@ def run_seed(*, root, run_directory, contract, authorization, seed, backend, cal
                         break
                     select_stage(stage, round_dir, contract.transport, authorized_call, mock=mock,
                                  retry_options=retry_options)
-                freeze = _verify_selection(round_dir, state, scope, contract.transport, contract.batch_size, stage=stage)
-                if "wire_representation" in stage.binding:
+                freeze = _verify_selection(
+                    round_dir, state, scope, contract.transport, contract.batch_size, arm=contract.arm, stage=stage,
+                )
+                if contract.arm == BASELINE_ARM or "wire_representation" in stage.binding:
                     record_batch_diagnostics(round_dir, freeze, stage.context.candidates, stage.context.observed)
                 if _paused(run, directory):
                     break
@@ -520,12 +536,12 @@ def run_seed(*, root, run_directory, contract, authorization, seed, backend, cal
                 new_state = FrozenState(**read(next_source))
                 _state_roles(new_state, backend, scope, index + 1, contract.batch_size)
                 next_memory = read(round_dir / "memory.json")
-                _stage(root, new_state, next_memory, scope, contract)
+                _stage(root, new_state, next_memory, scope, contract, backend)
                 once(next_dir / "transition.json", _transition_record(
                     scope, freeze, next_source, feedback_file, fit_dir, fit))
                 state, snapshot, completed = new_state, next_memory, index + 1
                 if index == 0 and seed == gate_seed:
-                    _qualify(root, run, scope, contract, round_dir, state, snapshot)
+                    _qualify(root, run, scope, contract, round_dir, state, snapshot, backend)
         except Exception as error:
             _event(directory, scope, phase, "failed", index, error)
             raise

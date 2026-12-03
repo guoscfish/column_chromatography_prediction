@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 
 from studies.active_learning.pure_llm_v3_20261124.pure_llm_v3.records import digest, file_digest, read
-from studies.active_learning.pure_llm_v3_20261124.pure_llm_v3.transport_manager import TransportConfig
+from studies.active_learning.pure_llm_v3_20261124.pure_llm_v3.transport_manager import RESPONSES_JSON, TransportConfig
 
 ROOT = Path(__file__).resolve().parents[4]
 STUDY = Path("studies/active_learning/pure_llm_v3_a7_gpu_20261124")
@@ -14,6 +14,23 @@ PROFILE = STUDY / "execution_gpt62_ultra_a7.json"
 PROFILE_V3 = STUDY / "execution_gpt62_a7_v3.json"
 PROFILE_V4 = STUDY / "execution_gpt62_astra_xhigh_a7_v4.json"
 PROFILE_V4_PILOT = STUDY / "execution_gpt62_astra_xhigh_a7_v4_pilot.json"
+PROFILE_BASELINE = STUDY / "execution_gpt62_astra_xhigh_a7_baseline.json"
+PROFILE_BASELINE_SOL = STUDY / "execution_gpt62_sol_max_a7_baseline_l493.json"
+PROFILE_BASELINE_TREMEND_ASTRA = STUDY / "execution_gpt62_astra_xhigh_tremend_a7_baseline_l493.json"
+BASELINE_ARM = "A7-baseline"
+BASELINE_PROMPT = OFFLINE / "PROMPT_PURE_LLM_BASELINE.md"
+BASELINE_RUN_NAME = "a7-baseline-gpt62-astra-xhigh"
+BASELINE_SOL_RUN_NAME = "a7-baseline-gpt62-sol-max-l493"
+BASELINE_TREMEND_ASTRA_RUN_NAME = "a7-baseline-tremend-gpt62-astra-xhigh-l493"
+BASELINE_RUN_BY_TRANSPORT = {
+    ("token4research", "responses_stream"): BASELINE_RUN_NAME,
+    ("tremend", "responses_stream"): BASELINE_SOL_RUN_NAME,
+    ("tremend", RESPONSES_JSON): BASELINE_TREMEND_ASTRA_RUN_NAME,
+}
+TREMEND_ASTRA_VERIFICATION_REFERENCE = (
+    "Archived Tremend direct JSON Astra/xhigh provider_model_lock.json "
+    "SHA256 b88f798b8d9e74259d5975712e53135cd1883b9717eec3cc784749a11a0287cc"
+)
 V4_RUN_NAME = "a7-gpt62-astra-xhigh-ssh-v4"
 V4_PILOT_RUN_NAME = "a7-gpt62-astra-xhigh-ssh-v4-pilot-3x10"
 DIRECT_API = "direct_platform"
@@ -89,6 +106,10 @@ class FormalContract:
         return tuple(self.profile["confirmation_seeds"])
 
     @property
+    def arm(self):
+        return self.profile.get("arm", "A7")
+
+    @property
     def initial_labels(self):
         return self.profile["initial_labels"]
 
@@ -146,6 +167,10 @@ def _profile(path):
     name = Path(path).name
     pilot = name == PROFILE_V4_PILOT.name
     v4 = name == PROFILE_V4.name or pilot
+    baseline_sol = name == PROFILE_BASELINE_SOL.name
+    baseline_tremend_astra = name == PROFILE_BASELINE_TREMEND_ASTRA.name
+    baseline_l493 = baseline_sol or baseline_tremend_astra
+    baseline = name == PROFILE_BASELINE.name or baseline_l493
     expected = {"schema": "pure_llm_v3_a7_formal_v1", "arm": "A7", "memory": "M2", "device": "cuda",
                 "confirmation_seeds": list(SEEDS), "qualification_seed": 157,
                 "initial_labels": 333, "target_labels": 1485, "initial_pool": 2997, "validation": 416,
@@ -153,9 +178,22 @@ def _profile(path):
                 "provider_capability": "unverified_until_formal_round0"}
     if pilot:
         expected.update(_PILOT_PROFILE_SCOPE)
+    if baseline:
+        expected.update(schema="pure_llm_v3_a7_baseline_formal_v1", arm=BASELINE_ARM)
+    if baseline_l493:
+        expected.update(target_labels=493, requires_initial_qualification=False,
+                        provider_capability="unverified_until_each_seed_round0",
+                        cuda_devices={
+                            "anchor": {"device_name": "NVIDIA GeForce RTX 3090", "device_capability": [8, 6]},
+                            "execution": {"device_name": "NVIDIA A100-SXM4-80GB", "device_capability": [8, 0]},
+                        })
     legacy_fields = {*expected, "transport", "verified_served_model_reference"}
-    profile_fields = ((legacy_fields | {"request_timeouts", "wire_representation"},) if v4
-                      else (legacy_fields, legacy_fields | {"request_timeouts"}))
+    if v4:
+        profile_fields = (legacy_fields | {"request_timeouts", "wire_representation"},)
+    elif baseline:
+        profile_fields = (legacy_fields | {"request_timeouts"},)
+    else:
+        profile_fields = (legacy_fields, legacy_fields | {"request_timeouts"})
     if set(profile) not in profile_fields or any(
         type(profile[k]) is not type(v) or profile[k] != v for k, v in expected.items()
     ):
@@ -173,16 +211,27 @@ def _profile(path):
         from .compact_payload import validate_wire_representation
 
         validate_wire_representation(profile["wire_representation"])
+    if v4 or baseline:
         if timeouts != RequestTimeouts():
-            raise ValueError("v4 requires the registered Mac and GPU bridge timeout policy")
-        wire.update(requested_model="gpt-6.2-astra", served_model="gpt-6.2-astra", reasoning_effort="xhigh",
-                    sdk_version="2.28.0", base_delay_seconds=4, max_delay_seconds=90)
+            raise ValueError("the profile requires the registered Mac and GPU bridge timeout policy")
+        wire.update(sdk_version="2.28.0", base_delay_seconds=4, max_delay_seconds=90)
+    if baseline_sol:
+        wire.update(provider="tremend", base_url="https://maas.tremend.ai/v1", served_model="gpt-6.2-sol")
+    elif baseline_tremend_astra:
+        wire.update(provider="tremend", base_url="https://maas.tremend.ai/v1", wire_mode=RESPONSES_JSON,
+                    requested_model="gpt-6.2-astra@effort:xhigh", served_model="gpt-6.2-astra",
+                    reasoning_effort="xhigh")
+    elif v4 or baseline:
+        wire.update(requested_model="gpt-6.2-astra", served_model="gpt-6.2-astra", reasoning_effort="xhigh")
     if any(getattr(transport, k) != v for k, v in wire.items()):
         raise ValueError("formal provider, reasoning and budget are fixed")
     if timeouts is not None and transport.timeout_seconds != timeouts.total_seconds:
         raise ValueError("the physical request ceiling must match the transport audit configuration")
     verified = profile["verified_served_model_reference"]
-    if transport.served_model != transport.requested_model and not (
+    if baseline_tremend_astra:
+        if verified != TREMEND_ASTRA_VERIFICATION_REFERENCE:
+            raise ValueError("the Tremend Astra alias requires its registered verification reference")
+    elif transport.served_model != transport.requested_model and not (
         re.fullmatch(r"gpt-6\.2-sol-[A-Za-z0-9][A-Za-z0-9._-]{0,79}", transport.served_model)
         and isinstance(verified, str) and verified.strip() and len(verified) <= 300
     ):
@@ -199,7 +248,9 @@ def load_contract(root, config_path, *, anchor_root=None, gpu_slots=(), lease_ro
     name = Path(config_path).name
     pilot = name == PROFILE_V4_PILOT.name
     v4 = name == PROFILE_V4.name or pilot
-    if not v4 and request_timeouts(profile) is not None:
+    baseline_l493 = name in (PROFILE_BASELINE_SOL.name, PROFILE_BASELINE_TREMEND_ASTRA.name)
+    baseline = name == PROFILE_BASELINE.name or baseline_l493
+    if not (v4 or baseline) and request_timeouts(profile) is not None:
         raise PermissionError("a Mac timeout policy requires a separately reviewed successor contract after v3 reconciliation")
     slots = tuple(gpu_slots)
     if len(slots) != len(set(slots)) or any(type(gpu) is not int or gpu < 0 for gpu in slots):
@@ -213,6 +264,8 @@ def load_contract(root, config_path, *, anchor_root=None, gpu_slots=(), lease_ro
         *(root / name for name in ("application/QGeoGNN.py", "application/utils.py",
                                    str(OFFLINE / "PROMPT_PURE_LLM_V3.md"))),
     ]
+    if baseline:
+        code.append(root / BASELINE_PROMPT)
     sources = {path.relative_to(root).as_posix(): file_digest(path) for path in code}
     assets = {path.as_posix(): file_digest(root / path) for path in ASSETS}
     run_path = Path(run_directory).resolve() if run_directory is not None else None
@@ -220,7 +273,14 @@ def load_contract(root, config_path, *, anchor_root=None, gpu_slots=(), lease_ro
     lease = str(Path(lease_root).resolve())
     predecessor = None
     v3 = name == PROFILE_V3.name
-    if api_execution == SSH_API:
+    if baseline:
+        registered_run = BASELINE_RUN_BY_TRANSPORT[transport.provider, transport.wire_mode]
+        if (api_execution != SSH_API or predecessor_run is not None
+                or run_path is None or run_path.name != registered_run):
+            raise ValueError("A7-baseline requires its own registered SSH run without a predecessor")
+        if baseline_l493 and anchors is None:
+            raise ValueError("the L493 baseline stage requires the original CUDA L333 anchors")
+    elif api_execution == SSH_API:
         from .supersession import PREDECESSOR_SHA256, V2_SHA256, V3_SHA256, inspect_predecessor, verify_v3_anchors
 
         if predecessor_run is None or run_path is None or anchors is None:

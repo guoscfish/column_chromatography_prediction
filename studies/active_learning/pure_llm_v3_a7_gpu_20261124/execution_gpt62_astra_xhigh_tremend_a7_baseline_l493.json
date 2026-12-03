@@ -1,0 +1,46 @@
+{
+  "schema": "pure_llm_v3_a7_baseline_formal_v1",
+  "arm": "A7-baseline",
+  "memory": "M2",
+  "device": "cuda",
+  "confirmation_seeds": [157, 887, 2357, 6101, 12203],
+  "qualification_seed": 157,
+  "initial_labels": 333,
+  "target_labels": 493,
+  "initial_pool": 2997,
+  "validation": 416,
+  "test": 417,
+  "batch_size": 32,
+  "api_parallelism": 3,
+  "store": false,
+  "requires_initial_qualification": false,
+  "provider_capability": "unverified_until_each_seed_round0",
+  "cuda_devices": {
+    "anchor": {"device_name": "NVIDIA GeForce RTX 3090", "device_capability": [8, 6]},
+    "execution": {"device_name": "NVIDIA A100-SXM4-80GB", "device_capability": [8, 0]}
+  },
+  "transport": {
+    "provider": "tremend",
+    "base_url": "https://maas.tremend.ai/v1",
+    "requested_model": "gpt-6.2-astra@effort:xhigh",
+    "served_model": "gpt-6.2-astra",
+    "reasoning_effort": "xhigh",
+    "max_output_tokens": 32768,
+    "timeout_seconds": 1800,
+    "transport_attempts": 2,
+    "logical_replies": 3,
+    "rate_limit_threshold": 2,
+    "base_delay_seconds": 4,
+    "max_delay_seconds": 90,
+    "wire_mode": "responses_json",
+    "sdk_version": "2.28.0"
+  },
+  "request_timeouts": {
+    "connect_seconds": 30,
+    "write_seconds": 120,
+    "read_idle_seconds": 900,
+    "total_seconds": 1800,
+    "bridge_margin_seconds": 600
+  },
+  "verified_served_model_reference": "Archived Tremend direct JSON Astra/xhigh provider_model_lock.json SHA256 b88f798b8d9e74259d5975712e53135cd1883b9717eec3cc784749a11a0287cc"
+}

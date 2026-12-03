@@ -13,9 +13,12 @@ from studies.active_learning.pure_llm_v3_20261124.pure_llm_v3.metadata_view impo
     CONDITION_AXES, _condition_value, condition_changes,
 )
 from studies.active_learning.pure_llm_v3_20261124.pure_llm_v3.records import file_digest, once, read
+from studies.active_learning.pure_llm_v3_20261124.pure_llm_v3.response_schema import (
+    ResponseFormatError, parse_response,
+)
 from studies.active_learning.pure_llm_v3_20261124.pure_llm_v3.transport_manager import terminal_record
 
-from .formal_contract import SEEDS
+from .formal_contract import BASELINE_ARM, SEEDS
 
 
 INITIAL, BATCH, ROUNDS = 333, 32, 36
@@ -80,9 +83,8 @@ def _unique_turns(directory):
             if len(messages) > 2:
                 _, _, diagnostic_text = messages[-1]["content"].rpartition("\n")
                 diagnostic = json.loads(diagnostic_text)
-                loaded["repair"] = {key: diagnostic[key] for key in ("mode", "locked_choice_slots",
-                                                                       "locked_candidate_id_slots")
-                                    if key in diagnostic}
+                fields = ("mode", "locked_choice_slots", "locked_candidate_id_slots", "candidate_ids", "append_count")
+                loaded["repair"] = {key: diagnostic[key] for key in fields if key in diagnostic}
         for started_file in sorted(turn.glob("attempt_*.started.json")):
             match = ATTEMPT_PATH.fullmatch(started_file.name)
             if not match:
@@ -128,6 +130,35 @@ def _repair_metrics(choices, first, first_repair):
         "retained_initial_legal_choice_count": sum(
             selected.get(choice.get("candidate_id")) == choice for choice in original),
     }
+
+
+def _baseline_correction(choices, turns, accepted):
+    if accepted == 0:
+        return None
+    repair = turns[accepted]["repair"]
+    decision = turns[accepted]["decision"]
+    if repair["mode"] == "patch":
+        return {
+            "mode": "patch",
+            "reconsidered_slots": decision["reconsidered_slots"],
+            "replacements": [{"slot": slot, "previous_candidate_id": repair["candidate_ids"][slot],
+                              "candidate_id": choices[slot]["candidate_id"]}
+                             for slot in decision["replacement_slots"]],
+            "appended_candidate_count": repair["append_count"],
+        }
+    first_answer = turns[0]["answer"]
+    initial_ids = None
+    if first_answer:
+        try:
+            initial = parse_response(first_answer["text"])
+        except ResponseFormatError:
+            pass
+        else:
+            if isinstance(initial, dict) and isinstance(initial.get("candidate_ids"), list):
+                initial_ids = {item for item in initial["candidate_ids"] if isinstance(item, str)}
+    return {"mode": "full_replan", "new_candidates_relative_to_first_plan": (
+        len({choice["candidate_id"] for choice in choices} - initial_ids) if initial_ids is not None else None
+    )}
 
 
 def _recorded_conditions(rows):
@@ -222,6 +253,11 @@ def _batch_summary(directory, freeze, turns):
     if (accepted not in turns or not turns[accepted]["decision"]
             or turns[accepted]["decision"]["state"] != "legal"):
         raise ValueError("batch does not have a recorded accepted logical decision")
+    correction = {}
+    if decision_sha := freeze.get("baseline_decision_sha256"):
+        if file_digest(directory / f"turn_{accepted:02d}" / "decision.json") != decision_sha:
+            raise ValueError("baseline batch summary decision differs from the frozen decision")
+        correction["automatic_correction"] = _baseline_correction(choices, turns, accepted)
     molecule_counts = Counter(choice["molecule_id"] for choice in choices)
     relationships = Counter(ref["relationship"] for choice in choices for ref in choice.get("references", []))
     diagnostics = optional(directory / ACQUISITION_DIAGNOSTICS)
@@ -237,10 +273,11 @@ def _batch_summary(directory, freeze, turns):
         "relationship_counts": dict(relationships), "hypothesis_updates": len(plan.get("hypothesis_updates", [])),
         **({"acquisition_diagnostics": diagnostics} if diagnostics else {}),
         **_repair_metrics(choices, turns.get(0), (turns.get(1) or {}).get("repair")),
+        **correction,
     }
 
 
-def _round_metrics(directory, index):
+def _round_metrics(directory, index, *, baseline=False):
     freeze = optional(directory / "batch_freeze.json")
     turns, attempts = _unique_turns(directory)
     first = turns.get(0, {})
@@ -257,6 +294,11 @@ def _round_metrics(directory, index):
         seconds = attempt.get("observed_elapsed")
         if type(seconds) in (int, float) and math.isfinite(seconds):
             duration.append(seconds)
+    baseline_details = {}
+    if baseline:
+        baseline_details["full_replan_requests_logged"] = sum(
+            bool(turn["repair"] and turn["repair"]["mode"] == "full_replan") for turn in turns.values()
+        )
     return {
         "round": index, "L_before": INITIAL + BATCH * index,
         "logical_requests_logged": len(turns),
@@ -274,11 +316,12 @@ def _round_metrics(directory, index):
         "physical_elapsed_seconds_observed": sum(duration),
         "physical_elapsed_records": len(duration),
         "transport_failures": dict(Counter(row["error"] for row in attempts if "error" in row)),
+        **baseline_details,
         **(_batch_summary(directory, freeze, turns) if freeze else {"batch_sealed": False}),
     }
 
 
-def _seed_snapshot(root, seed, planned_rounds=ROUNDS):
+def _seed_snapshot(root, seed, planned_rounds=ROUNDS, *, baseline=False):
     directory = root / f"seed_{seed}"
     initial_path = directory / "initial"
     contract = optional(directory / "seed_contract.json")
@@ -289,7 +332,7 @@ def _seed_snapshot(root, seed, planned_rounds=ROUNDS):
     for number in range(planned_rounds):
         current = directory / f"round_{number:02d}"
         if current.is_dir():
-            rounds.append(_round_metrics(current, number))
+            rounds.append(_round_metrics(current, number, baseline=baseline))
         next_path = directory / f"round_{number + 1:02d}"
         if transition := optional(next_path / "transition.json"):
             if len(curve) != number + 1:
@@ -340,16 +383,25 @@ def snapshot(root):
     """Read only scope-bound artifacts. Never prepare features, reveal labels, or fit."""
     root = Path(root)
     profile = (optional(root / "formal_contract.json") or {}).get("profile", {})
-    pilot = profile.get("requires_initial_qualification") is False
+    baseline = profile.get("arm") == BASELINE_ARM
+    pilot = not baseline and profile.get("requires_initial_qualification") is False
     planned_seeds = SEEDS[:3] if pilot else SEEDS
     planned_rounds = 10 if pilot else ROUNDS
     target = INITIAL + BATCH * planned_rounds
     if pilot and (profile.get("confirmation_seeds"), profile.get("target_labels")) != (list(planned_seeds), target):
         raise ValueError("invalid pilot status scope")
-    seeds = [_seed_snapshot(root, seed, planned_rounds) for seed in planned_seeds]
+    milestones = (525, target) if pilot else MILESTONES
+    if baseline:
+        target = profile.get("target_labels")
+        if (profile.get("confirmation_seeds") != list(SEEDS) or type(target) is not int
+                or not INITIAL < target <= INITIAL + BATCH * ROUNDS or (target - INITIAL) % BATCH):
+            raise ValueError("invalid baseline status scope")
+        planned_rounds = (target - INITIAL) // BATCH
+        milestones = tuple(budget for budget in MILESTONES if budget < target) + (target,)
+    seeds = [_seed_snapshot(root, seed, planned_rounds, baseline=baseline) for seed in planned_seeds]
     formal = [row for row in seeds if row["mock"] is False]
     endpoints = {}
-    for budget in MILESTONES if not pilot else (525, target):
+    for budget in milestones:
         measured = [row["milestones"][str(budget)] for row in formal if str(budget) in row["milestones"]]
         endpoints[str(budget)] = {metric: _statistics([point[metric] for point in measured if point[metric] is not None])
                                   for metric in ENDPOINT_METRICS}

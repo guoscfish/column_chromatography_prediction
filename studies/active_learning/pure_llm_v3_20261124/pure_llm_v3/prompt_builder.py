@@ -4,7 +4,8 @@ from pathlib import Path
 from .records import dumps
 
 STUDY_PATH = Path("studies/active_learning/pure_llm_v3_20261124")
-PROMPTS = {"v3": "PROMPT_PURE_LLM_V3.md", "v3_legacy": "PROMPT_V3_LEGACY_SCHEMA_COMPATIBLE.md"}
+PROMPTS = {"v3": "PROMPT_PURE_LLM_V3.md", "v3_legacy": "PROMPT_V3_LEGACY_SCHEMA_COMPATIBLE.md",
+           "baseline": "PROMPT_PURE_LLM_BASELINE.md"}
 
 METADATA_ADDENDUM = """The condition_columns also supply Flow (mL/min), raw Purity and its
 numeric interpretation where available, CAS and reagent name. The label-free EA

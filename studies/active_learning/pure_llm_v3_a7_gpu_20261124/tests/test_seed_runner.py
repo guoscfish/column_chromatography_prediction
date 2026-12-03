@@ -10,19 +10,20 @@ import pytest
 from src.qgeognn_al.active_learning_v2.runner import write_predictions
 from src.qgeognn_al.active_learning_v2.scientist_full_delivery import encode_catalog
 from src.qgeognn_al.active_learning_v2.scientist_selector import ReadOnlyCatalog
+from studies.active_learning.pure_llm_v3_20261124.pure_llm_v3.baseline_wire import WIRE_SCHEMA, unpack_baseline_packet
 from studies.active_learning.pure_llm_v3_20261124.pure_llm_v3.context_builder import decode_context
 from studies.active_learning.pure_llm_v3_20261124.pure_llm_v3.frozen_state import FrozenState
 from studies.active_learning.pure_llm_v3_20261124.pure_llm_v3.metadata_view import load_4g_metadata
 from studies.active_learning.pure_llm_v3_20261124.pure_llm_v3.records import digest, file_digest, once, read
 from studies.active_learning.pure_llm_v3_20261124.pure_llm_v3.transport_manager import (
-    ProviderReply, TransportFailure, TransportStop,
+    ProviderReply, TransportFailure, TransportStop, make_request,
 )
 from studies.active_learning.pure_llm_v3_a7_gpu_20261124.a7_gpu.bridge_protocol import make_job, verify_job
 from studies.active_learning.pure_llm_v3_a7_gpu_20261124.a7_gpu.compact_payload import (
     AUTHORITATIVE_PACKET_FILE, FORMAT_SUFFIX, FORMAL_WIRE_REPRESENTATION, expand_packet,
 )
 from studies.active_learning.pure_llm_v3_a7_gpu_20261124.a7_gpu.formal_contract import (
-    FormalContract, TransportConfig,
+    BASELINE_ARM, FormalContract, TransportConfig,
 )
 from studies.active_learning.pure_llm_v3_a7_gpu_20261124.a7_gpu.seed_runner import (
     FIT_ARTIFACTS, PROMPT_PATH, _approved_assets, _initial_state, qualification_status, reconcile_attempt,
@@ -44,6 +45,7 @@ class SyntheticBackend:
         ids = sorted(metadata)
         self.l0_ids, self.u0_ids = ids[:2], ids[2:74]
         self.l0_truth = [[2.0, 5.0], [3.0, 6.0]]
+        self.preprocessing = {"target_scales": {"V1": 1.25, "V2": 3.5}}
         self.split_sha256 = digest({"seed": seed, "roles": [self.l0_ids, self.u0_ids]})
         self.cache_receipt_sha256 = digest({"purpose": "synthetic"})
         self.reveal_calls = 0
@@ -191,6 +193,57 @@ def execute(run, formal, backend, provider, **kwargs):
     contract, authorization = formal
     return run_seed(root=ROOT, run_directory=run, contract=contract, authorization=authorization, seed=backend.seed,
                     backend=backend, call=provider, mock=True, **kwargs)
+
+
+def test_baseline_freeze_binds_wire_packet_and_decision_across_resume(tmp_path, formal, metadata, monkeypatch):
+    monkeypatch.setattr(f"{__name__}.MOCK_PREDICTIONS", [1.123456, 2.0, 3.0, 4.0, 5.0, 6.0])
+    contract, approval = formal
+    contract = replace(contract, profile={**contract.profile, "arm": BASELINE_ARM})
+    configured = contract, {**approval, "contract_sha256": contract.digest}
+    backend = SyntheticBackend(157, metadata)
+    requests = []
+
+    def provider(request, config):
+        requests.append(request)
+        wire = json.loads(request["payload"]["input"][1]["content"])
+        assert wire["wire_schema"] == WIRE_SCHEMA and wire["initial_L333_scales_ml"] == backend.preprocessing["target_scales"]
+        candidates = decode_context(unpack_baseline_packet(wire))["candidates"]
+        answer = {"candidate_ids": list(candidates)[:32], "batch_reason": "Cover eligible records."}
+        return ProviderReply(json.dumps(answer), "baseline-mock-response", config.served_model, {"input_tokens": 1})
+
+    assert execute(tmp_path, configured, backend, provider, max_rounds=1).completed_rounds == 1
+    round_dir = round_directory(seed_directory(tmp_path, 157), 0)
+    freeze = read(round_dir / "batch_freeze.json")
+    decision = round_dir / "turn_00" / "decision.json"
+    request, = requests
+    binding = request["binding"]
+    assert binding["arm"] == BASELINE_ARM and binding["schema_version"] == "pure-llm-a7-baseline-plan-1"
+    assert freeze["binding"] == binding
+    assert freeze["baseline_decision_sha256"] == file_digest(decision)
+    assert digest(read(round_dir / AUTHORITATIVE_PACKET_FILE)) == binding["packet_sha256"]
+    wire = json.loads(request["payload"]["input"][1]["content"])
+    assert digest(wire) == binding["wire_packet_sha256"]
+    assert digest(unpack_baseline_packet(wire)) == binding["display_packet_sha256"]
+    assert len({binding["packet_sha256"], binding["display_packet_sha256"], binding["wire_packet_sha256"]}) == 3
+    assert len(read(round_dir / "selection.json")["choices"]) == 32
+    assert backend.reveal_calls == backend.fit_calls == 1
+
+    started = {"request_id": request["request_id"], "attempt": 0, "attempt_id": "c" * 32,
+               "started_unix": 100.0, "transport": "mac_bridge"}
+    job = make_job(request, contract.transport, started)
+    assert verify_job(job, arm=BASELINE_ARM, wire_representation=None)[0] == request
+    with pytest.raises(ValueError, match="contract's selection arm"):
+        verify_job(job, arm="A7", wire_representation=None)
+    mismatched = make_request({**binding, "display_packet_sha256": binding["packet_sha256"]}, 0,
+                              request["payload"]["input"], contract.transport)
+    with pytest.raises(ValueError, match="differs from the staged A7/M2 input"):
+        make_job(mismatched, contract.transport, {**started, "request_id": mismatched["request_id"]})
+
+    assert execute(tmp_path, configured, backend, provider, max_rounds=1).completed_rounds == 1
+    assert len(requests) == backend.reveal_calls == backend.fit_calls == 1
+    decision.write_text(decision.read_text() + " ")
+    with pytest.raises(ValueError, match="decision audit changed"):
+        execute(tmp_path, configured, backend, provider, max_rounds=1)
 
 
 def test_qualification_and_freeze_resume_with_local_repair(tmp_path, metadata, formal):

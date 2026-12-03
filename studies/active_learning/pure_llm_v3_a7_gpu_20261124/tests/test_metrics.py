@@ -29,7 +29,10 @@ def test_snapshot_preserves_physical_logical_and_label_denominators(tmp_path):
     once(first / "attempt_00.terminal.json", {**began, "status": "retryable", "error": "http_429",
                                              "elapsed_seconds": 1.25})
     once(first / "attempt_01.started.json", {**began, "attempt": 1, "attempt_id": "two"})
-    pending = metrics.snapshot(run)["seeds"][0]
+    report = metrics.snapshot(run)
+    assert (report["planned_rounds"], report["target_labels"]) == (36, 1485)
+    assert tuple(report["formal_seed_milestones"]) == ("525", "813", "1005", "1485")
+    pending = report["seeds"][0]
     assert pending["latest_budget"] == 333
     assert pending["training_seconds_observed"] == 0
     assert pending["total_logical_requests_logged"] == 1
@@ -99,3 +102,75 @@ def test_status_binds_diagnostics_to_the_on_disk_freeze_file(tmp_path):
     once(tmp_path / metrics.ACQUISITION_DIAGNOSTICS, diagnostics)
     assert metrics._batch_summary(tmp_path, freeze, {0: {"decision": {"state": "legal"}, "answer": {}}})[
         "acquisition_diagnostics"] == diagnostics
+
+
+def test_baseline_snapshot_completes_at_frozen_l493_budget(tmp_path):
+    once(tmp_path / "formal_contract.json", {
+        "profile": {"arm": metrics.BASELINE_ARM, "confirmation_seeds": list(metrics.SEEDS), "target_labels": 493,
+                    "requires_initial_qualification": False},
+    })
+    choices = [{"candidate_id": f"C-{index:04}", "molecule_id": "M-0001"} for index in range(metrics.BATCH)]
+    for seed in metrics.SEEDS:
+        directory = tmp_path / f"seed_{seed}"
+        once(directory / "seed_contract.json", {"formal_run": {"mock": False}})
+        initial = directory / "initial/anchor/validation_metrics.json"
+        once(initial, {metrics.SCORE: 1.0})
+        once(directory / "initial/initial.json", {"fit_path": "anchor", "validation_metrics_sha256": file_digest(initial)})
+        for index in range(5):
+            current = directory / f"round_{index:02d}"
+            next_round = directory / f"round_{index + 1:02d}"
+            once(current / "turn_00/request.json", {})
+            decision_file = current / "turn_00/decision.json"
+            once(decision_file, {"state": "legal"})
+            selection_file = current / "selection.json"
+            once(selection_file, {"choices": choices})
+            freeze_file = current / "batch_freeze.json"
+            once(freeze_file, {"accepted_logical_index": 0, "selection_file_sha256": file_digest(selection_file),
+                               "batch_ids": [choice["candidate_id"] for choice in choices],
+                               "baseline_decision_sha256": file_digest(decision_file)})
+            validation_file = next_round / "fit_000/validation_metrics.json"
+            once(validation_file, {metrics.SCORE: 1 - 0.1 * (index + 1)})
+            once(next_round / "transition.json", {"selection_freeze_sha256": file_digest(freeze_file),
+                                                 "fit_path": "fit_000", "validation_metrics_sha256": file_digest(validation_file)})
+    report = metrics.snapshot(tmp_path)
+    assert (report["planned_rounds"], report["target_labels"]) == (5, 493)
+    assert report["scope_complete"] and report["five_seed_complete"]
+    assert [row["latest_budget"] for row in report["seeds"]] == [493] * 5
+    assert tuple(report["formal_seed_milestones"]) == ("493",)
+    assert report["formal_seed_milestones"]["493"][metrics.SCORE] == {"n": 5, "mean": 0.5, "sample_sd": 0.0}
+    assert report["formal_label_aulc_L333_L493"] == {"n": 5, "mean": pytest.approx(0.75), "sample_sd": 0.0}
+
+
+def test_baseline_snapshot_preserves_l1485_scope(tmp_path):
+    once(tmp_path / "formal_contract.json", {
+        "profile": {"arm": metrics.BASELINE_ARM, "confirmation_seeds": list(metrics.SEEDS), "target_labels": 1485},
+    })
+    report = metrics.snapshot(tmp_path)
+    assert (report["planned_rounds"], report["target_labels"]) == (36, 1485)
+    assert tuple(report["formal_seed_milestones"]) == ("525", "813", "1005", "1485")
+
+
+def test_baseline_status_distinguishes_local_replacements_and_full_replans(tmp_path):
+    choices = [{"candidate_id": f"C-{index:04}", "molecule_id": "M-0001"} for index in range(metrics.BATCH)]
+    initial_ids = ["C-9999", *[choice["candidate_id"] for choice in choices[1:-1]]]
+    diagnostics = {"mode": "patch", "candidate_ids": initial_ids, "append_count": 1}
+    once(tmp_path / "turn_01/request.json", {"payload": {"input": [{}, {}, {
+        "content": "Instructions\n" + json.dumps(diagnostics),
+    }]}})
+    once(tmp_path / "turn_01/decision.json", {"state": "legal", "reconsidered_slots": [0, 2], "replacement_slots": [0]})
+    selection = tmp_path / "selection.json"
+    once(selection, {"choices": choices})
+    once(tmp_path / "batch_freeze.json", {"accepted_logical_index": 1, "selection_file_sha256": file_digest(selection),
+                                        "batch_ids": [choice["candidate_id"] for choice in choices],
+                                        "baseline_decision_sha256": file_digest(tmp_path / "turn_01/decision.json")})
+    report = metrics._round_metrics(tmp_path, 0, baseline=True)
+    assert report["local_repair_requests_logged"] == 1 and report["full_replan_requests_logged"] == 0
+    assert report["automatic_correction"] == {
+        "mode": "patch", "reconsidered_slots": [0, 2], "appended_candidate_count": 1,
+        "replacements": [{"slot": 0, "previous_candidate_id": "C-9999", "candidate_id": "C-0000"}],
+    }
+    first = {"answer": {"text": "```json\n" + json.dumps({"candidate_ids": initial_ids}) + "\n```"}}
+    replan = {"repair": {"mode": "full_replan"}, "decision": {"state": "legal"}}
+    assert metrics._baseline_correction(choices, {0: first, 1: replan}, 1) == {
+        "mode": "full_replan", "new_candidates_relative_to_first_plan": 2,
+    }

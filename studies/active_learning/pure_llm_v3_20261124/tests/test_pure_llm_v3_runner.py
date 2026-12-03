@@ -1,5 +1,6 @@
 from copy import deepcopy
 from dataclasses import replace
+import json
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -29,6 +30,111 @@ def stages():
 def config():
     return replace(TransportConfig(**read(ROOT / PROTOCOL_PATH)["transport"]), provider="mock",
                    sdk_version="offline")
+
+
+@pytest.fixture(scope="module")
+def baseline_stages(stages):
+    scales = {"V1": 6.503, "V2": 13.1585}
+    return [stage_state(ROOT, load_historical(ROOT, 157, i), arm="A7-baseline", endpoint_scales=scales)
+            for i in range(len(stages))]
+
+
+def test_baseline_fixed_wire_reconstructs_full_state_and_m2(baseline_stages, stages):
+    from studies.active_learning.pure_llm_v3_20261124.pure_llm_v3.baseline_wire import (
+        baseline_display_packet, unpack_baseline_packet,
+    )
+
+    earlier, later = [json.loads(stage.messages[1]["content"]) for stage in baseline_stages]
+    assert earlier["table_columns"] == later["table_columns"]
+    assert earlier["condition_units"]["loading_solvent_volume"] == "uL"
+    assert later["condition_units"]["flow"] == "mL/min"
+    assert earlier["initial_L333_scales_ml"] == {"V1": 6.503, "V2": 13.1585}
+    assert len(later["memory"]["latest_feedback_ids"]) == 32
+    assert "latest_feedback" not in later["memory"]
+    for source, stage, wire in zip(stages, baseline_stages, (earlier, later), strict=True):
+        unpacked = unpack_baseline_packet(wire)
+        assert digest(unpacked) == digest(baseline_display_packet(source.packet)) == stage.binding["display_packet_sha256"]
+        assert digest(unpacked["memory"]) == digest(source.packet["memory"])
+        assert {row[0] for group in wire["molecules"].values() for row in group["candidates"]} == set(
+            stage.context.candidates)
+        assert "V1_ml" not in wire["table_columns"]["candidates"]
+        assert stage.binding["packet_sha256"] == source.binding["packet_sha256"]
+        assert stage.binding["wire_packet_sha256"] == digest(wire)
+
+
+def test_baseline_scientific_repair_can_replace_only_affected_candidate(tmp_path, config, baseline_stages):
+    stage = baseline_stages[0]
+    ids = list(stage.context.candidates)
+    selected, replacement = ids[:32], ids[-1]
+    molecule = stage.context.candidates[selected[0]]["molecule_id"]
+    other_molecule = next(row["id"] for row in stage.context.observed.values() if row["molecule_id"] != molecule)
+    scopes = []
+
+    def call(request, _config):
+        index = request["logical_index"]
+        if index == 0:
+            payload = {"candidate_ids": selected, "batch_reason": "Study a matched contrast with broad coverage.",
+                       "notes": [{"candidate_id": selected[0], "purpose": "Learn from a matched solvent test.",
+                                  "evidence": [{"id": other_molecule, "use": "single_factor"}]}]}
+        else:
+            scope = json.loads(request["payload"]["input"][-1]["content"].splitlines()[-1])
+            scopes.append(scope)
+            payload = {"repair_id": scope["repair_id"], "batch_reason": "Broaden coverage after the contrast failed.",
+                       "slots": [{"slot": 1 if index == 1 else 0, "candidate_id": replacement,
+                                  "purpose": "", "evidence": []}]}
+        return ProviderReply(dumps(payload), f"baseline-{index}", config.served_model, {"input_tokens": 12})
+
+    freeze = select_stage(stage, tmp_path, config, call, mock=True)
+    assert [x["slots"] for x in scopes] == [[0], [0]]
+    assert scopes[0]["reconsider_slots"] == scopes[0]["replace_candidate_slots"] == [0]
+    assert scopes[0]["current_slots"][0]["purpose"] == "Learn from a matched solvent test."
+    assert scopes[0]["comparison_facts"][0]["same_molecule"] is False
+    assert read(tmp_path / "turn_01/decision.json")["state"] == "patch_rejected"
+    choices = read(tmp_path / "selection.json")["choices"]
+    assert [choice["candidate_id"] for choice in choices] == [replacement, *selected[1:]]
+    assert choices[0]["molecule_id"] == stage.context.candidates[replacement]["molecule_id"]
+    assert read(tmp_path / "turn_02/decision.json")["replacement_slots"] == [0]
+    assert (tmp_path / "memory.json").exists() and freeze["label_access"] is False
+    assert select_stage(stage, tmp_path, config, lambda *_: pytest.fail("unexpected redispatch"), mock=True) == freeze
+
+@pytest.mark.parametrize("batch_reason", ["Cover the remaining pool.", None])
+def test_baseline_format_repairs_do_not_unlock_candidate(baseline_stages, batch_reason):
+    from studies.active_learning.pure_llm_v3_20261124.pure_llm_v3 import baseline_protocol as policy
+    from studies.active_learning.pure_llm_v3_20261124.pure_llm_v3.response_schema import ResponseFormatError
+
+    stage = baseline_stages[0]
+    raw = {"candidate_ids": list(stage.context.candidates)[:32], "batch_reason": batch_reason}
+    raw["notes"] = [{"candidate_id": raw["candidate_ids"][0], "unknown": "extraneous key"}]
+    proposal = policy.decode_plan(raw)
+
+    def assess(value):
+        return policy.assess(value, candidates=stage.context.candidates, observed=stage.context.observed,
+                             validator=lambda plan: _validation(stage, plan))
+
+    scope = policy.repair_scope(proposal, assess(proposal), stage.binding)
+    assert scope["slots"] == [0] and scope["replace_candidate_slots"] == []
+    assert scope["plan_fields"] == (["batch_reason"] if batch_reason is None else [])
+    patch = {"repair_id": scope["repair_id"], "slots": [{"slot": 0, "purpose": ""}]}
+    if batch_reason is None:
+        patch["batch_reason"] = "Cover the remaining pool."
+    assert assess(policy.apply_patch(proposal, scope, patch)).validation.valid
+    patch["slots"][0]["candidate_id"] = list(stage.context.candidates)[-1]
+    with pytest.raises(ResponseFormatError, match="locked"):
+        policy.apply_patch(proposal, scope, patch)
+
+
+def test_baseline_comparison_checks_flow_without_treating_it_as_model_input():
+    from studies.active_learning.pure_llm_v3_20261124.pure_llm_v3.baseline_protocol import compare_evidence
+
+    conditions = {"PE/EA": "2/1", "flow": "5", "CAS": "1", "column_specs": "4g", "purity_raw": "0.98",
+                  "density": "1.0", "sample_volume": "100", "loading_solvent": "DCM",
+                  "loading_solvent_volume": "200"}
+    c = {"id": "C-0001", "molecule_id": "M-0001", "conditions": conditions}
+    o = {"id": "O-0002", "molecule_id": "M-0001", "conditions": {**conditions, "flow": "10"}}
+    fact = compare_evidence(c, o, observed=True)
+    assert fact["changed_recorded_axes"] == ["flow"]
+    assert fact["changed_recorded_values"] == {"flow": ["5", "10"]}
+    assert fact["changed_model_axes"] == [] and fact["same_model_inputs"] is True
 
 
 def test_full_pool_layouts_role_migration_and_metadata(stages):

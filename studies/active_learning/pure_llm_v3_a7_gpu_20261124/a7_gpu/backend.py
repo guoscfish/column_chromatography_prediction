@@ -135,13 +135,14 @@ def _preserve_completed_training(fit_dir, contract):
 class TrainingBackend:
     """Provide legal observations, full-U predictions, and frozen-config CUDA fits for one seed."""
 
-    def __init__(self, root, cache_dir, seed, *, gpu_slot=nullcontext):
+    def __init__(self, root, cache_dir, seed, *, gpu_slot=nullcontext, cuda_devices=None):
         if seed not in SEEDS:
             raise ValueError("the seed is outside the formal A7 cohort")
         self.root = Path(root)
         self.cache_dir = Path(cache_dir)
         self.seed = seed
         self.gpu_slot = gpu_slot
+        self.cuda_devices = cuda_devices
         self.source = self.root / CANONICAL
         self.graph_source = self.root / GRAPH_CACHE
         self.source_sha256 = file_digest(self.source)
@@ -257,6 +258,8 @@ class TrainingBackend:
         with self.gpu_slot():
             device = configure_device()
             environment = {**cuda_contract(device), "packages": packages}
+            if self.cuda_devices is not None:
+                _verify(environment, self.cuda_devices["execution"], "authorized CUDA execution device")
             with cuda_adapter(device):
                 yield environment
 
@@ -266,13 +269,14 @@ class TrainingBackend:
         method = entry["method"]
         if method not in {"random", "hybrid", "cw_lcmd"}:
             raise ValueError("L333 anchor is not a qualified numeric CUDA run")
+        anchor_environment = environment if self.cuda_devices is None else environment | self.cuda_devices["anchor"]
         _verify(entry, {
             "kind": REFERENCE_KIND, "outer_seed": self.seed, "canonical_source_sha256": self.source_sha256,
             "canonical_graph_cache_sha256": self.graph_sha256, "training": TRAINING_CONFIG,
             "reference_preregistration_commit": REFERENCE_PREREGISTRATION,
             "reference_initial_L": "common_original_L333_per_seed", "batch_size": BATCH_SIZE,
             "selection_rounds": TOTAL_ROUNDS, "budgets": [INITIAL_BUDGET + BATCH_SIZE * r for r in range(TOTAL_ROUNDS + 1)],
-            **environment,
+            **anchor_environment,
         }, "numeric CUDA L333 anchor run")
         _verify(entry["code_and_config_sha256"], self.code_and_split_hashes, "numeric CUDA shared training source")
         round_dir = Path(anchor_run) / "rounds" / method / "round_00"
@@ -310,6 +314,8 @@ class TrainingBackend:
         provenance = {"kind": REFERENCE_KIND, "run_contract_sha256": file_digest(run_path),
                       "round_freeze_sha256": file_digest(freeze_path), "fit_audit_sha256": file_digest(fit_file),
                       "source_kind": "shared_numeric_L333_model_only"}
+        if self.cuda_devices is not None:
+            provenance["cuda_device"] = self.cuda_devices["anchor"]
         return checkpoint, fit, provenance
 
     def _infer(self, model, ids):
