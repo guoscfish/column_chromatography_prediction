@@ -1,0 +1,3596 @@
+{
+  "scope": "A7 M2 validation and execution receipts",
+  "initialized": true,
+  "paused": false,
+  "launch_qualification_recorded": false,
+  "planned_seeds": [
+    157,
+    887,
+    2357,
+    6101,
+    12203
+  ],
+  "planned_rounds": 5,
+  "target_labels": 493,
+  "scope_complete": true,
+  "five_seed_complete": true,
+  "formal_seed_milestones": {
+    "493": {
+      "combined_normalized_rmse": {
+        "n": 5,
+        "mean": 0.6524991279544635,
+        "sample_sd": 0.14226780754879742
+      },
+      "V1_rmse": {
+        "n": 5,
+        "mean": 4.635260105133057,
+        "sample_sd": 0.5949010843101613
+      },
+      "V1_mae": {
+        "n": 5,
+        "mean": 2.390623998641968,
+        "sample_sd": 0.2881026538190852
+      },
+      "V1_r2": {
+        "n": 5,
+        "mean": 0.622188925743103,
+        "sample_sd": 0.08794200387519605
+      },
+      "V2_rmse": {
+        "n": 5,
+        "mean": 9.26417350769043,
+        "sample_sd": 0.7757847670027361
+      },
+      "V2_mae": {
+        "n": 5,
+        "mean": 4.4520118713378904,
+        "sample_sd": 0.12666008886322885
+      },
+      "V2_r2": {
+        "n": 5,
+        "mean": 0.6464699387550354,
+        "sample_sd": 0.09066945439523418
+      }
+    }
+  },
+  "formal_label_aulc_L333_L493": {
+    "n": 5,
+    "mean": 0.6903530917746012,
+    "sample_sd": 0.15635814104149295
+  },
+  "seeds": [
+    {
+      "seed": 157,
+      "mock": false,
+      "latest_budget": 493,
+      "acquisitions_with_committed_feedback_and_fit": 5,
+      "validation_curve": [
+        {
+          "round": 0,
+          "active_labels": 333,
+          "combined_normalized_rmse": 0.8258719408804218,
+          "V1_rmse": 5.538957595825195,
+          "V1_mae": 2.8199827671051025,
+          "V1_r2": 0.5556364059448242,
+          "V2_rmse": 10.515581130981445,
+          "V2_mae": 5.38997220993042,
+          "V2_r2": 0.6366386413574219,
+          "training_seconds": 32.71385416807607,
+          "epochs_run": 189,
+          "best_epoch": 89,
+          "training_reused": true
+        },
+        {
+          "round": 1,
+          "active_labels": 365,
+          "combined_normalized_rmse": 0.8241835583695051,
+          "V1_rmse": 5.3992695808410645,
+          "V1_mae": 2.829547643661499,
+          "V1_r2": 0.5777667164802551,
+          "V2_rmse": 10.764233589172363,
+          "V2_mae": 5.409969806671143,
+          "V2_r2": 0.6192513108253479,
+          "training_seconds": 47.222379331476986,
+          "epochs_run": 239,
+          "best_epoch": 139,
+          "training_reused": false
+        },
+        {
+          "round": 2,
+          "active_labels": 397,
+          "combined_normalized_rmse": 0.8138263616112827,
+          "V1_rmse": 5.254374027252197,
+          "V1_mae": 2.779019832611084,
+          "V1_r2": 0.6001248359680176,
+          "V2_rmse": 10.784906387329102,
+          "V2_mae": 5.445971965789795,
+          "V2_r2": 0.6177874207496643,
+          "training_seconds": 53.29927363526076,
+          "epochs_run": 265,
+          "best_epoch": 165,
+          "training_reused": false
+        },
+        {
+          "round": 3,
+          "active_labels": 429,
+          "combined_normalized_rmse": 0.8117877883289862,
+          "V1_rmse": 5.47690486907959,
+          "V1_mae": 2.744074821472168,
+          "V1_r2": 0.5655369758605957,
+          "V2_rmse": 10.265913009643555,
+          "V2_mae": 4.917762279510498,
+          "V2_r2": 0.6536881327629089,
+          "training_seconds": 45.85733351204544,
+          "epochs_run": 224,
+          "best_epoch": 124,
+          "training_reused": false
+        },
+        {
+          "round": 4,
+          "active_labels": 461,
+          "combined_normalized_rmse": 0.7701431860559128,
+          "V1_rmse": 5.473113536834717,
+          "V1_mae": 2.763425350189209,
+          "V1_r2": 0.5661382675170898,
+          "V2_rmse": 9.096456527709961,
+          "V2_mae": 4.754622459411621,
+          "V2_r2": 0.728095293045044,
+          "training_seconds": 35.08006966486573,
+          "epochs_run": 168,
+          "best_epoch": 68,
+          "training_reused": false
+        },
+        {
+          "round": 5,
+          "active_labels": 493,
+          "combined_normalized_rmse": 0.6986124938472912,
+          "V1_rmse": 4.93822717666626,
+          "V1_mae": 2.5913853645324707,
+          "V1_r2": 0.6467969417572021,
+          "V2_rmse": 8.316543579101562,
+          "V2_mae": 4.302164077758789,
+          "V2_r2": 0.7727217078208923,
+          "training_seconds": 39.118975709192455,
+          "epochs_run": 178,
+          "best_epoch": 78,
+          "training_reused": false
+        }
+      ],
+      "label_aulc_through_latest": 0.7964366223459087,
+      "milestones": {
+        "493": {
+          "round": 5,
+          "active_labels": 493,
+          "combined_normalized_rmse": 0.6986124938472912,
+          "V1_rmse": 4.93822717666626,
+          "V1_mae": 2.5913853645324707,
+          "V1_r2": 0.6467969417572021,
+          "V2_rmse": 8.316543579101562,
+          "V2_mae": 4.302164077758789,
+          "V2_r2": 0.7727217078208923,
+          "training_seconds": 39.118975709192455,
+          "epochs_run": 178,
+          "best_epoch": 78,
+          "training_reused": false
+        }
+      },
+      "first_response_legality": {
+        "legal": 5,
+        "evaluated": 5,
+        "fraction": 1.0
+      },
+      "total_physical_attempts_started": 5,
+      "total_logical_requests_logged": 5,
+      "total_complete_logical_responses": 5,
+      "total_token_usage": {
+        "input_tokens": 1256356,
+        "cached_tokens": 0,
+        "output_tokens": 48546,
+        "reasoning_tokens": 45895,
+        "total_tokens": 1304902
+      },
+      "transport_failures": {},
+      "api_attempt_seconds_observed": 1667.9126103390008,
+      "training_seconds_observed": 220.57803185284138,
+      "rounds": [
+        {
+          "round": 0,
+          "L_before": 333,
+          "logical_requests_logged": 1,
+          "complete_logical_responses": 1,
+          "provider_completed_receipts": 1,
+          "local_repair_requests_logged": 0,
+          "physical_attempts_started": 1,
+          "open_or_unreconciled_attempts": 0,
+          "first_response_evaluated": true,
+          "first_response_legal": true,
+          "provider_usage_recorded_attempts": 1,
+          "provider_token_usage": {
+            "input_tokens": 249771,
+            "cached_tokens": 0,
+            "output_tokens": 7011,
+            "reasoning_tokens": 6699,
+            "total_tokens": 256782
+          },
+          "physical_elapsed_seconds_observed": 247.83250733464956,
+          "physical_elapsed_records": 1,
+          "transport_failures": {},
+          "full_replan_requests_logged": 0,
+          "batch_sealed": true,
+          "accepted_logical_index": 0,
+          "accepted_after_correction": false,
+          "full_replan_requested_by_model": false,
+          "molecule_count": 32,
+          "max_rows_one_molecule": 1,
+          "relationship_counts": {},
+          "hypothesis_updates": 0,
+          "acquisition_diagnostics": {
+            "condition_coverage": {
+              "complete_profiles": {
+                "added": 32,
+                "after": 365,
+                "before": 333
+              },
+              "levels": {
+                "CAS": {
+                  "added": 24,
+                  "after": 195,
+                  "before": 171
+                },
+                "PE/EA": {
+                  "added": 0,
+                  "after": 8,
+                  "before": 8
+                },
+                "column_specs": {
+                  "added": 0,
+                  "after": 1,
+                  "before": 1
+                },
+                "density": {
+                  "added": 14,
+                  "after": 135,
+                  "before": 121
+                },
+                "flow": {
+                  "added": 1,
+                  "after": 4,
+                  "before": 3
+                },
+                "loading_solvent": {
+                  "added": 0,
+                  "after": 3,
+                  "before": 3
+                },
+                "loading_solvent_volume": {
+                  "added": 1,
+                  "after": 10,
+                  "before": 9
+                },
+                "purity_raw": {
+                  "added": 4,
+                  "after": 37,
+                  "before": 33
+                },
+                "sample_volume": {
+                  "added": 0,
+                  "after": 5,
+                  "before": 5
+                }
+              }
+            },
+            "freeze_sha256": "a04ae8316b7e299c771f60c11410787cbf4b54f1f108ce10c2f629951d1205ab",
+            "hypothesis_update_counterexample_references": 0,
+            "hypothesis_update_operations": {},
+            "hypothesis_update_support_references": 0,
+            "new_molecule_fraction": 0.75,
+            "new_molecules": 24,
+            "row_fraction_on_new_molecules": 0.75,
+            "rows_on_new_molecules": 24,
+            "same_molecule_pairs": {
+              "with_existing_observations": {
+                "multifactor": 8,
+                "replicate": 0,
+                "single_factor": 9,
+                "unclassified_missing_axes": 0
+              },
+              "within_batch": {
+                "multifactor": 0,
+                "replicate": 0,
+                "single_factor": 0,
+                "unclassified_missing_axes": 0
+              }
+            },
+            "selection_file_sha256": "11f0b7ddf50090f228a448fe3c988d9142b7e799fbda14f4cf2a85d53e537888",
+            "selection_molecules": 32
+          },
+          "automatic_correction": null
+        },
+        {
+          "round": 1,
+          "L_before": 365,
+          "logical_requests_logged": 1,
+          "complete_logical_responses": 1,
+          "provider_completed_receipts": 1,
+          "local_repair_requests_logged": 0,
+          "physical_attempts_started": 1,
+          "open_or_unreconciled_attempts": 0,
+          "first_response_evaluated": true,
+          "first_response_legal": true,
+          "provider_usage_recorded_attempts": 1,
+          "provider_token_usage": {
+            "input_tokens": 250940,
+            "cached_tokens": 0,
+            "output_tokens": 13856,
+            "reasoning_tokens": 12525,
+            "total_tokens": 264796
+          },
+          "physical_elapsed_seconds_observed": 601.9082289002836,
+          "physical_elapsed_records": 1,
+          "transport_failures": {},
+          "full_replan_requests_logged": 0,
+          "batch_sealed": true,
+          "accepted_logical_index": 0,
+          "accepted_after_correction": false,
+          "full_replan_requested_by_model": false,
+          "molecule_count": 32,
+          "max_rows_one_molecule": 1,
+          "relationship_counts": {
+            "condition_response": 14
+          },
+          "hypothesis_updates": 0,
+          "acquisition_diagnostics": {
+            "condition_coverage": {
+              "complete_profiles": {
+                "added": 32,
+                "after": 397,
+                "before": 365
+              },
+              "levels": {
+                "CAS": {
+                  "added": 18,
+                  "after": 213,
+                  "before": 195
+                },
+                "PE/EA": {
+                  "added": 0,
+                  "after": 8,
+                  "before": 8
+                },
+                "column_specs": {
+                  "added": 0,
+                  "after": 1,
+                  "before": 1
+                },
+                "density": {
+                  "added": 12,
+                  "after": 147,
+                  "before": 135
+                },
+                "flow": {
+                  "added": 0,
+                  "after": 4,
+                  "before": 4
+                },
+                "loading_solvent": {
+                  "added": 0,
+                  "after": 3,
+                  "before": 3
+                },
+                "loading_solvent_volume": {
+                  "added": 0,
+                  "after": 10,
+                  "before": 10
+                },
+                "purity_raw": {
+                  "added": 2,
+                  "after": 39,
+                  "before": 37
+                },
+                "sample_volume": {
+                  "added": 1,
+                  "after": 6,
+                  "before": 5
+                }
+              }
+            },
+            "freeze_sha256": "e4b553d8920549a59b1137ba5fe2490329f0db3ea2c15d557e8f49ae1517f7c7",
+            "hypothesis_update_counterexample_references": 0,
+            "hypothesis_update_operations": {},
+            "hypothesis_update_support_references": 0,
+            "new_molecule_fraction": 0.5625,
+            "new_molecules": 18,
+            "row_fraction_on_new_molecules": 0.5625,
+            "rows_on_new_molecules": 18,
+            "same_molecule_pairs": {
+              "with_existing_observations": {
+                "multifactor": 8,
+                "replicate": 0,
+                "single_factor": 19,
+                "unclassified_missing_axes": 0
+              },
+              "within_batch": {
+                "multifactor": 0,
+                "replicate": 0,
+                "single_factor": 0,
+                "unclassified_missing_axes": 0
+              }
+            },
+            "selection_file_sha256": "b76dc8d800d9c476a86a1b1064bddc1554f7c4bdc9241fed3ec537e8a263e2d8",
+            "selection_molecules": 32
+          },
+          "automatic_correction": null
+        },
+        {
+          "round": 2,
+          "L_before": 397,
+          "logical_requests_logged": 1,
+          "complete_logical_responses": 1,
+          "provider_completed_receipts": 1,
+          "local_repair_requests_logged": 0,
+          "physical_attempts_started": 1,
+          "open_or_unreconciled_attempts": 0,
+          "first_response_evaluated": true,
+          "first_response_legal": true,
+          "provider_usage_recorded_attempts": 1,
+          "provider_token_usage": {
+            "input_tokens": 251420,
+            "cached_tokens": 0,
+            "output_tokens": 8491,
+            "reasoning_tokens": 8177,
+            "total_tokens": 259911
+          },
+          "physical_elapsed_seconds_observed": 223.49453155323863,
+          "physical_elapsed_records": 1,
+          "transport_failures": {},
+          "full_replan_requests_logged": 0,
+          "batch_sealed": true,
+          "accepted_logical_index": 0,
+          "accepted_after_correction": false,
+          "full_replan_requested_by_model": false,
+          "molecule_count": 32,
+          "max_rows_one_molecule": 1,
+          "relationship_counts": {},
+          "hypothesis_updates": 0,
+          "acquisition_diagnostics": {
+            "condition_coverage": {
+              "complete_profiles": {
+                "added": 32,
+                "after": 429,
+                "before": 397
+              },
+              "levels": {
+                "CAS": {
+                  "added": 4,
+                  "after": 217,
+                  "before": 213
+                },
+                "PE/EA": {
+                  "added": 0,
+                  "after": 8,
+                  "before": 8
+                },
+                "column_specs": {
+                  "added": 0,
+                  "after": 1,
+                  "before": 1
+                },
+                "density": {
+                  "added": 1,
+                  "after": 148,
+                  "before": 147
+                },
+                "flow": {
+                  "added": 0,
+                  "after": 4,
+                  "before": 4
+                },
+                "loading_solvent": {
+                  "added": 0,
+                  "after": 3,
+                  "before": 3
+                },
+                "loading_solvent_volume": {
+                  "added": 0,
+                  "after": 10,
+                  "before": 10
+                },
+                "purity_raw": {
+                  "added": 0,
+                  "after": 39,
+                  "before": 39
+                },
+                "sample_volume": {
+                  "added": 0,
+                  "after": 6,
+                  "before": 6
+                }
+              }
+            },
+            "freeze_sha256": "2e3c73cc97a1372b0070f8cfef9d96375ecb4053b9b0e945b634d0d28d098185",
+            "hypothesis_update_counterexample_references": 0,
+            "hypothesis_update_operations": {},
+            "hypothesis_update_support_references": 0,
+            "new_molecule_fraction": 0.125,
+            "new_molecules": 4,
+            "row_fraction_on_new_molecules": 0.125,
+            "rows_on_new_molecules": 4,
+            "same_molecule_pairs": {
+              "with_existing_observations": {
+                "multifactor": 23,
+                "replicate": 0,
+                "single_factor": 33,
+                "unclassified_missing_axes": 0
+              },
+              "within_batch": {
+                "multifactor": 0,
+                "replicate": 0,
+                "single_factor": 0,
+                "unclassified_missing_axes": 0
+              }
+            },
+            "selection_file_sha256": "3cffc6488407541b1b69d354e6b45a7a4859edb4601a27246ee2d13c22363dde",
+            "selection_molecules": 32
+          },
+          "automatic_correction": null
+        },
+        {
+          "round": 3,
+          "L_before": 429,
+          "logical_requests_logged": 1,
+          "complete_logical_responses": 1,
+          "provider_completed_receipts": 1,
+          "local_repair_requests_logged": 0,
+          "physical_attempts_started": 1,
+          "open_or_unreconciled_attempts": 0,
+          "first_response_evaluated": true,
+          "first_response_legal": true,
+          "provider_usage_recorded_attempts": 1,
+          "provider_token_usage": {
+            "input_tokens": 251881,
+            "cached_tokens": 0,
+            "output_tokens": 5881,
+            "reasoning_tokens": 5550,
+            "total_tokens": 257762
+          },
+          "physical_elapsed_seconds_observed": 160.38159498944879,
+          "physical_elapsed_records": 1,
+          "transport_failures": {},
+          "full_replan_requests_logged": 0,
+          "batch_sealed": true,
+          "accepted_logical_index": 0,
+          "accepted_after_correction": false,
+          "full_replan_requested_by_model": false,
+          "molecule_count": 31,
+          "max_rows_one_molecule": 2,
+          "relationship_counts": {},
+          "hypothesis_updates": 0,
+          "acquisition_diagnostics": {
+            "condition_coverage": {
+              "complete_profiles": {
+                "added": 32,
+                "after": 461,
+                "before": 429
+              },
+              "levels": {
+                "CAS": {
+                  "added": 2,
+                  "after": 219,
+                  "before": 217
+                },
+                "PE/EA": {
+                  "added": 0,
+                  "after": 8,
+                  "before": 8
+                },
+                "column_specs": {
+                  "added": 0,
+                  "after": 1,
+                  "before": 1
+                },
+                "density": {
+                  "added": 2,
+                  "after": 150,
+                  "before": 148
+                },
+                "flow": {
+                  "added": 0,
+                  "after": 4,
+                  "before": 4
+                },
+                "loading_solvent": {
+                  "added": 0,
+                  "after": 3,
+                  "before": 3
+                },
+                "loading_solvent_volume": {
+                  "added": 0,
+                  "after": 10,
+                  "before": 10
+                },
+                "purity_raw": {
+                  "added": 0,
+                  "after": 39,
+                  "before": 39
+                },
+                "sample_volume": {
+                  "added": 0,
+                  "after": 6,
+                  "before": 6
+                }
+              }
+            },
+            "freeze_sha256": "f12e7532715cdc6e6b7db9d7638a153e95b159d07021067bb3e10b0bc865383d",
+            "hypothesis_update_counterexample_references": 0,
+            "hypothesis_update_operations": {},
+            "hypothesis_update_support_references": 0,
+            "new_molecule_fraction": 0.06451612903225806,
+            "new_molecules": 2,
+            "row_fraction_on_new_molecules": 0.0625,
+            "rows_on_new_molecules": 2,
+            "same_molecule_pairs": {
+              "with_existing_observations": {
+                "multifactor": 38,
+                "replicate": 0,
+                "single_factor": 33,
+                "unclassified_missing_axes": 0
+              },
+              "within_batch": {
+                "multifactor": 0,
+                "replicate": 0,
+                "single_factor": 1,
+                "unclassified_missing_axes": 0
+              }
+            },
+            "selection_file_sha256": "a191066de0389ce6a3516cfd0b215d3c44d8abeecee66c1819fdf03101478615",
+            "selection_molecules": 31
+          },
+          "automatic_correction": null
+        },
+        {
+          "round": 4,
+          "L_before": 461,
+          "logical_requests_logged": 1,
+          "complete_logical_responses": 1,
+          "provider_completed_receipts": 1,
+          "local_repair_requests_logged": 0,
+          "physical_attempts_started": 1,
+          "open_or_unreconciled_attempts": 0,
+          "first_response_evaluated": true,
+          "first_response_legal": true,
+          "provider_usage_recorded_attempts": 1,
+          "provider_token_usage": {
+            "input_tokens": 252344,
+            "cached_tokens": 0,
+            "output_tokens": 13307,
+            "reasoning_tokens": 12944,
+            "total_tokens": 265651
+          },
+          "physical_elapsed_seconds_observed": 434.29574756138027,
+          "physical_elapsed_records": 1,
+          "transport_failures": {},
+          "full_replan_requests_logged": 0,
+          "batch_sealed": true,
+          "accepted_logical_index": 0,
+          "accepted_after_correction": false,
+          "full_replan_requested_by_model": false,
+          "molecule_count": 32,
+          "max_rows_one_molecule": 1,
+          "relationship_counts": {},
+          "hypothesis_updates": 0,
+          "acquisition_diagnostics": {
+            "condition_coverage": {
+              "complete_profiles": {
+                "added": 32,
+                "after": 493,
+                "before": 461
+              },
+              "levels": {
+                "CAS": {
+                  "added": 0,
+                  "after": 219,
+                  "before": 219
+                },
+                "PE/EA": {
+                  "added": 0,
+                  "after": 8,
+                  "before": 8
+                },
+                "column_specs": {
+                  "added": 0,
+                  "after": 1,
+                  "before": 1
+                },
+                "density": {
+                  "added": 0,
+                  "after": 150,
+                  "before": 150
+                },
+                "flow": {
+                  "added": 0,
+                  "after": 4,
+                  "before": 4
+                },
+                "loading_solvent": {
+                  "added": 0,
+                  "after": 3,
+                  "before": 3
+                },
+                "loading_solvent_volume": {
+                  "added": 0,
+                  "after": 10,
+                  "before": 10
+                },
+                "purity_raw": {
+                  "added": 0,
+                  "after": 39,
+                  "before": 39
+                },
+                "sample_volume": {
+                  "added": 0,
+                  "after": 6,
+                  "before": 6
+                }
+              }
+            },
+            "freeze_sha256": "4d38e25c4d034890e95be412b1aef4d67f4572b2f6990634802ed899e79e10d2",
+            "hypothesis_update_counterexample_references": 0,
+            "hypothesis_update_operations": {},
+            "hypothesis_update_support_references": 0,
+            "new_molecule_fraction": 0.0,
+            "new_molecules": 0,
+            "row_fraction_on_new_molecules": 0.0,
+            "rows_on_new_molecules": 0,
+            "same_molecule_pairs": {
+              "with_existing_observations": {
+                "multifactor": 50,
+                "replicate": 0,
+                "single_factor": 44,
+                "unclassified_missing_axes": 0
+              },
+              "within_batch": {
+                "multifactor": 0,
+                "replicate": 0,
+                "single_factor": 0,
+                "unclassified_missing_axes": 0
+              }
+            },
+            "selection_file_sha256": "fb91a46a43a6e1899ad93b87b5d754d82dfbc10cd8b79fcfd739075866f6c91c",
+            "selection_molecules": 32
+          },
+          "automatic_correction": null
+        }
+      ],
+      "failure_and_pause_events": [],
+      "stage": "complete"
+    },
+    {
+      "seed": 887,
+      "mock": false,
+      "latest_budget": 493,
+      "acquisitions_with_committed_feedback_and_fit": 5,
+      "validation_curve": [
+        {
+          "round": 0,
+          "active_labels": 333,
+          "combined_normalized_rmse": 0.5812225770525733,
+          "V1_rmse": 4.8191962242126465,
+          "V1_mae": 2.593109130859375,
+          "V1_r2": 0.45446908473968506,
+          "V2_rmse": 9.970284461975098,
+          "V2_mae": 5.051163673400879,
+          "V2_r2": 0.46861201524734497,
+          "training_seconds": 27.366602009162307,
+          "epochs_run": 163,
+          "best_epoch": 63,
+          "training_reused": true
+        },
+        {
+          "round": 1,
+          "active_labels": 365,
+          "combined_normalized_rmse": 0.539064603371352,
+          "V1_rmse": 4.46868896484375,
+          "V1_mae": 2.3952291011810303,
+          "V1_r2": 0.5309377908706665,
+          "V2_rmse": 9.249095916748047,
+          "V2_mae": 4.743832588195801,
+          "V2_r2": 0.5427062511444092,
+          "training_seconds": 34.90934909693897,
+          "epochs_run": 175,
+          "best_epoch": 75,
+          "training_reused": false
+        },
+        {
+          "round": 2,
+          "active_labels": 397,
+          "combined_normalized_rmse": 0.559939939508062,
+          "V1_rmse": 4.651655197143555,
+          "V1_mae": 2.3342015743255615,
+          "V1_r2": 0.491740882396698,
+          "V2_rmse": 9.586583137512207,
+          "V2_mae": 4.60908317565918,
+          "V2_r2": 0.5087253451347351,
+          "training_seconds": 41.67952281516045,
+          "epochs_run": 208,
+          "best_epoch": 108,
+          "training_reused": false
+        },
+        {
+          "round": 3,
+          "active_labels": 429,
+          "combined_normalized_rmse": 0.5344793935110316,
+          "V1_rmse": 4.530712127685547,
+          "V1_mae": 2.383593797683716,
+          "V1_r2": 0.5178267359733582,
+          "V2_rmse": 8.957368850708008,
+          "V2_mae": 4.244174480438232,
+          "V2_r2": 0.5710984468460083,
+          "training_seconds": 38.364501778036356,
+          "epochs_run": 189,
+          "best_epoch": 89,
+          "training_reused": false
+        },
+        {
+          "round": 4,
+          "active_labels": 461,
+          "combined_normalized_rmse": 0.5261249380405664,
+          "V1_rmse": 4.397611618041992,
+          "V1_mae": 2.23612642288208,
+          "V1_r2": 0.5457406044006348,
+          "V2_rmse": 8.951118469238281,
+          "V2_mae": 4.273836135864258,
+          "V2_r2": 0.5716968178749084,
+          "training_seconds": 41.83731531444937,
+          "epochs_run": 202,
+          "best_epoch": 102,
+          "training_reused": false
+        },
+        {
+          "round": 5,
+          "active_labels": 493,
+          "combined_normalized_rmse": 0.5302796773538264,
+          "V1_rmse": 4.361100673675537,
+          "V1_mae": 2.3119547367095947,
+          "V1_r2": 0.5532522201538086,
+          "V2_rmse": 9.170162200927734,
+          "V2_mae": 4.470949172973633,
+          "V2_r2": 0.5504782199859619,
+          "training_seconds": 39.7274199007079,
+          "epochs_run": 187,
+          "best_epoch": 87,
+          "training_reused": false
+        }
+      ],
+      "label_aulc_through_latest": 0.5430720003268423,
+      "milestones": {
+        "493": {
+          "round": 5,
+          "active_labels": 493,
+          "combined_normalized_rmse": 0.5302796773538264,
+          "V1_rmse": 4.361100673675537,
+          "V1_mae": 2.3119547367095947,
+          "V1_r2": 0.5532522201538086,
+          "V2_rmse": 9.170162200927734,
+          "V2_mae": 4.470949172973633,
+          "V2_r2": 0.5504782199859619,
+          "training_seconds": 39.7274199007079,
+          "epochs_run": 187,
+          "best_epoch": 87,
+          "training_reused": false
+        }
+      },
+      "first_response_legality": {
+        "legal": 5,
+        "evaluated": 5,
+        "fraction": 1.0
+      },
+      "total_physical_attempts_started": 5,
+      "total_logical_requests_logged": 5,
+      "total_complete_logical_responses": 5,
+      "total_token_usage": {
+        "input_tokens": 1256714,
+        "cached_tokens": 0,
+        "output_tokens": 37954,
+        "reasoning_tokens": 36336,
+        "total_tokens": 1294668
+      },
+      "transport_failures": {},
+      "api_attempt_seconds_observed": 1418.9272202095017,
+      "training_seconds_observed": 196.51810890529305,
+      "rounds": [
+        {
+          "round": 0,
+          "L_before": 333,
+          "logical_requests_logged": 1,
+          "complete_logical_responses": 1,
+          "provider_completed_receipts": 1,
+          "local_repair_requests_logged": 0,
+          "physical_attempts_started": 1,
+          "open_or_unreconciled_attempts": 0,
+          "first_response_evaluated": true,
+          "first_response_legal": true,
+          "provider_usage_recorded_attempts": 1,
+          "provider_token_usage": {
+            "input_tokens": 249852,
+            "cached_tokens": 0,
+            "output_tokens": 7563,
+            "reasoning_tokens": 7229,
+            "total_tokens": 257415
+          },
+          "physical_elapsed_seconds_observed": 274.663499802351,
+          "physical_elapsed_records": 1,
+          "transport_failures": {},
+          "full_replan_requests_logged": 0,
+          "batch_sealed": true,
+          "accepted_logical_index": 0,
+          "accepted_after_correction": false,
+          "full_replan_requested_by_model": false,
+          "molecule_count": 32,
+          "max_rows_one_molecule": 1,
+          "relationship_counts": {},
+          "hypothesis_updates": 0,
+          "acquisition_diagnostics": {
+            "condition_coverage": {
+              "complete_profiles": {
+                "added": 32,
+                "after": 365,
+                "before": 333
+              },
+              "levels": {
+                "CAS": {
+                  "added": 10,
+                  "after": 180,
+                  "before": 170
+                },
+                "PE/EA": {
+                  "added": 0,
+                  "after": 8,
+                  "before": 8
+                },
+                "column_specs": {
+                  "added": 0,
+                  "after": 1,
+                  "before": 1
+                },
+                "density": {
+                  "added": 8,
+                  "after": 124,
+                  "before": 116
+                },
+                "flow": {
+                  "added": 0,
+                  "after": 3,
+                  "before": 3
+                },
+                "loading_solvent": {
+                  "added": 0,
+                  "after": 3,
+                  "before": 3
+                },
+                "loading_solvent_volume": {
+                  "added": 0,
+                  "after": 10,
+                  "before": 10
+                },
+                "purity_raw": {
+                  "added": 1,
+                  "after": 31,
+                  "before": 30
+                },
+                "sample_volume": {
+                  "added": 0,
+                  "after": 5,
+                  "before": 5
+                }
+              }
+            },
+            "freeze_sha256": "12b6f938318d2f773498b37ae72b78ac1050c9c6fa2a7abac7b47981202b8e4f",
+            "hypothesis_update_counterexample_references": 0,
+            "hypothesis_update_operations": {},
+            "hypothesis_update_support_references": 0,
+            "new_molecule_fraction": 0.3125,
+            "new_molecules": 10,
+            "row_fraction_on_new_molecules": 0.3125,
+            "rows_on_new_molecules": 10,
+            "same_molecule_pairs": {
+              "with_existing_observations": {
+                "multifactor": 22,
+                "replicate": 0,
+                "single_factor": 23,
+                "unclassified_missing_axes": 0
+              },
+              "within_batch": {
+                "multifactor": 0,
+                "replicate": 0,
+                "single_factor": 0,
+                "unclassified_missing_axes": 0
+              }
+            },
+            "selection_file_sha256": "8f55d7db860295a4d6e80cc536d55b8905bd23b4e89213aca18b87dad0907ac3",
+            "selection_molecules": 32
+          },
+          "automatic_correction": null
+        },
+        {
+          "round": 1,
+          "L_before": 365,
+          "logical_requests_logged": 1,
+          "complete_logical_responses": 1,
+          "provider_completed_receipts": 1,
+          "local_repair_requests_logged": 0,
+          "physical_attempts_started": 1,
+          "open_or_unreconciled_attempts": 0,
+          "first_response_evaluated": true,
+          "first_response_legal": true,
+          "provider_usage_recorded_attempts": 1,
+          "provider_token_usage": {
+            "input_tokens": 250989,
+            "cached_tokens": 0,
+            "output_tokens": 7136,
+            "reasoning_tokens": 6828,
+            "total_tokens": 258125
+          },
+          "physical_elapsed_seconds_observed": 222.7359426803887,
+          "physical_elapsed_records": 1,
+          "transport_failures": {},
+          "full_replan_requests_logged": 0,
+          "batch_sealed": true,
+          "accepted_logical_index": 0,
+          "accepted_after_correction": false,
+          "full_replan_requested_by_model": false,
+          "molecule_count": 32,
+          "max_rows_one_molecule": 1,
+          "relationship_counts": {},
+          "hypothesis_updates": 0,
+          "acquisition_diagnostics": {
+            "condition_coverage": {
+              "complete_profiles": {
+                "added": 32,
+                "after": 397,
+                "before": 365
+              },
+              "levels": {
+                "CAS": {
+                  "added": 9,
+                  "after": 189,
+                  "before": 180
+                },
+                "PE/EA": {
+                  "added": 0,
+                  "after": 8,
+                  "before": 8
+                },
+                "column_specs": {
+                  "added": 0,
+                  "after": 1,
+                  "before": 1
+                },
+                "density": {
+                  "added": 8,
+                  "after": 132,
+                  "before": 124
+                },
+                "flow": {
+                  "added": 0,
+                  "after": 3,
+                  "before": 3
+                },
+                "loading_solvent": {
+                  "added": 0,
+                  "after": 3,
+                  "before": 3
+                },
+                "loading_solvent_volume": {
+                  "added": 1,
+                  "after": 11,
+                  "before": 10
+                },
+                "purity_raw": {
+                  "added": 1,
+                  "after": 32,
+                  "before": 31
+                },
+                "sample_volume": {
+                  "added": 0,
+                  "after": 5,
+                  "before": 5
+                }
+              }
+            },
+            "freeze_sha256": "f2af39c1f288756dc4047680004622c9891fbd171db7d3fa74d6f8c6b4ebedc8",
+            "hypothesis_update_counterexample_references": 0,
+            "hypothesis_update_operations": {},
+            "hypothesis_update_support_references": 0,
+            "new_molecule_fraction": 0.28125,
+            "new_molecules": 9,
+            "row_fraction_on_new_molecules": 0.28125,
+            "rows_on_new_molecules": 9,
+            "same_molecule_pairs": {
+              "with_existing_observations": {
+                "multifactor": 26,
+                "replicate": 0,
+                "single_factor": 26,
+                "unclassified_missing_axes": 0
+              },
+              "within_batch": {
+                "multifactor": 0,
+                "replicate": 0,
+                "single_factor": 0,
+                "unclassified_missing_axes": 0
+              }
+            },
+            "selection_file_sha256": "1cbf72b9931d5d1389d0cb02b733fd765392c23f06a874b91c8ad741ab67df20",
+            "selection_molecules": 32
+          },
+          "automatic_correction": null
+        },
+        {
+          "round": 2,
+          "L_before": 397,
+          "logical_requests_logged": 1,
+          "complete_logical_responses": 1,
+          "provider_completed_receipts": 1,
+          "local_repair_requests_logged": 0,
+          "physical_attempts_started": 1,
+          "open_or_unreconciled_attempts": 0,
+          "first_response_evaluated": true,
+          "first_response_legal": true,
+          "provider_usage_recorded_attempts": 1,
+          "provider_token_usage": {
+            "input_tokens": 251479,
+            "cached_tokens": 0,
+            "output_tokens": 9129,
+            "reasoning_tokens": 8804,
+            "total_tokens": 260608
+          },
+          "physical_elapsed_seconds_observed": 383.68861293792725,
+          "physical_elapsed_records": 1,
+          "transport_failures": {},
+          "full_replan_requests_logged": 0,
+          "batch_sealed": true,
+          "accepted_logical_index": 0,
+          "accepted_after_correction": false,
+          "full_replan_requested_by_model": false,
+          "molecule_count": 32,
+          "max_rows_one_molecule": 1,
+          "relationship_counts": {},
+          "hypothesis_updates": 0,
+          "acquisition_diagnostics": {
+            "condition_coverage": {
+              "complete_profiles": {
+                "added": 32,
+                "after": 429,
+                "before": 397
+              },
+              "levels": {
+                "CAS": {
+                  "added": 12,
+                  "after": 201,
+                  "before": 189
+                },
+                "PE/EA": {
+                  "added": 0,
+                  "after": 8,
+                  "before": 8
+                },
+                "column_specs": {
+                  "added": 0,
+                  "after": 1,
+                  "before": 1
+                },
+                "density": {
+                  "added": 8,
+                  "after": 140,
+                  "before": 132
+                },
+                "flow": {
+                  "added": 1,
+                  "after": 4,
+                  "before": 3
+                },
+                "loading_solvent": {
+                  "added": 0,
+                  "after": 3,
+                  "before": 3
+                },
+                "loading_solvent_volume": {
+                  "added": 0,
+                  "after": 11,
+                  "before": 11
+                },
+                "purity_raw": {
+                  "added": 2,
+                  "after": 34,
+                  "before": 32
+                },
+                "sample_volume": {
+                  "added": 0,
+                  "after": 5,
+                  "before": 5
+                }
+              }
+            },
+            "freeze_sha256": "ec4cef5851b5731bf6f5107ca8bddb32bcade0c93646a3d3094ebc90f99fc337",
+            "hypothesis_update_counterexample_references": 0,
+            "hypothesis_update_operations": {},
+            "hypothesis_update_support_references": 0,
+            "new_molecule_fraction": 0.375,
+            "new_molecules": 12,
+            "row_fraction_on_new_molecules": 0.375,
+            "rows_on_new_molecules": 12,
+            "same_molecule_pairs": {
+              "with_existing_observations": {
+                "multifactor": 33,
+                "replicate": 0,
+                "single_factor": 26,
+                "unclassified_missing_axes": 0
+              },
+              "within_batch": {
+                "multifactor": 0,
+                "replicate": 0,
+                "single_factor": 0,
+                "unclassified_missing_axes": 0
+              }
+            },
+            "selection_file_sha256": "96b7a3889e0cdd95fafabf3814ac554ea146fff4436d2f923685e728097f2db3",
+            "selection_molecules": 32
+          },
+          "automatic_correction": null
+        },
+        {
+          "round": 3,
+          "L_before": 429,
+          "logical_requests_logged": 1,
+          "complete_logical_responses": 1,
+          "provider_completed_receipts": 1,
+          "local_repair_requests_logged": 0,
+          "physical_attempts_started": 1,
+          "open_or_unreconciled_attempts": 0,
+          "first_response_evaluated": true,
+          "first_response_legal": true,
+          "provider_usage_recorded_attempts": 1,
+          "provider_token_usage": {
+            "input_tokens": 251946,
+            "cached_tokens": 0,
+            "output_tokens": 5748,
+            "reasoning_tokens": 5433,
+            "total_tokens": 257694
+          },
+          "physical_elapsed_seconds_observed": 252.78300814144313,
+          "physical_elapsed_records": 1,
+          "transport_failures": {},
+          "full_replan_requests_logged": 0,
+          "batch_sealed": true,
+          "accepted_logical_index": 0,
+          "accepted_after_correction": false,
+          "full_replan_requested_by_model": false,
+          "molecule_count": 32,
+          "max_rows_one_molecule": 1,
+          "relationship_counts": {},
+          "hypothesis_updates": 0,
+          "acquisition_diagnostics": {
+            "condition_coverage": {
+              "complete_profiles": {
+                "added": 32,
+                "after": 461,
+                "before": 429
+              },
+              "levels": {
+                "CAS": {
+                  "added": 8,
+                  "after": 209,
+                  "before": 201
+                },
+                "PE/EA": {
+                  "added": 0,
+                  "after": 8,
+                  "before": 8
+                },
+                "column_specs": {
+                  "added": 0,
+                  "after": 1,
+                  "before": 1
+                },
+                "density": {
+                  "added": 5,
+                  "after": 145,
+                  "before": 140
+                },
+                "flow": {
+                  "added": 0,
+                  "after": 4,
+                  "before": 4
+                },
+                "loading_solvent": {
+                  "added": 0,
+                  "after": 3,
+                  "before": 3
+                },
+                "loading_solvent_volume": {
+                  "added": 0,
+                  "after": 11,
+                  "before": 11
+                },
+                "purity_raw": {
+                  "added": 1,
+                  "after": 35,
+                  "before": 34
+                },
+                "sample_volume": {
+                  "added": 0,
+                  "after": 5,
+                  "before": 5
+                }
+              }
+            },
+            "freeze_sha256": "f6bd3443d4367eaf1edb38eefc8c3d84af7a66fc309bd702a71237d51d75e69f",
+            "hypothesis_update_counterexample_references": 0,
+            "hypothesis_update_operations": {},
+            "hypothesis_update_support_references": 0,
+            "new_molecule_fraction": 0.25,
+            "new_molecules": 8,
+            "row_fraction_on_new_molecules": 0.25,
+            "rows_on_new_molecules": 8,
+            "same_molecule_pairs": {
+              "with_existing_observations": {
+                "multifactor": 39,
+                "replicate": 0,
+                "single_factor": 42,
+                "unclassified_missing_axes": 0
+              },
+              "within_batch": {
+                "multifactor": 0,
+                "replicate": 0,
+                "single_factor": 0,
+                "unclassified_missing_axes": 0
+              }
+            },
+            "selection_file_sha256": "db663816669a5ad4a59c5cb191a80913c60f25875120c3f194962b9f831fc9c2",
+            "selection_molecules": 32
+          },
+          "automatic_correction": null
+        },
+        {
+          "round": 4,
+          "L_before": 461,
+          "logical_requests_logged": 1,
+          "complete_logical_responses": 1,
+          "provider_completed_receipts": 1,
+          "local_repair_requests_logged": 0,
+          "physical_attempts_started": 1,
+          "open_or_unreconciled_attempts": 0,
+          "first_response_evaluated": true,
+          "first_response_legal": true,
+          "provider_usage_recorded_attempts": 1,
+          "provider_token_usage": {
+            "input_tokens": 252448,
+            "cached_tokens": 0,
+            "output_tokens": 8378,
+            "reasoning_tokens": 8042,
+            "total_tokens": 260826
+          },
+          "physical_elapsed_seconds_observed": 285.0561566473916,
+          "physical_elapsed_records": 1,
+          "transport_failures": {},
+          "full_replan_requests_logged": 0,
+          "batch_sealed": true,
+          "accepted_logical_index": 0,
+          "accepted_after_correction": false,
+          "full_replan_requested_by_model": false,
+          "molecule_count": 31,
+          "max_rows_one_molecule": 2,
+          "relationship_counts": {},
+          "hypothesis_updates": 0,
+          "acquisition_diagnostics": {
+            "condition_coverage": {
+              "complete_profiles": {
+                "added": 32,
+                "after": 493,
+                "before": 461
+              },
+              "levels": {
+                "CAS": {
+                  "added": 7,
+                  "after": 216,
+                  "before": 209
+                },
+                "PE/EA": {
+                  "added": 0,
+                  "after": 8,
+                  "before": 8
+                },
+                "column_specs": {
+                  "added": 0,
+                  "after": 1,
+                  "before": 1
+                },
+                "density": {
+                  "added": 3,
+                  "after": 148,
+                  "before": 145
+                },
+                "flow": {
+                  "added": 1,
+                  "after": 5,
+                  "before": 4
+                },
+                "loading_solvent": {
+                  "added": 0,
+                  "after": 3,
+                  "before": 3
+                },
+                "loading_solvent_volume": {
+                  "added": 0,
+                  "after": 11,
+                  "before": 11
+                },
+                "purity_raw": {
+                  "added": 2,
+                  "after": 37,
+                  "before": 35
+                },
+                "sample_volume": {
+                  "added": 0,
+                  "after": 5,
+                  "before": 5
+                }
+              }
+            },
+            "freeze_sha256": "6f424fc08e583d6a14f49ce7c56ad6f5377cf28a68d7a0ac6d5e7c219f94eb5f",
+            "hypothesis_update_counterexample_references": 0,
+            "hypothesis_update_operations": {},
+            "hypothesis_update_support_references": 0,
+            "new_molecule_fraction": 0.22580645161290322,
+            "new_molecules": 7,
+            "row_fraction_on_new_molecules": 0.21875,
+            "rows_on_new_molecules": 7,
+            "same_molecule_pairs": {
+              "with_existing_observations": {
+                "multifactor": 47,
+                "replicate": 0,
+                "single_factor": 42,
+                "unclassified_missing_axes": 0
+              },
+              "within_batch": {
+                "multifactor": 1,
+                "replicate": 0,
+                "single_factor": 0,
+                "unclassified_missing_axes": 0
+              }
+            },
+            "selection_file_sha256": "31a2e1fd1855856b80168dedca99cb91f38bb89db0cad171c7fdaec29d05449e",
+            "selection_molecules": 31
+          },
+          "automatic_correction": null
+        }
+      ],
+      "failure_and_pause_events": [],
+      "stage": "complete"
+    },
+    {
+      "seed": 2357,
+      "mock": false,
+      "latest_budget": 493,
+      "acquisitions_with_committed_feedback_and_fit": 5,
+      "validation_curve": [
+        {
+          "round": 0,
+          "active_labels": 333,
+          "combined_normalized_rmse": 0.6466326830265174,
+          "V1_rmse": 4.407718181610107,
+          "V1_mae": 2.4408278465270996,
+          "V1_r2": 0.6729598641395569,
+          "V2_rmse": 10.915504455566406,
+          "V2_mae": 4.923705577850342,
+          "V2_r2": 0.562343955039978,
+          "training_seconds": 33.380016618873924,
+          "epochs_run": 198,
+          "best_epoch": 98,
+          "training_reused": true
+        },
+        {
+          "round": 1,
+          "active_labels": 365,
+          "combined_normalized_rmse": 0.5841802746064882,
+          "V1_rmse": 4.072993278503418,
+          "V1_mae": 2.186868906021118,
+          "V1_r2": 0.7207450866699219,
+          "V2_rmse": 9.713574409484863,
+          "V2_mae": 4.674529552459717,
+          "V2_r2": 0.653420090675354,
+          "training_seconds": 42.95797140151262,
+          "epochs_run": 219,
+          "best_epoch": 119,
+          "training_reused": false
+        },
+        {
+          "round": 2,
+          "active_labels": 397,
+          "combined_normalized_rmse": 0.5714940772305119,
+          "V1_rmse": 3.955442190170288,
+          "V1_mae": 2.1723883152008057,
+          "V1_r2": 0.7366317510604858,
+          "V2_rmse": 9.550477981567383,
+          "V2_mae": 4.578413963317871,
+          "V2_r2": 0.6649609208106995,
+          "training_seconds": 53.50491195358336,
+          "epochs_run": 270,
+          "best_epoch": 170,
+          "training_reused": false
+        },
+        {
+          "round": 3,
+          "active_labels": 429,
+          "combined_normalized_rmse": 0.5812846223106497,
+          "V1_rmse": 3.905128240585327,
+          "V1_mae": 2.1111862659454346,
+          "V1_r2": 0.7432892322540283,
+          "V2_rmse": 9.902373313903809,
+          "V2_mae": 4.66275691986084,
+          "V2_r2": 0.6398165225982666,
+          "training_seconds": 62.36372740846127,
+          "epochs_run": 310,
+          "best_epoch": 210,
+          "training_reused": false
+        },
+        {
+          "round": 4,
+          "active_labels": 461,
+          "combined_normalized_rmse": 0.526363202182411,
+          "V1_rmse": 3.655575752258301,
+          "V1_mae": 2.0550992488861084,
+          "V1_r2": 0.7750505208969116,
+          "V2_rmse": 8.775801658630371,
+          "V2_mae": 4.566333293914795,
+          "V2_r2": 0.717109203338623,
+          "training_seconds": 33.680532288737595,
+          "epochs_run": 161,
+          "best_epoch": 61,
+          "training_reused": false
+        },
+        {
+          "round": 5,
+          "active_labels": 493,
+          "combined_normalized_rmse": 0.5455695751169901,
+          "V1_rmse": 3.731339931488037,
+          "V1_mae": 2.0285139083862305,
+          "V1_r2": 0.7656294107437134,
+          "V2_rmse": 9.189519882202148,
+          "V2_mae": 4.386122703552246,
+          "V2_r2": 0.6898077726364136,
+          "training_seconds": 36.99037066847086,
+          "epochs_run": 174,
+          "best_epoch": 74,
+          "training_reused": false
+        }
+      ],
+      "label_aulc_through_latest": 0.571884661080363,
+      "milestones": {
+        "493": {
+          "round": 5,
+          "active_labels": 493,
+          "combined_normalized_rmse": 0.5455695751169901,
+          "V1_rmse": 3.731339931488037,
+          "V1_mae": 2.0285139083862305,
+          "V1_r2": 0.7656294107437134,
+          "V2_rmse": 9.189519882202148,
+          "V2_mae": 4.386122703552246,
+          "V2_r2": 0.6898077726364136,
+          "training_seconds": 36.99037066847086,
+          "epochs_run": 174,
+          "best_epoch": 74,
+          "training_reused": false
+        }
+      },
+      "first_response_legality": {
+        "legal": 5,
+        "evaluated": 5,
+        "fraction": 1.0
+      },
+      "total_physical_attempts_started": 5,
+      "total_logical_requests_logged": 5,
+      "total_complete_logical_responses": 5,
+      "total_token_usage": {
+        "input_tokens": 1256971,
+        "cached_tokens": 0,
+        "output_tokens": 46533,
+        "reasoning_tokens": 45064,
+        "total_tokens": 1303504
+      },
+      "transport_failures": {},
+      "api_attempt_seconds_observed": 1894.8090747967362,
+      "training_seconds_observed": 229.4975137207657,
+      "rounds": [
+        {
+          "round": 0,
+          "L_before": 333,
+          "logical_requests_logged": 1,
+          "complete_logical_responses": 1,
+          "provider_completed_receipts": 1,
+          "local_repair_requests_logged": 0,
+          "physical_attempts_started": 1,
+          "open_or_unreconciled_attempts": 0,
+          "first_response_evaluated": true,
+          "first_response_legal": true,
+          "provider_usage_recorded_attempts": 1,
+          "provider_token_usage": {
+            "input_tokens": 249864,
+            "cached_tokens": 0,
+            "output_tokens": 12391,
+            "reasoning_tokens": 12084,
+            "total_tokens": 262255
+          },
+          "physical_elapsed_seconds_observed": 542.5364047642797,
+          "physical_elapsed_records": 1,
+          "transport_failures": {},
+          "full_replan_requests_logged": 0,
+          "batch_sealed": true,
+          "accepted_logical_index": 0,
+          "accepted_after_correction": false,
+          "full_replan_requested_by_model": false,
+          "molecule_count": 32,
+          "max_rows_one_molecule": 1,
+          "relationship_counts": {},
+          "hypothesis_updates": 0,
+          "acquisition_diagnostics": {
+            "condition_coverage": {
+              "complete_profiles": {
+                "added": 32,
+                "after": 365,
+                "before": 333
+              },
+              "levels": {
+                "CAS": {
+                  "added": 18,
+                  "after": 184,
+                  "before": 166
+                },
+                "PE/EA": {
+                  "added": 0,
+                  "after": 8,
+                  "before": 8
+                },
+                "column_specs": {
+                  "added": 0,
+                  "after": 1,
+                  "before": 1
+                },
+                "density": {
+                  "added": 13,
+                  "after": 127,
+                  "before": 114
+                },
+                "flow": {
+                  "added": 0,
+                  "after": 3,
+                  "before": 3
+                },
+                "loading_solvent": {
+                  "added": 0,
+                  "after": 3,
+                  "before": 3
+                },
+                "loading_solvent_volume": {
+                  "added": 1,
+                  "after": 10,
+                  "before": 9
+                },
+                "purity_raw": {
+                  "added": 1,
+                  "after": 34,
+                  "before": 33
+                },
+                "sample_volume": {
+                  "added": 0,
+                  "after": 5,
+                  "before": 5
+                }
+              }
+            },
+            "freeze_sha256": "b40223aa2b027150b664dd6c051932e411ce5e849c64706d1fddb8105f52cecb",
+            "hypothesis_update_counterexample_references": 0,
+            "hypothesis_update_operations": {},
+            "hypothesis_update_support_references": 0,
+            "new_molecule_fraction": 0.5625,
+            "new_molecules": 18,
+            "row_fraction_on_new_molecules": 0.5625,
+            "rows_on_new_molecules": 18,
+            "same_molecule_pairs": {
+              "with_existing_observations": {
+                "multifactor": 25,
+                "replicate": 0,
+                "single_factor": 14,
+                "unclassified_missing_axes": 0
+              },
+              "within_batch": {
+                "multifactor": 0,
+                "replicate": 0,
+                "single_factor": 0,
+                "unclassified_missing_axes": 0
+              }
+            },
+            "selection_file_sha256": "c456fe447c8cadc5007c8f22d09a0e9234eb4ae9b023fdf7e573c82c29a7a5d3",
+            "selection_molecules": 32
+          },
+          "automatic_correction": null
+        },
+        {
+          "round": 1,
+          "L_before": 365,
+          "logical_requests_logged": 1,
+          "complete_logical_responses": 1,
+          "provider_completed_receipts": 1,
+          "local_repair_requests_logged": 0,
+          "physical_attempts_started": 1,
+          "open_or_unreconciled_attempts": 0,
+          "first_response_evaluated": true,
+          "first_response_legal": true,
+          "provider_usage_recorded_attempts": 1,
+          "provider_token_usage": {
+            "input_tokens": 251063,
+            "cached_tokens": 0,
+            "output_tokens": 6509,
+            "reasoning_tokens": 6204,
+            "total_tokens": 257572
+          },
+          "physical_elapsed_seconds_observed": 266.3164805546403,
+          "physical_elapsed_records": 1,
+          "transport_failures": {},
+          "full_replan_requests_logged": 0,
+          "batch_sealed": true,
+          "accepted_logical_index": 0,
+          "accepted_after_correction": false,
+          "full_replan_requested_by_model": false,
+          "molecule_count": 32,
+          "max_rows_one_molecule": 1,
+          "relationship_counts": {},
+          "hypothesis_updates": 0,
+          "acquisition_diagnostics": {
+            "condition_coverage": {
+              "complete_profiles": {
+                "added": 32,
+                "after": 397,
+                "before": 365
+              },
+              "levels": {
+                "CAS": {
+                  "added": 20,
+                  "after": 204,
+                  "before": 184
+                },
+                "PE/EA": {
+                  "added": 0,
+                  "after": 8,
+                  "before": 8
+                },
+                "column_specs": {
+                  "added": 0,
+                  "after": 1,
+                  "before": 1
+                },
+                "density": {
+                  "added": 13,
+                  "after": 140,
+                  "before": 127
+                },
+                "flow": {
+                  "added": 0,
+                  "after": 3,
+                  "before": 3
+                },
+                "loading_solvent": {
+                  "added": 0,
+                  "after": 3,
+                  "before": 3
+                },
+                "loading_solvent_volume": {
+                  "added": 0,
+                  "after": 10,
+                  "before": 10
+                },
+                "purity_raw": {
+                  "added": 3,
+                  "after": 37,
+                  "before": 34
+                },
+                "sample_volume": {
+                  "added": 0,
+                  "after": 5,
+                  "before": 5
+                }
+              }
+            },
+            "freeze_sha256": "ae66b377e38a6520e21edcfadf5b74ff6683bc50f2522c567dc0d010c96c2053",
+            "hypothesis_update_counterexample_references": 0,
+            "hypothesis_update_operations": {},
+            "hypothesis_update_support_references": 0,
+            "new_molecule_fraction": 0.625,
+            "new_molecules": 20,
+            "row_fraction_on_new_molecules": 0.625,
+            "rows_on_new_molecules": 20,
+            "same_molecule_pairs": {
+              "with_existing_observations": {
+                "multifactor": 17,
+                "replicate": 0,
+                "single_factor": 12,
+                "unclassified_missing_axes": 0
+              },
+              "within_batch": {
+                "multifactor": 0,
+                "replicate": 0,
+                "single_factor": 0,
+                "unclassified_missing_axes": 0
+              }
+            },
+            "selection_file_sha256": "1d988badef1658f11ac4d3bd2852c08099314bf9fa369c6aa0043fefb0872e97",
+            "selection_molecules": 32
+          },
+          "automatic_correction": null
+        },
+        {
+          "round": 2,
+          "L_before": 397,
+          "logical_requests_logged": 1,
+          "complete_logical_responses": 1,
+          "provider_completed_receipts": 1,
+          "local_repair_requests_logged": 0,
+          "physical_attempts_started": 1,
+          "open_or_unreconciled_attempts": 0,
+          "first_response_evaluated": true,
+          "first_response_legal": true,
+          "provider_usage_recorded_attempts": 1,
+          "provider_token_usage": {
+            "input_tokens": 251585,
+            "cached_tokens": 0,
+            "output_tokens": 9330,
+            "reasoning_tokens": 9021,
+            "total_tokens": 260915
+          },
+          "physical_elapsed_seconds_observed": 268.0802132282406,
+          "physical_elapsed_records": 1,
+          "transport_failures": {},
+          "full_replan_requests_logged": 0,
+          "batch_sealed": true,
+          "accepted_logical_index": 0,
+          "accepted_after_correction": false,
+          "full_replan_requested_by_model": false,
+          "molecule_count": 32,
+          "max_rows_one_molecule": 1,
+          "relationship_counts": {},
+          "hypothesis_updates": 0,
+          "acquisition_diagnostics": {
+            "condition_coverage": {
+              "complete_profiles": {
+                "added": 32,
+                "after": 429,
+                "before": 397
+              },
+              "levels": {
+                "CAS": {
+                  "added": 7,
+                  "after": 211,
+                  "before": 204
+                },
+                "PE/EA": {
+                  "added": 0,
+                  "after": 8,
+                  "before": 8
+                },
+                "column_specs": {
+                  "added": 0,
+                  "after": 1,
+                  "before": 1
+                },
+                "density": {
+                  "added": 6,
+                  "after": 146,
+                  "before": 140
+                },
+                "flow": {
+                  "added": 0,
+                  "after": 3,
+                  "before": 3
+                },
+                "loading_solvent": {
+                  "added": 0,
+                  "after": 3,
+                  "before": 3
+                },
+                "loading_solvent_volume": {
+                  "added": 0,
+                  "after": 10,
+                  "before": 10
+                },
+                "purity_raw": {
+                  "added": 0,
+                  "after": 37,
+                  "before": 37
+                },
+                "sample_volume": {
+                  "added": 0,
+                  "after": 5,
+                  "before": 5
+                }
+              }
+            },
+            "freeze_sha256": "36247bda8a822ec92d4c053ca5e21defec0de599bdf654d644a3634c91486735",
+            "hypothesis_update_counterexample_references": 0,
+            "hypothesis_update_operations": {},
+            "hypothesis_update_support_references": 0,
+            "new_molecule_fraction": 0.21875,
+            "new_molecules": 7,
+            "row_fraction_on_new_molecules": 0.21875,
+            "rows_on_new_molecules": 7,
+            "same_molecule_pairs": {
+              "with_existing_observations": {
+                "multifactor": 36,
+                "replicate": 0,
+                "single_factor": 27,
+                "unclassified_missing_axes": 0
+              },
+              "within_batch": {
+                "multifactor": 0,
+                "replicate": 0,
+                "single_factor": 0,
+                "unclassified_missing_axes": 0
+              }
+            },
+            "selection_file_sha256": "8ab777c676286fddb419b9e1fbbe7aa944c70bbcd0dc73c797baa43bbe690a70",
+            "selection_molecules": 32
+          },
+          "automatic_correction": null
+        },
+        {
+          "round": 3,
+          "L_before": 429,
+          "logical_requests_logged": 1,
+          "complete_logical_responses": 1,
+          "provider_completed_receipts": 1,
+          "local_repair_requests_logged": 0,
+          "physical_attempts_started": 1,
+          "open_or_unreconciled_attempts": 0,
+          "first_response_evaluated": true,
+          "first_response_legal": true,
+          "provider_usage_recorded_attempts": 1,
+          "provider_token_usage": {
+            "input_tokens": 252032,
+            "cached_tokens": 0,
+            "output_tokens": 9193,
+            "reasoning_tokens": 8959,
+            "total_tokens": 261225
+          },
+          "physical_elapsed_seconds_observed": 553.062397015281,
+          "physical_elapsed_records": 1,
+          "transport_failures": {},
+          "full_replan_requests_logged": 0,
+          "batch_sealed": true,
+          "accepted_logical_index": 0,
+          "accepted_after_correction": false,
+          "full_replan_requested_by_model": false,
+          "molecule_count": 32,
+          "max_rows_one_molecule": 1,
+          "relationship_counts": {},
+          "hypothesis_updates": 0,
+          "acquisition_diagnostics": {
+            "condition_coverage": {
+              "complete_profiles": {
+                "added": 32,
+                "after": 461,
+                "before": 429
+              },
+              "levels": {
+                "CAS": {
+                  "added": 6,
+                  "after": 217,
+                  "before": 211
+                },
+                "PE/EA": {
+                  "added": 1,
+                  "after": 9,
+                  "before": 8
+                },
+                "column_specs": {
+                  "added": 0,
+                  "after": 1,
+                  "before": 1
+                },
+                "density": {
+                  "added": 2,
+                  "after": 148,
+                  "before": 146
+                },
+                "flow": {
+                  "added": 0,
+                  "after": 3,
+                  "before": 3
+                },
+                "loading_solvent": {
+                  "added": 0,
+                  "after": 3,
+                  "before": 3
+                },
+                "loading_solvent_volume": {
+                  "added": 0,
+                  "after": 10,
+                  "before": 10
+                },
+                "purity_raw": {
+                  "added": 0,
+                  "after": 37,
+                  "before": 37
+                },
+                "sample_volume": {
+                  "added": 0,
+                  "after": 5,
+                  "before": 5
+                }
+              }
+            },
+            "freeze_sha256": "d75061925db4ee25ba0cec49f67c1a1f541787df04a3d728d1a0102328f9804f",
+            "hypothesis_update_counterexample_references": 0,
+            "hypothesis_update_operations": {},
+            "hypothesis_update_support_references": 0,
+            "new_molecule_fraction": 0.1875,
+            "new_molecules": 6,
+            "row_fraction_on_new_molecules": 0.1875,
+            "rows_on_new_molecules": 6,
+            "same_molecule_pairs": {
+              "with_existing_observations": {
+                "multifactor": 35,
+                "replicate": 0,
+                "single_factor": 31,
+                "unclassified_missing_axes": 0
+              },
+              "within_batch": {
+                "multifactor": 0,
+                "replicate": 0,
+                "single_factor": 0,
+                "unclassified_missing_axes": 0
+              }
+            },
+            "selection_file_sha256": "0264362708cbc5991138c3d4f6992125005a40efcd9f6338573b98eef7599c48",
+            "selection_molecules": 32
+          },
+          "automatic_correction": null
+        },
+        {
+          "round": 4,
+          "L_before": 461,
+          "logical_requests_logged": 1,
+          "complete_logical_responses": 1,
+          "provider_completed_receipts": 1,
+          "local_repair_requests_logged": 0,
+          "physical_attempts_started": 1,
+          "open_or_unreconciled_attempts": 0,
+          "first_response_evaluated": true,
+          "first_response_legal": true,
+          "provider_usage_recorded_attempts": 1,
+          "provider_token_usage": {
+            "input_tokens": 252427,
+            "cached_tokens": 0,
+            "output_tokens": 9110,
+            "reasoning_tokens": 8796,
+            "total_tokens": 261537
+          },
+          "physical_elapsed_seconds_observed": 264.8135792342946,
+          "physical_elapsed_records": 1,
+          "transport_failures": {},
+          "full_replan_requests_logged": 0,
+          "batch_sealed": true,
+          "accepted_logical_index": 0,
+          "accepted_after_correction": false,
+          "full_replan_requested_by_model": false,
+          "molecule_count": 31,
+          "max_rows_one_molecule": 2,
+          "relationship_counts": {},
+          "hypothesis_updates": 0,
+          "acquisition_diagnostics": {
+            "condition_coverage": {
+              "complete_profiles": {
+                "added": 32,
+                "after": 493,
+                "before": 461
+              },
+              "levels": {
+                "CAS": {
+                  "added": 1,
+                  "after": 218,
+                  "before": 217
+                },
+                "PE/EA": {
+                  "added": 0,
+                  "after": 9,
+                  "before": 9
+                },
+                "column_specs": {
+                  "added": 0,
+                  "after": 1,
+                  "before": 1
+                },
+                "density": {
+                  "added": 1,
+                  "after": 149,
+                  "before": 148
+                },
+                "flow": {
+                  "added": 0,
+                  "after": 3,
+                  "before": 3
+                },
+                "loading_solvent": {
+                  "added": 0,
+                  "after": 3,
+                  "before": 3
+                },
+                "loading_solvent_volume": {
+                  "added": 0,
+                  "after": 10,
+                  "before": 10
+                },
+                "purity_raw": {
+                  "added": 0,
+                  "after": 37,
+                  "before": 37
+                },
+                "sample_volume": {
+                  "added": 0,
+                  "after": 5,
+                  "before": 5
+                }
+              }
+            },
+            "freeze_sha256": "9e30d45a19d4d8e33f4760ed5823fa28c4bcaf2bfa7e0bd7174fb9ba02474c69",
+            "hypothesis_update_counterexample_references": 0,
+            "hypothesis_update_operations": {},
+            "hypothesis_update_support_references": 0,
+            "new_molecule_fraction": 0.03225806451612903,
+            "new_molecules": 1,
+            "row_fraction_on_new_molecules": 0.03125,
+            "rows_on_new_molecules": 1,
+            "same_molecule_pairs": {
+              "with_existing_observations": {
+                "multifactor": 51,
+                "replicate": 0,
+                "single_factor": 51,
+                "unclassified_missing_axes": 0
+              },
+              "within_batch": {
+                "multifactor": 1,
+                "replicate": 0,
+                "single_factor": 0,
+                "unclassified_missing_axes": 0
+              }
+            },
+            "selection_file_sha256": "16eaaa43a616e6893f80b74f22da3288c4af6db5cc6688b82cc6017acf6a7fed",
+            "selection_molecules": 31
+          },
+          "automatic_correction": null
+        }
+      ],
+      "failure_and_pause_events": [],
+      "stage": "complete"
+    },
+    {
+      "seed": 6101,
+      "mock": false,
+      "latest_budget": 493,
+      "acquisitions_with_committed_feedback_and_fit": 5,
+      "validation_curve": [
+        {
+          "round": 0,
+          "active_labels": 333,
+          "combined_normalized_rmse": 1.0123001473536264,
+          "V1_rmse": 5.810483932495117,
+          "V1_mae": 2.6931674480438232,
+          "V1_r2": 0.41255223751068115,
+          "V2_rmse": 11.752579689025879,
+          "V2_mae": 5.2043046951293945,
+          "V2_r2": 0.4595302939414978,
+          "training_seconds": 31.277176616713405,
+          "epochs_run": 188,
+          "best_epoch": 88,
+          "training_reused": true
+        },
+        {
+          "round": 1,
+          "active_labels": 365,
+          "combined_normalized_rmse": 0.8710719869374552,
+          "V1_rmse": 4.908876895904541,
+          "V1_mae": 2.264388084411621,
+          "V1_r2": 0.5807153582572937,
+          "V2_rmse": 10.335296630859375,
+          "V2_mae": 4.354913711547852,
+          "V2_r2": 0.5820244550704956,
+          "training_seconds": 35.952192202210426,
+          "epochs_run": 179,
+          "best_epoch": 79,
+          "training_reused": false
+        },
+        {
+          "round": 2,
+          "active_labels": 397,
+          "combined_normalized_rmse": 0.9283741907043522,
+          "V1_rmse": 5.324843406677246,
+          "V1_mae": 2.488755464553833,
+          "V1_r2": 0.5066463351249695,
+          "V2_rmse": 10.787973403930664,
+          "V2_mae": 4.8919572830200195,
+          "V2_r2": 0.5446087121963501,
+          "training_seconds": 29.676674875430763,
+          "epochs_run": 147,
+          "best_epoch": 47,
+          "training_reused": false
+        },
+        {
+          "round": 3,
+          "active_labels": 429,
+          "combined_normalized_rmse": 0.9105466809605166,
+          "V1_rmse": 5.095395088195801,
+          "V1_mae": 2.3925459384918213,
+          "V1_r2": 0.5482476353645325,
+          "V2_rmse": 10.889120101928711,
+          "V2_mae": 4.4813008308410645,
+          "V2_r2": 0.5360292792320251,
+          "training_seconds": 51.78043472208083,
+          "epochs_run": 255,
+          "best_epoch": 155,
+          "training_reused": false
+        },
+        {
+          "round": 4,
+          "active_labels": 461,
+          "combined_normalized_rmse": 0.8857548034618365,
+          "V1_rmse": 4.978633880615234,
+          "V1_mae": 2.4075710773468018,
+          "V1_r2": 0.5687142610549927,
+          "V2_rmse": 10.540534019470215,
+          "V2_mae": 4.980893135070801,
+          "V2_r2": 0.5652594566345215,
+          "training_seconds": 32.53979516774416,
+          "epochs_run": 153,
+          "best_epoch": 53,
+          "training_reused": false
+        },
+        {
+          "round": 5,
+          "active_labels": 493,
+          "combined_normalized_rmse": 0.8776424084925432,
+          "V1_rmse": 4.916780948638916,
+          "V1_mae": 2.260043144226074,
+          "V1_r2": 0.5793640613555908,
+          "V2_rmse": 10.482584953308105,
+          "V2_mae": 4.456465721130371,
+          "V2_r2": 0.5700263977050781,
+          "training_seconds": 40.922364003024995,
+          "epochs_run": 192,
+          "best_epoch": 92,
+          "training_reused": false
+        }
+      ],
+      "label_aulc_through_latest": 0.9081437879974491,
+      "milestones": {
+        "493": {
+          "round": 5,
+          "active_labels": 493,
+          "combined_normalized_rmse": 0.8776424084925432,
+          "V1_rmse": 4.916780948638916,
+          "V1_mae": 2.260043144226074,
+          "V1_r2": 0.5793640613555908,
+          "V2_rmse": 10.482584953308105,
+          "V2_mae": 4.456465721130371,
+          "V2_r2": 0.5700263977050781,
+          "training_seconds": 40.922364003024995,
+          "epochs_run": 192,
+          "best_epoch": 92,
+          "training_reused": false
+        }
+      },
+      "first_response_legality": {
+        "legal": 5,
+        "evaluated": 5,
+        "fraction": 1.0
+      },
+      "total_physical_attempts_started": 5,
+      "total_logical_requests_logged": 5,
+      "total_complete_logical_responses": 5,
+      "total_token_usage": {
+        "input_tokens": 1261424,
+        "cached_tokens": 0,
+        "output_tokens": 38523,
+        "reasoning_tokens": 37174,
+        "total_tokens": 1299947
+      },
+      "transport_failures": {},
+      "api_attempt_seconds_observed": 1583.1949375132099,
+      "training_seconds_observed": 190.87146097049117,
+      "rounds": [
+        {
+          "round": 0,
+          "L_before": 333,
+          "logical_requests_logged": 1,
+          "complete_logical_responses": 1,
+          "provider_completed_receipts": 1,
+          "local_repair_requests_logged": 0,
+          "physical_attempts_started": 1,
+          "open_or_unreconciled_attempts": 0,
+          "first_response_evaluated": true,
+          "first_response_legal": true,
+          "provider_usage_recorded_attempts": 1,
+          "provider_token_usage": {
+            "input_tokens": 249911,
+            "cached_tokens": 0,
+            "output_tokens": 6654,
+            "reasoning_tokens": 6341,
+            "total_tokens": 256565
+          },
+          "physical_elapsed_seconds_observed": 403.7752064373344,
+          "physical_elapsed_records": 1,
+          "transport_failures": {},
+          "full_replan_requests_logged": 0,
+          "batch_sealed": true,
+          "accepted_logical_index": 0,
+          "accepted_after_correction": false,
+          "full_replan_requested_by_model": false,
+          "molecule_count": 32,
+          "max_rows_one_molecule": 1,
+          "relationship_counts": {},
+          "hypothesis_updates": 0,
+          "acquisition_diagnostics": {
+            "condition_coverage": {
+              "complete_profiles": {
+                "added": 32,
+                "after": 365,
+                "before": 333
+              },
+              "levels": {
+                "CAS": {
+                  "added": 27,
+                  "after": 196,
+                  "before": 169
+                },
+                "PE/EA": {
+                  "added": 0,
+                  "after": 8,
+                  "before": 8
+                },
+                "column_specs": {
+                  "added": 0,
+                  "after": 1,
+                  "before": 1
+                },
+                "density": {
+                  "added": 15,
+                  "after": 133,
+                  "before": 118
+                },
+                "flow": {
+                  "added": 0,
+                  "after": 4,
+                  "before": 4
+                },
+                "loading_solvent": {
+                  "added": 0,
+                  "after": 3,
+                  "before": 3
+                },
+                "loading_solvent_volume": {
+                  "added": 1,
+                  "after": 10,
+                  "before": 9
+                },
+                "purity_raw": {
+                  "added": 4,
+                  "after": 37,
+                  "before": 33
+                },
+                "sample_volume": {
+                  "added": 0,
+                  "after": 5,
+                  "before": 5
+                }
+              }
+            },
+            "freeze_sha256": "5cc53bd0706094dbd5844e9c573c86c122d3cf1c9c51fddf9797c3244cd1094c",
+            "hypothesis_update_counterexample_references": 0,
+            "hypothesis_update_operations": {},
+            "hypothesis_update_support_references": 0,
+            "new_molecule_fraction": 0.84375,
+            "new_molecules": 27,
+            "row_fraction_on_new_molecules": 0.84375,
+            "rows_on_new_molecules": 27,
+            "same_molecule_pairs": {
+              "with_existing_observations": {
+                "multifactor": 6,
+                "replicate": 0,
+                "single_factor": 5,
+                "unclassified_missing_axes": 0
+              },
+              "within_batch": {
+                "multifactor": 0,
+                "replicate": 0,
+                "single_factor": 0,
+                "unclassified_missing_axes": 0
+              }
+            },
+            "selection_file_sha256": "75da017580430ddac94bf2f503e90ec7592af29ff5c1210620d279bb4aa4bf2b",
+            "selection_molecules": 32
+          },
+          "automatic_correction": null
+        },
+        {
+          "round": 1,
+          "L_before": 365,
+          "logical_requests_logged": 1,
+          "complete_logical_responses": 1,
+          "provider_completed_receipts": 1,
+          "local_repair_requests_logged": 0,
+          "physical_attempts_started": 1,
+          "open_or_unreconciled_attempts": 0,
+          "first_response_evaluated": true,
+          "first_response_legal": true,
+          "provider_usage_recorded_attempts": 1,
+          "provider_token_usage": {
+            "input_tokens": 255435,
+            "cached_tokens": 0,
+            "output_tokens": 6906,
+            "reasoning_tokens": 6673,
+            "total_tokens": 262341
+          },
+          "physical_elapsed_seconds_observed": 361.427681600675,
+          "physical_elapsed_records": 1,
+          "transport_failures": {},
+          "full_replan_requests_logged": 0,
+          "batch_sealed": true,
+          "accepted_logical_index": 0,
+          "accepted_after_correction": false,
+          "full_replan_requested_by_model": false,
+          "molecule_count": 31,
+          "max_rows_one_molecule": 2,
+          "relationship_counts": {},
+          "hypothesis_updates": 0,
+          "acquisition_diagnostics": {
+            "condition_coverage": {
+              "complete_profiles": {
+                "added": 32,
+                "after": 397,
+                "before": 365
+              },
+              "levels": {
+                "CAS": {
+                  "added": 7,
+                  "after": 203,
+                  "before": 196
+                },
+                "PE/EA": {
+                  "added": 0,
+                  "after": 8,
+                  "before": 8
+                },
+                "column_specs": {
+                  "added": 0,
+                  "after": 1,
+                  "before": 1
+                },
+                "density": {
+                  "added": 4,
+                  "after": 137,
+                  "before": 133
+                },
+                "flow": {
+                  "added": 0,
+                  "after": 4,
+                  "before": 4
+                },
+                "loading_solvent": {
+                  "added": 0,
+                  "after": 3,
+                  "before": 3
+                },
+                "loading_solvent_volume": {
+                  "added": 0,
+                  "after": 10,
+                  "before": 10
+                },
+                "purity_raw": {
+                  "added": 0,
+                  "after": 37,
+                  "before": 37
+                },
+                "sample_volume": {
+                  "added": 0,
+                  "after": 5,
+                  "before": 5
+                }
+              }
+            },
+            "freeze_sha256": "b92c9f82543cee80138cb5d38b7d2bbce5c70898925bf7463ba0828176cfa8f1",
+            "hypothesis_update_counterexample_references": 0,
+            "hypothesis_update_operations": {},
+            "hypothesis_update_support_references": 0,
+            "new_molecule_fraction": 0.22580645161290322,
+            "new_molecules": 7,
+            "row_fraction_on_new_molecules": 0.21875,
+            "rows_on_new_molecules": 7,
+            "same_molecule_pairs": {
+              "with_existing_observations": {
+                "multifactor": 7,
+                "replicate": 0,
+                "single_factor": 24,
+                "unclassified_missing_axes": 0
+              },
+              "within_batch": {
+                "multifactor": 1,
+                "replicate": 0,
+                "single_factor": 0,
+                "unclassified_missing_axes": 0
+              }
+            },
+            "selection_file_sha256": "46a82b53febb15c3c6e809c984cd8b47837096b440d8327fab3782942c36bdea",
+            "selection_molecules": 31
+          },
+          "automatic_correction": null
+        },
+        {
+          "round": 2,
+          "L_before": 397,
+          "logical_requests_logged": 1,
+          "complete_logical_responses": 1,
+          "provider_completed_receipts": 1,
+          "local_repair_requests_logged": 0,
+          "physical_attempts_started": 1,
+          "open_or_unreconciled_attempts": 0,
+          "first_response_evaluated": true,
+          "first_response_legal": true,
+          "provider_usage_recorded_attempts": 1,
+          "provider_token_usage": {
+            "input_tokens": 251535,
+            "cached_tokens": 0,
+            "output_tokens": 9701,
+            "reasoning_tokens": 9462,
+            "total_tokens": 261236
+          },
+          "physical_elapsed_seconds_observed": 285.0899627879262,
+          "physical_elapsed_records": 1,
+          "transport_failures": {},
+          "full_replan_requests_logged": 0,
+          "batch_sealed": true,
+          "accepted_logical_index": 0,
+          "accepted_after_correction": false,
+          "full_replan_requested_by_model": false,
+          "molecule_count": 32,
+          "max_rows_one_molecule": 1,
+          "relationship_counts": {},
+          "hypothesis_updates": 0,
+          "acquisition_diagnostics": {
+            "condition_coverage": {
+              "complete_profiles": {
+                "added": 32,
+                "after": 429,
+                "before": 397
+              },
+              "levels": {
+                "CAS": {
+                  "added": 11,
+                  "after": 214,
+                  "before": 203
+                },
+                "PE/EA": {
+                  "added": 0,
+                  "after": 8,
+                  "before": 8
+                },
+                "column_specs": {
+                  "added": 0,
+                  "after": 1,
+                  "before": 1
+                },
+                "density": {
+                  "added": 10,
+                  "after": 147,
+                  "before": 137
+                },
+                "flow": {
+                  "added": 0,
+                  "after": 4,
+                  "before": 4
+                },
+                "loading_solvent": {
+                  "added": 0,
+                  "after": 3,
+                  "before": 3
+                },
+                "loading_solvent_volume": {
+                  "added": 0,
+                  "after": 10,
+                  "before": 10
+                },
+                "purity_raw": {
+                  "added": 2,
+                  "after": 39,
+                  "before": 37
+                },
+                "sample_volume": {
+                  "added": 0,
+                  "after": 5,
+                  "before": 5
+                }
+              }
+            },
+            "freeze_sha256": "20b86deaf4f684312684af2095271d3d956bde8e21d82f5e51d39ac9e3ff463e",
+            "hypothesis_update_counterexample_references": 0,
+            "hypothesis_update_operations": {},
+            "hypothesis_update_support_references": 0,
+            "new_molecule_fraction": 0.34375,
+            "new_molecules": 11,
+            "row_fraction_on_new_molecules": 0.34375,
+            "rows_on_new_molecules": 11,
+            "same_molecule_pairs": {
+              "with_existing_observations": {
+                "multifactor": 15,
+                "replicate": 0,
+                "single_factor": 26,
+                "unclassified_missing_axes": 0
+              },
+              "within_batch": {
+                "multifactor": 0,
+                "replicate": 0,
+                "single_factor": 0,
+                "unclassified_missing_axes": 0
+              }
+            },
+            "selection_file_sha256": "a8e4c75bae1993bb7c2993268b0922737ad1f57243c6215ceaec88fbf82e6153",
+            "selection_molecules": 32
+          },
+          "automatic_correction": null
+        },
+        {
+          "round": 3,
+          "L_before": 429,
+          "logical_requests_logged": 1,
+          "complete_logical_responses": 1,
+          "provider_completed_receipts": 1,
+          "local_repair_requests_logged": 0,
+          "physical_attempts_started": 1,
+          "open_or_unreconciled_attempts": 0,
+          "first_response_evaluated": true,
+          "first_response_legal": true,
+          "provider_usage_recorded_attempts": 1,
+          "provider_token_usage": {
+            "input_tokens": 252066,
+            "cached_tokens": 0,
+            "output_tokens": 10292,
+            "reasoning_tokens": 10057,
+            "total_tokens": 262358
+          },
+          "physical_elapsed_seconds_observed": 290.35346664953977,
+          "physical_elapsed_records": 1,
+          "transport_failures": {},
+          "full_replan_requests_logged": 0,
+          "batch_sealed": true,
+          "accepted_logical_index": 0,
+          "accepted_after_correction": false,
+          "full_replan_requested_by_model": false,
+          "molecule_count": 32,
+          "max_rows_one_molecule": 1,
+          "relationship_counts": {},
+          "hypothesis_updates": 0,
+          "acquisition_diagnostics": {
+            "condition_coverage": {
+              "complete_profiles": {
+                "added": 32,
+                "after": 461,
+                "before": 429
+              },
+              "levels": {
+                "CAS": {
+                  "added": 6,
+                  "after": 220,
+                  "before": 214
+                },
+                "PE/EA": {
+                  "added": 0,
+                  "after": 8,
+                  "before": 8
+                },
+                "column_specs": {
+                  "added": 0,
+                  "after": 1,
+                  "before": 1
+                },
+                "density": {
+                  "added": 4,
+                  "after": 151,
+                  "before": 147
+                },
+                "flow": {
+                  "added": 0,
+                  "after": 4,
+                  "before": 4
+                },
+                "loading_solvent": {
+                  "added": 0,
+                  "after": 3,
+                  "before": 3
+                },
+                "loading_solvent_volume": {
+                  "added": 1,
+                  "after": 11,
+                  "before": 10
+                },
+                "purity_raw": {
+                  "added": 0,
+                  "after": 39,
+                  "before": 39
+                },
+                "sample_volume": {
+                  "added": 0,
+                  "after": 5,
+                  "before": 5
+                }
+              }
+            },
+            "freeze_sha256": "fae7eb01b7d380aa0eddb550814328c18567860cdfd560958c80fa59d3a6b187",
+            "hypothesis_update_counterexample_references": 0,
+            "hypothesis_update_operations": {},
+            "hypothesis_update_support_references": 0,
+            "new_molecule_fraction": 0.15625,
+            "new_molecules": 5,
+            "row_fraction_on_new_molecules": 0.15625,
+            "rows_on_new_molecules": 5,
+            "same_molecule_pairs": {
+              "with_existing_observations": {
+                "multifactor": 47,
+                "replicate": 0,
+                "single_factor": 24,
+                "unclassified_missing_axes": 0
+              },
+              "within_batch": {
+                "multifactor": 0,
+                "replicate": 0,
+                "single_factor": 0,
+                "unclassified_missing_axes": 0
+              }
+            },
+            "selection_file_sha256": "b6ed9e5e264f505022c40c8e586edce3fe5325081dc364fea3dedc9a102401a4",
+            "selection_molecules": 32
+          },
+          "automatic_correction": null
+        },
+        {
+          "round": 4,
+          "L_before": 461,
+          "logical_requests_logged": 1,
+          "complete_logical_responses": 1,
+          "provider_completed_receipts": 1,
+          "local_repair_requests_logged": 0,
+          "physical_attempts_started": 1,
+          "open_or_unreconciled_attempts": 0,
+          "first_response_evaluated": true,
+          "first_response_legal": true,
+          "provider_usage_recorded_attempts": 1,
+          "provider_token_usage": {
+            "input_tokens": 252477,
+            "cached_tokens": 0,
+            "output_tokens": 4970,
+            "reasoning_tokens": 4641,
+            "total_tokens": 257447
+          },
+          "physical_elapsed_seconds_observed": 242.5486200377345,
+          "physical_elapsed_records": 1,
+          "transport_failures": {},
+          "full_replan_requests_logged": 0,
+          "batch_sealed": true,
+          "accepted_logical_index": 0,
+          "accepted_after_correction": false,
+          "full_replan_requested_by_model": false,
+          "molecule_count": 31,
+          "max_rows_one_molecule": 2,
+          "relationship_counts": {},
+          "hypothesis_updates": 0,
+          "acquisition_diagnostics": {
+            "condition_coverage": {
+              "complete_profiles": {
+                "added": 32,
+                "after": 493,
+                "before": 461
+              },
+              "levels": {
+                "CAS": {
+                  "added": 0,
+                  "after": 220,
+                  "before": 220
+                },
+                "PE/EA": {
+                  "added": 0,
+                  "after": 8,
+                  "before": 8
+                },
+                "column_specs": {
+                  "added": 0,
+                  "after": 1,
+                  "before": 1
+                },
+                "density": {
+                  "added": 0,
+                  "after": 151,
+                  "before": 151
+                },
+                "flow": {
+                  "added": 0,
+                  "after": 4,
+                  "before": 4
+                },
+                "loading_solvent": {
+                  "added": 0,
+                  "after": 3,
+                  "before": 3
+                },
+                "loading_solvent_volume": {
+                  "added": 0,
+                  "after": 11,
+                  "before": 11
+                },
+                "purity_raw": {
+                  "added": 0,
+                  "after": 39,
+                  "before": 39
+                },
+                "sample_volume": {
+                  "added": 0,
+                  "after": 5,
+                  "before": 5
+                }
+              }
+            },
+            "freeze_sha256": "f626157c3aadc79fc391641abf3bc6af5b14409f9833beed6ca941a67093ab36",
+            "hypothesis_update_counterexample_references": 0,
+            "hypothesis_update_operations": {},
+            "hypothesis_update_support_references": 0,
+            "new_molecule_fraction": 0.0,
+            "new_molecules": 0,
+            "row_fraction_on_new_molecules": 0.0,
+            "rows_on_new_molecules": 0,
+            "same_molecule_pairs": {
+              "with_existing_observations": {
+                "multifactor": 52,
+                "replicate": 0,
+                "single_factor": 51,
+                "unclassified_missing_axes": 0
+              },
+              "within_batch": {
+                "multifactor": 0,
+                "replicate": 0,
+                "single_factor": 1,
+                "unclassified_missing_axes": 0
+              }
+            },
+            "selection_file_sha256": "729feeb9cb122516cb5f13e1ddca0135494d455ba39414e7ddb151359a25c2cf",
+            "selection_molecules": 31
+          },
+          "automatic_correction": null
+        }
+      ],
+      "failure_and_pause_events": [],
+      "stage": "complete"
+    },
+    {
+      "seed": 12203,
+      "mock": false,
+      "latest_budget": 493,
+      "acquisitions_with_committed_feedback_and_fit": 5,
+      "validation_curve": [
+        {
+          "round": 0,
+          "active_labels": 333,
+          "combined_normalized_rmse": 0.6388879604378802,
+          "V1_rmse": 5.519355297088623,
+          "V1_mae": 2.665085792541504,
+          "V1_r2": 0.5163270235061646,
+          "V2_rmse": 9.475407600402832,
+          "V2_mae": 4.738517761230469,
+          "V2_r2": 0.6249178647994995,
+          "training_seconds": 28.367326111067086,
+          "epochs_run": 162,
+          "best_epoch": 62,
+          "training_reused": true
+        },
+        {
+          "round": 1,
+          "active_labels": 365,
+          "combined_normalized_rmse": 0.6404039909224764,
+          "V1_rmse": 5.486727237701416,
+          "V1_mae": 2.8528122901916504,
+          "V1_r2": 0.5220286846160889,
+          "V2_rmse": 9.610652923583984,
+          "V2_mae": 5.172303199768066,
+          "V2_r2": 0.6141341924667358,
+          "training_seconds": 30.10335241537541,
+          "epochs_run": 150,
+          "best_epoch": 50,
+          "training_reused": false
+        },
+        {
+          "round": 2,
+          "active_labels": 397,
+          "combined_normalized_rmse": 0.6193455191440943,
+          "V1_rmse": 5.1959757804870605,
+          "V1_mae": 2.6883089542388916,
+          "V1_r2": 0.5713435411453247,
+          "V2_rmse": 9.557472229003906,
+          "V2_mae": 4.821615219116211,
+          "V2_r2": 0.6183927059173584,
+          "training_seconds": 30.051068529486656,
+          "epochs_run": 149,
+          "best_epoch": 49,
+          "training_reused": false
+        },
+        {
+          "round": 3,
+          "active_labels": 429,
+          "combined_normalized_rmse": 0.6426903518315235,
+          "V1_rmse": 5.396710395812988,
+          "V1_mae": 2.7453203201293945,
+          "V1_r2": 0.5375834703445435,
+          "V2_rmse": 9.906352996826172,
+          "V2_mae": 5.4092888832092285,
+          "V2_r2": 0.5900242924690247,
+          "training_seconds": 30.753042706288397,
+          "epochs_run": 148,
+          "best_epoch": 48,
+          "training_reused": false
+        },
+        {
+          "round": 4,
+          "active_labels": 461,
+          "combined_normalized_rmse": 0.6340623510143474,
+          "V1_rmse": 5.3897552490234375,
+          "V1_mae": 2.763929605484009,
+          "V1_r2": 0.5387746095657349,
+          "V2_rmse": 9.618616104125977,
+          "V2_mae": 4.6865973472595215,
+          "V2_r2": 0.6134944558143616,
+          "training_seconds": 38.548467124812305,
+          "epochs_run": 182,
+          "best_epoch": 82,
+          "training_reused": false
+        },
+        {
+          "round": 5,
+          "active_labels": 493,
+          "combined_normalized_rmse": 0.610391484961667,
+          "V1_rmse": 5.228851795196533,
+          "V1_mae": 2.7612228393554688,
+          "V1_r2": 0.5659019947052002,
+          "V2_rmse": 9.162056922912598,
+          "V2_mae": 4.644357681274414,
+          "V2_r2": 0.649315595626831,
+          "training_seconds": 41.82836958114058,
+          "epochs_run": 196,
+          "best_epoch": 96,
+          "training_reused": false
+        }
+      ],
+      "label_aulc_through_latest": 0.632228387122443,
+      "milestones": {
+        "493": {
+          "round": 5,
+          "active_labels": 493,
+          "combined_normalized_rmse": 0.610391484961667,
+          "V1_rmse": 5.228851795196533,
+          "V1_mae": 2.7612228393554688,
+          "V1_r2": 0.5659019947052002,
+          "V2_rmse": 9.162056922912598,
+          "V2_mae": 4.644357681274414,
+          "V2_r2": 0.649315595626831,
+          "training_seconds": 41.82836958114058,
+          "epochs_run": 196,
+          "best_epoch": 96,
+          "training_reused": false
+        }
+      },
+      "first_response_legality": {
+        "legal": 4,
+        "evaluated": 5,
+        "fraction": 0.8
+      },
+      "total_physical_attempts_started": 6,
+      "total_logical_requests_logged": 6,
+      "total_complete_logical_responses": 6,
+      "total_token_usage": {
+        "input_tokens": 1513770,
+        "cached_tokens": 256128,
+        "output_tokens": 42805,
+        "reasoning_tokens": 41168,
+        "total_tokens": 1556575
+      },
+      "transport_failures": {},
+      "api_attempt_seconds_observed": 1685.8061912376434,
+      "training_seconds_observed": 171.28430035710335,
+      "rounds": [
+        {
+          "round": 0,
+          "L_before": 333,
+          "logical_requests_logged": 1,
+          "complete_logical_responses": 1,
+          "provider_completed_receipts": 1,
+          "local_repair_requests_logged": 0,
+          "physical_attempts_started": 1,
+          "open_or_unreconciled_attempts": 0,
+          "first_response_evaluated": true,
+          "first_response_legal": true,
+          "provider_usage_recorded_attempts": 1,
+          "provider_token_usage": {
+            "input_tokens": 249745,
+            "cached_tokens": 0,
+            "output_tokens": 8290,
+            "reasoning_tokens": 7981,
+            "total_tokens": 258035
+          },
+          "physical_elapsed_seconds_observed": 262.6336075020954,
+          "physical_elapsed_records": 1,
+          "transport_failures": {},
+          "full_replan_requests_logged": 0,
+          "batch_sealed": true,
+          "accepted_logical_index": 0,
+          "accepted_after_correction": false,
+          "full_replan_requested_by_model": false,
+          "molecule_count": 32,
+          "max_rows_one_molecule": 1,
+          "relationship_counts": {},
+          "hypothesis_updates": 0,
+          "acquisition_diagnostics": {
+            "condition_coverage": {
+              "complete_profiles": {
+                "added": 32,
+                "after": 364,
+                "before": 332
+              },
+              "levels": {
+                "CAS": {
+                  "added": 26,
+                  "after": 196,
+                  "before": 170
+                },
+                "PE/EA": {
+                  "added": 0,
+                  "after": 8,
+                  "before": 8
+                },
+                "column_specs": {
+                  "added": 0,
+                  "after": 1,
+                  "before": 1
+                },
+                "density": {
+                  "added": 18,
+                  "after": 133,
+                  "before": 115
+                },
+                "flow": {
+                  "added": 0,
+                  "after": 4,
+                  "before": 4
+                },
+                "loading_solvent": {
+                  "added": 0,
+                  "after": 3,
+                  "before": 3
+                },
+                "loading_solvent_volume": {
+                  "added": 0,
+                  "after": 10,
+                  "before": 10
+                },
+                "purity_raw": {
+                  "added": 3,
+                  "after": 36,
+                  "before": 33
+                },
+                "sample_volume": {
+                  "added": 0,
+                  "after": 6,
+                  "before": 6
+                }
+              }
+            },
+            "freeze_sha256": "72b34aa2fde34c073453bd2752af149df61281b4696213028670091415f66235",
+            "hypothesis_update_counterexample_references": 0,
+            "hypothesis_update_operations": {},
+            "hypothesis_update_support_references": 0,
+            "new_molecule_fraction": 0.8125,
+            "new_molecules": 26,
+            "row_fraction_on_new_molecules": 0.8125,
+            "rows_on_new_molecules": 26,
+            "same_molecule_pairs": {
+              "with_existing_observations": {
+                "multifactor": 10,
+                "replicate": 0,
+                "single_factor": 7,
+                "unclassified_missing_axes": 0
+              },
+              "within_batch": {
+                "multifactor": 0,
+                "replicate": 0,
+                "single_factor": 0,
+                "unclassified_missing_axes": 0
+              }
+            },
+            "selection_file_sha256": "6f612b5b2d60a14193eb7b64fc149770f714a2b362f430df7d8a7bc6aacdf8a1",
+            "selection_molecules": 32
+          },
+          "automatic_correction": null
+        },
+        {
+          "round": 1,
+          "L_before": 365,
+          "logical_requests_logged": 1,
+          "complete_logical_responses": 1,
+          "provider_completed_receipts": 1,
+          "local_repair_requests_logged": 0,
+          "physical_attempts_started": 1,
+          "open_or_unreconciled_attempts": 0,
+          "first_response_evaluated": true,
+          "first_response_legal": true,
+          "provider_usage_recorded_attempts": 1,
+          "provider_token_usage": {
+            "input_tokens": 250968,
+            "cached_tokens": 0,
+            "output_tokens": 7396,
+            "reasoning_tokens": 7147,
+            "total_tokens": 258364
+          },
+          "physical_elapsed_seconds_observed": 335.1417099516839,
+          "physical_elapsed_records": 1,
+          "transport_failures": {},
+          "full_replan_requests_logged": 0,
+          "batch_sealed": true,
+          "accepted_logical_index": 0,
+          "accepted_after_correction": false,
+          "full_replan_requested_by_model": false,
+          "molecule_count": 32,
+          "max_rows_one_molecule": 1,
+          "relationship_counts": {},
+          "hypothesis_updates": 0,
+          "acquisition_diagnostics": {
+            "condition_coverage": {
+              "complete_profiles": {
+                "added": 32,
+                "after": 396,
+                "before": 364
+              },
+              "levels": {
+                "CAS": {
+                  "added": 17,
+                  "after": 213,
+                  "before": 196
+                },
+                "PE/EA": {
+                  "added": 0,
+                  "after": 8,
+                  "before": 8
+                },
+                "column_specs": {
+                  "added": 0,
+                  "after": 1,
+                  "before": 1
+                },
+                "density": {
+                  "added": 12,
+                  "after": 145,
+                  "before": 133
+                },
+                "flow": {
+                  "added": 0,
+                  "after": 4,
+                  "before": 4
+                },
+                "loading_solvent": {
+                  "added": 0,
+                  "after": 3,
+                  "before": 3
+                },
+                "loading_solvent_volume": {
+                  "added": 0,
+                  "after": 10,
+                  "before": 10
+                },
+                "purity_raw": {
+                  "added": 1,
+                  "after": 37,
+                  "before": 36
+                },
+                "sample_volume": {
+                  "added": 0,
+                  "after": 6,
+                  "before": 6
+                }
+              }
+            },
+            "freeze_sha256": "61a7e547912b6a5636b9acf808454e91a8488d7c4b5b59f02129faef2eb15535",
+            "hypothesis_update_counterexample_references": 0,
+            "hypothesis_update_operations": {},
+            "hypothesis_update_support_references": 0,
+            "new_molecule_fraction": 0.53125,
+            "new_molecules": 17,
+            "row_fraction_on_new_molecules": 0.53125,
+            "rows_on_new_molecules": 17,
+            "same_molecule_pairs": {
+              "with_existing_observations": {
+                "multifactor": 15,
+                "replicate": 0,
+                "single_factor": 13,
+                "unclassified_missing_axes": 0
+              },
+              "within_batch": {
+                "multifactor": 0,
+                "replicate": 0,
+                "single_factor": 0,
+                "unclassified_missing_axes": 0
+              }
+            },
+            "selection_file_sha256": "b8f400be4581ecd40299140538a55aa538c5c26a05920825699883629729d2b0",
+            "selection_molecules": 32
+          },
+          "automatic_correction": null
+        },
+        {
+          "round": 2,
+          "L_before": 397,
+          "logical_requests_logged": 1,
+          "complete_logical_responses": 1,
+          "provider_completed_receipts": 1,
+          "local_repair_requests_logged": 0,
+          "physical_attempts_started": 1,
+          "open_or_unreconciled_attempts": 0,
+          "first_response_evaluated": true,
+          "first_response_legal": true,
+          "provider_usage_recorded_attempts": 1,
+          "provider_token_usage": {
+            "input_tokens": 251409,
+            "cached_tokens": 0,
+            "output_tokens": 5787,
+            "reasoning_tokens": 5491,
+            "total_tokens": 257196
+          },
+          "physical_elapsed_seconds_observed": 254.3750226655975,
+          "physical_elapsed_records": 1,
+          "transport_failures": {},
+          "full_replan_requests_logged": 0,
+          "batch_sealed": true,
+          "accepted_logical_index": 0,
+          "accepted_after_correction": false,
+          "full_replan_requested_by_model": false,
+          "molecule_count": 32,
+          "max_rows_one_molecule": 1,
+          "relationship_counts": {},
+          "hypothesis_updates": 0,
+          "acquisition_diagnostics": {
+            "condition_coverage": {
+              "complete_profiles": {
+                "added": 32,
+                "after": 428,
+                "before": 396
+              },
+              "levels": {
+                "CAS": {
+                  "added": 5,
+                  "after": 218,
+                  "before": 213
+                },
+                "PE/EA": {
+                  "added": 0,
+                  "after": 8,
+                  "before": 8
+                },
+                "column_specs": {
+                  "added": 0,
+                  "after": 1,
+                  "before": 1
+                },
+                "density": {
+                  "added": 4,
+                  "after": 149,
+                  "before": 145
+                },
+                "flow": {
+                  "added": 0,
+                  "after": 4,
+                  "before": 4
+                },
+                "loading_solvent": {
+                  "added": 0,
+                  "after": 3,
+                  "before": 3
+                },
+                "loading_solvent_volume": {
+                  "added": 0,
+                  "after": 10,
+                  "before": 10
+                },
+                "purity_raw": {
+                  "added": 0,
+                  "after": 37,
+                  "before": 37
+                },
+                "sample_volume": {
+                  "added": 0,
+                  "after": 6,
+                  "before": 6
+                }
+              }
+            },
+            "freeze_sha256": "e252bd1ef6fcb4fc4d238b0823264a8d578374b1b0da7499583038af4e38351e",
+            "hypothesis_update_counterexample_references": 0,
+            "hypothesis_update_operations": {},
+            "hypothesis_update_support_references": 0,
+            "new_molecule_fraction": 0.15625,
+            "new_molecules": 5,
+            "row_fraction_on_new_molecules": 0.15625,
+            "rows_on_new_molecules": 5,
+            "same_molecule_pairs": {
+              "with_existing_observations": {
+                "multifactor": 32,
+                "replicate": 0,
+                "single_factor": 26,
+                "unclassified_missing_axes": 0
+              },
+              "within_batch": {
+                "multifactor": 0,
+                "replicate": 0,
+                "single_factor": 0,
+                "unclassified_missing_axes": 0
+              }
+            },
+            "selection_file_sha256": "8c4b2788621ac452727a6c1e935cc3be181c463563a155c0f9867cea45dc37ce",
+            "selection_molecules": 32
+          },
+          "automatic_correction": null
+        },
+        {
+          "round": 3,
+          "L_before": 429,
+          "logical_requests_logged": 1,
+          "complete_logical_responses": 1,
+          "provider_completed_receipts": 1,
+          "local_repair_requests_logged": 0,
+          "physical_attempts_started": 1,
+          "open_or_unreconciled_attempts": 0,
+          "first_response_evaluated": true,
+          "first_response_legal": true,
+          "provider_usage_recorded_attempts": 1,
+          "provider_token_usage": {
+            "input_tokens": 256261,
+            "cached_tokens": 256128,
+            "output_tokens": 7139,
+            "reasoning_tokens": 6820,
+            "total_tokens": 263400
+          },
+          "physical_elapsed_seconds_observed": 305.19980703946203,
+          "physical_elapsed_records": 1,
+          "transport_failures": {},
+          "full_replan_requests_logged": 0,
+          "batch_sealed": true,
+          "accepted_logical_index": 0,
+          "accepted_after_correction": false,
+          "full_replan_requested_by_model": false,
+          "molecule_count": 32,
+          "max_rows_one_molecule": 1,
+          "relationship_counts": {},
+          "hypothesis_updates": 0,
+          "acquisition_diagnostics": {
+            "condition_coverage": {
+              "complete_profiles": {
+                "added": 32,
+                "after": 460,
+                "before": 428
+              },
+              "levels": {
+                "CAS": {
+                  "added": 1,
+                  "after": 219,
+                  "before": 218
+                },
+                "PE/EA": {
+                  "added": 0,
+                  "after": 8,
+                  "before": 8
+                },
+                "column_specs": {
+                  "added": 0,
+                  "after": 1,
+                  "before": 1
+                },
+                "density": {
+                  "added": 1,
+                  "after": 150,
+                  "before": 149
+                },
+                "flow": {
+                  "added": 0,
+                  "after": 4,
+                  "before": 4
+                },
+                "loading_solvent": {
+                  "added": 0,
+                  "after": 3,
+                  "before": 3
+                },
+                "loading_solvent_volume": {
+                  "added": 1,
+                  "after": 11,
+                  "before": 10
+                },
+                "purity_raw": {
+                  "added": 0,
+                  "after": 37,
+                  "before": 37
+                },
+                "sample_volume": {
+                  "added": 0,
+                  "after": 6,
+                  "before": 6
+                }
+              }
+            },
+            "freeze_sha256": "076e7d2ef8e1b2b7f93416079275aba2d1f0c2ea8aa4b747506007237e19efa1",
+            "hypothesis_update_counterexample_references": 0,
+            "hypothesis_update_operations": {},
+            "hypothesis_update_support_references": 0,
+            "new_molecule_fraction": 0.0,
+            "new_molecules": 0,
+            "row_fraction_on_new_molecules": 0.0,
+            "rows_on_new_molecules": 0,
+            "same_molecule_pairs": {
+              "with_existing_observations": {
+                "multifactor": 36,
+                "replicate": 0,
+                "single_factor": 45,
+                "unclassified_missing_axes": 0
+              },
+              "within_batch": {
+                "multifactor": 0,
+                "replicate": 0,
+                "single_factor": 0,
+                "unclassified_missing_axes": 0
+              }
+            },
+            "selection_file_sha256": "7438b72dc5c527c228b72685a6f9fd123cb62421960be7c431083a6920ee44eb",
+            "selection_molecules": 32
+          },
+          "automatic_correction": null
+        },
+        {
+          "round": 4,
+          "L_before": 461,
+          "logical_requests_logged": 2,
+          "complete_logical_responses": 2,
+          "provider_completed_receipts": 2,
+          "local_repair_requests_logged": 1,
+          "physical_attempts_started": 2,
+          "open_or_unreconciled_attempts": 0,
+          "first_response_evaluated": true,
+          "first_response_legal": false,
+          "provider_usage_recorded_attempts": 2,
+          "provider_token_usage": {
+            "input_tokens": 505387,
+            "cached_tokens": 0,
+            "output_tokens": 14193,
+            "reasoning_tokens": 13729,
+            "total_tokens": 519580
+          },
+          "physical_elapsed_seconds_observed": 528.4560440788046,
+          "physical_elapsed_records": 2,
+          "transport_failures": {},
+          "full_replan_requests_logged": 0,
+          "batch_sealed": true,
+          "accepted_logical_index": 1,
+          "accepted_after_correction": true,
+          "full_replan_requested_by_model": false,
+          "molecule_count": 30,
+          "max_rows_one_molecule": 2,
+          "relationship_counts": {},
+          "hypothesis_updates": 0,
+          "acquisition_diagnostics": {
+            "condition_coverage": {
+              "complete_profiles": {
+                "added": 32,
+                "after": 492,
+                "before": 460
+              },
+              "levels": {
+                "CAS": {
+                  "added": 0,
+                  "after": 219,
+                  "before": 219
+                },
+                "PE/EA": {
+                  "added": 0,
+                  "after": 8,
+                  "before": 8
+                },
+                "column_specs": {
+                  "added": 0,
+                  "after": 1,
+                  "before": 1
+                },
+                "density": {
+                  "added": 0,
+                  "after": 150,
+                  "before": 150
+                },
+                "flow": {
+                  "added": 0,
+                  "after": 4,
+                  "before": 4
+                },
+                "loading_solvent": {
+                  "added": 0,
+                  "after": 3,
+                  "before": 3
+                },
+                "loading_solvent_volume": {
+                  "added": 0,
+                  "after": 11,
+                  "before": 11
+                },
+                "purity_raw": {
+                  "added": 0,
+                  "after": 37,
+                  "before": 37
+                },
+                "sample_volume": {
+                  "added": 0,
+                  "after": 6,
+                  "before": 6
+                }
+              }
+            },
+            "freeze_sha256": "76c318d8e010e6000a909be76411838ce9a990fdc1ba93f61353c4b8c874d993",
+            "hypothesis_update_counterexample_references": 0,
+            "hypothesis_update_operations": {},
+            "hypothesis_update_support_references": 0,
+            "new_molecule_fraction": 0.0,
+            "new_molecules": 0,
+            "row_fraction_on_new_molecules": 0.0,
+            "rows_on_new_molecules": 0,
+            "same_molecule_pairs": {
+              "with_existing_observations": {
+                "multifactor": 67,
+                "replicate": 0,
+                "single_factor": 35,
+                "unclassified_missing_axes": 0
+              },
+              "within_batch": {
+                "multifactor": 1,
+                "replicate": 0,
+                "single_factor": 1,
+                "unclassified_missing_axes": 0
+              }
+            },
+            "selection_file_sha256": "0b3a067f3328be273c50e5fed0afb4e27a148da19e5a6f77c124d41d478ba731",
+            "selection_molecules": 30
+          },
+          "automatic_correction": {
+            "mode": "patch",
+            "reconsidered_slots": [],
+            "replacements": [
+              {
+                "slot": 30,
+                "previous_candidate_id": "C-3077",
+                "candidate_id": "C-0367"
+              },
+              {
+                "slot": 31,
+                "previous_candidate_id": "C-2743",
+                "candidate_id": "C-0144"
+              }
+            ],
+            "appended_candidate_count": 0
+          }
+        }
+      ],
+      "failure_and_pause_events": [],
+      "stage": "complete"
+    }
+  ]
+}

@@ -1,0 +1,447 @@
+{
+  "scope": "A7 M2 validation and execution receipts",
+  "initialized": true,
+  "paused": true,
+  "launch_qualification_recorded": false,
+  "planned_seeds": [
+    157,
+    887,
+    2357,
+    6101,
+    12203
+  ],
+  "planned_rounds": 5,
+  "target_labels": 493,
+  "scope_complete": false,
+  "five_seed_complete": false,
+  "formal_seed_milestones": {
+    "493": {
+      "combined_normalized_rmse": {
+        "n": 0,
+        "mean": null,
+        "sample_sd": null
+      },
+      "V1_rmse": {
+        "n": 0,
+        "mean": null,
+        "sample_sd": null
+      },
+      "V1_mae": {
+        "n": 0,
+        "mean": null,
+        "sample_sd": null
+      },
+      "V1_r2": {
+        "n": 0,
+        "mean": null,
+        "sample_sd": null
+      },
+      "V2_rmse": {
+        "n": 0,
+        "mean": null,
+        "sample_sd": null
+      },
+      "V2_mae": {
+        "n": 0,
+        "mean": null,
+        "sample_sd": null
+      },
+      "V2_r2": {
+        "n": 0,
+        "mean": null,
+        "sample_sd": null
+      }
+    }
+  },
+  "formal_label_aulc_L333_L493": {
+    "n": 0,
+    "mean": null,
+    "sample_sd": null
+  },
+  "seeds": [
+    {
+      "seed": 157,
+      "mock": false,
+      "latest_budget": 333,
+      "acquisitions_with_committed_feedback_and_fit": 0,
+      "validation_curve": [
+        {
+          "round": 0,
+          "active_labels": 333,
+          "combined_normalized_rmse": 0.8258719408804218,
+          "V1_rmse": 5.538957595825195,
+          "V1_mae": 2.8199827671051025,
+          "V1_r2": 0.5556364059448242,
+          "V2_rmse": 10.515581130981445,
+          "V2_mae": 5.38997220993042,
+          "V2_r2": 0.6366386413574219,
+          "training_seconds": 32.71385416807607,
+          "epochs_run": 189,
+          "best_epoch": 89,
+          "training_reused": true
+        }
+      ],
+      "label_aulc_through_latest": null,
+      "milestones": {},
+      "first_response_legality": {
+        "legal": 0,
+        "evaluated": 0,
+        "fraction": null
+      },
+      "total_physical_attempts_started": 1,
+      "total_logical_requests_logged": 1,
+      "total_complete_logical_responses": 0,
+      "total_token_usage": {},
+      "transport_failures": {
+        "sse_frame_error": 1
+      },
+      "api_attempt_seconds_observed": 276.34707528632134,
+      "training_seconds_observed": 0,
+      "rounds": [
+        {
+          "round": 0,
+          "L_before": 333,
+          "logical_requests_logged": 1,
+          "complete_logical_responses": 0,
+          "provider_completed_receipts": 0,
+          "local_repair_requests_logged": 0,
+          "physical_attempts_started": 1,
+          "open_or_unreconciled_attempts": 1,
+          "first_response_evaluated": false,
+          "first_response_legal": null,
+          "provider_usage_recorded_attempts": 0,
+          "provider_token_usage": {},
+          "physical_elapsed_seconds_observed": 276.34707528632134,
+          "physical_elapsed_records": 1,
+          "transport_failures": {
+            "sse_frame_error": 1
+          },
+          "full_replan_requests_logged": 0,
+          "batch_sealed": false
+        }
+      ],
+      "failure_and_pause_events": [
+        {
+          "phase": "select",
+          "status": "failed",
+          "round": 0,
+          "recorded_at_utc": "2026-12-02T12:34:27.449272+00:00",
+          "error_type": "TransportStop"
+        }
+      ],
+      "stage": "failed"
+    },
+    {
+      "seed": 887,
+      "mock": false,
+      "latest_budget": 333,
+      "acquisitions_with_committed_feedback_and_fit": 0,
+      "validation_curve": [
+        {
+          "round": 0,
+          "active_labels": 333,
+          "combined_normalized_rmse": 0.5812225770525733,
+          "V1_rmse": 4.8191962242126465,
+          "V1_mae": 2.593109130859375,
+          "V1_r2": 0.45446908473968506,
+          "V2_rmse": 9.970284461975098,
+          "V2_mae": 5.051163673400879,
+          "V2_r2": 0.46861201524734497,
+          "training_seconds": 27.366602009162307,
+          "epochs_run": 163,
+          "best_epoch": 63,
+          "training_reused": true
+        }
+      ],
+      "label_aulc_through_latest": null,
+      "milestones": {},
+      "first_response_legality": {
+        "legal": 0,
+        "evaluated": 1,
+        "fraction": 0.0
+      },
+      "total_physical_attempts_started": 2,
+      "total_logical_requests_logged": 2,
+      "total_complete_logical_responses": 1,
+      "total_token_usage": {
+        "input_tokens": 254228,
+        "cached_tokens": 0,
+        "output_tokens": 29005,
+        "reasoning_tokens": 27502,
+        "total_tokens": 283233
+      },
+      "transport_failures": {
+        "sse_frame_error": 1
+      },
+      "api_attempt_seconds_observed": 964.4139266172424,
+      "training_seconds_observed": 0,
+      "rounds": [
+        {
+          "round": 0,
+          "L_before": 333,
+          "logical_requests_logged": 2,
+          "complete_logical_responses": 1,
+          "provider_completed_receipts": 1,
+          "local_repair_requests_logged": 0,
+          "physical_attempts_started": 2,
+          "open_or_unreconciled_attempts": 1,
+          "first_response_evaluated": true,
+          "first_response_legal": false,
+          "provider_usage_recorded_attempts": 1,
+          "provider_token_usage": {
+            "input_tokens": 254228,
+            "cached_tokens": 0,
+            "output_tokens": 29005,
+            "reasoning_tokens": 27502,
+            "total_tokens": 283233
+          },
+          "physical_elapsed_seconds_observed": 964.4139266172424,
+          "physical_elapsed_records": 2,
+          "transport_failures": {
+            "sse_frame_error": 1
+          },
+          "full_replan_requests_logged": 1,
+          "batch_sealed": false
+        }
+      ],
+      "failure_and_pause_events": [
+        {
+          "phase": "select",
+          "status": "failed",
+          "round": 0,
+          "recorded_at_utc": "2026-12-02T12:46:01.862082+00:00",
+          "error_type": "TransportStop"
+        }
+      ],
+      "stage": "failed"
+    },
+    {
+      "seed": 2357,
+      "mock": false,
+      "latest_budget": 333,
+      "acquisitions_with_committed_feedback_and_fit": 0,
+      "validation_curve": [
+        {
+          "round": 0,
+          "active_labels": 333,
+          "combined_normalized_rmse": 0.6466326830265174,
+          "V1_rmse": 4.407718181610107,
+          "V1_mae": 2.4408278465270996,
+          "V1_r2": 0.6729598641395569,
+          "V2_rmse": 10.915504455566406,
+          "V2_mae": 4.923705577850342,
+          "V2_r2": 0.562343955039978,
+          "training_seconds": 33.380016618873924,
+          "epochs_run": 198,
+          "best_epoch": 98,
+          "training_reused": true
+        }
+      ],
+      "label_aulc_through_latest": null,
+      "milestones": {},
+      "first_response_legality": {
+        "legal": 0,
+        "evaluated": 0,
+        "fraction": null
+      },
+      "total_physical_attempts_started": 1,
+      "total_logical_requests_logged": 1,
+      "total_complete_logical_responses": 0,
+      "total_token_usage": {},
+      "transport_failures": {
+        "sse_frame_error": 1
+      },
+      "api_attempt_seconds_observed": 271.5933006173,
+      "training_seconds_observed": 0,
+      "rounds": [
+        {
+          "round": 0,
+          "L_before": 333,
+          "logical_requests_logged": 1,
+          "complete_logical_responses": 0,
+          "provider_completed_receipts": 0,
+          "local_repair_requests_logged": 0,
+          "physical_attempts_started": 1,
+          "open_or_unreconciled_attempts": 1,
+          "first_response_evaluated": false,
+          "first_response_legal": null,
+          "provider_usage_recorded_attempts": 0,
+          "provider_token_usage": {},
+          "physical_elapsed_seconds_observed": 271.5933006173,
+          "physical_elapsed_records": 1,
+          "transport_failures": {
+            "sse_frame_error": 1
+          },
+          "full_replan_requests_logged": 0,
+          "batch_sealed": false
+        }
+      ],
+      "failure_and_pause_events": [
+        {
+          "phase": "select",
+          "status": "failed",
+          "round": 0,
+          "recorded_at_utc": "2026-12-02T12:34:30.681385+00:00",
+          "error_type": "TransportStop"
+        }
+      ],
+      "stage": "failed"
+    },
+    {
+      "seed": 6101,
+      "mock": false,
+      "latest_budget": 333,
+      "acquisitions_with_committed_feedback_and_fit": 0,
+      "validation_curve": [
+        {
+          "round": 0,
+          "active_labels": 333,
+          "combined_normalized_rmse": 1.0123001473536264,
+          "V1_rmse": 5.810483932495117,
+          "V1_mae": 2.6931674480438232,
+          "V1_r2": 0.41255223751068115,
+          "V2_rmse": 11.752579689025879,
+          "V2_mae": 5.2043046951293945,
+          "V2_r2": 0.4595302939414978,
+          "training_seconds": 31.277176616713405,
+          "epochs_run": 188,
+          "best_epoch": 88,
+          "training_reused": true
+        }
+      ],
+      "label_aulc_through_latest": null,
+      "milestones": {},
+      "first_response_legality": {
+        "legal": 0,
+        "evaluated": 1,
+        "fraction": 0.0
+      },
+      "total_physical_attempts_started": 2,
+      "total_logical_requests_logged": 2,
+      "total_complete_logical_responses": 1,
+      "total_token_usage": {
+        "input_tokens": 254287,
+        "cached_tokens": 0,
+        "output_tokens": 24796,
+        "reasoning_tokens": 23406,
+        "total_tokens": 279083
+      },
+      "transport_failures": {
+        "sse_frame_error": 1
+      },
+      "api_attempt_seconds_observed": 913.3891225615516,
+      "training_seconds_observed": 0,
+      "rounds": [
+        {
+          "round": 0,
+          "L_before": 333,
+          "logical_requests_logged": 2,
+          "complete_logical_responses": 1,
+          "provider_completed_receipts": 1,
+          "local_repair_requests_logged": 0,
+          "physical_attempts_started": 2,
+          "open_or_unreconciled_attempts": 1,
+          "first_response_evaluated": true,
+          "first_response_legal": false,
+          "provider_usage_recorded_attempts": 1,
+          "provider_token_usage": {
+            "input_tokens": 254287,
+            "cached_tokens": 0,
+            "output_tokens": 24796,
+            "reasoning_tokens": 23406,
+            "total_tokens": 279083
+          },
+          "physical_elapsed_seconds_observed": 913.3891225615516,
+          "physical_elapsed_records": 2,
+          "transport_failures": {
+            "sse_frame_error": 1
+          },
+          "full_replan_requests_logged": 1,
+          "batch_sealed": false
+        }
+      ],
+      "failure_and_pause_events": [
+        {
+          "phase": "select",
+          "status": "failed",
+          "round": 0,
+          "recorded_at_utc": "2026-12-02T12:45:06.749483+00:00",
+          "error_type": "TransportStop"
+        }
+      ],
+      "stage": "failed"
+    },
+    {
+      "seed": 12203,
+      "mock": false,
+      "latest_budget": 333,
+      "acquisitions_with_committed_feedback_and_fit": 0,
+      "validation_curve": [
+        {
+          "round": 0,
+          "active_labels": 333,
+          "combined_normalized_rmse": 0.6388879604378802,
+          "V1_rmse": 5.519355297088623,
+          "V1_mae": 2.665085792541504,
+          "V1_r2": 0.5163270235061646,
+          "V2_rmse": 9.475407600402832,
+          "V2_mae": 4.738517761230469,
+          "V2_r2": 0.6249178647994995,
+          "training_seconds": 28.367326111067086,
+          "epochs_run": 162,
+          "best_epoch": 62,
+          "training_reused": true
+        }
+      ],
+      "label_aulc_through_latest": null,
+      "milestones": {},
+      "first_response_legality": {
+        "legal": 0,
+        "evaluated": 0,
+        "fraction": null
+      },
+      "total_physical_attempts_started": 1,
+      "total_logical_requests_logged": 1,
+      "total_complete_logical_responses": 0,
+      "total_token_usage": {},
+      "transport_failures": {
+        "sse_frame_error": 1
+      },
+      "api_attempt_seconds_observed": 278.84747494757175,
+      "training_seconds_observed": 0,
+      "rounds": [
+        {
+          "round": 0,
+          "L_before": 333,
+          "logical_requests_logged": 1,
+          "complete_logical_responses": 0,
+          "provider_completed_receipts": 0,
+          "local_repair_requests_logged": 0,
+          "physical_attempts_started": 1,
+          "open_or_unreconciled_attempts": 1,
+          "first_response_evaluated": false,
+          "first_response_legal": null,
+          "provider_usage_recorded_attempts": 0,
+          "provider_token_usage": {},
+          "physical_elapsed_seconds_observed": 278.84747494757175,
+          "physical_elapsed_records": 1,
+          "transport_failures": {
+            "sse_frame_error": 1
+          },
+          "full_replan_requests_logged": 0,
+          "batch_sealed": false
+        }
+      ],
+      "failure_and_pause_events": [
+        {
+          "phase": "select",
+          "status": "failed",
+          "round": 0,
+          "recorded_at_utc": "2026-12-02T12:34:34.105491+00:00",
+          "error_type": "TransportStop"
+        }
+      ],
+      "stage": "failed"
+    }
+  ]
+}
