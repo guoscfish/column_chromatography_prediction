@@ -1,0 +1,96 @@
+{
+  "study": "V4 supplemental mechanisms",
+  "phase_read_only_snapshot": "supplement/phase_review.json",
+  "phase_snapshot_status_sha256": "35b52329b841921d1fb5f7da412fcb553e5705eaf0b947deec818c453ce8f4ac",
+  "original_frozen_config_sha256": "46923b2f684190ada69c3eb256a44ed2c3a9fa9173c0fc51d83fa3e900e8bb92",
+  "existing_scripts_and_contracts_verified_byte_identical": 25,
+  "verification": {
+    "archived_FL_equivalence_states": 50,
+    "new_dual_FL_equivalence_replays": 0,
+    "exact_fraction_IVR_counterexample": true,
+    "synthetic_complete_A_D_missing_B_and_mismatched_pool_checks": true,
+    "output_csv_expected_row_counts": {
+      "longitudinal/batch_mechanisms.csv": 1260,
+      "longitudinal/purellm_same_state_replay.csv": 180,
+      "longitudinal/validation_local_response.csv": 12950,
+      "supplement/numeric_own_state_signals.csv": 360,
+      "diagnostics/ivr_mechanism/greedy_stages.csv": 1280
+    }
+  },
+  "ivr_read_only_CPU": {
+    "completed_cpu_run": {
+      "states": 20,
+      "wall_seconds": 216.42034958302975,
+      "process_cpu_seconds": 266.379496,
+      "threads": 2
+    },
+    "preliminary_cpu_check": {
+      "verified_states_before_cancellation": 4,
+      "further_state_entered": true,
+      "elapsed_seconds_recorded": null,
+      "reason_for_restart": "added cross-target one-swap audit",
+      "outputs_used": 0
+    },
+    "read_only_archive_transfer": {
+      "file_payload_bytes": 628014766,
+      "files": 540,
+      "uncompressed_tar_size_from_gnu_default_blocking_bytes": 628408320,
+      "transport_overhead_measured": false,
+      "gradient_ivr_directory_payload_bytes": 583531233,
+      "core_set_duplicate_payload_bytes": 35706570,
+      "l333_anchor_payload_bytes": 8776963
+    },
+    "actually_consumed_archived_unique_files": {
+      "count": 140,
+      "payload_bytes": 548573868,
+      "gradient_bank_bytes": 545589760
+    },
+    "ancillary_local_inputs": "Canonical feature-only CSV columns, five formal split files, previously available V3/V4 receipt tables",
+    "gpu_work": 0,
+    "new_training_fits": 0,
+    "paid_llm_calls": 0,
+    "test_truth_access_count": 0
+  },
+  "facility_read_only_CPU": {
+    "states": 25,
+    "sealed_candidate_forwards": 25,
+    "inference_seconds": 141.76718525076285,
+    "wall_seconds": 181.9063719168771,
+    "B32_selector_recomputations": 0,
+    "historical_file_count": 125,
+    "historical_file_payload_bytes": 91584354,
+    "receipt": "diagnostics/facility_mechanism/receipt.json"
+  },
+  "numerical_signal_archival_profiles_CPU": {
+    "score_profiles": 360,
+    "file_payload_bytes": 39447765,
+    "wall_seconds": 2.9924262498971075,
+    "receipt": "supplement/numeric_signals_receipt.json"
+  },
+  "purellm_read_only_CPU": {
+    "historical_batch_profiles": 1260,
+    "checkpoint_loads": 185,
+    "latent_inference_states": 180,
+    "development_validation_inference_states": 185,
+    "selector_replays": {
+      "FL-Fixed": 180,
+      "Core-set": 180,
+      "FL-U": 0
+    },
+    "sum_seed_job_wall_seconds": 1290.0052262498066,
+    "latent_forward_seconds": 807.2361448826268,
+    "development_forward_seconds": 107.79294953565113,
+    "selection_seconds": 139.76692716567777,
+    "aggregation_wall_seconds_approx": 4,
+    "timing_note": "Seed jobs overlapped locally. The sum of per-seed durations is not session wall time.",
+    "receipt": "longitudinal/receipt.json"
+  },
+  "new_gpu_jobs": 0,
+  "new_training_fits": 0,
+  "new_gradient_extractions": 0,
+  "queue_changes": 0,
+  "paid_LLM_calls": 0,
+  "original_test_labels_read": 0,
+  "hidden_candidate_labels_read": 0,
+  "remote_scope": "Read-only GPFS metadata and sealed archive export. No remote analysis workers were started."
+}
