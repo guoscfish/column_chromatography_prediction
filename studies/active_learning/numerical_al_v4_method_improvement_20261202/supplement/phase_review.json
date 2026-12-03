@@ -1,28 +1,3560 @@
 {
   "phases": {
     "A": {
-      "status": "RUNNING",
-      "main_fits": 28,
+      "status": "COMPLETE",
+      "main_fits": 120,
       "expected_main_fits": 120,
-      "utc": "2026-12-02T13:46:08.909588+00:00",
+      "utc": "2026-12-02T17:37:38.094747+00:00",
       "gpu_uuid": "GPU-96f867df-160e-9c31-0c4c-de29195f6d70",
       "failures": {},
-      "status_sha256": "35b52329b841921d1fb5f7da412fcb553e5705eaf0b947deec818c453ce8f4ac",
-      "completion_verified": false,
-      "contract_sha256": "96e6fcbbfb3b597306c0fe733c9da78346f876aad7b111e9688114c7e62952e6"
+      "status_sha256": "5d169ab195fd26ab815439a25b67d203630aff34150d645a5412cb1fc11f6e9b",
+      "completion_verified": true,
+      "contract_sha256": "96e6fcbbfb3b597306c0fe733c9da78346f876aad7b111e9688114c7e62952e6",
+      "completion_sha256": "cd835135c94aa629edbb0af7819b003aa08192ee7e96c12a0b73363967cea6a6"
     },
     "B": {
-      "status": "QUEUED_OR_UNAVAILABLE",
-      "main_fits": 0
+      "status": "COMPLETE",
+      "main_fits": 75,
+      "expected_main_fits": 75,
+      "utc": "2026-12-02T21:12:26.330193+00:00",
+      "gpu_uuid": "GPU-96f867df-160e-9c31-0c4c-de29195f6d70",
+      "failures": {},
+      "status_sha256": "fe367662de0bc4edd36fcc809d05fab26897b32f8ba2a5cc1282f7f0e8d86603",
+      "completion_verified": true,
+      "contract_sha256": "a4d27100796bccefeccb51036ae8de96edc9727daa1915a0d241cd059cb29cc8",
+      "completion_sha256": "69b8413e4bfefcd92ac0cdad6663fcd733336da2a98aa7661b7e8b14406f3d91"
     },
     "D": {
-      "status": "QUEUED_OR_UNAVAILABLE",
-      "main_fits": 0
+      "status": "COMPLETE",
+      "main_fits": 5,
+      "expected_main_fits": 5,
+      "utc": "2026-12-02T21:20:06.077596+00:00",
+      "gpu_uuid": "GPU-96f867df-160e-9c31-0c4c-de29195f6d70",
+      "failures": {},
+      "status_sha256": "f754b644a870d430d0fe609022055fd00cc1b2baaaef4332c3bf93fe44e3ae66",
+      "completion_verified": true,
+      "contract_sha256": "b96740a0d1cfd1ca4d4b4d1c6456005e94cbd10af80bdbbbe57bb314d810b0a7",
+      "completion_sha256": "22fa7e9b9185b1b3c53e58c34309617ea31363790887af1f059ad9cd8171a4c3"
     }
   },
-  "reviewable_phases": [],
-  "comparisons": [],
-  "joint_review_ready": false,
+  "reviewable_phases": [
+    "A",
+    "B",
+    "D"
+  ],
+  "comparisons": [
+    {
+      "phase": "A",
+      "origin": "common",
+      "method": "fixed_ivr",
+      "control": "current_ivr",
+      "control_phase": "A",
+      "end_budget": 525,
+      "per_seed": [
+        {
+          "seed": 157,
+          "start_nrmse": 0.8258719408804218,
+          "end_nrmse": 0.5036263868164514,
+          "control_end_nrmse": 0.5032234941687458,
+          "aulc": 0.6164305795298843,
+          "control_aulc": 0.6175388250065637,
+          "end_nrmse_relative_delta": 0.0008006236838586922,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 118,
+              "mae": 2.25610089302063,
+              "control_mae": 2.2704293727874756
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 118,
+              "mae": 3.6348767280578613,
+              "control_mae": 3.9736361503601074
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 2,
+              "mae": 6.9900007247924805,
+              "control_mae": 6.9900007247924805
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 2,
+              "mae": 8.122499465942383,
+              "control_mae": 8.122499465942383
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 36,
+              "mae": 0.9398871660232544,
+              "control_mae": 0.9336341023445129
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 36,
+              "mae": 1.7219302654266357,
+              "control_mae": 1.7194591760635376
+            },
+            {
+              "axis": "Volume of loading solvent/ul",
+              "endpoint": "V1",
+              "pairs": 1,
+              "mae": 4.233944892883301,
+              "control_mae": 4.235400199890137
+            },
+            {
+              "axis": "Volume of loading solvent/ul",
+              "endpoint": "V2",
+              "pairs": 1,
+              "mae": 7.552611351013184,
+              "control_mae": 7.552371978759766
+            },
+            {
+              "axis": "loading solvent",
+              "endpoint": "V1",
+              "pairs": 1,
+              "mae": 0.4521026611328125,
+              "control_mae": 0.44129133224487305
+            },
+            {
+              "axis": "loading solvent",
+              "endpoint": "V2",
+              "pairs": 1,
+              "mae": 2.748293876647949,
+              "control_mae": 2.835988998413086
+            }
+          ],
+          "V1_terminal_rmse_delta": 0.051776885986328125,
+          "V2_terminal_rmse_delta": -0.12428665161132812,
+          "standalone_seconds": 2213.342541318387,
+          "control_standalone_seconds": 2231.2569662798196
+        },
+        {
+          "seed": 887,
+          "start_nrmse": 0.5812225770525733,
+          "end_nrmse": 0.38961154348232807,
+          "control_end_nrmse": 0.38336626360248477,
+          "aulc": 0.4634317164842687,
+          "control_aulc": 0.4559431888903592,
+          "end_nrmse_relative_delta": 0.016290635021340982,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 101,
+              "mae": 2.117464065551758,
+              "control_mae": 1.9065521955490112
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 101,
+              "mae": 3.4254093170166016,
+              "control_mae": 2.675672769546509
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 3,
+              "mae": 0.9277777671813965,
+              "control_mae": 0.9277777671813965
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 3,
+              "mae": 4.019444942474365,
+              "control_mae": 4.019444942474365
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 31,
+              "mae": 1.0288535356521606,
+              "control_mae": 1.029639720916748
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 31,
+              "mae": 2.321641445159912,
+              "control_mae": 2.3220224380493164
+            }
+          ],
+          "V1_terminal_rmse_delta": 0.024116992950439453,
+          "V2_terminal_rmse_delta": 0.1629934310913086,
+          "standalone_seconds": 2132.0984772304073,
+          "control_standalone_seconds": 2122.460569700226
+        },
+        {
+          "seed": 2357,
+          "start_nrmse": 0.6466326830265174,
+          "end_nrmse": 0.4465114014460106,
+          "control_end_nrmse": 0.4465114014460106,
+          "aulc": 0.5138899944526677,
+          "control_aulc": 0.5138899944526677,
+          "end_nrmse_relative_delta": 0.0,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 109,
+              "mae": 1.780145525932312,
+              "control_mae": 1.780145525932312
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 109,
+              "mae": 4.458576202392578,
+              "control_mae": 4.458576202392578
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 2,
+              "mae": 3.3458330631256104,
+              "control_mae": 3.3458330631256104
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 2,
+              "mae": 4.741666793823242,
+              "control_mae": 4.741666793823242
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 35,
+              "mae": 1.1973016262054443,
+              "control_mae": 1.1973016262054443
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 35,
+              "mae": 1.503324270248413,
+              "control_mae": 1.503324270248413
+            }
+          ],
+          "V1_terminal_rmse_delta": 0.0,
+          "V2_terminal_rmse_delta": 0.0,
+          "standalone_seconds": 2117.288195692003,
+          "control_standalone_seconds": 2116.485960586928
+        },
+        {
+          "seed": 6101,
+          "start_nrmse": 1.0123001473536264,
+          "end_nrmse": 0.6070356041970312,
+          "control_end_nrmse": 0.6082777468730364,
+          "aulc": 0.7650642222678713,
+          "control_aulc": 0.766925054405183,
+          "end_nrmse_relative_delta": -0.0020420649652082012,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 107,
+              "mae": 1.9254167079925537,
+              "control_mae": 1.686202883720398
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 107,
+              "mae": 4.277395248413086,
+              "control_mae": 3.626768112182617
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 2,
+              "mae": 0.6304166316986084,
+              "control_mae": 0.6304166316986084
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 2,
+              "mae": 2.445000171661377,
+              "control_mae": 2.445000171661377
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 33,
+              "mae": 1.2224867343902588,
+              "control_mae": 1.2223531007766724
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 33,
+              "mae": 1.5717308521270752,
+              "control_mae": 1.5717233419418335
+            }
+          ],
+          "V1_terminal_rmse_delta": 0.029233217239379883,
+          "V2_terminal_rmse_delta": -0.10979032516479492,
+          "standalone_seconds": 2161.503090075217,
+          "control_standalone_seconds": 2164.968364776112
+        },
+        {
+          "seed": 12203,
+          "start_nrmse": 0.6388879604378802,
+          "end_nrmse": 0.483684743929673,
+          "control_end_nrmse": 0.4701778979361554,
+          "aulc": 0.5570105903456711,
+          "control_aulc": 0.5509131086636084,
+          "end_nrmse_relative_delta": 0.028727096813367492,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 111,
+              "mae": 2.4342024326324463,
+              "control_mae": 2.3721864223480225
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 111,
+              "mae": 4.420781135559082,
+              "control_mae": 3.936199903488159
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 5,
+              "mae": 1.441666603088379,
+              "control_mae": 1.441666603088379
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 5,
+              "mae": 4.999166965484619,
+              "control_mae": 4.999166965484619
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 28,
+              "mae": 1.3200085163116455,
+              "control_mae": 1.3205640316009521
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 28,
+              "mae": 1.655583143234253,
+              "control_mae": 1.6554566621780396
+            }
+          ],
+          "V1_terminal_rmse_delta": 0.16447782516479492,
+          "V2_terminal_rmse_delta": 0.08137655258178711,
+          "standalone_seconds": 2112.141113817692,
+          "control_standalone_seconds": 2107.104336604476
+        }
+      ],
+      "mean_aulc_relative_improvement": -0.0036544453019029532,
+      "seed_aulc_wins": 2,
+      "mean_end_nrmse_relative_delta": 0.007842600188178617,
+      "worst_seed_end_nrmse_relative_delta": 0.028727096813367492,
+      "standalone_pipeline_savings": 0.0005494906019064549,
+      "local_terminal_changes": [
+        {
+          "axis": "EA_fraction",
+          "endpoint": "V1",
+          "seeds": 5,
+          "relative_mae_delta": 0.04970419945353188
+        },
+        {
+          "axis": "EA_fraction",
+          "endpoint": "V2",
+          "seeds": 5,
+          "relative_mae_delta": 0.08281279286187715
+        },
+        {
+          "axis": "Flow mL/min",
+          "endpoint": "V1",
+          "seeds": 5,
+          "relative_mae_delta": 0.0
+        },
+        {
+          "axis": "Flow mL/min",
+          "endpoint": "V2",
+          "seeds": 5,
+          "relative_mae_delta": 0.0
+        },
+        {
+          "axis": "V/ul",
+          "endpoint": "V1",
+          "seeds": 5,
+          "relative_mae_delta": 0.0008845451565053786
+        },
+        {
+          "axis": "V/ul",
+          "endpoint": "V2",
+          "seeds": 5,
+          "relative_mae_delta": 0.00025354437905211746
+        },
+        {
+          "axis": "Volume of loading solvent/ul",
+          "endpoint": "V1",
+          "seeds": 1,
+          "relative_mae_delta": -0.0003436055480362521
+        },
+        {
+          "axis": "Volume of loading solvent/ul",
+          "endpoint": "V2",
+          "seeds": 1,
+          "relative_mae_delta": 3.1694976636575944e-05
+        },
+        {
+          "axis": "loading solvent",
+          "endpoint": "V1",
+          "seeds": 1,
+          "relative_mae_delta": 0.02449930034415493
+        },
+        {
+          "axis": "loading solvent",
+          "endpoint": "V2",
+          "seeds": 1,
+          "relative_mae_delta": -0.030922236233711597
+        }
+      ]
+    },
+    {
+      "phase": "A",
+      "origin": "common",
+      "method": "facility_fixed",
+      "control": "core_set",
+      "control_phase": "A",
+      "end_budget": 525,
+      "per_seed": [
+        {
+          "seed": 157,
+          "start_nrmse": 0.8258719408804218,
+          "end_nrmse": 0.5556376764643502,
+          "control_end_nrmse": 0.5329171004028584,
+          "aulc": 0.671451023951639,
+          "control_aulc": 0.6795866611197187,
+          "end_nrmse_relative_delta": 0.0426343535313769,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 118,
+              "mae": 2.317715883255005,
+              "control_mae": 2.1185383796691895
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 118,
+              "mae": 4.225981712341309,
+              "control_mae": 3.5492091178894043
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 2,
+              "mae": 6.9900007247924805,
+              "control_mae": 6.9900007247924805
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 2,
+              "mae": 8.122499465942383,
+              "control_mae": 8.122499465942383
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 36,
+              "mae": 0.9342412948608398,
+              "control_mae": 0.9271275997161865
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 36,
+              "mae": 1.7193350791931152,
+              "control_mae": 1.7162511348724365
+            },
+            {
+              "axis": "Volume of loading solvent/ul",
+              "endpoint": "V1",
+              "pairs": 1,
+              "mae": 4.2370147705078125,
+              "control_mae": 4.239832401275635
+            },
+            {
+              "axis": "Volume of loading solvent/ul",
+              "endpoint": "V2",
+              "pairs": 1,
+              "mae": 7.553911209106445,
+              "control_mae": 7.54766845703125
+            },
+            {
+              "axis": "loading solvent",
+              "endpoint": "V1",
+              "pairs": 1,
+              "mae": 0.41979265213012695,
+              "control_mae": 0.527247428894043
+            },
+            {
+              "axis": "loading solvent",
+              "endpoint": "V2",
+              "pairs": 1,
+              "mae": 2.8170852661132812,
+              "control_mae": 2.814573287963867
+            }
+          ],
+          "V1_terminal_rmse_delta": -0.05154252052307129,
+          "V2_terminal_rmse_delta": 0.7636909484863281,
+          "standalone_seconds": 344.1876577939838,
+          "control_standalone_seconds": 356.9058151608333
+        },
+        {
+          "seed": 887,
+          "start_nrmse": 0.5812225770525733,
+          "end_nrmse": 0.4005925377196014,
+          "control_end_nrmse": 0.39258615101614047,
+          "aulc": 0.48770303560511014,
+          "control_aulc": 0.45474202553261917,
+          "end_nrmse_relative_delta": 0.020393961128628124,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 101,
+              "mae": 1.9886560440063477,
+              "control_mae": 2.0663399696350098
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 101,
+              "mae": 3.4251933097839355,
+              "control_mae": 3.355210065841675
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 3,
+              "mae": 0.9277777671813965,
+              "control_mae": 0.9277777671813965
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 3,
+              "mae": 4.019444942474365,
+              "control_mae": 4.019444942474365
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 31,
+              "mae": 1.030136227607727,
+              "control_mae": 1.0300021171569824
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 31,
+              "mae": 2.3218472003936768,
+              "control_mae": 2.3215670585632324
+            }
+          ],
+          "V1_terminal_rmse_delta": -0.43325233459472656,
+          "V2_terminal_rmse_delta": 1.2217106819152832,
+          "standalone_seconds": 269.62888078950346,
+          "control_standalone_seconds": 295.67043511290103
+        },
+        {
+          "seed": 2357,
+          "start_nrmse": 0.6466326830265174,
+          "end_nrmse": 0.4515273728877745,
+          "control_end_nrmse": 0.42040182274730237,
+          "aulc": 0.5162705563156785,
+          "control_aulc": 0.5185882283426619,
+          "end_nrmse_relative_delta": 0.07403761938297126,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 109,
+              "mae": 2.1665232181549072,
+              "control_mae": 2.0060603618621826
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 109,
+              "mae": 5.048865795135498,
+              "control_mae": 4.27468204498291
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 2,
+              "mae": 3.3458330631256104,
+              "control_mae": 3.3458330631256104
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 2,
+              "mae": 4.741666793823242,
+              "control_mae": 4.741666793823242
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 35,
+              "mae": 1.181227207183838,
+              "control_mae": 1.1934443712234497
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 35,
+              "mae": 1.5039541721343994,
+              "control_mae": 1.503184199333191
+            }
+          ],
+          "V1_terminal_rmse_delta": 0.3664548397064209,
+          "V2_terminal_rmse_delta": 0.2519245147705078,
+          "standalone_seconds": 259.5917866611853,
+          "control_standalone_seconds": 252.58973964303732
+        },
+        {
+          "seed": 6101,
+          "start_nrmse": 1.0123001473536264,
+          "end_nrmse": 0.6895071262694854,
+          "control_end_nrmse": 0.5868644078022642,
+          "aulc": 0.9013511984605939,
+          "control_aulc": 0.7676097625384356,
+          "end_nrmse_relative_delta": 0.17490022755274204,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 107,
+              "mae": 1.7670753002166748,
+              "control_mae": 1.7600220441818237
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 107,
+              "mae": 3.151430130004883,
+              "control_mae": 3.521131753921509
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 2,
+              "mae": 0.6304166316986084,
+              "control_mae": 0.6304166316986084
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 2,
+              "mae": 2.445000171661377,
+              "control_mae": 2.445000171661377
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 33,
+              "mae": 1.2209137678146362,
+              "control_mae": 1.2223215103149414
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 33,
+              "mae": 1.5717965364456177,
+              "control_mae": 1.5706521272659302
+            }
+          ],
+          "V1_terminal_rmse_delta": 0.7193100452423096,
+          "V2_terminal_rmse_delta": 0.8598728179931641,
+          "standalone_seconds": 282.77535281609744,
+          "control_standalone_seconds": 276.41396824643016
+        },
+        {
+          "seed": 12203,
+          "start_nrmse": 0.6388879604378802,
+          "end_nrmse": 0.4647477761934667,
+          "control_end_nrmse": 0.4759995025185666,
+          "aulc": 0.5671459871542885,
+          "control_aulc": 0.5414291231354134,
+          "end_nrmse_relative_delta": -0.023638105219786487,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 111,
+              "mae": 3.2000715732574463,
+              "control_mae": 2.595552921295166
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 111,
+              "mae": 5.362063884735107,
+              "control_mae": 4.0179595947265625
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 5,
+              "mae": 1.441666603088379,
+              "control_mae": 1.441666603088379
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 5,
+              "mae": 4.999166965484619,
+              "control_mae": 4.999166965484619
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 28,
+              "mae": 1.3102601766586304,
+              "control_mae": 1.3122718334197998
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 28,
+              "mae": 1.655603051185608,
+              "control_mae": 1.6522685289382935
+            }
+          ],
+          "V1_terminal_rmse_delta": -0.16226863861083984,
+          "V2_terminal_rmse_delta": -0.0026459693908691406,
+          "standalone_seconds": 230.2119208322838,
+          "control_standalone_seconds": 230.13121307920665
+        }
+      ],
+      "mean_aulc_relative_improvement": -0.0614344078927076,
+      "seed_aulc_wins": 2,
+      "mean_end_nrmse_relative_delta": 0.06361901287938343,
+      "worst_seed_end_nrmse_relative_delta": 0.17490022755274204,
+      "standalone_pipeline_savings": 0.017932543756153052,
+      "local_terminal_changes": [
+        {
+          "axis": "EA_fraction",
+          "endpoint": "V1",
+          "seeds": 5,
+          "relative_mae_delta": 0.08472262679807119
+        },
+        {
+          "axis": "EA_fraction",
+          "endpoint": "V2",
+          "seeds": 5,
+          "relative_mae_delta": 0.13331106859412056
+        },
+        {
+          "axis": "Flow mL/min",
+          "endpoint": "V1",
+          "seeds": 5,
+          "relative_mae_delta": 0.0
+        },
+        {
+          "axis": "Flow mL/min",
+          "endpoint": "V2",
+          "seeds": 5,
+          "relative_mae_delta": 0.0
+        },
+        {
+          "axis": "V/ul",
+          "endpoint": "V1",
+          "seeds": 5,
+          "relative_mae_delta": -0.0014755515657673968
+        },
+        {
+          "axis": "V/ul",
+          "endpoint": "V2",
+          "seeds": 5,
+          "relative_mae_delta": 0.0009827779558542193
+        },
+        {
+          "axis": "Volume of loading solvent/ul",
+          "endpoint": "V1",
+          "seeds": 1,
+          "relative_mae_delta": -0.000664561827249277
+        },
+        {
+          "axis": "Volume of loading solvent/ul",
+          "endpoint": "V2",
+          "seeds": 1,
+          "relative_mae_delta": 0.0008271100023451439
+        },
+        {
+          "axis": "loading solvent",
+          "endpoint": "V1",
+          "seeds": 1,
+          "relative_mae_delta": -0.2038033205573211
+        },
+        {
+          "axis": "loading solvent",
+          "endpoint": "V2",
+          "seeds": 1,
+          "relative_mae_delta": 0.0008924898705449102
+        }
+      ]
+    },
+    {
+      "phase": "B",
+      "origin": "gradient_ivr32",
+      "method": "fixed_ivr",
+      "control": "current_ivr",
+      "control_phase": "B",
+      "end_budget": 909,
+      "per_seed": [
+        {
+          "seed": 157,
+          "start_nrmse": 0.35198956187325314,
+          "end_nrmse": 0.3393938487569259,
+          "control_end_nrmse": 0.35021152079208734,
+          "aulc": 0.34767167894491857,
+          "control_aulc": 0.35288558585759994,
+          "end_nrmse_relative_delta": -0.030888966789826555,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 118,
+              "mae": 1.5964239835739136,
+              "control_mae": 1.5050393342971802
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 118,
+              "mae": 2.32122540473938,
+              "control_mae": 2.511704444885254
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 2,
+              "mae": 6.9900007247924805,
+              "control_mae": 6.9900007247924805
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 2,
+              "mae": 8.122499465942383,
+              "control_mae": 8.122499465942383
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 36,
+              "mae": 0.9112178087234497,
+              "control_mae": 0.9242037534713745
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 36,
+              "mae": 1.7098315954208374,
+              "control_mae": 1.7138590812683105
+            },
+            {
+              "axis": "Volume of loading solvent/ul",
+              "endpoint": "V1",
+              "pairs": 1,
+              "mae": 4.24778413772583,
+              "control_mae": 4.240089416503906
+            },
+            {
+              "axis": "Volume of loading solvent/ul",
+              "endpoint": "V2",
+              "pairs": 1,
+              "mae": 7.550159454345703,
+              "control_mae": 7.558900833129883
+            },
+            {
+              "axis": "loading solvent",
+              "endpoint": "V1",
+              "pairs": 1,
+              "mae": 0.5131125450134277,
+              "control_mae": 0.5632195472717285
+            },
+            {
+              "axis": "loading solvent",
+              "endpoint": "V2",
+              "pairs": 1,
+              "mae": 3.043454170227051,
+              "control_mae": 3.0580644607543945
+            }
+          ],
+          "V1_terminal_rmse_delta": -0.07286739349365234,
+          "V2_terminal_rmse_delta": -0.14174342155456543,
+          "standalone_seconds": 1195.9063496943563,
+          "control_standalone_seconds": 1201.362021671608
+        },
+        {
+          "seed": 887,
+          "start_nrmse": 0.3102889313650144,
+          "end_nrmse": 0.3350377314966324,
+          "control_end_nrmse": 0.30045464456597365,
+          "aulc": 0.3178072316614584,
+          "control_aulc": 0.307840107658426,
+          "end_nrmse_relative_delta": 0.11510252065038395,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 101,
+              "mae": 2.534601926803589,
+              "control_mae": 1.8873804807662964
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 101,
+              "mae": 2.6264712810516357,
+              "control_mae": 2.683669090270996
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 3,
+              "mae": 0.9277777671813965,
+              "control_mae": 0.9277777671813965
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 3,
+              "mae": 4.019444942474365,
+              "control_mae": 4.019444942474365
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 31,
+              "mae": 1.029200792312622,
+              "control_mae": 1.0294235944747925
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 31,
+              "mae": 2.321183204650879,
+              "control_mae": 2.3209872245788574
+            }
+          ],
+          "V1_terminal_rmse_delta": 0.350616455078125,
+          "V2_terminal_rmse_delta": 0.4319462776184082,
+          "standalone_seconds": 1107.8284378452227,
+          "control_standalone_seconds": 1089.7439051326364
+        },
+        {
+          "seed": 2357,
+          "start_nrmse": 0.34851083225112506,
+          "end_nrmse": 0.3414222183772582,
+          "control_end_nrmse": 0.33701611445371144,
+          "aulc": 0.34458514175606575,
+          "control_aulc": 0.34227881063686655,
+          "end_nrmse_relative_delta": 0.013073867196792266,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 109,
+              "mae": 1.4355320930480957,
+              "control_mae": 1.2866748571395874
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 109,
+              "mae": 3.969242811203003,
+              "control_mae": 3.775566816329956
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 2,
+              "mae": 3.3458330631256104,
+              "control_mae": 3.3458330631256104
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 2,
+              "mae": 4.741666793823242,
+              "control_mae": 4.741666793823242
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 35,
+              "mae": 1.1915662288665771,
+              "control_mae": 1.1902297735214233
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 35,
+              "mae": 1.503090500831604,
+              "control_mae": 1.5026164054870605
+            }
+          ],
+          "V1_terminal_rmse_delta": 0.1597592830657959,
+          "V2_terminal_rmse_delta": -0.13191747665405273,
+          "standalone_seconds": 1105.993828107603,
+          "control_standalone_seconds": 1100.1972799375653
+        },
+        {
+          "seed": 6101,
+          "start_nrmse": 0.4206641668068241,
+          "end_nrmse": 0.4122993351009347,
+          "control_end_nrmse": 0.38867109034150166,
+          "aulc": 0.41653682253400315,
+          "control_aulc": 0.41425368045235317,
+          "end_nrmse_relative_delta": 0.06079239065265263,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 107,
+              "mae": 1.4032710790634155,
+              "control_mae": 1.5132853984832764
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 107,
+              "mae": 3.0683302879333496,
+              "control_mae": 2.5870003700256348
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 2,
+              "mae": 0.6304166316986084,
+              "control_mae": 0.6304166316986084
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 2,
+              "mae": 2.445000171661377,
+              "control_mae": 2.445000171661377
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 33,
+              "mae": 1.222609281539917,
+              "control_mae": 1.221624493598938
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 33,
+              "mae": 1.5717271566390991,
+              "control_mae": 1.5716990232467651
+            }
+          ],
+          "V1_terminal_rmse_delta": 0.14282870292663574,
+          "V2_terminal_rmse_delta": 0.25577592849731445,
+          "standalone_seconds": 1058.2621277943254,
+          "control_standalone_seconds": 1067.5258824266493
+        },
+        {
+          "seed": 12203,
+          "start_nrmse": 0.3722966897683555,
+          "end_nrmse": 0.37698713867077766,
+          "control_end_nrmse": 0.37496793756388086,
+          "aulc": 0.3767846261978258,
+          "control_aulc": 0.3795220126124393,
+          "end_nrmse_relative_delta": 0.005384996701358835,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 111,
+              "mae": 2.0831046104431152,
+              "control_mae": 2.311885356903076
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 111,
+              "mae": 3.8054354190826416,
+              "control_mae": 4.135139465332031
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 5,
+              "mae": 1.441666603088379,
+              "control_mae": 1.441666603088379
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 5,
+              "mae": 4.999166965484619,
+              "control_mae": 4.999166965484619
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 28,
+              "mae": 1.274784803390503,
+              "control_mae": 1.2984422445297241
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 28,
+              "mae": 1.6379810571670532,
+              "control_mae": 1.648259162902832
+            }
+          ],
+          "V1_terminal_rmse_delta": 0.14854717254638672,
+          "V2_terminal_rmse_delta": -0.2975740432739258,
+          "standalone_seconds": 1075.0253778472543,
+          "control_standalone_seconds": 1093.5988396098837
+        }
+      ],
+      "mean_aulc_relative_improvement": -0.0036761891559218274,
+      "seed_aulc_wins": 2,
+      "mean_end_nrmse_relative_delta": 0.030730491571262286,
+      "worst_seed_end_nrmse_relative_delta": 0.11510252065038395,
+      "standalone_pipeline_savings": 0.001695079631884977,
+      "local_terminal_changes": [
+        {
+          "axis": "EA_fraction",
+          "endpoint": "V1",
+          "seeds": 5,
+          "relative_mae_delta": 0.06451683217256243
+        },
+        {
+          "axis": "EA_fraction",
+          "endpoint": "V2",
+          "seeds": 5,
+          "relative_mae_delta": 0.006220895834584406
+        },
+        {
+          "axis": "Flow mL/min",
+          "endpoint": "V1",
+          "seeds": 5,
+          "relative_mae_delta": 0.0
+        },
+        {
+          "axis": "Flow mL/min",
+          "endpoint": "V2",
+          "seeds": 5,
+          "relative_mae_delta": 0.0
+        },
+        {
+          "axis": "V/ul",
+          "endpoint": "V1",
+          "seeds": 5,
+          "relative_mae_delta": -0.006099118847555762
+        },
+        {
+          "axis": "V/ul",
+          "endpoint": "V2",
+          "seeds": 5,
+          "relative_mae_delta": -0.001553811668257521
+        },
+        {
+          "axis": "Volume of loading solvent/ul",
+          "endpoint": "V1",
+          "seeds": 1,
+          "relative_mae_delta": 0.0018147544700291007
+        },
+        {
+          "axis": "Volume of loading solvent/ul",
+          "endpoint": "V2",
+          "seeds": 1,
+          "relative_mae_delta": -0.0011564351718793553
+        },
+        {
+          "axis": "loading solvent",
+          "endpoint": "V1",
+          "seeds": 1,
+          "relative_mae_delta": -0.08896531113137374
+        },
+        {
+          "axis": "loading solvent",
+          "endpoint": "V2",
+          "seeds": 1,
+          "relative_mae_delta": -0.0047776267357488855
+        }
+      ]
+    },
+    {
+      "phase": "B",
+      "origin": "gradient_ivr32",
+      "method": "facility_fixed",
+      "control": "current_ivr",
+      "control_phase": "B",
+      "end_budget": 909,
+      "per_seed": [
+        {
+          "seed": 157,
+          "start_nrmse": 0.35198956187325314,
+          "end_nrmse": 0.350798327781479,
+          "control_end_nrmse": 0.35021152079208734,
+          "aulc": 0.34749700272202766,
+          "control_aulc": 0.35288558585759994,
+          "end_nrmse_relative_delta": 0.0016755787704083591,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 118,
+              "mae": 1.7005382776260376,
+              "control_mae": 1.5050393342971802
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 118,
+              "mae": 2.605776786804199,
+              "control_mae": 2.511704444885254
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 2,
+              "mae": 6.9900007247924805,
+              "control_mae": 6.9900007247924805
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 2,
+              "mae": 8.122499465942383,
+              "control_mae": 8.122499465942383
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 36,
+              "mae": 0.927952229976654,
+              "control_mae": 0.9242037534713745
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 36,
+              "mae": 1.7150969505310059,
+              "control_mae": 1.7138590812683105
+            },
+            {
+              "axis": "Volume of loading solvent/ul",
+              "endpoint": "V1",
+              "pairs": 1,
+              "mae": 4.241629600524902,
+              "control_mae": 4.240089416503906
+            },
+            {
+              "axis": "Volume of loading solvent/ul",
+              "endpoint": "V2",
+              "pairs": 1,
+              "mae": 7.550928115844727,
+              "control_mae": 7.558900833129883
+            },
+            {
+              "axis": "loading solvent",
+              "endpoint": "V1",
+              "pairs": 1,
+              "mae": 0.41029787063598633,
+              "control_mae": 0.5632195472717285
+            },
+            {
+              "axis": "loading solvent",
+              "endpoint": "V2",
+              "pairs": 1,
+              "mae": 2.9055709838867188,
+              "control_mae": 3.0580644607543945
+            }
+          ],
+          "V1_terminal_rmse_delta": 0.0014309883117675781,
+          "V2_terminal_rmse_delta": 0.015270471572875977,
+          "standalone_seconds": 229.86334561929107,
+          "control_standalone_seconds": 1201.362021671608
+        },
+        {
+          "seed": 887,
+          "start_nrmse": 0.3102889313650144,
+          "end_nrmse": 0.2999661408135984,
+          "control_end_nrmse": 0.30045464456597365,
+          "aulc": 0.3025041426802762,
+          "control_aulc": 0.307840107658426,
+          "end_nrmse_relative_delta": -0.0016258818467623781,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 101,
+              "mae": 1.9368038177490234,
+              "control_mae": 1.8873804807662964
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 101,
+              "mae": 2.539778232574463,
+              "control_mae": 2.683669090270996
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 3,
+              "mae": 0.9277777671813965,
+              "control_mae": 0.9277777671813965
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 3,
+              "mae": 4.019444942474365,
+              "control_mae": 4.019444942474365
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 31,
+              "mae": 1.0283749103546143,
+              "control_mae": 1.0294235944747925
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 31,
+              "mae": 2.3219027519226074,
+              "control_mae": 2.3209872245788574
+            }
+          ],
+          "V1_terminal_rmse_delta": -0.016522645950317383,
+          "V2_terminal_rmse_delta": 0.02458047866821289,
+          "standalone_seconds": 164.4357967255637,
+          "control_standalone_seconds": 1089.7439051326364
+        },
+        {
+          "seed": 2357,
+          "start_nrmse": 0.34851083225112506,
+          "end_nrmse": 0.3341692131793645,
+          "control_end_nrmse": 0.33701611445371144,
+          "aulc": 0.3486572788245929,
+          "control_aulc": 0.34227881063686655,
+          "end_nrmse_relative_delta": -0.008447374330932678,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 109,
+              "mae": 1.4221124649047852,
+              "control_mae": 1.2866748571395874
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 109,
+              "mae": 3.776157855987549,
+              "control_mae": 3.775566816329956
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 2,
+              "mae": 3.3458330631256104,
+              "control_mae": 3.3458330631256104
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 2,
+              "mae": 4.741666793823242,
+              "control_mae": 4.741666793823242
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 35,
+              "mae": 1.183618187904358,
+              "control_mae": 1.1902297735214233
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 35,
+              "mae": 1.5001715421676636,
+              "control_mae": 1.5026164054870605
+            }
+          ],
+          "V1_terminal_rmse_delta": 0.13549375534057617,
+          "V2_terminal_rmse_delta": -0.2967343330383301,
+          "standalone_seconds": 197.18922914657742,
+          "control_standalone_seconds": 1100.1972799375653
+        },
+        {
+          "seed": 6101,
+          "start_nrmse": 0.4206641668068241,
+          "end_nrmse": 0.4161474402808049,
+          "control_end_nrmse": 0.38867109034150166,
+          "aulc": 0.42140307551186806,
+          "control_aulc": 0.41425368045235317,
+          "end_nrmse_relative_delta": 0.07069306316341017,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 107,
+              "mae": 1.4838467836380005,
+              "control_mae": 1.5132853984832764
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 107,
+              "mae": 3.168348550796509,
+              "control_mae": 2.5870003700256348
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 2,
+              "mae": 0.6304166316986084,
+              "control_mae": 0.6304166316986084
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 2,
+              "mae": 2.445000171661377,
+              "control_mae": 2.445000171661377
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 33,
+              "mae": 1.2205820083618164,
+              "control_mae": 1.221624493598938
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 33,
+              "mae": 1.5716849565505981,
+              "control_mae": 1.5716990232467651
+            }
+          ],
+          "V1_terminal_rmse_delta": 0.14929533004760742,
+          "V2_terminal_rmse_delta": 0.3406858444213867,
+          "standalone_seconds": 145.4402755498886,
+          "control_standalone_seconds": 1067.5258824266493
+        },
+        {
+          "seed": 12203,
+          "start_nrmse": 0.3722966897683555,
+          "end_nrmse": 0.37153427606325407,
+          "control_end_nrmse": 0.37496793756388086,
+          "aulc": 0.3735613963350685,
+          "control_aulc": 0.3795220126124393,
+          "end_nrmse_relative_delta": -0.009157213608541714,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 111,
+              "mae": 2.013592481613159,
+              "control_mae": 2.311885356903076
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 111,
+              "mae": 3.254298210144043,
+              "control_mae": 4.135139465332031
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 5,
+              "mae": 1.441666603088379,
+              "control_mae": 1.441666603088379
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 5,
+              "mae": 4.999166965484619,
+              "control_mae": 4.999166965484619
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 28,
+              "mae": 1.3031225204467773,
+              "control_mae": 1.2984422445297241
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 28,
+              "mae": 1.6530725955963135,
+              "control_mae": 1.648259162902832
+            }
+          ],
+          "V1_terminal_rmse_delta": 0.06044411659240723,
+          "V2_terminal_rmse_delta": -0.27251625061035156,
+          "standalone_seconds": 165.53514376003295,
+          "control_standalone_seconds": 1093.5988396098837
+        }
+      ],
+      "mean_aulc_relative_improvement": 0.0017571994330417562,
+      "seed_aulc_wins": 3,
+      "mean_end_nrmse_relative_delta": 0.012158871309059016,
+      "worst_seed_end_nrmse_relative_delta": 0.07069306316341017,
+      "standalone_pipeline_savings": 0.8374650148768494,
+      "local_terminal_changes": [
+        {
+          "axis": "EA_fraction",
+          "endpoint": "V1",
+          "seeds": 5,
+          "relative_mae_delta": 0.0061884707609021206
+        },
+        {
+          "axis": "EA_fraction",
+          "endpoint": "V2",
+          "seeds": 5,
+          "relative_mae_delta": -0.022221294123600743
+        },
+        {
+          "axis": "Flow mL/min",
+          "endpoint": "V1",
+          "seeds": 5,
+          "relative_mae_delta": 0.0
+        },
+        {
+          "axis": "Flow mL/min",
+          "endpoint": "V2",
+          "seeds": 5,
+          "relative_mae_delta": 0.0
+        },
+        {
+          "axis": "V/ul",
+          "endpoint": "V1",
+          "seeds": 5,
+          "relative_mae_delta": -4.837680710856329e-05
+        },
+        {
+          "axis": "V/ul",
+          "endpoint": "V2",
+          "seeds": 5,
+          "relative_mae_delta": 0.0005147519272092893
+        },
+        {
+          "axis": "Volume of loading solvent/ul",
+          "endpoint": "V1",
+          "seeds": 1,
+          "relative_mae_delta": 0.00036324328798387207
+        },
+        {
+          "axis": "Volume of loading solvent/ul",
+          "endpoint": "V2",
+          "seeds": 1,
+          "relative_mae_delta": -0.0010547455855238752
+        },
+        {
+          "axis": "loading solvent",
+          "endpoint": "V1",
+          "seeds": 1,
+          "relative_mae_delta": -0.27151343978827536
+        },
+        {
+          "axis": "loading solvent",
+          "endpoint": "V2",
+          "seeds": 1,
+          "relative_mae_delta": -0.04986601127108259
+        }
+      ]
+    },
+    {
+      "phase": "B",
+      "origin": "core_set32",
+      "method": "facility_fixed",
+      "control": "core_set",
+      "control_phase": "B",
+      "end_budget": 909,
+      "per_seed": [
+        {
+          "seed": 157,
+          "start_nrmse": 0.37492681962461283,
+          "end_nrmse": 0.36292272784467416,
+          "control_end_nrmse": 0.3580361560499075,
+          "aulc": 0.36314841255242175,
+          "control_aulc": 0.35926243941513114,
+          "end_nrmse_relative_delta": 0.013648263484555834,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 118,
+              "mae": 1.6967744827270508,
+              "control_mae": 1.7076691389083862
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 118,
+              "mae": 2.292607307434082,
+              "control_mae": 2.2038960456848145
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 2,
+              "mae": 6.9900007247924805,
+              "control_mae": 6.9900007247924805
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 2,
+              "mae": 8.122499465942383,
+              "control_mae": 8.122499465942383
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 36,
+              "mae": 0.9003561735153198,
+              "control_mae": 0.9160705208778381
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 36,
+              "mae": 1.7045389413833618,
+              "control_mae": 1.7118885517120361
+            },
+            {
+              "axis": "Volume of loading solvent/ul",
+              "endpoint": "V1",
+              "pairs": 1,
+              "mae": 4.248394966125488,
+              "control_mae": 4.246292591094971
+            },
+            {
+              "axis": "Volume of loading solvent/ul",
+              "endpoint": "V2",
+              "pairs": 1,
+              "mae": 7.542598724365234,
+              "control_mae": 7.557866096496582
+            },
+            {
+              "axis": "loading solvent",
+              "endpoint": "V1",
+              "pairs": 1,
+              "mae": 0.36707639694213867,
+              "control_mae": 0.5294394493103027
+            },
+            {
+              "axis": "loading solvent",
+              "endpoint": "V2",
+              "pairs": 1,
+              "mae": 3.044414520263672,
+              "control_mae": 3.0807619094848633
+            }
+          ],
+          "V1_terminal_rmse_delta": -0.01786208152770996,
+          "V2_terminal_rmse_delta": 0.206773042678833,
+          "standalone_seconds": 367.6418554363772,
+          "control_standalone_seconds": 349.96762346010655
+        },
+        {
+          "seed": 887,
+          "start_nrmse": 0.32670656439301804,
+          "end_nrmse": 0.3355329144536991,
+          "control_end_nrmse": 0.32889152337124417,
+          "aulc": 0.3342796708459508,
+          "control_aulc": 0.3293892848376165,
+          "end_nrmse_relative_delta": 0.020193257078742866,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 101,
+              "mae": 1.8396962881088257,
+              "control_mae": 2.1005699634552
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 101,
+              "mae": 2.76977276802063,
+              "control_mae": 2.91056227684021
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 3,
+              "mae": 0.9277777671813965,
+              "control_mae": 0.9277777671813965
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 3,
+              "mae": 4.019444942474365,
+              "control_mae": 4.019444942474365
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 31,
+              "mae": 1.0291246175765991,
+              "control_mae": 1.0290483236312866
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 31,
+              "mae": 2.3209047317504883,
+              "control_mae": 2.321225166320801
+            }
+          ],
+          "V1_terminal_rmse_delta": 0.01385498046875,
+          "V2_terminal_rmse_delta": 0.22161006927490234,
+          "standalone_seconds": 187.4972098749131,
+          "control_standalone_seconds": 216.21355781890452
+        },
+        {
+          "seed": 2357,
+          "start_nrmse": 0.3637280075348574,
+          "end_nrmse": 0.3596559868540273,
+          "control_end_nrmse": 0.3490944543522934,
+          "aulc": 0.3556620419003152,
+          "control_aulc": 0.3524163126385329,
+          "end_nrmse_relative_delta": 0.030254082727637854,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 109,
+              "mae": 1.4339048862457275,
+              "control_mae": 1.5055795907974243
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 109,
+              "mae": 3.957880973815918,
+              "control_mae": 3.5859665870666504
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 2,
+              "mae": 3.3458330631256104,
+              "control_mae": 3.3458330631256104
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 2,
+              "mae": 4.741666793823242,
+              "control_mae": 4.741666793823242
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 35,
+              "mae": 1.1843502521514893,
+              "control_mae": 1.1720854043960571
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 35,
+              "mae": 1.5018808841705322,
+              "control_mae": 1.4981385469436646
+            }
+          ],
+          "V1_terminal_rmse_delta": -0.039476871490478516,
+          "V2_terminal_rmse_delta": 0.3759040832519531,
+          "standalone_seconds": 180.0044084014371,
+          "control_standalone_seconds": 189.5445477012545
+        },
+        {
+          "seed": 6101,
+          "start_nrmse": 0.4179005685981628,
+          "end_nrmse": 0.4126801195819127,
+          "control_end_nrmse": 0.41890651142747903,
+          "aulc": 0.4160264441243257,
+          "control_aulc": 0.41960188607094523,
+          "end_nrmse_relative_delta": -0.014863440113043525,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 107,
+              "mae": 1.3294522762298584,
+              "control_mae": 1.3218204975128174
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 107,
+              "mae": 2.429394483566284,
+              "control_mae": 2.121527671813965
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 2,
+              "mae": 0.6304166316986084,
+              "control_mae": 0.6304166316986084
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 2,
+              "mae": 2.445000171661377,
+              "control_mae": 2.445000171661377
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 33,
+              "mae": 1.2204645872116089,
+              "control_mae": 1.2157840728759766
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 33,
+              "mae": 1.5715367794036865,
+              "control_mae": 1.5712213516235352
+            }
+          ],
+          "V1_terminal_rmse_delta": -0.08609628677368164,
+          "V2_terminal_rmse_delta": 0.04360008239746094,
+          "standalone_seconds": 161.13544757850468,
+          "control_standalone_seconds": 210.9081156514585
+        },
+        {
+          "seed": 12203,
+          "start_nrmse": 0.37839683997930107,
+          "end_nrmse": 0.3955037908565998,
+          "control_end_nrmse": 0.39092871493674725,
+          "aulc": 0.3858244506380604,
+          "control_aulc": 0.3928824246600011,
+          "end_nrmse_relative_delta": 0.011703095078581915,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 111,
+              "mae": 2.409818410873413,
+              "control_mae": 2.562225580215454
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 111,
+              "mae": 3.518634796142578,
+              "control_mae": 3.5967953205108643
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 5,
+              "mae": 1.441666603088379,
+              "control_mae": 1.441666603088379
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 5,
+              "mae": 4.999166965484619,
+              "control_mae": 4.999166965484619
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 28,
+              "mae": 1.3013464212417603,
+              "control_mae": 1.2878879308700562
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 28,
+              "mae": 1.6501274108886719,
+              "control_mae": 1.6486128568649292
+            }
+          ],
+          "V1_terminal_rmse_delta": 0.04981827735900879,
+          "V2_terminal_rmse_delta": 0.03950214385986328,
+          "standalone_seconds": 160.4254498668015,
+          "control_standalone_seconds": 154.085173163563
+        }
+      ],
+      "mean_aulc_relative_improvement": -0.0007491951552534015,
+      "seed_aulc_wins": 2,
+      "mean_end_nrmse_relative_delta": 0.011072458736311797,
+      "worst_seed_end_nrmse_relative_delta": 0.030254082727637854,
+      "standalone_pipeline_savings": 0.05711926506180387,
+      "local_terminal_changes": [
+        {
+          "axis": "EA_fraction",
+          "endpoint": "V1",
+          "seeds": 5,
+          "relative_mae_delta": -0.05307953953069522
+        },
+        {
+          "axis": "EA_fraction",
+          "endpoint": "V2",
+          "seeds": 5,
+          "relative_mae_delta": 0.038113047734883
+        },
+        {
+          "axis": "Flow mL/min",
+          "endpoint": "V1",
+          "seeds": 5,
+          "relative_mae_delta": 0.0
+        },
+        {
+          "axis": "Flow mL/min",
+          "endpoint": "V2",
+          "seeds": 5,
+          "relative_mae_delta": 0.0
+        },
+        {
+          "axis": "V/ul",
+          "endpoint": "V1",
+          "seeds": 5,
+          "relative_mae_delta": 0.002626956791407453
+        },
+        {
+          "axis": "V/ul",
+          "endpoint": "V2",
+          "seeds": 5,
+          "relative_mae_delta": -0.0002397103347779872
+        },
+        {
+          "axis": "Volume of loading solvent/ul",
+          "endpoint": "V1",
+          "seeds": 1,
+          "relative_mae_delta": 0.0004951083764050956
+        },
+        {
+          "axis": "Volume of loading solvent/ul",
+          "endpoint": "V2",
+          "seeds": 1,
+          "relative_mae_delta": -0.0020200638561755913
+        },
+        {
+          "axis": "loading solvent",
+          "endpoint": "V1",
+          "seeds": 1,
+          "relative_mae_delta": -0.30666972886072874
+        },
+        {
+          "axis": "loading solvent",
+          "endpoint": "V2",
+          "seeds": 1,
+          "relative_mae_delta": -0.01179818184238357
+        }
+      ]
+    },
+    {
+      "phase": "D",
+      "origin": "common",
+      "method": "purellm_replay",
+      "control": "current_ivr",
+      "control_phase": "A",
+      "end_budget": 365,
+      "per_seed": [
+        {
+          "seed": 157,
+          "start_nrmse": 0.8258719408804218,
+          "end_nrmse": 0.7210961603531111,
+          "control_end_nrmse": 0.71888537187578,
+          "aulc": 0.7734840506167664,
+          "control_aulc": 0.772378656378101,
+          "end_nrmse_relative_delta": 0.003075300407855641,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 118,
+              "mae": 3.1496524810791016,
+              "control_mae": 3.493582010269165
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 118,
+              "mae": 6.561509609222412,
+              "control_mae": 6.390236854553223
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 2,
+              "mae": 6.9900007247924805,
+              "control_mae": 6.9900007247924805
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 2,
+              "mae": 8.122499465942383,
+              "control_mae": 8.122499465942383
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 36,
+              "mae": 0.9440927505493164,
+              "control_mae": 0.9456205368041992
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 36,
+              "mae": 1.7256957292556763,
+              "control_mae": 1.7265238761901855
+            },
+            {
+              "axis": "Volume of loading solvent/ul",
+              "endpoint": "V1",
+              "pairs": 1,
+              "mae": 4.234572410583496,
+              "control_mae": 4.232706546783447
+            },
+            {
+              "axis": "Volume of loading solvent/ul",
+              "endpoint": "V2",
+              "pairs": 1,
+              "mae": 7.564511299133301,
+              "control_mae": 7.566156387329102
+            },
+            {
+              "axis": "loading solvent",
+              "endpoint": "V1",
+              "pairs": 1,
+              "mae": 0.3884730339050293,
+              "control_mae": 0.4110240936279297
+            },
+            {
+              "axis": "loading solvent",
+              "endpoint": "V2",
+              "pairs": 1,
+              "mae": 2.632748603820801,
+              "control_mae": 2.663975715637207
+            }
+          ],
+          "V1_terminal_rmse_delta": 0.06388521194458008,
+          "V2_terminal_rmse_delta": -0.08185482025146484,
+          "standalone_seconds": null,
+          "control_standalone_seconds": null
+        },
+        {
+          "seed": 887,
+          "start_nrmse": 0.5812225770525733,
+          "end_nrmse": 0.5039811531538075,
+          "control_end_nrmse": 0.5223909139296471,
+          "aulc": 0.5426018651031904,
+          "control_aulc": 0.5518067454911102,
+          "end_nrmse_relative_delta": -0.035241349504633424,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 101,
+              "mae": 2.7208023071289062,
+              "control_mae": 2.591348886489868
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 101,
+              "mae": 4.825325965881348,
+              "control_mae": 3.907136917114258
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 3,
+              "mae": 0.9277777671813965,
+              "control_mae": 0.9277777671813965
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 3,
+              "mae": 4.019444942474365,
+              "control_mae": 4.019444942474365
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 31,
+              "mae": 1.0284650325775146,
+              "control_mae": 1.029423713684082
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 31,
+              "mae": 2.3215391635894775,
+              "control_mae": 2.3221428394317627
+            }
+          ],
+          "V1_terminal_rmse_delta": -0.0733637809753418,
+          "V2_terminal_rmse_delta": -0.48091793060302734,
+          "standalone_seconds": null,
+          "control_standalone_seconds": null
+        },
+        {
+          "seed": 2357,
+          "start_nrmse": 0.6466326830265174,
+          "end_nrmse": 0.5233103954360521,
+          "control_end_nrmse": 0.5734148864276905,
+          "aulc": 0.5849715392312848,
+          "control_aulc": 0.610023784727104,
+          "end_nrmse_relative_delta": -0.08737912491910294,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 109,
+              "mae": 2.1430160999298096,
+              "control_mae": 2.812736749649048
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 109,
+              "mae": 5.205258369445801,
+              "control_mae": 6.46366024017334
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 2,
+              "mae": 3.3458330631256104,
+              "control_mae": 3.3458330631256104
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 2,
+              "mae": 4.741666793823242,
+              "control_mae": 4.741666793823242
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 35,
+              "mae": 1.1927814483642578,
+              "control_mae": 1.1922379732131958
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 35,
+              "mae": 1.5047487020492554,
+              "control_mae": 1.5041080713272095
+            }
+          ],
+          "V1_terminal_rmse_delta": -0.3332328796386719,
+          "V2_terminal_rmse_delta": -0.8588981628417969,
+          "standalone_seconds": null,
+          "control_standalone_seconds": null
+        },
+        {
+          "seed": 6101,
+          "start_nrmse": 1.0123001473536264,
+          "end_nrmse": 0.9316318741714421,
+          "control_end_nrmse": 1.0310357697088948,
+          "aulc": 0.9719660107625343,
+          "control_aulc": 1.0216679585312605,
+          "end_nrmse_relative_delta": -0.09641168469404182,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 107,
+              "mae": 2.1490120887756348,
+              "control_mae": 2.004706382751465
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 107,
+              "mae": 3.6931679248809814,
+              "control_mae": 4.675034999847412
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 2,
+              "mae": 0.6304166316986084,
+              "control_mae": 0.6304166316986084
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 2,
+              "mae": 2.445000171661377,
+              "control_mae": 2.445000171661377
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 33,
+              "mae": 1.218705654144287,
+              "control_mae": 1.2223566770553589
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 33,
+              "mae": 1.5700693130493164,
+              "control_mae": 1.5722841024398804
+            }
+          ],
+          "V1_terminal_rmse_delta": -0.634850025177002,
+          "V2_terminal_rmse_delta": -0.9871759414672852,
+          "standalone_seconds": null,
+          "control_standalone_seconds": null
+        },
+        {
+          "seed": 12203,
+          "start_nrmse": 0.6388879604378802,
+          "end_nrmse": 0.571950737589812,
+          "control_end_nrmse": 0.6132333044437672,
+          "aulc": 0.6054193490138461,
+          "control_aulc": 0.6260606324408238,
+          "end_nrmse_relative_delta": -0.06731951209238474,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 111,
+              "mae": 3.890958547592163,
+              "control_mae": 3.881981611251831
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 111,
+              "mae": 6.875606536865234,
+              "control_mae": 7.204286098480225
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 5,
+              "mae": 1.441666603088379,
+              "control_mae": 1.441666603088379
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 5,
+              "mae": 4.999166965484619,
+              "control_mae": 4.999166965484619
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 28,
+              "mae": 1.321102261543274,
+              "control_mae": 1.3216339349746704
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 28,
+              "mae": 1.6556675434112549,
+              "control_mae": 1.6558482646942139
+            }
+          ],
+          "V1_terminal_rmse_delta": -0.29132747650146484,
+          "V2_terminal_rmse_delta": -0.7678308486938477,
+          "standalone_seconds": null,
+          "control_standalone_seconds": null
+        }
+      ],
+      "mean_aulc_relative_improvement": 0.028893568025917804,
+      "seed_aulc_wins": 4,
+      "mean_end_nrmse_relative_delta": -0.05984166077012165,
+      "worst_seed_end_nrmse_relative_delta": 0.003075300407855641,
+      "standalone_pipeline_savings": null,
+      "local_terminal_changes": [
+        {
+          "axis": "EA_fraction",
+          "endpoint": "V1",
+          "seeds": 5,
+          "relative_mae_delta": -0.04943834778351053
+        },
+        {
+          "axis": "EA_fraction",
+          "endpoint": "V2",
+          "seeds": 5,
+          "relative_mae_delta": -0.05165741479746533
+        },
+        {
+          "axis": "Flow mL/min",
+          "endpoint": "V1",
+          "seeds": 5,
+          "relative_mae_delta": 0.0
+        },
+        {
+          "axis": "Flow mL/min",
+          "endpoint": "V2",
+          "seeds": 5,
+          "relative_mae_delta": 0.0
+        },
+        {
+          "axis": "V/ul",
+          "endpoint": "V1",
+          "seeds": 5,
+          "relative_mae_delta": -0.0010725610085606796
+        },
+        {
+          "axis": "V/ul",
+          "endpoint": "V2",
+          "seeds": 5,
+          "relative_mae_delta": -0.00036291270051636015
+        },
+        {
+          "axis": "Volume of loading solvent/ul",
+          "endpoint": "V1",
+          "seeds": 1,
+          "relative_mae_delta": 0.0004408204961590112
+        },
+        {
+          "axis": "Volume of loading solvent/ul",
+          "endpoint": "V2",
+          "seeds": 1,
+          "relative_mae_delta": -0.00021742719970152535
+        },
+        {
+          "axis": "loading solvent",
+          "endpoint": "V1",
+          "seeds": 1,
+          "relative_mae_delta": -0.05486554212394723
+        },
+        {
+          "axis": "loading solvent",
+          "endpoint": "V2",
+          "seeds": 1,
+          "relative_mae_delta": -0.011721995674775498
+        }
+      ]
+    },
+    {
+      "phase": "D",
+      "origin": "common",
+      "method": "purellm_replay",
+      "control": "core_set",
+      "control_phase": "A",
+      "end_budget": 365,
+      "per_seed": [
+        {
+          "seed": 157,
+          "start_nrmse": 0.8258719408804218,
+          "end_nrmse": 0.7210961603531111,
+          "control_end_nrmse": 0.826427932031069,
+          "aulc": 0.7734840506167664,
+          "control_aulc": 0.8261499364557454,
+          "end_nrmse_relative_delta": -0.12745427350100513,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 118,
+              "mae": 3.1496524810791016,
+              "control_mae": 2.8320412635803223
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 118,
+              "mae": 6.561509609222412,
+              "control_mae": 4.84529447555542
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 2,
+              "mae": 6.9900007247924805,
+              "control_mae": 6.9900007247924805
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 2,
+              "mae": 8.122499465942383,
+              "control_mae": 8.122499465942383
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 36,
+              "mae": 0.9440927505493164,
+              "control_mae": 0.9462805986404419
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 36,
+              "mae": 1.7256957292556763,
+              "control_mae": 1.7260472774505615
+            },
+            {
+              "axis": "Volume of loading solvent/ul",
+              "endpoint": "V1",
+              "pairs": 1,
+              "mae": 4.234572410583496,
+              "control_mae": 4.230766773223877
+            },
+            {
+              "axis": "Volume of loading solvent/ul",
+              "endpoint": "V2",
+              "pairs": 1,
+              "mae": 7.564511299133301,
+              "control_mae": 7.557857513427734
+            },
+            {
+              "axis": "loading solvent",
+              "endpoint": "V1",
+              "pairs": 1,
+              "mae": 0.3884730339050293,
+              "control_mae": 0.39896345138549805
+            },
+            {
+              "axis": "loading solvent",
+              "endpoint": "V2",
+              "pairs": 1,
+              "mae": 2.632748603820801,
+              "control_mae": 2.634981155395508
+            }
+          ],
+          "V1_terminal_rmse_delta": -0.5747103691101074,
+          "V2_terminal_rmse_delta": -1.6311941146850586,
+          "standalone_seconds": null,
+          "control_standalone_seconds": null
+        },
+        {
+          "seed": 887,
+          "start_nrmse": 0.5812225770525733,
+          "end_nrmse": 0.5039811531538075,
+          "control_end_nrmse": 0.5300057400321269,
+          "aulc": 0.5426018651031904,
+          "control_aulc": 0.5556141585423501,
+          "end_nrmse_relative_delta": -0.04910246231812854,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 101,
+              "mae": 2.7208023071289062,
+              "control_mae": 2.528088331222534
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 101,
+              "mae": 4.825325965881348,
+              "control_mae": 3.9799139499664307
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 3,
+              "mae": 0.9277777671813965,
+              "control_mae": 0.9277777671813965
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 3,
+              "mae": 4.019444942474365,
+              "control_mae": 4.019444942474365
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 31,
+              "mae": 1.0284650325775146,
+              "control_mae": 1.0288344621658325
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 31,
+              "mae": 2.3215391635894775,
+              "control_mae": 2.321492910385132
+            }
+          ],
+          "V1_terminal_rmse_delta": -0.25893354415893555,
+          "V2_terminal_rmse_delta": -0.3540477752685547,
+          "standalone_seconds": null,
+          "control_standalone_seconds": null
+        },
+        {
+          "seed": 2357,
+          "start_nrmse": 0.6466326830265174,
+          "end_nrmse": 0.5233103954360521,
+          "control_end_nrmse": 0.5524141257223686,
+          "aulc": 0.5849715392312848,
+          "control_aulc": 0.5995234043744431,
+          "end_nrmse_relative_delta": -0.05268462360237225,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 109,
+              "mae": 2.1430160999298096,
+              "control_mae": 2.1890203952789307
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 109,
+              "mae": 5.205258369445801,
+              "control_mae": 5.508926868438721
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 2,
+              "mae": 3.3458330631256104,
+              "control_mae": 3.3458330631256104
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 2,
+              "mae": 4.741666793823242,
+              "control_mae": 4.741666793823242
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 35,
+              "mae": 1.1927814483642578,
+              "control_mae": 1.199337363243103
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 35,
+              "mae": 1.5047487020492554,
+              "control_mae": 1.5036180019378662
+            }
+          ],
+          "V1_terminal_rmse_delta": -0.22113990783691406,
+          "V2_terminal_rmse_delta": -0.4551563262939453,
+          "standalone_seconds": null,
+          "control_standalone_seconds": null
+        },
+        {
+          "seed": 6101,
+          "start_nrmse": 1.0123001473536264,
+          "end_nrmse": 0.9316318741714421,
+          "control_end_nrmse": 0.9454405165005801,
+          "aulc": 0.9719660107625343,
+          "control_aulc": 0.9788703319271033,
+          "end_nrmse_relative_delta": -0.01460551149240874,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 107,
+              "mae": 2.1490120887756348,
+              "control_mae": 2.260416030883789
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 107,
+              "mae": 3.6931679248809814,
+              "control_mae": 4.566277503967285
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 2,
+              "mae": 0.6304166316986084,
+              "control_mae": 0.6304166316986084
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 2,
+              "mae": 2.445000171661377,
+              "control_mae": 2.445000171661377
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 33,
+              "mae": 1.218705654144287,
+              "control_mae": 1.2223081588745117
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 33,
+              "mae": 1.5700693130493164,
+              "control_mae": 1.5720497369766235
+            }
+          ],
+          "V1_terminal_rmse_delta": -0.11814451217651367,
+          "V2_terminal_rmse_delta": -0.05938243865966797,
+          "standalone_seconds": null,
+          "control_standalone_seconds": null
+        },
+        {
+          "seed": 12203,
+          "start_nrmse": 0.6388879604378802,
+          "end_nrmse": 0.571950737589812,
+          "control_end_nrmse": 0.6426577064876514,
+          "aulc": 0.6054193490138461,
+          "control_aulc": 0.6407728334627658,
+          "end_nrmse_relative_delta": -0.11002275112248738,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 111,
+              "mae": 3.890958547592163,
+              "control_mae": 3.9239487648010254
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 111,
+              "mae": 6.875606536865234,
+              "control_mae": 7.255101680755615
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 5,
+              "mae": 1.441666603088379,
+              "control_mae": 1.441666603088379
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 5,
+              "mae": 4.999166965484619,
+              "control_mae": 4.999166965484619
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 28,
+              "mae": 1.321102261543274,
+              "control_mae": 1.3216326236724854
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 28,
+              "mae": 1.6556675434112549,
+              "control_mae": 1.6557725667953491
+            }
+          ],
+          "V1_terminal_rmse_delta": -0.5571212768554688,
+          "V2_terminal_rmse_delta": -1.1773405075073242,
+          "standalone_seconds": null,
+          "control_standalone_seconds": null
+        }
+      ],
+      "mean_aulc_relative_improvement": 0.034015609140551906,
+      "seed_aulc_wins": 5,
+      "mean_end_nrmse_relative_delta": -0.07005418402637043,
+      "worst_seed_end_nrmse_relative_delta": -0.01460551149240874,
+      "standalone_pipeline_savings": null,
+      "local_terminal_changes": [
+        {
+          "axis": "EA_fraction",
+          "endpoint": "V1",
+          "seeds": 5,
+          "relative_mae_delta": 0.023295328525119174
+        },
+        {
+          "axis": "EA_fraction",
+          "endpoint": "V2",
+          "seeds": 5,
+          "relative_mae_delta": 0.038437551225828814
+        },
+        {
+          "axis": "Flow mL/min",
+          "endpoint": "V1",
+          "seeds": 5,
+          "relative_mae_delta": 0.0
+        },
+        {
+          "axis": "Flow mL/min",
+          "endpoint": "V2",
+          "seeds": 5,
+          "relative_mae_delta": 0.0
+        },
+        {
+          "axis": "V/ul",
+          "endpoint": "V1",
+          "seeds": 5,
+          "relative_mae_delta": -0.002316395347288336
+        },
+        {
+          "axis": "V/ul",
+          "endpoint": "V2",
+          "seeds": 5,
+          "relative_mae_delta": -0.00014352944416251567
+        },
+        {
+          "axis": "Volume of loading solvent/ul",
+          "endpoint": "V1",
+          "seeds": 1,
+          "relative_mae_delta": 0.0008995148075059411
+        },
+        {
+          "axis": "Volume of loading solvent/ul",
+          "endpoint": "V2",
+          "seeds": 1,
+          "relative_mae_delta": 0.0008803798819632114
+        },
+        {
+          "axis": "loading solvent",
+          "endpoint": "V1",
+          "seeds": 1,
+          "relative_mae_delta": -0.026294181695185936
+        },
+        {
+          "axis": "loading solvent",
+          "endpoint": "V2",
+          "seeds": 1,
+          "relative_mae_delta": -0.0008472742092047181
+        }
+      ]
+    },
+    {
+      "phase": "D",
+      "origin": "common",
+      "method": "purellm_replay",
+      "control": "fixed_ivr",
+      "control_phase": "A",
+      "end_budget": 365,
+      "per_seed": [
+        {
+          "seed": 157,
+          "start_nrmse": 0.8258719408804218,
+          "end_nrmse": 0.7210961603531111,
+          "control_end_nrmse": 0.71888537187578,
+          "aulc": 0.7734840506167664,
+          "control_aulc": 0.772378656378101,
+          "end_nrmse_relative_delta": 0.003075300407855641,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 118,
+              "mae": 3.1496524810791016,
+              "control_mae": 3.493582010269165
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 118,
+              "mae": 6.561509609222412,
+              "control_mae": 6.390236854553223
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 2,
+              "mae": 6.9900007247924805,
+              "control_mae": 6.9900007247924805
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 2,
+              "mae": 8.122499465942383,
+              "control_mae": 8.122499465942383
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 36,
+              "mae": 0.9440927505493164,
+              "control_mae": 0.9456205368041992
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 36,
+              "mae": 1.7256957292556763,
+              "control_mae": 1.7265238761901855
+            },
+            {
+              "axis": "Volume of loading solvent/ul",
+              "endpoint": "V1",
+              "pairs": 1,
+              "mae": 4.234572410583496,
+              "control_mae": 4.232706546783447
+            },
+            {
+              "axis": "Volume of loading solvent/ul",
+              "endpoint": "V2",
+              "pairs": 1,
+              "mae": 7.564511299133301,
+              "control_mae": 7.566156387329102
+            },
+            {
+              "axis": "loading solvent",
+              "endpoint": "V1",
+              "pairs": 1,
+              "mae": 0.3884730339050293,
+              "control_mae": 0.4110240936279297
+            },
+            {
+              "axis": "loading solvent",
+              "endpoint": "V2",
+              "pairs": 1,
+              "mae": 2.632748603820801,
+              "control_mae": 2.663975715637207
+            }
+          ],
+          "V1_terminal_rmse_delta": 0.06388521194458008,
+          "V2_terminal_rmse_delta": -0.08185482025146484,
+          "standalone_seconds": null,
+          "control_standalone_seconds": null
+        },
+        {
+          "seed": 887,
+          "start_nrmse": 0.5812225770525733,
+          "end_nrmse": 0.5039811531538075,
+          "control_end_nrmse": 0.5223909139296471,
+          "aulc": 0.5426018651031904,
+          "control_aulc": 0.5518067454911102,
+          "end_nrmse_relative_delta": -0.035241349504633424,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 101,
+              "mae": 2.7208023071289062,
+              "control_mae": 2.591348886489868
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 101,
+              "mae": 4.825325965881348,
+              "control_mae": 3.907136917114258
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 3,
+              "mae": 0.9277777671813965,
+              "control_mae": 0.9277777671813965
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 3,
+              "mae": 4.019444942474365,
+              "control_mae": 4.019444942474365
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 31,
+              "mae": 1.0284650325775146,
+              "control_mae": 1.029423713684082
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 31,
+              "mae": 2.3215391635894775,
+              "control_mae": 2.3221428394317627
+            }
+          ],
+          "V1_terminal_rmse_delta": -0.0733637809753418,
+          "V2_terminal_rmse_delta": -0.48091793060302734,
+          "standalone_seconds": null,
+          "control_standalone_seconds": null
+        },
+        {
+          "seed": 2357,
+          "start_nrmse": 0.6466326830265174,
+          "end_nrmse": 0.5233103954360521,
+          "control_end_nrmse": 0.5734148864276905,
+          "aulc": 0.5849715392312848,
+          "control_aulc": 0.610023784727104,
+          "end_nrmse_relative_delta": -0.08737912491910294,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 109,
+              "mae": 2.1430160999298096,
+              "control_mae": 2.812736749649048
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 109,
+              "mae": 5.205258369445801,
+              "control_mae": 6.46366024017334
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 2,
+              "mae": 3.3458330631256104,
+              "control_mae": 3.3458330631256104
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 2,
+              "mae": 4.741666793823242,
+              "control_mae": 4.741666793823242
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 35,
+              "mae": 1.1927814483642578,
+              "control_mae": 1.1922379732131958
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 35,
+              "mae": 1.5047487020492554,
+              "control_mae": 1.5041080713272095
+            }
+          ],
+          "V1_terminal_rmse_delta": -0.3332328796386719,
+          "V2_terminal_rmse_delta": -0.8588981628417969,
+          "standalone_seconds": null,
+          "control_standalone_seconds": null
+        },
+        {
+          "seed": 6101,
+          "start_nrmse": 1.0123001473536264,
+          "end_nrmse": 0.9316318741714421,
+          "control_end_nrmse": 1.0310357697088948,
+          "aulc": 0.9719660107625343,
+          "control_aulc": 1.0216679585312605,
+          "end_nrmse_relative_delta": -0.09641168469404182,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 107,
+              "mae": 2.1490120887756348,
+              "control_mae": 2.004706382751465
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 107,
+              "mae": 3.6931679248809814,
+              "control_mae": 4.675034999847412
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 2,
+              "mae": 0.6304166316986084,
+              "control_mae": 0.6304166316986084
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 2,
+              "mae": 2.445000171661377,
+              "control_mae": 2.445000171661377
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 33,
+              "mae": 1.218705654144287,
+              "control_mae": 1.2223566770553589
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 33,
+              "mae": 1.5700693130493164,
+              "control_mae": 1.5722841024398804
+            }
+          ],
+          "V1_terminal_rmse_delta": -0.634850025177002,
+          "V2_terminal_rmse_delta": -0.9871759414672852,
+          "standalone_seconds": null,
+          "control_standalone_seconds": null
+        },
+        {
+          "seed": 12203,
+          "start_nrmse": 0.6388879604378802,
+          "end_nrmse": 0.571950737589812,
+          "control_end_nrmse": 0.6132333044437672,
+          "aulc": 0.6054193490138461,
+          "control_aulc": 0.6260606324408238,
+          "end_nrmse_relative_delta": -0.06731951209238474,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 111,
+              "mae": 3.890958547592163,
+              "control_mae": 3.881981611251831
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 111,
+              "mae": 6.875606536865234,
+              "control_mae": 7.204286098480225
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 5,
+              "mae": 1.441666603088379,
+              "control_mae": 1.441666603088379
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 5,
+              "mae": 4.999166965484619,
+              "control_mae": 4.999166965484619
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 28,
+              "mae": 1.321102261543274,
+              "control_mae": 1.3216339349746704
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 28,
+              "mae": 1.6556675434112549,
+              "control_mae": 1.6558482646942139
+            }
+          ],
+          "V1_terminal_rmse_delta": -0.29132747650146484,
+          "V2_terminal_rmse_delta": -0.7678308486938477,
+          "standalone_seconds": null,
+          "control_standalone_seconds": null
+        }
+      ],
+      "mean_aulc_relative_improvement": 0.028893568025917804,
+      "seed_aulc_wins": 4,
+      "mean_end_nrmse_relative_delta": -0.05984166077012165,
+      "worst_seed_end_nrmse_relative_delta": 0.003075300407855641,
+      "standalone_pipeline_savings": null,
+      "local_terminal_changes": [
+        {
+          "axis": "EA_fraction",
+          "endpoint": "V1",
+          "seeds": 5,
+          "relative_mae_delta": -0.04943834778351053
+        },
+        {
+          "axis": "EA_fraction",
+          "endpoint": "V2",
+          "seeds": 5,
+          "relative_mae_delta": -0.05165741479746533
+        },
+        {
+          "axis": "Flow mL/min",
+          "endpoint": "V1",
+          "seeds": 5,
+          "relative_mae_delta": 0.0
+        },
+        {
+          "axis": "Flow mL/min",
+          "endpoint": "V2",
+          "seeds": 5,
+          "relative_mae_delta": 0.0
+        },
+        {
+          "axis": "V/ul",
+          "endpoint": "V1",
+          "seeds": 5,
+          "relative_mae_delta": -0.0010725610085606796
+        },
+        {
+          "axis": "V/ul",
+          "endpoint": "V2",
+          "seeds": 5,
+          "relative_mae_delta": -0.00036291270051636015
+        },
+        {
+          "axis": "Volume of loading solvent/ul",
+          "endpoint": "V1",
+          "seeds": 1,
+          "relative_mae_delta": 0.0004408204961590112
+        },
+        {
+          "axis": "Volume of loading solvent/ul",
+          "endpoint": "V2",
+          "seeds": 1,
+          "relative_mae_delta": -0.00021742719970152535
+        },
+        {
+          "axis": "loading solvent",
+          "endpoint": "V1",
+          "seeds": 1,
+          "relative_mae_delta": -0.05486554212394723
+        },
+        {
+          "axis": "loading solvent",
+          "endpoint": "V2",
+          "seeds": 1,
+          "relative_mae_delta": -0.011721995674775498
+        }
+      ]
+    },
+    {
+      "phase": "D",
+      "origin": "common",
+      "method": "purellm_replay",
+      "control": "facility_fixed",
+      "control_phase": "A",
+      "end_budget": 365,
+      "per_seed": [
+        {
+          "seed": 157,
+          "start_nrmse": 0.8258719408804218,
+          "end_nrmse": 0.7210961603531111,
+          "control_end_nrmse": 0.6941115096577701,
+          "aulc": 0.7734840506167664,
+          "control_aulc": 0.759991725269096,
+          "end_nrmse_relative_delta": 0.03887653542677261,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 118,
+              "mae": 3.1496524810791016,
+              "control_mae": 3.0372233390808105
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 118,
+              "mae": 6.561509609222412,
+              "control_mae": 5.594533443450928
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 2,
+              "mae": 6.9900007247924805,
+              "control_mae": 6.9900007247924805
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 2,
+              "mae": 8.122499465942383,
+              "control_mae": 8.122499465942383
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 36,
+              "mae": 0.9440927505493164,
+              "control_mae": 0.9423823952674866
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 36,
+              "mae": 1.7256957292556763,
+              "control_mae": 1.7245789766311646
+            },
+            {
+              "axis": "Volume of loading solvent/ul",
+              "endpoint": "V1",
+              "pairs": 1,
+              "mae": 4.234572410583496,
+              "control_mae": 4.23336124420166
+            },
+            {
+              "axis": "Volume of loading solvent/ul",
+              "endpoint": "V2",
+              "pairs": 1,
+              "mae": 7.564511299133301,
+              "control_mae": 7.564935684204102
+            },
+            {
+              "axis": "loading solvent",
+              "endpoint": "V1",
+              "pairs": 1,
+              "mae": 0.3884730339050293,
+              "control_mae": 0.426485538482666
+            },
+            {
+              "axis": "loading solvent",
+              "endpoint": "V2",
+              "pairs": 1,
+              "mae": 2.632748603820801,
+              "control_mae": 2.682107925415039
+            }
+          ],
+          "V1_terminal_rmse_delta": 0.31855106353759766,
+          "V2_terminal_rmse_delta": 0.041115760803222656,
+          "standalone_seconds": null,
+          "control_standalone_seconds": null
+        },
+        {
+          "seed": 887,
+          "start_nrmse": 0.5812225770525733,
+          "end_nrmse": 0.5039811531538075,
+          "control_end_nrmse": 0.5371443644967152,
+          "aulc": 0.5426018651031904,
+          "control_aulc": 0.5591834707746443,
+          "end_nrmse_relative_delta": -0.06173984786004483,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 101,
+              "mae": 2.7208023071289062,
+              "control_mae": 2.50492262840271
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 101,
+              "mae": 4.825325965881348,
+              "control_mae": 4.4459052085876465
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 3,
+              "mae": 0.9277777671813965,
+              "control_mae": 0.9277777671813965
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 3,
+              "mae": 4.019444942474365,
+              "control_mae": 4.019444942474365
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 31,
+              "mae": 1.0284650325775146,
+              "control_mae": 1.0280654430389404
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 31,
+              "mae": 2.3215391635894775,
+              "control_mae": 2.321934938430786
+            }
+          ],
+          "V1_terminal_rmse_delta": -0.12064886093139648,
+          "V2_terminal_rmse_delta": -0.8849878311157227,
+          "standalone_seconds": null,
+          "control_standalone_seconds": null
+        },
+        {
+          "seed": 2357,
+          "start_nrmse": 0.6466326830265174,
+          "end_nrmse": 0.5233103954360521,
+          "control_end_nrmse": 0.5958030005956994,
+          "aulc": 0.5849715392312848,
+          "control_aulc": 0.6212178418111084,
+          "end_nrmse_relative_delta": -0.12167210485205227,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 109,
+              "mae": 2.1430160999298096,
+              "control_mae": 3.0019822120666504
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 109,
+              "mae": 5.205258369445801,
+              "control_mae": 6.220573425292969
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 2,
+              "mae": 3.3458330631256104,
+              "control_mae": 3.3458330631256104
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 2,
+              "mae": 4.741666793823242,
+              "control_mae": 4.741666793823242
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 35,
+              "mae": 1.1927814483642578,
+              "control_mae": 1.1780411005020142
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 35,
+              "mae": 1.5047487020492554,
+              "control_mae": 1.507685899734497
+            }
+          ],
+          "V1_terminal_rmse_delta": -0.6108481884002686,
+          "V2_terminal_rmse_delta": -1.0347747802734375,
+          "standalone_seconds": null,
+          "control_standalone_seconds": null
+        },
+        {
+          "seed": 6101,
+          "start_nrmse": 1.0123001473536264,
+          "end_nrmse": 0.9316318741714421,
+          "control_end_nrmse": 1.0246728862731487,
+          "aulc": 0.9719660107625343,
+          "control_aulc": 1.0184865168133874,
+          "end_nrmse_relative_delta": -0.09080069683516978,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 107,
+              "mae": 2.1490120887756348,
+              "control_mae": 2.171732187271118
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 107,
+              "mae": 3.6931679248809814,
+              "control_mae": 4.477015495300293
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 2,
+              "mae": 0.6304166316986084,
+              "control_mae": 0.6304166316986084
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 2,
+              "mae": 2.445000171661377,
+              "control_mae": 2.445000171661377
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 33,
+              "mae": 1.218705654144287,
+              "control_mae": 1.221814513206482
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 33,
+              "mae": 1.5700693130493164,
+              "control_mae": 1.5721676349639893
+            }
+          ],
+          "V1_terminal_rmse_delta": -0.6010398864746094,
+          "V2_terminal_rmse_delta": -0.906092643737793,
+          "standalone_seconds": null,
+          "control_standalone_seconds": null
+        },
+        {
+          "seed": 12203,
+          "start_nrmse": 0.6388879604378802,
+          "end_nrmse": 0.571950737589812,
+          "control_end_nrmse": 0.6392622802893023,
+          "aulc": 0.6054193490138461,
+          "control_aulc": 0.6390751203635913,
+          "end_nrmse_relative_delta": -0.10529565840960942,
+          "local_terminal": [
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V1",
+              "pairs": 111,
+              "mae": 3.890958547592163,
+              "control_mae": 3.9250786304473877
+            },
+            {
+              "axis": "EA_fraction",
+              "endpoint": "V2",
+              "pairs": 111,
+              "mae": 6.875606536865234,
+              "control_mae": 7.149913787841797
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V1",
+              "pairs": 5,
+              "mae": 1.441666603088379,
+              "control_mae": 1.441666603088379
+            },
+            {
+              "axis": "Flow mL/min",
+              "endpoint": "V2",
+              "pairs": 5,
+              "mae": 4.999166965484619,
+              "control_mae": 4.999166965484619
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V1",
+              "pairs": 28,
+              "mae": 1.321102261543274,
+              "control_mae": 1.3158053159713745
+            },
+            {
+              "axis": "V/ul",
+              "endpoint": "V2",
+              "pairs": 28,
+              "mae": 1.6556675434112549,
+              "control_mae": 1.6546270847320557
+            }
+          ],
+          "V1_terminal_rmse_delta": -0.6281089782714844,
+          "V2_terminal_rmse_delta": -0.8848028182983398,
+          "standalone_seconds": null,
+          "control_standalone_seconds": null
+        }
+      ],
+      "mean_aulc_relative_improvement": 0.033216610852149886,
+      "seed_aulc_wins": 4,
+      "mean_end_nrmse_relative_delta": -0.0684686704645695,
+      "worst_seed_end_nrmse_relative_delta": 0.03887653542677261,
+      "standalone_pipeline_savings": null,
+      "local_terminal_changes": [
+        {
+          "axis": "EA_fraction",
+          "endpoint": "V1",
+          "seeds": 5,
+          "relative_mae_delta": -0.0401270350810603
+        },
+        {
+          "axis": "EA_fraction",
+          "endpoint": "V2",
+          "seeds": 5,
+          "relative_mae_delta": -0.02607123074377793
+        },
+        {
+          "axis": "Flow mL/min",
+          "endpoint": "V1",
+          "seeds": 5,
+          "relative_mae_delta": 0.0
+        },
+        {
+          "axis": "Flow mL/min",
+          "endpoint": "V2",
+          "seeds": 5,
+          "relative_mae_delta": 0.0
+        },
+        {
+          "axis": "V/ul",
+          "endpoint": "V1",
+          "seeds": 5,
+          "relative_mae_delta": 0.003348226347610783
+        },
+        {
+          "axis": "V/ul",
+          "endpoint": "V2",
+          "seeds": 5,
+          "relative_mae_delta": -0.00037286017257509574
+        },
+        {
+          "axis": "Volume of loading solvent/ul",
+          "endpoint": "V1",
+          "seeds": 1,
+          "relative_mae_delta": 0.00028610040862808717
+        },
+        {
+          "axis": "Volume of loading solvent/ul",
+          "endpoint": "V2",
+          "seeds": 1,
+          "relative_mae_delta": -5.60989661402278e-05
+        },
+        {
+          "axis": "loading solvent",
+          "endpoint": "V1",
+          "seeds": 1,
+          "relative_mae_delta": -0.08912964484769204
+        },
+        {
+          "axis": "loading solvent",
+          "endpoint": "V2",
+          "seeds": 1,
+          "relative_mae_delta": -0.01840318248438877
+        }
+      ]
+    }
+  ],
+  "joint_review_ready": true,
   "phase_c": "HOLD",
   "phase_e": "HOLD",
   "frozen_config_sha256": "46923b2f684190ada69c3eb256a44ed2c3a9fa9173c0fc51d83fa3e900e8bb92",

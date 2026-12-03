@@ -1,65 +1,53 @@
 {
-  "snapshot_utc": "2026-12-02T12:59:43.877383+00:00",
-  "timezone": "Asia/Shanghai",
-  "gpu_uuid": "GPU-96f867df-160e-9c31-0c4c-de29195f6d70",
-  "gpfs_root": "/1/column_chromatography_prediction/numerical_al_v4_method_improvement_20261202",
-  "launcher_pid": 2236,
-  "phase_a_worker_pid": 2384,
-  "phase_a_status": "RUNNING",
-  "phase_a": {
-    "phase": "A",
-    "physical_gpu_uuid": "GPU-96f867df-160e-9c31-0c4c-de29195f6d70",
-    "pid": 2384,
-    "active": {
-      "trajectory": "common-fixed_ivr-887",
-      "budget": 333
+  "phases": [
+    {
+      "phase": "A",
+      "physical_gpu_uuid": "GPU-96f867df-160e-9c31-0c4c-de29195f6d70",
+      "pid": 2384,
+      "active": null,
+      "failures": {},
+      "expected_main_fits": 120,
+      "completion_sha256": "cd835135c94aa629edbb0af7819b003aa08192ee7e96c12a0b73363967cea6a6",
+      "main_fits": 120,
+      "auxiliary_fits": 0,
+      "gradient_extractions": 37,
+      "residual_proxy_fits": 0,
+      "main_fit_seconds": 5194.867028384469,
+      "selection_seconds": 11789.730431001633,
+      "other_seconds": 105.02516863774508
     },
-    "failures": {},
-    "expected_main_fits": 120,
-    "completion_sha256": null,
-    "main_fits": 4,
-    "auxiliary_fits": 0,
-    "gradient_extractions": 1,
-    "residual_proxy_fits": 0,
-    "main_fit_seconds": 134.15550233144313,
-    "selection_seconds": 312.4527946608141,
-    "other_seconds": 5.6604373306035995,
-    "new_method_fit_cap": 60,
-    "same_card_control_fit_cap": 60
-  },
-  "phase_b": {
-    "status": "QUEUED",
-    "verified_anchors": 10,
-    "main_fit_cap": 75
-  },
-  "phase_d": {
-    "status": "QUEUED",
-    "verified_first_batches": 5,
-    "main_fit_cap": 5
-  },
-  "hardware_qualification": {
-    "status": "PASS",
-    "main_refits": 5,
-    "elapsed_seconds": 196.39128957875073
-  },
-  "frozen_numerical_replay": {
-    "states": 50,
-    "cpu_state_wall_seconds_sum": 1148.401568768546,
-    "new_model_fits": 0,
-    "gradient_extractions": 0,
-    "residual_ridge_crossfit_fits": 50
-  },
-  "behavior_cpu_checkpoint_inference": {
-    "checkpoint_inferences": 250,
-    "elapsed_seconds": 538.604,
-    "new_fits": 0
-  },
-  "production_attempt_notes": [
-    "hardware qualifier rejected older release checksum before training; the matching historical release passed",
-    "frozen replay corrected early V2 receipt ID hash semantics before repeating the read-only diagnostic"
+    {
+      "phase": "B",
+      "physical_gpu_uuid": "GPU-96f867df-160e-9c31-0c4c-de29195f6d70",
+      "pid": 2723,
+      "active": null,
+      "failures": {},
+      "expected_main_fits": 75,
+      "completion_sha256": "69b8413e4bfefcd92ac0cdad6663fcd733336da2a98aa7661b7e8b14406f3d91",
+      "main_fits": 75,
+      "auxiliary_fits": 0,
+      "gradient_extractions": 25,
+      "residual_proxy_fits": 0,
+      "main_fit_seconds": 4826.458618210629,
+      "selection_seconds": 7729.080505832098,
+      "other_seconds": 75.26881665643305
+    },
+    {
+      "phase": "D",
+      "physical_gpu_uuid": "GPU-96f867df-160e-9c31-0c4c-de29195f6d70",
+      "pid": 2751,
+      "active": null,
+      "failures": {},
+      "expected_main_fits": 5,
+      "completion_sha256": "22fa7e9b9185b1b3c53e58c34309617ea31363790887af1f059ad9cd8171a4c3",
+      "main_fits": 5,
+      "auxiliary_fits": 0,
+      "gradient_extractions": 0,
+      "residual_proxy_fits": 0,
+      "main_fit_seconds": 184.5261966092512,
+      "selection_seconds": 0.4619728019461036,
+      "other_seconds": 7.141800066456199
+    }
   ],
-  "new_paid_resource_orders": 0,
-  "new_paid_llm_calls": 0,
-  "original_test_truth_access_count": 0,
-  "snapshot_sha256": "a7084e8af2d4658272e4cb26833de7e55c21ac68b20feb7045d48ce52ac0b062"
+  "test_truth_access_count": 0
 }

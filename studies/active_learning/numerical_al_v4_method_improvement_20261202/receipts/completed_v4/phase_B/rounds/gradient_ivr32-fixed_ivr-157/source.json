@@ -1,0 +1,42 @@
+{
+  "method": "fixed_ivr",
+  "seed": 157,
+  "round": 15,
+  "active_labels": 813,
+  "labeled_ids_hash": "e0348518e5f559d01bab204635d820be38f52e196bc26b6f27d35daa2e55f6af",
+  "pool_ids_hash": "6a26fec9f1e0946e7d0117c03a4dd44d5a10f692428051cb996255eb66933e8c",
+  "test_truth_access_count": 0,
+  "source_origin": "gradient_ivr32",
+  "source_receipt_sha256": "888f1292a61e41e6c215259482aeeef5fda73d2b491e57f5e78fe13ac825baed",
+  "checkpoint_sha256": "badfb38abb10e7fde6c4a33c9b5ef7ef3a92a4bbfba9067ab5390682b84c3316",
+  "checkpoint_state_hash": "fea0f7f78075fed6d1831b63890dd9d5a3eebdc0b0c2de5129ce44abceda8533",
+  "target_scales": {
+    "V1": 6.502957820892334,
+    "V2": 13.158523559570312
+  },
+  "training": {
+    "model_variant": "qgeognn_v2",
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "batch_size": 2048,
+    "maximum_epochs": 1000,
+    "patience": 100,
+    "shuffle": "deterministic_each_epoch",
+    "loss_weights": {
+      "V1": 1.0,
+      "V2": 1.0
+    },
+    "checkpoint_selection": "validation_combined_normalized_rmse",
+    "test_during_training": false,
+    "architecture_changed": false,
+    "head_changed": false,
+    "condition_branch_changed": false,
+    "seed": 3000174,
+    "outer_seed": 157,
+    "cpu_threads": 2,
+    "split_sha256": "04c95c597835cc930f318d0f05177f274aec3112212ea39ab6ab62472cab5969"
+  },
+  "context_hash": "c14e21b9013951b113bb6982f623fd526c5bcda54b9b207f9110b87a62f66871",
+  "options": {}
+}

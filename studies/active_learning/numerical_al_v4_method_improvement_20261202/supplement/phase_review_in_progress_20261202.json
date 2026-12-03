@@ -1,0 +1,52 @@
+{
+  "phases": {
+    "A": {
+      "status": "RUNNING",
+      "main_fits": 28,
+      "expected_main_fits": 120,
+      "utc": "2026-12-02T13:46:08.909588+00:00",
+      "gpu_uuid": "GPU-96f867df-160e-9c31-0c4c-de29195f6d70",
+      "failures": {},
+      "status_sha256": "35b52329b841921d1fb5f7da412fcb553e5705eaf0b947deec818c453ce8f4ac",
+      "completion_verified": false,
+      "contract_sha256": "96e6fcbbfb3b597306c0fe733c9da78346f876aad7b111e9688114c7e62952e6"
+    },
+    "B": {
+      "status": "QUEUED_OR_UNAVAILABLE",
+      "main_fits": 0
+    },
+    "D": {
+      "status": "QUEUED_OR_UNAVAILABLE",
+      "main_fits": 0
+    }
+  },
+  "reviewable_phases": [],
+  "comparisons": [],
+  "joint_review_ready": false,
+  "phase_c": "HOLD",
+  "phase_e": "HOLD",
+  "frozen_config_sha256": "46923b2f684190ada69c3eb256a44ed2c3a9fa9173c0fc51d83fa3e900e8bb92",
+  "frozen_advance_thresholds": {
+    "performance_aulc_improvement_min": 0.01,
+    "performance_seed_wins_min": 4,
+    "efficiency_aulc_worsening_max": 0.01,
+    "efficiency_pipeline_savings_min": 0.3,
+    "endpoint_relative_worsening_max": 0.01,
+    "per_seed_nrmse_relative_worsening_max": 0.03,
+    "local_response_mae_relative_worsening_max": 0.05,
+    "late_window": [
+      813,
+      909
+    ],
+    "thresholds": [
+      0.6,
+      0.55,
+      0.5,
+      0.45
+    ]
+  },
+  "model_training": 0,
+  "label_reveal": 0,
+  "paid_llm_calls": 0,
+  "test_truth_access": 0
+}

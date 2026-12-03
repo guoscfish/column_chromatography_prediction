@@ -8,17 +8,17 @@
 | 冻结重放 | 50/50 历史 Gradient-IVR / Core-set 状态与 180/180 Fixed Chemical 批次有序精确复现。最终 FL 实现 50/50 个状态的 Current-U 与 U0 B32 对齐。 |
 | GPU 资格 | 当前物理 A100 在五个 Random L685 复拟上全部通过，tensor-state 全部一致。 |
 | PureLLM | 5 个 L1485 轨迹，185 个 checkpoint，180 个接受批次。7 种方法共 1,260 个统一行为记录，五批 Phase D 输入已封存。 |
-| Phase A | 2026-12-02 21:46 的最后一个已取得状态回执记录 28/120 个主拟合。 |
-| Phase B | 10/10 个 L813 anchor 通过；75 次主拟合排在 A 后，由同一物理 GPU 串行执行。 |
-| Phase D | 五个真实首批已验证，五次重放拟合排在 B 后。 |
-| Phase C、E | 等预注册的同卡效果与概率资格。 |
+| Phase A | L333–525 的 20 条轨迹完成 120/120 次新拟合。北京时间 12 月 3 日 01:37 封存。 |
+| Phase B | L813–909 的 25 条轨迹完成 75/75 次新拟合，05:12 封存。 |
+| Phase D | 五条 PureLLM 真实首批重放完成 5/5 次新拟合，05:20 封存。 |
+| Phase C、E | 封存复核记录两阶段均为 Hold。 |
 
-GPFS 根为 `/1/column_chromatography_prediction/numerical_al_v4_method_improvement_20261202`。后台 launcher PID 为 `2236`，阶段 A worker PID 为 `2384`。最新状态来自 `paired_runs/<UUID>/phase_A/status.json`，执行日志为 `paired_launcher.log`。作业与 SSH 会话独立。当前容器没有公开剩余租期。历史 IVR 每轮采集的实测中位数约 313 秒，完整配对需要数小时。
+GPFS 根为 `/1/column_chromatography_prediction/numerical_al_v4_method_improvement_20261202`。三个阶段的回执均为 COMPLETE，失败计数为零，物理卡为 `GPU-96f867df-160e-9c31-0c4c-de29195f6d70`。[阶段 A](receipts/completed_v4/phase_A/complete.json) · [阶段 B](receipts/completed_v4/phase_B/complete.json) · [阶段 D](receipts/completed_v4/phase_D/complete.json)
 
 首次硬件预检读取到不同散列的旧 release，首次 Stage A 离线重放也遇到两种 L/U 哈希口径。两项均在 V4 中改为与归档精确绑定的入口后恢复。资格回执与重放结果由后续独立成功作业产生。作业错误和重试日志存于各自 GPFS 运行目录。[配置](FROZEN_CONFIG.json) · [本地运行快照](receipts/phase_A_status.json)
 
 ## 2026-12-03 归档核对
 
-原 EIT SSH 端口关闭连接，两个已配置的备用入口均未通过已有主机指纹校验。归档以最后一次可验证的运行状态为准。Phase A 的回执显示 28/120，当时 Phase B/D 仍在原队列。A/B/D 最终完成回执尚未取得。正式训练结果页保留 12 月 2 日 20:59 已导出的真实逐轮快照，未将后续状态计数当作指标或配对结果。Phase C/E 继续 Hold。[最新已保存状态](supplement/phase_review.json) · [阶段结果](RESULTS.md)
+晚间从 GPFS 取得的完成快照包含 50 份起点回执、250 份拟合回执、200 对选择和揭示回执、420 个导出的 latent 和 L/U 数组，以及各阶段的合同、状态和完成回执。逐轮表的 250 个拟合散列与回执一致，全部 200 个 B32 的有序 ID 与选择回执一致。Phase D 的五个 B32 与事前封存输入逐一相符。[运行证据](receipts/completed_v4/) · [预封存首批](PURELLM_PHASE_D_BATCHES.json) · [最终复核](supplement/phase_review.json)
 
-`DELIVERY_RECEIPT.json` 记录补充机制工作之前的初版交付。后续研究文档和计算见 [补充台账](SUPPLEMENT_COMPUTE_LEDGER.json)。
+首版交付和早期进度保存在 [初版交付回执](DELIVERY_RECEIPT.json)、[早期计算台账](receipts/compute_snapshot_20261202T2059_CST.json) 和 [早期补充复核](supplement/phase_review_in_progress_20261202.json)。[最终结果](RESULTS.md) · [完成台账](COMPUTE_LEDGER.json) · [补充计算台账](SUPPLEMENT_COMPUTE_LEDGER.json)

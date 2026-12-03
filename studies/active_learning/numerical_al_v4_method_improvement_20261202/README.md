@@ -7,6 +7,13 @@
 - [硬件资格](HARDWARE_COMPATIBILITY.md) · [冻结状态诊断](FROZEN_STATE_DIAGNOSTICS.md) · [后验资格](POSTERIOR_QUALIFICATION.md)
 - [PureLLM 行为](PURELLM_BEHAVIOR_ANALYSIS.md) · [机制分析](MECHANISM_ANALYSIS.md)
 
+Phase A/B/D 已完成 120/75/5 次新拟合。完成回执、逐轮指标、九组五 seed 复核及图表见 [阶段结果](RESULTS.md)。从本目录可直接复核归档数据。
+
+```bash
+python supplement_phase_review.py --run-snapshot receipts/completed_v4 --analysis results --output /tmp/v4_phase_review.json
+cmp /tmp/v4_phase_review.json supplement/phase_review.json
+```
+
 ## 复现
 
 在仓库根目录用含 CUDA 科学包的 Python，离线诊断可用 CPU。用实际 V3、Stage A 和归档报告路径运行。冻结状态输出到独立目录。
