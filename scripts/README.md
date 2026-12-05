@@ -41,4 +41,23 @@
 - [退役登记](../docs/repository/RETIREMENTS.json)：一次性完成脚本的原路径、哈希、恢复提交与证据入口。
 - [分离清单](../docs/repository/RESEARCH_SCOPE.json)：此次迁移归档和文档合并去向。
 
+### 清理本地中间产物
+
+从仓库根目录运行下列命令预览范围。加 `--apply` 执行。两个脚本默认只处理超过七天的文件。
+
+```sh
+python3 scripts/clean_local_caches.py
+python3 scripts/clean_archived_free_cw.py
+```
+
+- 缓存清理只处理被 Git 忽略的 Python 缓存和 Finder 元数据。
+- Free-CW 清理核对已完成实验的 Git 归档散列，只处理路径和原始字节均匹配的本地传输回执。旧版成本报表依赖本地回执，重算前可运行 `python3 scripts/clean_archived_free_cw.py --restore` 恢复缺失文件。恢复依据归档记录的 `path` 和 `raw_utf8`，遇到已有同路径文件会跳过。 [Free-CW 归档](../reports/free_cw_final_20261112/README.md)
+
+完成的专题可以快进合入 `main` 后移除临时分支。旧 PureLLM A7/M2 完整实验使用归档标签 `archive/purellm-a7-final-20261130`，指向审计引用的原提交。
+
+```sh
+git fetch origin tag archive/purellm-a7-final-20261130
+git show archive/purellm-a7-final-20261130:reports/purellm_a7_final_20261130/README.md
+```
+
 复现旧研究使用原提交的独立工作副本和独立输出；不要把旧脚本直接复制进活跃流程。目录约定与产物保留规则统一见[仓库指南](../docs/README.md)。
