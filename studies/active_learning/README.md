@@ -6,6 +6,7 @@
 
 | 研究 | 完成情况 |
 | --- | --- |
+| [PureLLM 协议与 IVR 替换审计](../../research/purellm_protocol_value_audit_20261205/README.md) | 五个共同 seed 的 L333–493 配对曲线、实发协议核对及同状态替换结果。 |
 | [NoCW 与 CW-gradient LCMD32](nocw_vs_cw_lcmd_five_to1485_20261112/README.md) | 两臂各五条轨迹完成至 L1485。[配对结果](nocw_vs_cw_lcmd_five_to1485_20261112/reports/paired_summary.json)和[验收记录](nocw_vs_cw_lcmd_five_to1485_20261112/reports/final_export_acceptance_20261116.json)已归档。 |
 | [CW-visible Free32](../../reports/free_cw_final_20261112/README.md) | Sol 6.1 / xhigh 五条轨迹完成至 L1485，附逐种子配对曲线和原始回执。 |
 | [EPIG v2 与 IVR](epig_prediction_oriented_v2_20261117/RESULTS.md) | 两臂各五条轨迹完成至 L1005。探索性验证中 EPIG 的全程平均 AULC 较低，原概率资格门槛仍未通过。 |

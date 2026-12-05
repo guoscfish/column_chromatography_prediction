@@ -1,0 +1,3073 @@
+{
+  "old_round_0": {
+    "wire_header_keys": [
+      "seed",
+      "round",
+      "selection_count",
+      "layout",
+      "candidate_count",
+      "observed_count",
+      "compression",
+      "memory",
+      "condition_constants",
+      "reagent_columns",
+      "reagents",
+      "wire_schema",
+      "condition_columns",
+      "original_condition_columns",
+      "original_table_columns",
+      "numeric_condition_strings",
+      "ea_fraction_by_ratio",
+      "descriptor_columns",
+      "molecules",
+      "row_constants",
+      "group_columns",
+      "table_columns",
+      "derived",
+      "source_compression",
+      "feature_precision",
+      "crossing_guard"
+    ],
+    "condition_columns": [
+      "PE/EA",
+      "density",
+      "sample_volume",
+      "loading_solvent",
+      "loading_solvent_volume",
+      "flow",
+      "reagent_index"
+    ],
+    "numeric_condition_strings": [
+      "density",
+      "sample_volume",
+      "loading_solvent_volume",
+      "flow"
+    ],
+    "table_columns": {
+      "observed": [
+        "id",
+        "conditions",
+        "V1_ml",
+        "V2_ml"
+      ],
+      "candidates": [
+        "id",
+        "conditions",
+        "V1_quantile_width_ml",
+        "V2_quantile_width_ml",
+        "condition_novelty",
+        "pred_V1_q10_ml",
+        "pred_V1_q50_ml",
+        "pred_V1_q90_ml",
+        "pred_V2_q10_ml",
+        "pred_V2_q50_ml",
+        "pred_V2_q90_ml"
+      ]
+    },
+    "reagent_columns": [
+      "CAS",
+      "name",
+      "purity_raw",
+      "purity_fraction",
+      "purity_kind"
+    ],
+    "descriptor_columns": [
+      "HBA",
+      "HBD",
+      "LogP",
+      "MW_g_mol",
+      "TPSA_A2"
+    ],
+    "memory_fields": [
+      "mode",
+      "latest_feedback",
+      "previous_feedback_interpretation",
+      "hypotheses",
+      "archived_hypotheses"
+    ],
+    "derived": {
+      "observed": [
+        "loading_amount_mg"
+      ],
+      "candidates": [
+        "loading_amount_mg"
+      ]
+    },
+    "row_constant_keys": {
+      "observed": [
+        "condition_novelty",
+        "max_similarity_to_observed",
+        "molecule_novelty",
+        "record_kind"
+      ],
+      "candidates": []
+    },
+    "group_columns": {
+      "observed": [],
+      "candidates": [
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ]
+    }
+  },
+  "new_round_0": {
+    "wire_header_keys": [
+      "wire_schema",
+      "feature_precision",
+      "crossing_guard",
+      "seed",
+      "round",
+      "selection_count",
+      "candidate_count",
+      "observed_count",
+      "initial_L333_scales_ml",
+      "condition_columns",
+      "condition_units",
+      "numeric_condition_strings",
+      "condition_constants",
+      "ea_fraction_by_ratio",
+      "reagent_columns",
+      "reagents",
+      "descriptor_columns",
+      "descriptor_units",
+      "table_columns",
+      "column_units",
+      "molecules",
+      "memory"
+    ],
+    "condition_columns": [
+      "PE/EA",
+      "density",
+      "sample_volume",
+      "loading_solvent",
+      "loading_solvent_volume",
+      "flow",
+      "reagent_index"
+    ],
+    "numeric_condition_strings": [
+      "density",
+      "sample_volume",
+      "loading_solvent_volume",
+      "flow"
+    ],
+    "table_columns": {
+      "observed": [
+        "id",
+        "conditions",
+        "V1_ml",
+        "V2_ml",
+        "record_kind",
+        "premeasurement_prediction_V1_ml",
+        "premeasurement_prediction_V2_ml",
+        "premeasurement_error_V1_ml",
+        "premeasurement_error_V2_ml",
+        "acquisition_round",
+        "historical_abs_error_ml",
+        "condition_novelty",
+        "molecule_novelty",
+        "max_similarity_to_observed",
+        "loading_amount_mg"
+      ],
+      "candidates": [
+        "id",
+        "conditions",
+        "pred_V1_q10_ml",
+        "pred_V1_q50_ml",
+        "pred_V1_q90_ml",
+        "pred_V2_q10_ml",
+        "pred_V2_q50_ml",
+        "pred_V2_q90_ml",
+        "V1_quantile_width_ml",
+        "V2_quantile_width_ml",
+        "condition_novelty",
+        "molecule_novelty",
+        "max_similarity_to_observed",
+        "loading_amount_mg"
+      ]
+    },
+    "reagent_columns": [
+      "CAS",
+      "name",
+      "purity_raw",
+      "purity_fraction",
+      "purity_kind"
+    ],
+    "descriptor_columns": [
+      "HBA",
+      "HBD",
+      "LogP",
+      "MW_g_mol",
+      "TPSA_A2"
+    ],
+    "memory_fields": [
+      "mode",
+      "latest_feedback_ids",
+      "previous_feedback_interpretation",
+      "hypotheses",
+      "archived_hypotheses"
+    ],
+    "derived": null,
+    "row_constant_keys": {},
+    "group_columns": null
+  },
+  "old_round_1": {
+    "wire_header_keys": [
+      "seed",
+      "round",
+      "selection_count",
+      "layout",
+      "candidate_count",
+      "observed_count",
+      "compression",
+      "memory",
+      "condition_constants",
+      "reagent_columns",
+      "reagents",
+      "wire_schema",
+      "condition_columns",
+      "original_condition_columns",
+      "original_table_columns",
+      "numeric_condition_strings",
+      "ea_fraction_by_ratio",
+      "descriptor_columns",
+      "molecules",
+      "row_constants",
+      "group_columns",
+      "table_columns",
+      "derived",
+      "source_compression",
+      "feature_precision",
+      "crossing_guard"
+    ],
+    "condition_columns": [
+      "PE/EA",
+      "density",
+      "sample_volume",
+      "loading_solvent",
+      "loading_solvent_volume",
+      "flow",
+      "reagent_index"
+    ],
+    "numeric_condition_strings": [
+      "density",
+      "sample_volume",
+      "loading_solvent_volume",
+      "flow"
+    ],
+    "table_columns": {
+      "observed": [
+        "id",
+        "conditions",
+        "V1_ml",
+        "V2_ml",
+        "acquisition_round",
+        "historical_abs_error_ml",
+        "premeasurement_error_V1_ml",
+        "premeasurement_error_V2_ml",
+        "premeasurement_prediction_V1_ml",
+        "premeasurement_prediction_V2_ml",
+        "record_kind"
+      ],
+      "candidates": [
+        "id",
+        "conditions",
+        "V1_quantile_width_ml",
+        "V2_quantile_width_ml",
+        "condition_novelty",
+        "pred_V1_q50_ml",
+        "pred_V1_q90_ml",
+        "pred_V2_q10_ml",
+        "pred_V2_q50_ml",
+        "pred_V2_q90_ml"
+      ]
+    },
+    "reagent_columns": [
+      "CAS",
+      "name",
+      "purity_raw",
+      "purity_fraction",
+      "purity_kind"
+    ],
+    "descriptor_columns": [
+      "HBA",
+      "HBD",
+      "LogP",
+      "MW_g_mol",
+      "TPSA_A2"
+    ],
+    "memory_fields": [
+      "mode",
+      "latest_feedback",
+      "previous_feedback_interpretation",
+      "hypotheses",
+      "archived_hypotheses"
+    ],
+    "derived": {
+      "observed": [
+        "loading_amount_mg"
+      ],
+      "candidates": [
+        "loading_amount_mg"
+      ]
+    },
+    "row_constant_keys": {
+      "observed": [
+        "condition_novelty",
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ],
+      "candidates": [
+        "pred_V1_q10_ml"
+      ]
+    },
+    "group_columns": {
+      "observed": [],
+      "candidates": [
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ]
+    }
+  },
+  "new_round_1": {
+    "wire_header_keys": [
+      "wire_schema",
+      "feature_precision",
+      "crossing_guard",
+      "seed",
+      "round",
+      "selection_count",
+      "candidate_count",
+      "observed_count",
+      "initial_L333_scales_ml",
+      "condition_columns",
+      "condition_units",
+      "numeric_condition_strings",
+      "condition_constants",
+      "ea_fraction_by_ratio",
+      "reagent_columns",
+      "reagents",
+      "descriptor_columns",
+      "descriptor_units",
+      "table_columns",
+      "column_units",
+      "molecules",
+      "memory"
+    ],
+    "condition_columns": [
+      "PE/EA",
+      "density",
+      "sample_volume",
+      "loading_solvent",
+      "loading_solvent_volume",
+      "flow",
+      "reagent_index"
+    ],
+    "numeric_condition_strings": [
+      "density",
+      "sample_volume",
+      "loading_solvent_volume",
+      "flow"
+    ],
+    "table_columns": {
+      "observed": [
+        "id",
+        "conditions",
+        "V1_ml",
+        "V2_ml",
+        "record_kind",
+        "premeasurement_prediction_V1_ml",
+        "premeasurement_prediction_V2_ml",
+        "premeasurement_error_V1_ml",
+        "premeasurement_error_V2_ml",
+        "acquisition_round",
+        "historical_abs_error_ml",
+        "condition_novelty",
+        "molecule_novelty",
+        "max_similarity_to_observed",
+        "loading_amount_mg"
+      ],
+      "candidates": [
+        "id",
+        "conditions",
+        "pred_V1_q10_ml",
+        "pred_V1_q50_ml",
+        "pred_V1_q90_ml",
+        "pred_V2_q10_ml",
+        "pred_V2_q50_ml",
+        "pred_V2_q90_ml",
+        "V1_quantile_width_ml",
+        "V2_quantile_width_ml",
+        "condition_novelty",
+        "molecule_novelty",
+        "max_similarity_to_observed",
+        "loading_amount_mg"
+      ]
+    },
+    "reagent_columns": [
+      "CAS",
+      "name",
+      "purity_raw",
+      "purity_fraction",
+      "purity_kind"
+    ],
+    "descriptor_columns": [
+      "HBA",
+      "HBD",
+      "LogP",
+      "MW_g_mol",
+      "TPSA_A2"
+    ],
+    "memory_fields": [
+      "mode",
+      "latest_feedback_ids",
+      "previous_feedback_interpretation",
+      "hypotheses",
+      "archived_hypotheses"
+    ],
+    "derived": null,
+    "row_constant_keys": {},
+    "group_columns": null
+  },
+  "old_round_2": {
+    "wire_header_keys": [
+      "seed",
+      "round",
+      "selection_count",
+      "layout",
+      "candidate_count",
+      "observed_count",
+      "compression",
+      "memory",
+      "condition_constants",
+      "reagent_columns",
+      "reagents",
+      "wire_schema",
+      "condition_columns",
+      "original_condition_columns",
+      "original_table_columns",
+      "numeric_condition_strings",
+      "ea_fraction_by_ratio",
+      "descriptor_columns",
+      "molecules",
+      "row_constants",
+      "group_columns",
+      "table_columns",
+      "derived",
+      "source_compression",
+      "feature_precision",
+      "crossing_guard"
+    ],
+    "condition_columns": [
+      "PE/EA",
+      "density",
+      "sample_volume",
+      "loading_solvent",
+      "loading_solvent_volume",
+      "flow",
+      "reagent_index"
+    ],
+    "numeric_condition_strings": [
+      "density",
+      "sample_volume",
+      "loading_solvent_volume",
+      "flow"
+    ],
+    "table_columns": {
+      "observed": [
+        "id",
+        "conditions",
+        "V1_ml",
+        "V2_ml",
+        "acquisition_round",
+        "historical_abs_error_ml",
+        "premeasurement_error_V1_ml",
+        "premeasurement_error_V2_ml",
+        "premeasurement_prediction_V1_ml",
+        "premeasurement_prediction_V2_ml",
+        "record_kind"
+      ],
+      "candidates": [
+        "id",
+        "conditions",
+        "V1_quantile_width_ml",
+        "V2_quantile_width_ml",
+        "condition_novelty",
+        "pred_V1_q50_ml",
+        "pred_V1_q90_ml",
+        "pred_V2_q10_ml",
+        "pred_V2_q50_ml",
+        "pred_V2_q90_ml"
+      ]
+    },
+    "reagent_columns": [
+      "CAS",
+      "name",
+      "purity_raw",
+      "purity_fraction",
+      "purity_kind"
+    ],
+    "descriptor_columns": [
+      "HBA",
+      "HBD",
+      "LogP",
+      "MW_g_mol",
+      "TPSA_A2"
+    ],
+    "memory_fields": [
+      "mode",
+      "latest_feedback",
+      "previous_feedback_interpretation",
+      "hypotheses",
+      "archived_hypotheses"
+    ],
+    "derived": {
+      "observed": [
+        "loading_amount_mg"
+      ],
+      "candidates": [
+        "loading_amount_mg"
+      ]
+    },
+    "row_constant_keys": {
+      "observed": [
+        "condition_novelty",
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ],
+      "candidates": [
+        "pred_V1_q10_ml"
+      ]
+    },
+    "group_columns": {
+      "observed": [],
+      "candidates": [
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ]
+    }
+  },
+  "new_round_2": {
+    "wire_header_keys": [
+      "wire_schema",
+      "feature_precision",
+      "crossing_guard",
+      "seed",
+      "round",
+      "selection_count",
+      "candidate_count",
+      "observed_count",
+      "initial_L333_scales_ml",
+      "condition_columns",
+      "condition_units",
+      "numeric_condition_strings",
+      "condition_constants",
+      "ea_fraction_by_ratio",
+      "reagent_columns",
+      "reagents",
+      "descriptor_columns",
+      "descriptor_units",
+      "table_columns",
+      "column_units",
+      "molecules",
+      "memory"
+    ],
+    "condition_columns": [
+      "PE/EA",
+      "density",
+      "sample_volume",
+      "loading_solvent",
+      "loading_solvent_volume",
+      "flow",
+      "reagent_index"
+    ],
+    "numeric_condition_strings": [
+      "density",
+      "sample_volume",
+      "loading_solvent_volume",
+      "flow"
+    ],
+    "table_columns": {
+      "observed": [
+        "id",
+        "conditions",
+        "V1_ml",
+        "V2_ml",
+        "record_kind",
+        "premeasurement_prediction_V1_ml",
+        "premeasurement_prediction_V2_ml",
+        "premeasurement_error_V1_ml",
+        "premeasurement_error_V2_ml",
+        "acquisition_round",
+        "historical_abs_error_ml",
+        "condition_novelty",
+        "molecule_novelty",
+        "max_similarity_to_observed",
+        "loading_amount_mg"
+      ],
+      "candidates": [
+        "id",
+        "conditions",
+        "pred_V1_q10_ml",
+        "pred_V1_q50_ml",
+        "pred_V1_q90_ml",
+        "pred_V2_q10_ml",
+        "pred_V2_q50_ml",
+        "pred_V2_q90_ml",
+        "V1_quantile_width_ml",
+        "V2_quantile_width_ml",
+        "condition_novelty",
+        "molecule_novelty",
+        "max_similarity_to_observed",
+        "loading_amount_mg"
+      ]
+    },
+    "reagent_columns": [
+      "CAS",
+      "name",
+      "purity_raw",
+      "purity_fraction",
+      "purity_kind"
+    ],
+    "descriptor_columns": [
+      "HBA",
+      "HBD",
+      "LogP",
+      "MW_g_mol",
+      "TPSA_A2"
+    ],
+    "memory_fields": [
+      "mode",
+      "latest_feedback_ids",
+      "previous_feedback_interpretation",
+      "hypotheses",
+      "archived_hypotheses"
+    ],
+    "derived": null,
+    "row_constant_keys": {},
+    "group_columns": null
+  },
+  "old_round_3": {
+    "wire_header_keys": [
+      "seed",
+      "round",
+      "selection_count",
+      "layout",
+      "candidate_count",
+      "observed_count",
+      "compression",
+      "memory",
+      "condition_constants",
+      "reagent_columns",
+      "reagents",
+      "wire_schema",
+      "condition_columns",
+      "original_condition_columns",
+      "original_table_columns",
+      "numeric_condition_strings",
+      "ea_fraction_by_ratio",
+      "descriptor_columns",
+      "molecules",
+      "row_constants",
+      "group_columns",
+      "table_columns",
+      "derived",
+      "source_compression",
+      "feature_precision",
+      "crossing_guard"
+    ],
+    "condition_columns": [
+      "PE/EA",
+      "density",
+      "sample_volume",
+      "loading_solvent",
+      "loading_solvent_volume",
+      "flow",
+      "reagent_index"
+    ],
+    "numeric_condition_strings": [
+      "density",
+      "sample_volume",
+      "loading_solvent_volume",
+      "flow"
+    ],
+    "table_columns": {
+      "observed": [
+        "id",
+        "conditions",
+        "V1_ml",
+        "V2_ml",
+        "acquisition_round",
+        "historical_abs_error_ml",
+        "premeasurement_error_V1_ml",
+        "premeasurement_error_V2_ml",
+        "premeasurement_prediction_V1_ml",
+        "premeasurement_prediction_V2_ml",
+        "record_kind"
+      ],
+      "candidates": [
+        "id",
+        "conditions",
+        "V1_quantile_width_ml",
+        "V2_quantile_width_ml",
+        "condition_novelty",
+        "pred_V1_q50_ml",
+        "pred_V1_q90_ml",
+        "pred_V2_q10_ml",
+        "pred_V2_q50_ml",
+        "pred_V2_q90_ml"
+      ]
+    },
+    "reagent_columns": [
+      "CAS",
+      "name",
+      "purity_raw",
+      "purity_fraction",
+      "purity_kind"
+    ],
+    "descriptor_columns": [
+      "HBA",
+      "HBD",
+      "LogP",
+      "MW_g_mol",
+      "TPSA_A2"
+    ],
+    "memory_fields": [
+      "mode",
+      "latest_feedback",
+      "previous_feedback_interpretation",
+      "hypotheses",
+      "archived_hypotheses"
+    ],
+    "derived": {
+      "observed": [
+        "loading_amount_mg"
+      ],
+      "candidates": [
+        "loading_amount_mg"
+      ]
+    },
+    "row_constant_keys": {
+      "observed": [
+        "condition_novelty",
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ],
+      "candidates": [
+        "pred_V1_q10_ml"
+      ]
+    },
+    "group_columns": {
+      "observed": [],
+      "candidates": [
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ]
+    }
+  },
+  "new_round_3": {
+    "wire_header_keys": [
+      "wire_schema",
+      "feature_precision",
+      "crossing_guard",
+      "seed",
+      "round",
+      "selection_count",
+      "candidate_count",
+      "observed_count",
+      "initial_L333_scales_ml",
+      "condition_columns",
+      "condition_units",
+      "numeric_condition_strings",
+      "condition_constants",
+      "ea_fraction_by_ratio",
+      "reagent_columns",
+      "reagents",
+      "descriptor_columns",
+      "descriptor_units",
+      "table_columns",
+      "column_units",
+      "molecules",
+      "memory"
+    ],
+    "condition_columns": [
+      "PE/EA",
+      "density",
+      "sample_volume",
+      "loading_solvent",
+      "loading_solvent_volume",
+      "flow",
+      "reagent_index"
+    ],
+    "numeric_condition_strings": [
+      "density",
+      "sample_volume",
+      "loading_solvent_volume",
+      "flow"
+    ],
+    "table_columns": {
+      "observed": [
+        "id",
+        "conditions",
+        "V1_ml",
+        "V2_ml",
+        "record_kind",
+        "premeasurement_prediction_V1_ml",
+        "premeasurement_prediction_V2_ml",
+        "premeasurement_error_V1_ml",
+        "premeasurement_error_V2_ml",
+        "acquisition_round",
+        "historical_abs_error_ml",
+        "condition_novelty",
+        "molecule_novelty",
+        "max_similarity_to_observed",
+        "loading_amount_mg"
+      ],
+      "candidates": [
+        "id",
+        "conditions",
+        "pred_V1_q10_ml",
+        "pred_V1_q50_ml",
+        "pred_V1_q90_ml",
+        "pred_V2_q10_ml",
+        "pred_V2_q50_ml",
+        "pred_V2_q90_ml",
+        "V1_quantile_width_ml",
+        "V2_quantile_width_ml",
+        "condition_novelty",
+        "molecule_novelty",
+        "max_similarity_to_observed",
+        "loading_amount_mg"
+      ]
+    },
+    "reagent_columns": [
+      "CAS",
+      "name",
+      "purity_raw",
+      "purity_fraction",
+      "purity_kind"
+    ],
+    "descriptor_columns": [
+      "HBA",
+      "HBD",
+      "LogP",
+      "MW_g_mol",
+      "TPSA_A2"
+    ],
+    "memory_fields": [
+      "mode",
+      "latest_feedback_ids",
+      "previous_feedback_interpretation",
+      "hypotheses",
+      "archived_hypotheses"
+    ],
+    "derived": null,
+    "row_constant_keys": {},
+    "group_columns": null
+  },
+  "old_round_4": {
+    "wire_header_keys": [
+      "seed",
+      "round",
+      "selection_count",
+      "layout",
+      "candidate_count",
+      "observed_count",
+      "compression",
+      "memory",
+      "condition_constants",
+      "reagent_columns",
+      "reagents",
+      "wire_schema",
+      "condition_columns",
+      "original_condition_columns",
+      "original_table_columns",
+      "numeric_condition_strings",
+      "ea_fraction_by_ratio",
+      "descriptor_columns",
+      "molecules",
+      "row_constants",
+      "group_columns",
+      "table_columns",
+      "derived",
+      "source_compression",
+      "feature_precision",
+      "crossing_guard"
+    ],
+    "condition_columns": [
+      "PE/EA",
+      "density",
+      "sample_volume",
+      "loading_solvent",
+      "loading_solvent_volume",
+      "flow",
+      "reagent_index"
+    ],
+    "numeric_condition_strings": [
+      "density",
+      "sample_volume",
+      "loading_solvent_volume",
+      "flow"
+    ],
+    "table_columns": {
+      "observed": [
+        "id",
+        "conditions",
+        "V1_ml",
+        "V2_ml",
+        "acquisition_round",
+        "historical_abs_error_ml",
+        "premeasurement_error_V1_ml",
+        "premeasurement_error_V2_ml",
+        "premeasurement_prediction_V1_ml",
+        "premeasurement_prediction_V2_ml",
+        "record_kind"
+      ],
+      "candidates": [
+        "id",
+        "conditions",
+        "V1_quantile_width_ml",
+        "V2_quantile_width_ml",
+        "condition_novelty",
+        "pred_V1_q50_ml",
+        "pred_V1_q90_ml",
+        "pred_V2_q10_ml",
+        "pred_V2_q50_ml",
+        "pred_V2_q90_ml"
+      ]
+    },
+    "reagent_columns": [
+      "CAS",
+      "name",
+      "purity_raw",
+      "purity_fraction",
+      "purity_kind"
+    ],
+    "descriptor_columns": [
+      "HBA",
+      "HBD",
+      "LogP",
+      "MW_g_mol",
+      "TPSA_A2"
+    ],
+    "memory_fields": [
+      "mode",
+      "latest_feedback",
+      "previous_feedback_interpretation",
+      "hypotheses",
+      "archived_hypotheses"
+    ],
+    "derived": {
+      "observed": [
+        "loading_amount_mg"
+      ],
+      "candidates": [
+        "loading_amount_mg"
+      ]
+    },
+    "row_constant_keys": {
+      "observed": [
+        "condition_novelty",
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ],
+      "candidates": [
+        "pred_V1_q10_ml"
+      ]
+    },
+    "group_columns": {
+      "observed": [],
+      "candidates": [
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ]
+    }
+  },
+  "new_round_4": {
+    "wire_header_keys": [
+      "wire_schema",
+      "feature_precision",
+      "crossing_guard",
+      "seed",
+      "round",
+      "selection_count",
+      "candidate_count",
+      "observed_count",
+      "initial_L333_scales_ml",
+      "condition_columns",
+      "condition_units",
+      "numeric_condition_strings",
+      "condition_constants",
+      "ea_fraction_by_ratio",
+      "reagent_columns",
+      "reagents",
+      "descriptor_columns",
+      "descriptor_units",
+      "table_columns",
+      "column_units",
+      "molecules",
+      "memory"
+    ],
+    "condition_columns": [
+      "PE/EA",
+      "density",
+      "sample_volume",
+      "loading_solvent",
+      "loading_solvent_volume",
+      "flow",
+      "reagent_index"
+    ],
+    "numeric_condition_strings": [
+      "density",
+      "sample_volume",
+      "loading_solvent_volume",
+      "flow"
+    ],
+    "table_columns": {
+      "observed": [
+        "id",
+        "conditions",
+        "V1_ml",
+        "V2_ml",
+        "record_kind",
+        "premeasurement_prediction_V1_ml",
+        "premeasurement_prediction_V2_ml",
+        "premeasurement_error_V1_ml",
+        "premeasurement_error_V2_ml",
+        "acquisition_round",
+        "historical_abs_error_ml",
+        "condition_novelty",
+        "molecule_novelty",
+        "max_similarity_to_observed",
+        "loading_amount_mg"
+      ],
+      "candidates": [
+        "id",
+        "conditions",
+        "pred_V1_q10_ml",
+        "pred_V1_q50_ml",
+        "pred_V1_q90_ml",
+        "pred_V2_q10_ml",
+        "pred_V2_q50_ml",
+        "pred_V2_q90_ml",
+        "V1_quantile_width_ml",
+        "V2_quantile_width_ml",
+        "condition_novelty",
+        "molecule_novelty",
+        "max_similarity_to_observed",
+        "loading_amount_mg"
+      ]
+    },
+    "reagent_columns": [
+      "CAS",
+      "name",
+      "purity_raw",
+      "purity_fraction",
+      "purity_kind"
+    ],
+    "descriptor_columns": [
+      "HBA",
+      "HBD",
+      "LogP",
+      "MW_g_mol",
+      "TPSA_A2"
+    ],
+    "memory_fields": [
+      "mode",
+      "latest_feedback_ids",
+      "previous_feedback_interpretation",
+      "hypotheses",
+      "archived_hypotheses"
+    ],
+    "derived": null,
+    "row_constant_keys": {},
+    "group_columns": null
+  },
+  "old_round_0_seed_887": {
+    "wire_header_keys": [
+      "seed",
+      "round",
+      "selection_count",
+      "layout",
+      "candidate_count",
+      "observed_count",
+      "compression",
+      "memory",
+      "condition_constants",
+      "reagent_columns",
+      "reagents",
+      "wire_schema",
+      "condition_columns",
+      "original_condition_columns",
+      "original_table_columns",
+      "numeric_condition_strings",
+      "ea_fraction_by_ratio",
+      "descriptor_columns",
+      "molecules",
+      "row_constants",
+      "group_columns",
+      "table_columns",
+      "derived",
+      "source_compression",
+      "feature_precision",
+      "crossing_guard"
+    ],
+    "condition_columns": [
+      "PE/EA",
+      "density",
+      "sample_volume",
+      "loading_solvent",
+      "loading_solvent_volume",
+      "flow",
+      "reagent_index"
+    ],
+    "numeric_condition_strings": [
+      "density",
+      "sample_volume",
+      "loading_solvent_volume",
+      "flow"
+    ],
+    "table_columns": {
+      "observed": [
+        "id",
+        "conditions",
+        "V1_ml",
+        "V2_ml"
+      ],
+      "candidates": [
+        "id",
+        "conditions",
+        "V1_quantile_width_ml",
+        "V2_quantile_width_ml",
+        "condition_novelty",
+        "pred_V1_q10_ml",
+        "pred_V1_q50_ml",
+        "pred_V1_q90_ml",
+        "pred_V2_q50_ml",
+        "pred_V2_q90_ml"
+      ]
+    },
+    "reagent_columns": [
+      "CAS",
+      "name",
+      "purity_raw",
+      "purity_fraction",
+      "purity_kind"
+    ],
+    "descriptor_columns": [
+      "HBA",
+      "HBD",
+      "LogP",
+      "MW_g_mol",
+      "TPSA_A2"
+    ],
+    "memory_fields": [
+      "mode",
+      "latest_feedback",
+      "previous_feedback_interpretation",
+      "hypotheses",
+      "archived_hypotheses"
+    ],
+    "derived": {
+      "observed": [
+        "loading_amount_mg"
+      ],
+      "candidates": [
+        "loading_amount_mg"
+      ]
+    },
+    "row_constant_keys": {
+      "observed": [
+        "condition_novelty",
+        "max_similarity_to_observed",
+        "molecule_novelty",
+        "record_kind"
+      ],
+      "candidates": [
+        "pred_V2_q10_ml"
+      ]
+    },
+    "group_columns": {
+      "observed": [],
+      "candidates": [
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ]
+    }
+  },
+  "old_round_1_seed_887": {
+    "wire_header_keys": [
+      "seed",
+      "round",
+      "selection_count",
+      "layout",
+      "candidate_count",
+      "observed_count",
+      "compression",
+      "memory",
+      "condition_constants",
+      "reagent_columns",
+      "reagents",
+      "wire_schema",
+      "condition_columns",
+      "original_condition_columns",
+      "original_table_columns",
+      "numeric_condition_strings",
+      "ea_fraction_by_ratio",
+      "descriptor_columns",
+      "molecules",
+      "row_constants",
+      "group_columns",
+      "table_columns",
+      "derived",
+      "source_compression",
+      "feature_precision",
+      "crossing_guard"
+    ],
+    "condition_columns": [
+      "PE/EA",
+      "density",
+      "sample_volume",
+      "loading_solvent",
+      "loading_solvent_volume",
+      "flow",
+      "reagent_index"
+    ],
+    "numeric_condition_strings": [
+      "density",
+      "sample_volume",
+      "loading_solvent_volume",
+      "flow"
+    ],
+    "table_columns": {
+      "observed": [
+        "id",
+        "conditions",
+        "V1_ml",
+        "V2_ml",
+        "acquisition_round",
+        "historical_abs_error_ml",
+        "premeasurement_error_V1_ml",
+        "premeasurement_error_V2_ml",
+        "premeasurement_prediction_V1_ml",
+        "premeasurement_prediction_V2_ml",
+        "record_kind"
+      ],
+      "candidates": [
+        "id",
+        "conditions",
+        "V1_quantile_width_ml",
+        "V2_quantile_width_ml",
+        "condition_novelty",
+        "pred_V1_q10_ml",
+        "pred_V1_q50_ml",
+        "pred_V1_q90_ml",
+        "pred_V2_q50_ml",
+        "pred_V2_q90_ml"
+      ]
+    },
+    "reagent_columns": [
+      "CAS",
+      "name",
+      "purity_raw",
+      "purity_fraction",
+      "purity_kind"
+    ],
+    "descriptor_columns": [
+      "HBA",
+      "HBD",
+      "LogP",
+      "MW_g_mol",
+      "TPSA_A2"
+    ],
+    "memory_fields": [
+      "mode",
+      "latest_feedback",
+      "previous_feedback_interpretation",
+      "hypotheses",
+      "archived_hypotheses"
+    ],
+    "derived": {
+      "observed": [
+        "loading_amount_mg"
+      ],
+      "candidates": [
+        "loading_amount_mg"
+      ]
+    },
+    "row_constant_keys": {
+      "observed": [
+        "condition_novelty",
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ],
+      "candidates": [
+        "pred_V2_q10_ml"
+      ]
+    },
+    "group_columns": {
+      "observed": [],
+      "candidates": [
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ]
+    }
+  },
+  "old_round_2_seed_887": {
+    "wire_header_keys": [
+      "seed",
+      "round",
+      "selection_count",
+      "layout",
+      "candidate_count",
+      "observed_count",
+      "compression",
+      "memory",
+      "condition_constants",
+      "reagent_columns",
+      "reagents",
+      "wire_schema",
+      "condition_columns",
+      "original_condition_columns",
+      "original_table_columns",
+      "numeric_condition_strings",
+      "ea_fraction_by_ratio",
+      "descriptor_columns",
+      "molecules",
+      "row_constants",
+      "group_columns",
+      "table_columns",
+      "derived",
+      "source_compression",
+      "feature_precision",
+      "crossing_guard"
+    ],
+    "condition_columns": [
+      "PE/EA",
+      "density",
+      "sample_volume",
+      "loading_solvent",
+      "loading_solvent_volume",
+      "flow",
+      "reagent_index"
+    ],
+    "numeric_condition_strings": [
+      "density",
+      "sample_volume",
+      "loading_solvent_volume",
+      "flow"
+    ],
+    "table_columns": {
+      "observed": [
+        "id",
+        "conditions",
+        "V1_ml",
+        "V2_ml",
+        "acquisition_round",
+        "historical_abs_error_ml",
+        "premeasurement_error_V1_ml",
+        "premeasurement_error_V2_ml",
+        "premeasurement_prediction_V1_ml",
+        "premeasurement_prediction_V2_ml",
+        "record_kind"
+      ],
+      "candidates": [
+        "id",
+        "conditions",
+        "V1_quantile_width_ml",
+        "V2_quantile_width_ml",
+        "condition_novelty",
+        "pred_V1_q10_ml",
+        "pred_V1_q50_ml",
+        "pred_V1_q90_ml",
+        "pred_V2_q50_ml",
+        "pred_V2_q90_ml"
+      ]
+    },
+    "reagent_columns": [
+      "CAS",
+      "name",
+      "purity_raw",
+      "purity_fraction",
+      "purity_kind"
+    ],
+    "descriptor_columns": [
+      "HBA",
+      "HBD",
+      "LogP",
+      "MW_g_mol",
+      "TPSA_A2"
+    ],
+    "memory_fields": [
+      "mode",
+      "latest_feedback",
+      "previous_feedback_interpretation",
+      "hypotheses",
+      "archived_hypotheses"
+    ],
+    "derived": {
+      "observed": [
+        "loading_amount_mg"
+      ],
+      "candidates": [
+        "loading_amount_mg"
+      ]
+    },
+    "row_constant_keys": {
+      "observed": [
+        "condition_novelty",
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ],
+      "candidates": [
+        "pred_V2_q10_ml"
+      ]
+    },
+    "group_columns": {
+      "observed": [],
+      "candidates": [
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ]
+    }
+  },
+  "old_round_3_seed_887": {
+    "wire_header_keys": [
+      "seed",
+      "round",
+      "selection_count",
+      "layout",
+      "candidate_count",
+      "observed_count",
+      "compression",
+      "memory",
+      "condition_constants",
+      "reagent_columns",
+      "reagents",
+      "wire_schema",
+      "condition_columns",
+      "original_condition_columns",
+      "original_table_columns",
+      "numeric_condition_strings",
+      "ea_fraction_by_ratio",
+      "descriptor_columns",
+      "molecules",
+      "row_constants",
+      "group_columns",
+      "table_columns",
+      "derived",
+      "source_compression",
+      "feature_precision",
+      "crossing_guard"
+    ],
+    "condition_columns": [
+      "PE/EA",
+      "density",
+      "sample_volume",
+      "loading_solvent",
+      "loading_solvent_volume",
+      "flow",
+      "reagent_index"
+    ],
+    "numeric_condition_strings": [
+      "density",
+      "sample_volume",
+      "loading_solvent_volume",
+      "flow"
+    ],
+    "table_columns": {
+      "observed": [
+        "id",
+        "conditions",
+        "V1_ml",
+        "V2_ml",
+        "acquisition_round",
+        "historical_abs_error_ml",
+        "premeasurement_error_V1_ml",
+        "premeasurement_error_V2_ml",
+        "premeasurement_prediction_V1_ml",
+        "premeasurement_prediction_V2_ml",
+        "record_kind"
+      ],
+      "candidates": [
+        "id",
+        "conditions",
+        "V1_quantile_width_ml",
+        "V2_quantile_width_ml",
+        "condition_novelty",
+        "pred_V1_q10_ml",
+        "pred_V1_q50_ml",
+        "pred_V1_q90_ml",
+        "pred_V2_q50_ml",
+        "pred_V2_q90_ml"
+      ]
+    },
+    "reagent_columns": [
+      "CAS",
+      "name",
+      "purity_raw",
+      "purity_fraction",
+      "purity_kind"
+    ],
+    "descriptor_columns": [
+      "HBA",
+      "HBD",
+      "LogP",
+      "MW_g_mol",
+      "TPSA_A2"
+    ],
+    "memory_fields": [
+      "mode",
+      "latest_feedback",
+      "previous_feedback_interpretation",
+      "hypotheses",
+      "archived_hypotheses"
+    ],
+    "derived": {
+      "observed": [
+        "loading_amount_mg"
+      ],
+      "candidates": [
+        "loading_amount_mg"
+      ]
+    },
+    "row_constant_keys": {
+      "observed": [
+        "condition_novelty",
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ],
+      "candidates": [
+        "pred_V2_q10_ml"
+      ]
+    },
+    "group_columns": {
+      "observed": [],
+      "candidates": [
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ]
+    }
+  },
+  "old_round_4_seed_887": {
+    "wire_header_keys": [
+      "seed",
+      "round",
+      "selection_count",
+      "layout",
+      "candidate_count",
+      "observed_count",
+      "compression",
+      "memory",
+      "condition_constants",
+      "reagent_columns",
+      "reagents",
+      "wire_schema",
+      "condition_columns",
+      "original_condition_columns",
+      "original_table_columns",
+      "numeric_condition_strings",
+      "ea_fraction_by_ratio",
+      "descriptor_columns",
+      "molecules",
+      "row_constants",
+      "group_columns",
+      "table_columns",
+      "derived",
+      "source_compression",
+      "feature_precision",
+      "crossing_guard"
+    ],
+    "condition_columns": [
+      "PE/EA",
+      "density",
+      "sample_volume",
+      "loading_solvent",
+      "loading_solvent_volume",
+      "flow",
+      "reagent_index"
+    ],
+    "numeric_condition_strings": [
+      "density",
+      "sample_volume",
+      "loading_solvent_volume",
+      "flow"
+    ],
+    "table_columns": {
+      "observed": [
+        "id",
+        "conditions",
+        "V1_ml",
+        "V2_ml",
+        "acquisition_round",
+        "historical_abs_error_ml",
+        "premeasurement_error_V1_ml",
+        "premeasurement_error_V2_ml",
+        "premeasurement_prediction_V1_ml",
+        "premeasurement_prediction_V2_ml",
+        "record_kind"
+      ],
+      "candidates": [
+        "id",
+        "conditions",
+        "V1_quantile_width_ml",
+        "V2_quantile_width_ml",
+        "condition_novelty",
+        "pred_V1_q10_ml",
+        "pred_V1_q50_ml",
+        "pred_V1_q90_ml",
+        "pred_V2_q50_ml",
+        "pred_V2_q90_ml"
+      ]
+    },
+    "reagent_columns": [
+      "CAS",
+      "name",
+      "purity_raw",
+      "purity_fraction",
+      "purity_kind"
+    ],
+    "descriptor_columns": [
+      "HBA",
+      "HBD",
+      "LogP",
+      "MW_g_mol",
+      "TPSA_A2"
+    ],
+    "memory_fields": [
+      "mode",
+      "latest_feedback",
+      "previous_feedback_interpretation",
+      "hypotheses",
+      "archived_hypotheses"
+    ],
+    "derived": {
+      "observed": [
+        "loading_amount_mg"
+      ],
+      "candidates": [
+        "loading_amount_mg"
+      ]
+    },
+    "row_constant_keys": {
+      "observed": [
+        "condition_novelty",
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ],
+      "candidates": [
+        "pred_V2_q10_ml"
+      ]
+    },
+    "group_columns": {
+      "observed": [],
+      "candidates": [
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ]
+    }
+  },
+  "old_round_1_seed_2357": {
+    "wire_header_keys": [
+      "seed",
+      "round",
+      "selection_count",
+      "layout",
+      "candidate_count",
+      "observed_count",
+      "compression",
+      "memory",
+      "condition_constants",
+      "reagent_columns",
+      "reagents",
+      "wire_schema",
+      "condition_columns",
+      "original_condition_columns",
+      "original_table_columns",
+      "numeric_condition_strings",
+      "ea_fraction_by_ratio",
+      "descriptor_columns",
+      "molecules",
+      "row_constants",
+      "group_columns",
+      "table_columns",
+      "derived",
+      "source_compression",
+      "feature_precision",
+      "crossing_guard"
+    ],
+    "condition_columns": [
+      "PE/EA",
+      "density",
+      "sample_volume",
+      "loading_solvent",
+      "loading_solvent_volume",
+      "flow",
+      "reagent_index"
+    ],
+    "numeric_condition_strings": [
+      "density",
+      "sample_volume",
+      "loading_solvent_volume",
+      "flow"
+    ],
+    "table_columns": {
+      "observed": [
+        "id",
+        "conditions",
+        "V1_ml",
+        "V2_ml",
+        "acquisition_round",
+        "historical_abs_error_ml",
+        "premeasurement_error_V1_ml",
+        "premeasurement_error_V2_ml",
+        "premeasurement_prediction_V1_ml",
+        "premeasurement_prediction_V2_ml",
+        "record_kind"
+      ],
+      "candidates": [
+        "id",
+        "conditions",
+        "V1_quantile_width_ml",
+        "V2_quantile_width_ml",
+        "condition_novelty",
+        "pred_V1_q10_ml",
+        "pred_V1_q50_ml",
+        "pred_V1_q90_ml",
+        "pred_V2_q10_ml",
+        "pred_V2_q50_ml",
+        "pred_V2_q90_ml"
+      ]
+    },
+    "reagent_columns": [
+      "CAS",
+      "name",
+      "purity_raw",
+      "purity_fraction",
+      "purity_kind"
+    ],
+    "descriptor_columns": [
+      "HBA",
+      "HBD",
+      "LogP",
+      "MW_g_mol",
+      "TPSA_A2"
+    ],
+    "memory_fields": [
+      "mode",
+      "latest_feedback",
+      "previous_feedback_interpretation",
+      "hypotheses",
+      "archived_hypotheses"
+    ],
+    "derived": {
+      "observed": [
+        "loading_amount_mg"
+      ],
+      "candidates": [
+        "loading_amount_mg"
+      ]
+    },
+    "row_constant_keys": {
+      "observed": [
+        "condition_novelty",
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ],
+      "candidates": []
+    },
+    "group_columns": {
+      "observed": [],
+      "candidates": [
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ]
+    }
+  },
+  "old_round_2_seed_2357": {
+    "wire_header_keys": [
+      "seed",
+      "round",
+      "selection_count",
+      "layout",
+      "candidate_count",
+      "observed_count",
+      "compression",
+      "memory",
+      "condition_constants",
+      "reagent_columns",
+      "reagents",
+      "wire_schema",
+      "condition_columns",
+      "original_condition_columns",
+      "original_table_columns",
+      "numeric_condition_strings",
+      "ea_fraction_by_ratio",
+      "descriptor_columns",
+      "molecules",
+      "row_constants",
+      "group_columns",
+      "table_columns",
+      "derived",
+      "source_compression",
+      "feature_precision",
+      "crossing_guard"
+    ],
+    "condition_columns": [
+      "PE/EA",
+      "density",
+      "sample_volume",
+      "loading_solvent",
+      "loading_solvent_volume",
+      "flow",
+      "reagent_index"
+    ],
+    "numeric_condition_strings": [
+      "density",
+      "sample_volume",
+      "loading_solvent_volume",
+      "flow"
+    ],
+    "table_columns": {
+      "observed": [
+        "id",
+        "conditions",
+        "V1_ml",
+        "V2_ml",
+        "acquisition_round",
+        "historical_abs_error_ml",
+        "premeasurement_error_V1_ml",
+        "premeasurement_error_V2_ml",
+        "premeasurement_prediction_V1_ml",
+        "premeasurement_prediction_V2_ml",
+        "record_kind"
+      ],
+      "candidates": [
+        "id",
+        "conditions",
+        "V1_quantile_width_ml",
+        "V2_quantile_width_ml",
+        "condition_novelty",
+        "pred_V1_q10_ml",
+        "pred_V1_q50_ml",
+        "pred_V1_q90_ml",
+        "pred_V2_q10_ml",
+        "pred_V2_q50_ml",
+        "pred_V2_q90_ml"
+      ]
+    },
+    "reagent_columns": [
+      "CAS",
+      "name",
+      "purity_raw",
+      "purity_fraction",
+      "purity_kind"
+    ],
+    "descriptor_columns": [
+      "HBA",
+      "HBD",
+      "LogP",
+      "MW_g_mol",
+      "TPSA_A2"
+    ],
+    "memory_fields": [
+      "mode",
+      "latest_feedback",
+      "previous_feedback_interpretation",
+      "hypotheses",
+      "archived_hypotheses"
+    ],
+    "derived": {
+      "observed": [
+        "loading_amount_mg"
+      ],
+      "candidates": [
+        "loading_amount_mg"
+      ]
+    },
+    "row_constant_keys": {
+      "observed": [
+        "condition_novelty",
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ],
+      "candidates": []
+    },
+    "group_columns": {
+      "observed": [],
+      "candidates": [
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ]
+    }
+  },
+  "old_round_3_seed_2357": {
+    "wire_header_keys": [
+      "seed",
+      "round",
+      "selection_count",
+      "layout",
+      "candidate_count",
+      "observed_count",
+      "compression",
+      "memory",
+      "condition_constants",
+      "reagent_columns",
+      "reagents",
+      "wire_schema",
+      "condition_columns",
+      "original_condition_columns",
+      "original_table_columns",
+      "numeric_condition_strings",
+      "ea_fraction_by_ratio",
+      "descriptor_columns",
+      "molecules",
+      "row_constants",
+      "group_columns",
+      "table_columns",
+      "derived",
+      "source_compression",
+      "feature_precision",
+      "crossing_guard"
+    ],
+    "condition_columns": [
+      "PE/EA",
+      "density",
+      "sample_volume",
+      "loading_solvent",
+      "loading_solvent_volume",
+      "flow",
+      "reagent_index"
+    ],
+    "numeric_condition_strings": [
+      "density",
+      "sample_volume",
+      "loading_solvent_volume",
+      "flow"
+    ],
+    "table_columns": {
+      "observed": [
+        "id",
+        "conditions",
+        "V1_ml",
+        "V2_ml",
+        "acquisition_round",
+        "historical_abs_error_ml",
+        "premeasurement_error_V1_ml",
+        "premeasurement_error_V2_ml",
+        "premeasurement_prediction_V1_ml",
+        "premeasurement_prediction_V2_ml",
+        "record_kind"
+      ],
+      "candidates": [
+        "id",
+        "conditions",
+        "V1_quantile_width_ml",
+        "V2_quantile_width_ml",
+        "condition_novelty",
+        "pred_V1_q10_ml",
+        "pred_V1_q50_ml",
+        "pred_V1_q90_ml",
+        "pred_V2_q10_ml",
+        "pred_V2_q50_ml",
+        "pred_V2_q90_ml"
+      ]
+    },
+    "reagent_columns": [
+      "CAS",
+      "name",
+      "purity_raw",
+      "purity_fraction",
+      "purity_kind"
+    ],
+    "descriptor_columns": [
+      "HBA",
+      "HBD",
+      "LogP",
+      "MW_g_mol",
+      "TPSA_A2"
+    ],
+    "memory_fields": [
+      "mode",
+      "latest_feedback",
+      "previous_feedback_interpretation",
+      "hypotheses",
+      "archived_hypotheses"
+    ],
+    "derived": {
+      "observed": [
+        "loading_amount_mg"
+      ],
+      "candidates": [
+        "loading_amount_mg"
+      ]
+    },
+    "row_constant_keys": {
+      "observed": [
+        "condition_novelty",
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ],
+      "candidates": []
+    },
+    "group_columns": {
+      "observed": [],
+      "candidates": [
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ]
+    }
+  },
+  "old_round_4_seed_2357": {
+    "wire_header_keys": [
+      "seed",
+      "round",
+      "selection_count",
+      "layout",
+      "candidate_count",
+      "observed_count",
+      "compression",
+      "memory",
+      "condition_constants",
+      "reagent_columns",
+      "reagents",
+      "wire_schema",
+      "condition_columns",
+      "original_condition_columns",
+      "original_table_columns",
+      "numeric_condition_strings",
+      "ea_fraction_by_ratio",
+      "descriptor_columns",
+      "molecules",
+      "row_constants",
+      "group_columns",
+      "table_columns",
+      "derived",
+      "source_compression",
+      "feature_precision",
+      "crossing_guard"
+    ],
+    "condition_columns": [
+      "PE/EA",
+      "density",
+      "sample_volume",
+      "loading_solvent",
+      "loading_solvent_volume",
+      "flow",
+      "reagent_index"
+    ],
+    "numeric_condition_strings": [
+      "density",
+      "sample_volume",
+      "loading_solvent_volume",
+      "flow"
+    ],
+    "table_columns": {
+      "observed": [
+        "id",
+        "conditions",
+        "V1_ml",
+        "V2_ml",
+        "acquisition_round",
+        "historical_abs_error_ml",
+        "premeasurement_error_V1_ml",
+        "premeasurement_error_V2_ml",
+        "premeasurement_prediction_V1_ml",
+        "premeasurement_prediction_V2_ml",
+        "record_kind"
+      ],
+      "candidates": [
+        "id",
+        "conditions",
+        "V1_quantile_width_ml",
+        "V2_quantile_width_ml",
+        "condition_novelty",
+        "pred_V1_q10_ml",
+        "pred_V1_q50_ml",
+        "pred_V1_q90_ml",
+        "pred_V2_q10_ml",
+        "pred_V2_q50_ml",
+        "pred_V2_q90_ml"
+      ]
+    },
+    "reagent_columns": [
+      "CAS",
+      "name",
+      "purity_raw",
+      "purity_fraction",
+      "purity_kind"
+    ],
+    "descriptor_columns": [
+      "HBA",
+      "HBD",
+      "LogP",
+      "MW_g_mol",
+      "TPSA_A2"
+    ],
+    "memory_fields": [
+      "mode",
+      "latest_feedback",
+      "previous_feedback_interpretation",
+      "hypotheses",
+      "archived_hypotheses"
+    ],
+    "derived": {
+      "observed": [
+        "loading_amount_mg"
+      ],
+      "candidates": [
+        "loading_amount_mg"
+      ]
+    },
+    "row_constant_keys": {
+      "observed": [
+        "condition_novelty",
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ],
+      "candidates": []
+    },
+    "group_columns": {
+      "observed": [],
+      "candidates": [
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ]
+    }
+  },
+  "old_round_1_seed_6101": {
+    "wire_header_keys": [
+      "seed",
+      "round",
+      "selection_count",
+      "layout",
+      "candidate_count",
+      "observed_count",
+      "compression",
+      "memory",
+      "condition_constants",
+      "reagent_columns",
+      "reagents",
+      "wire_schema",
+      "condition_columns",
+      "original_condition_columns",
+      "original_table_columns",
+      "numeric_condition_strings",
+      "ea_fraction_by_ratio",
+      "descriptor_columns",
+      "molecules",
+      "row_constants",
+      "group_columns",
+      "table_columns",
+      "derived",
+      "source_compression",
+      "feature_precision",
+      "crossing_guard"
+    ],
+    "condition_columns": [
+      "PE/EA",
+      "density",
+      "sample_volume",
+      "loading_solvent",
+      "loading_solvent_volume",
+      "flow",
+      "reagent_index"
+    ],
+    "numeric_condition_strings": [
+      "density",
+      "sample_volume",
+      "loading_solvent_volume",
+      "flow"
+    ],
+    "table_columns": {
+      "observed": [
+        "id",
+        "conditions",
+        "V1_ml",
+        "V2_ml",
+        "acquisition_round",
+        "historical_abs_error_ml",
+        "premeasurement_error_V1_ml",
+        "premeasurement_error_V2_ml",
+        "premeasurement_prediction_V1_ml",
+        "premeasurement_prediction_V2_ml",
+        "record_kind"
+      ],
+      "candidates": [
+        "id",
+        "conditions",
+        "V1_quantile_width_ml",
+        "V2_quantile_width_ml",
+        "condition_novelty",
+        "pred_V1_q10_ml",
+        "pred_V1_q50_ml",
+        "pred_V1_q90_ml",
+        "pred_V2_q10_ml",
+        "pred_V2_q50_ml",
+        "pred_V2_q90_ml"
+      ]
+    },
+    "reagent_columns": [
+      "CAS",
+      "name",
+      "purity_raw",
+      "purity_fraction",
+      "purity_kind"
+    ],
+    "descriptor_columns": [
+      "HBA",
+      "HBD",
+      "LogP",
+      "MW_g_mol",
+      "TPSA_A2"
+    ],
+    "memory_fields": [
+      "mode",
+      "latest_feedback",
+      "previous_feedback_interpretation",
+      "hypotheses",
+      "archived_hypotheses"
+    ],
+    "derived": {
+      "observed": [
+        "loading_amount_mg"
+      ],
+      "candidates": [
+        "loading_amount_mg"
+      ]
+    },
+    "row_constant_keys": {
+      "observed": [
+        "condition_novelty",
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ],
+      "candidates": []
+    },
+    "group_columns": {
+      "observed": [],
+      "candidates": [
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ]
+    }
+  },
+  "old_round_2_seed_6101": {
+    "wire_header_keys": [
+      "seed",
+      "round",
+      "selection_count",
+      "layout",
+      "candidate_count",
+      "observed_count",
+      "compression",
+      "memory",
+      "condition_constants",
+      "reagent_columns",
+      "reagents",
+      "wire_schema",
+      "condition_columns",
+      "original_condition_columns",
+      "original_table_columns",
+      "numeric_condition_strings",
+      "ea_fraction_by_ratio",
+      "descriptor_columns",
+      "molecules",
+      "row_constants",
+      "group_columns",
+      "table_columns",
+      "derived",
+      "source_compression",
+      "feature_precision",
+      "crossing_guard"
+    ],
+    "condition_columns": [
+      "PE/EA",
+      "density",
+      "sample_volume",
+      "loading_solvent",
+      "loading_solvent_volume",
+      "flow",
+      "reagent_index"
+    ],
+    "numeric_condition_strings": [
+      "density",
+      "sample_volume",
+      "loading_solvent_volume",
+      "flow"
+    ],
+    "table_columns": {
+      "observed": [
+        "id",
+        "conditions",
+        "V1_ml",
+        "V2_ml",
+        "acquisition_round",
+        "historical_abs_error_ml",
+        "premeasurement_error_V1_ml",
+        "premeasurement_error_V2_ml",
+        "premeasurement_prediction_V1_ml",
+        "premeasurement_prediction_V2_ml",
+        "record_kind"
+      ],
+      "candidates": [
+        "id",
+        "conditions",
+        "V1_quantile_width_ml",
+        "V2_quantile_width_ml",
+        "condition_novelty",
+        "pred_V1_q10_ml",
+        "pred_V1_q50_ml",
+        "pred_V1_q90_ml",
+        "pred_V2_q10_ml",
+        "pred_V2_q50_ml",
+        "pred_V2_q90_ml"
+      ]
+    },
+    "reagent_columns": [
+      "CAS",
+      "name",
+      "purity_raw",
+      "purity_fraction",
+      "purity_kind"
+    ],
+    "descriptor_columns": [
+      "HBA",
+      "HBD",
+      "LogP",
+      "MW_g_mol",
+      "TPSA_A2"
+    ],
+    "memory_fields": [
+      "mode",
+      "latest_feedback",
+      "previous_feedback_interpretation",
+      "hypotheses",
+      "archived_hypotheses"
+    ],
+    "derived": {
+      "observed": [
+        "loading_amount_mg"
+      ],
+      "candidates": [
+        "loading_amount_mg"
+      ]
+    },
+    "row_constant_keys": {
+      "observed": [
+        "condition_novelty",
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ],
+      "candidates": []
+    },
+    "group_columns": {
+      "observed": [],
+      "candidates": [
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ]
+    }
+  },
+  "old_round_3_seed_6101": {
+    "wire_header_keys": [
+      "seed",
+      "round",
+      "selection_count",
+      "layout",
+      "candidate_count",
+      "observed_count",
+      "compression",
+      "memory",
+      "condition_constants",
+      "reagent_columns",
+      "reagents",
+      "wire_schema",
+      "condition_columns",
+      "original_condition_columns",
+      "original_table_columns",
+      "numeric_condition_strings",
+      "ea_fraction_by_ratio",
+      "descriptor_columns",
+      "molecules",
+      "row_constants",
+      "group_columns",
+      "table_columns",
+      "derived",
+      "source_compression",
+      "feature_precision",
+      "crossing_guard"
+    ],
+    "condition_columns": [
+      "PE/EA",
+      "density",
+      "sample_volume",
+      "loading_solvent",
+      "loading_solvent_volume",
+      "flow",
+      "reagent_index"
+    ],
+    "numeric_condition_strings": [
+      "density",
+      "sample_volume",
+      "loading_solvent_volume",
+      "flow"
+    ],
+    "table_columns": {
+      "observed": [
+        "id",
+        "conditions",
+        "V1_ml",
+        "V2_ml",
+        "acquisition_round",
+        "historical_abs_error_ml",
+        "premeasurement_error_V1_ml",
+        "premeasurement_error_V2_ml",
+        "premeasurement_prediction_V1_ml",
+        "premeasurement_prediction_V2_ml",
+        "record_kind"
+      ],
+      "candidates": [
+        "id",
+        "conditions",
+        "V1_quantile_width_ml",
+        "V2_quantile_width_ml",
+        "condition_novelty",
+        "pred_V1_q10_ml",
+        "pred_V1_q50_ml",
+        "pred_V1_q90_ml",
+        "pred_V2_q10_ml",
+        "pred_V2_q50_ml",
+        "pred_V2_q90_ml"
+      ]
+    },
+    "reagent_columns": [
+      "CAS",
+      "name",
+      "purity_raw",
+      "purity_fraction",
+      "purity_kind"
+    ],
+    "descriptor_columns": [
+      "HBA",
+      "HBD",
+      "LogP",
+      "MW_g_mol",
+      "TPSA_A2"
+    ],
+    "memory_fields": [
+      "mode",
+      "latest_feedback",
+      "previous_feedback_interpretation",
+      "hypotheses",
+      "archived_hypotheses"
+    ],
+    "derived": {
+      "observed": [
+        "loading_amount_mg"
+      ],
+      "candidates": [
+        "loading_amount_mg"
+      ]
+    },
+    "row_constant_keys": {
+      "observed": [
+        "condition_novelty",
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ],
+      "candidates": []
+    },
+    "group_columns": {
+      "observed": [],
+      "candidates": [
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ]
+    }
+  },
+  "old_round_4_seed_6101": {
+    "wire_header_keys": [
+      "seed",
+      "round",
+      "selection_count",
+      "layout",
+      "candidate_count",
+      "observed_count",
+      "compression",
+      "memory",
+      "condition_constants",
+      "reagent_columns",
+      "reagents",
+      "wire_schema",
+      "condition_columns",
+      "original_condition_columns",
+      "original_table_columns",
+      "numeric_condition_strings",
+      "ea_fraction_by_ratio",
+      "descriptor_columns",
+      "molecules",
+      "row_constants",
+      "group_columns",
+      "table_columns",
+      "derived",
+      "source_compression",
+      "feature_precision",
+      "crossing_guard"
+    ],
+    "condition_columns": [
+      "PE/EA",
+      "density",
+      "sample_volume",
+      "loading_solvent",
+      "loading_solvent_volume",
+      "flow",
+      "reagent_index"
+    ],
+    "numeric_condition_strings": [
+      "density",
+      "sample_volume",
+      "loading_solvent_volume",
+      "flow"
+    ],
+    "table_columns": {
+      "observed": [
+        "id",
+        "conditions",
+        "V1_ml",
+        "V2_ml",
+        "acquisition_round",
+        "historical_abs_error_ml",
+        "premeasurement_error_V1_ml",
+        "premeasurement_error_V2_ml",
+        "premeasurement_prediction_V1_ml",
+        "premeasurement_prediction_V2_ml",
+        "record_kind"
+      ],
+      "candidates": [
+        "id",
+        "conditions",
+        "V1_quantile_width_ml",
+        "V2_quantile_width_ml",
+        "condition_novelty",
+        "pred_V1_q10_ml",
+        "pred_V1_q50_ml",
+        "pred_V1_q90_ml",
+        "pred_V2_q10_ml",
+        "pred_V2_q50_ml",
+        "pred_V2_q90_ml"
+      ]
+    },
+    "reagent_columns": [
+      "CAS",
+      "name",
+      "purity_raw",
+      "purity_fraction",
+      "purity_kind"
+    ],
+    "descriptor_columns": [
+      "HBA",
+      "HBD",
+      "LogP",
+      "MW_g_mol",
+      "TPSA_A2"
+    ],
+    "memory_fields": [
+      "mode",
+      "latest_feedback",
+      "previous_feedback_interpretation",
+      "hypotheses",
+      "archived_hypotheses"
+    ],
+    "derived": {
+      "observed": [
+        "loading_amount_mg"
+      ],
+      "candidates": [
+        "loading_amount_mg"
+      ]
+    },
+    "row_constant_keys": {
+      "observed": [
+        "condition_novelty",
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ],
+      "candidates": []
+    },
+    "group_columns": {
+      "observed": [],
+      "candidates": [
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ]
+    }
+  },
+  "old_round_1_seed_12203": {
+    "wire_header_keys": [
+      "seed",
+      "round",
+      "selection_count",
+      "layout",
+      "candidate_count",
+      "observed_count",
+      "compression",
+      "memory",
+      "condition_constants",
+      "reagent_columns",
+      "reagents",
+      "wire_schema",
+      "condition_columns",
+      "original_condition_columns",
+      "original_table_columns",
+      "numeric_condition_strings",
+      "ea_fraction_by_ratio",
+      "descriptor_columns",
+      "molecules",
+      "row_constants",
+      "group_columns",
+      "table_columns",
+      "derived",
+      "source_compression",
+      "feature_precision",
+      "crossing_guard"
+    ],
+    "condition_columns": [
+      "PE/EA",
+      "density",
+      "sample_volume",
+      "loading_solvent",
+      "loading_solvent_volume",
+      "flow",
+      "reagent_index"
+    ],
+    "numeric_condition_strings": [
+      "density",
+      "sample_volume",
+      "loading_solvent_volume",
+      "flow"
+    ],
+    "table_columns": {
+      "observed": [
+        "id",
+        "conditions",
+        "V1_ml",
+        "V2_ml",
+        "acquisition_round",
+        "historical_abs_error_ml",
+        "premeasurement_error_V1_ml",
+        "premeasurement_error_V2_ml",
+        "premeasurement_prediction_V1_ml",
+        "premeasurement_prediction_V2_ml",
+        "record_kind"
+      ],
+      "candidates": [
+        "id",
+        "conditions",
+        "V1_quantile_width_ml",
+        "V2_quantile_width_ml",
+        "condition_novelty",
+        "pred_V1_q10_ml",
+        "pred_V1_q50_ml",
+        "pred_V1_q90_ml",
+        "pred_V2_q10_ml",
+        "pred_V2_q50_ml",
+        "pred_V2_q90_ml"
+      ]
+    },
+    "reagent_columns": [
+      "CAS",
+      "name",
+      "purity_raw",
+      "purity_fraction",
+      "purity_kind"
+    ],
+    "descriptor_columns": [
+      "HBA",
+      "HBD",
+      "LogP",
+      "MW_g_mol",
+      "TPSA_A2"
+    ],
+    "memory_fields": [
+      "mode",
+      "latest_feedback",
+      "previous_feedback_interpretation",
+      "hypotheses",
+      "archived_hypotheses"
+    ],
+    "derived": {
+      "observed": [
+        "loading_amount_mg"
+      ],
+      "candidates": [
+        "loading_amount_mg"
+      ]
+    },
+    "row_constant_keys": {
+      "observed": [
+        "condition_novelty",
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ],
+      "candidates": []
+    },
+    "group_columns": {
+      "observed": [],
+      "candidates": [
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ]
+    }
+  },
+  "old_round_2_seed_12203": {
+    "wire_header_keys": [
+      "seed",
+      "round",
+      "selection_count",
+      "layout",
+      "candidate_count",
+      "observed_count",
+      "compression",
+      "memory",
+      "condition_constants",
+      "reagent_columns",
+      "reagents",
+      "wire_schema",
+      "condition_columns",
+      "original_condition_columns",
+      "original_table_columns",
+      "numeric_condition_strings",
+      "ea_fraction_by_ratio",
+      "descriptor_columns",
+      "molecules",
+      "row_constants",
+      "group_columns",
+      "table_columns",
+      "derived",
+      "source_compression",
+      "feature_precision",
+      "crossing_guard"
+    ],
+    "condition_columns": [
+      "PE/EA",
+      "density",
+      "sample_volume",
+      "loading_solvent",
+      "loading_solvent_volume",
+      "flow",
+      "reagent_index"
+    ],
+    "numeric_condition_strings": [
+      "density",
+      "sample_volume",
+      "loading_solvent_volume",
+      "flow"
+    ],
+    "table_columns": {
+      "observed": [
+        "id",
+        "conditions",
+        "V1_ml",
+        "V2_ml",
+        "acquisition_round",
+        "historical_abs_error_ml",
+        "premeasurement_error_V1_ml",
+        "premeasurement_error_V2_ml",
+        "premeasurement_prediction_V1_ml",
+        "premeasurement_prediction_V2_ml",
+        "record_kind"
+      ],
+      "candidates": [
+        "id",
+        "conditions",
+        "V1_quantile_width_ml",
+        "V2_quantile_width_ml",
+        "condition_novelty",
+        "pred_V1_q10_ml",
+        "pred_V1_q50_ml",
+        "pred_V1_q90_ml",
+        "pred_V2_q10_ml",
+        "pred_V2_q50_ml",
+        "pred_V2_q90_ml"
+      ]
+    },
+    "reagent_columns": [
+      "CAS",
+      "name",
+      "purity_raw",
+      "purity_fraction",
+      "purity_kind"
+    ],
+    "descriptor_columns": [
+      "HBA",
+      "HBD",
+      "LogP",
+      "MW_g_mol",
+      "TPSA_A2"
+    ],
+    "memory_fields": [
+      "mode",
+      "latest_feedback",
+      "previous_feedback_interpretation",
+      "hypotheses",
+      "archived_hypotheses"
+    ],
+    "derived": {
+      "observed": [
+        "loading_amount_mg"
+      ],
+      "candidates": [
+        "loading_amount_mg"
+      ]
+    },
+    "row_constant_keys": {
+      "observed": [
+        "condition_novelty",
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ],
+      "candidates": []
+    },
+    "group_columns": {
+      "observed": [],
+      "candidates": [
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ]
+    }
+  },
+  "old_round_3_seed_12203": {
+    "wire_header_keys": [
+      "seed",
+      "round",
+      "selection_count",
+      "layout",
+      "candidate_count",
+      "observed_count",
+      "compression",
+      "memory",
+      "condition_constants",
+      "reagent_columns",
+      "reagents",
+      "wire_schema",
+      "condition_columns",
+      "original_condition_columns",
+      "original_table_columns",
+      "numeric_condition_strings",
+      "ea_fraction_by_ratio",
+      "descriptor_columns",
+      "molecules",
+      "row_constants",
+      "group_columns",
+      "table_columns",
+      "derived",
+      "source_compression",
+      "feature_precision",
+      "crossing_guard"
+    ],
+    "condition_columns": [
+      "PE/EA",
+      "density",
+      "sample_volume",
+      "loading_solvent",
+      "loading_solvent_volume",
+      "flow",
+      "reagent_index"
+    ],
+    "numeric_condition_strings": [
+      "density",
+      "sample_volume",
+      "loading_solvent_volume",
+      "flow"
+    ],
+    "table_columns": {
+      "observed": [
+        "id",
+        "conditions",
+        "V1_ml",
+        "V2_ml",
+        "acquisition_round",
+        "historical_abs_error_ml",
+        "premeasurement_error_V1_ml",
+        "premeasurement_error_V2_ml",
+        "premeasurement_prediction_V1_ml",
+        "premeasurement_prediction_V2_ml",
+        "record_kind"
+      ],
+      "candidates": [
+        "id",
+        "conditions",
+        "V1_quantile_width_ml",
+        "V2_quantile_width_ml",
+        "condition_novelty",
+        "pred_V1_q10_ml",
+        "pred_V1_q50_ml",
+        "pred_V1_q90_ml",
+        "pred_V2_q10_ml",
+        "pred_V2_q50_ml",
+        "pred_V2_q90_ml"
+      ]
+    },
+    "reagent_columns": [
+      "CAS",
+      "name",
+      "purity_raw",
+      "purity_fraction",
+      "purity_kind"
+    ],
+    "descriptor_columns": [
+      "HBA",
+      "HBD",
+      "LogP",
+      "MW_g_mol",
+      "TPSA_A2"
+    ],
+    "memory_fields": [
+      "mode",
+      "latest_feedback",
+      "previous_feedback_interpretation",
+      "hypotheses",
+      "archived_hypotheses"
+    ],
+    "derived": {
+      "observed": [
+        "loading_amount_mg"
+      ],
+      "candidates": [
+        "loading_amount_mg"
+      ]
+    },
+    "row_constant_keys": {
+      "observed": [
+        "condition_novelty",
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ],
+      "candidates": []
+    },
+    "group_columns": {
+      "observed": [],
+      "candidates": [
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ]
+    }
+  },
+  "old_round_4_seed_12203": {
+    "wire_header_keys": [
+      "seed",
+      "round",
+      "selection_count",
+      "layout",
+      "candidate_count",
+      "observed_count",
+      "compression",
+      "memory",
+      "condition_constants",
+      "reagent_columns",
+      "reagents",
+      "wire_schema",
+      "condition_columns",
+      "original_condition_columns",
+      "original_table_columns",
+      "numeric_condition_strings",
+      "ea_fraction_by_ratio",
+      "descriptor_columns",
+      "molecules",
+      "row_constants",
+      "group_columns",
+      "table_columns",
+      "derived",
+      "source_compression",
+      "feature_precision",
+      "crossing_guard"
+    ],
+    "condition_columns": [
+      "PE/EA",
+      "density",
+      "sample_volume",
+      "loading_solvent",
+      "loading_solvent_volume",
+      "flow",
+      "reagent_index"
+    ],
+    "numeric_condition_strings": [
+      "density",
+      "sample_volume",
+      "loading_solvent_volume",
+      "flow"
+    ],
+    "table_columns": {
+      "observed": [
+        "id",
+        "conditions",
+        "V1_ml",
+        "V2_ml",
+        "acquisition_round",
+        "historical_abs_error_ml",
+        "premeasurement_error_V1_ml",
+        "premeasurement_error_V2_ml",
+        "premeasurement_prediction_V1_ml",
+        "premeasurement_prediction_V2_ml",
+        "record_kind"
+      ],
+      "candidates": [
+        "id",
+        "conditions",
+        "V1_quantile_width_ml",
+        "V2_quantile_width_ml",
+        "condition_novelty",
+        "pred_V1_q10_ml",
+        "pred_V1_q50_ml",
+        "pred_V1_q90_ml",
+        "pred_V2_q10_ml",
+        "pred_V2_q50_ml",
+        "pred_V2_q90_ml"
+      ]
+    },
+    "reagent_columns": [
+      "CAS",
+      "name",
+      "purity_raw",
+      "purity_fraction",
+      "purity_kind"
+    ],
+    "descriptor_columns": [
+      "HBA",
+      "HBD",
+      "LogP",
+      "MW_g_mol",
+      "TPSA_A2"
+    ],
+    "memory_fields": [
+      "mode",
+      "latest_feedback",
+      "previous_feedback_interpretation",
+      "hypotheses",
+      "archived_hypotheses"
+    ],
+    "derived": {
+      "observed": [
+        "loading_amount_mg"
+      ],
+      "candidates": [
+        "loading_amount_mg"
+      ]
+    },
+    "row_constant_keys": {
+      "observed": [
+        "condition_novelty",
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ],
+      "candidates": []
+    },
+    "group_columns": {
+      "observed": [],
+      "candidates": [
+        "max_similarity_to_observed",
+        "molecule_novelty"
+      ]
+    }
+  }
+}
