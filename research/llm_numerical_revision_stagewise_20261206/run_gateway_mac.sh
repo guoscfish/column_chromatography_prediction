@@ -28,6 +28,9 @@ fi
 deadline_args=(--deadline "$deadline")
 if [[ "$deadline" == /* ]]; then deadline_args=(--deadline-file "$deadline"); fi
 relay_args=(--runtime "$runtime" "${deadline_args[@]}" --remote-root "$gpfs" --ssh-port "$port")
+if [[ -n "${STAGEWISE_REMOTE_DEPLOY:-}" ]]; then
+    relay_args+=(--remote-deploy "$STAGEWISE_REMOTE_DEPLOY")
+fi
 "$python" -u -m "$module" relay "${relay_args[@]}" >>"$runtime/relay.log" 2>&1 &
 relay_pid=$!
 trap 'kill "$relay_pid" 2>/dev/null || true' EXIT

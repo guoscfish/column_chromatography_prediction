@@ -18,6 +18,7 @@ from studies.active_learning.pure_llm_v3_20261124.pure_llm_v3.records import dig
 
 A_JOB = re.compile(r"a1?-formal-B-(157|887|2357|6101|12203)-r([3-9])(-repair)?\Z")
 B_JOB = re.compile(r"b-formal-([EF])-(157|887|2357|6101|12203)-r0(-repair)?\Z")
+SUPPLEMENTAL_A_JOB = re.compile(r"a1-formal-B-2357-r[5-9](-repair)?\Z")
 SCOPE = "stagewise-revision-20261206"
 MODULE = "research.llm_numerical_revision_stagewise_20261206.gateway"
 KEY_SLOT = "key_01"
@@ -58,6 +59,10 @@ def load_job(path):
     if (job["kind"] != "formal" or job["binding"]["seed"] != int(seed)
             or job["binding"]["round"] != int(stage) or job["attempt"] != int(bool(repair))):
         raise ValueError("A1 job identity differs from original protocol binding")
+    if SUPPLEMENTAL_A_JOB.fullmatch(job["job_id"]) and int(stage) == 5 and not repair:
+        previous = read(path.parent.with_name("a-formal-B-2357-r5") / "request.json")
+        if {**job, "job_id": previous["job_id"]} != previous:
+            raise ValueError("supplemental L493 request must use the exact previous scientific payload")
     return job
 
 
@@ -455,6 +460,13 @@ def watch_dispatch(args):
             sleep(2)
 
 
+def exchange_outbox(root, job_id):
+    name = bucket(job_id)
+    if SUPPLEMENTAL_A_JOB.fullmatch(job_id):
+        name = "a_recovery_2357"
+    return root / name / "outbox"
+
+
 def exchange(root, supplied):
     if not isinstance(supplied, dict) or supplied.keys() not in (
         {"known", "replies"}, {"known", "replies", "reconciled_replies"},
@@ -462,13 +474,13 @@ def exchange(root, supplied):
         raise ValueError("unexpected relay body")
     known = set(supplied["known"])
     for job_id, reply in supplied["replies"].items():
-        path = root / bucket(job_id) / "outbox" / job_id / "request.json"
+        path = exchange_outbox(root, job_id) / job_id / "request.json"
         if reply["job_id"] != job_id or reply["request_sha256"] != file_digest(path):
             raise ValueError("relay reply does not bind the remote request")
         once(path.with_name("provider_reply.json"), reply)
     reconciled = supplied.get("reconciled_replies", {})
     for job_id, reply in reconciled.items():
-        path = root / bucket(job_id) / "outbox" / job_id / "request.json"
+        path = exchange_outbox(root, job_id) / job_id / "request.json"
         original = path.with_name("provider_reply.json")
         if (reply["job_id"] != job_id or reply["request_sha256"] != file_digest(path)
                 or reply["original_provider_reply_sha256"] != file_digest(original)
@@ -477,11 +489,12 @@ def exchange(root, supplied):
             raise ValueError("relay recovery does not bind the stopped original and qualified route")
         once(path.with_name("reconciled_provider_reply.json"), reply)
     requests = {}
-    for name in PRIORITY:
-        for path in sorted((root / name / "outbox").glob("*/request.json")):
+    for name in (*PRIORITY, "a_recovery_2357"):
+        outbox = root / name / "outbox"
+        for path in sorted(outbox.glob("*/request.json")):
             if path.parent.name not in known:
                 job = read(path)
-                if job["job_id"] != path.parent.name or bucket(job["job_id"]) != name:
+                if job["job_id"] != path.parent.name or exchange_outbox(root, job["job_id"]) != outbox:
                     raise ValueError("job staged under the wrong experiment root")
                 requests[job["job_id"]] = job
     return {"requests": requests, "acknowledged": sorted(supplied["replies"]),
@@ -492,7 +505,9 @@ def relay(args):
     gpfs = args.remote_root.parent
     python = gpfs / "environment/venv/bin/python"
     source = gpfs / "llm_numerical_overnight_20261205/source_task_d_20261206"
-    search = ":".join(map(str, (args.remote_root / "deploy", source, gpfs / "worktree")))
+    default_deploy = args.remote_root / "deploy"
+    layers = (args.remote_deploy, default_deploy) if args.remote_deploy else (default_deploy,)
+    search = ":".join(map(str, (*layers, source, gpfs / "worktree")))
     remote = "PYTHONPATH=" + shlex.quote(search) + " " + shlex.join(
         [str(python), "-m", MODULE, "exchange", "--remote-root", str(args.remote_root)])
     ssh = ["/usr/bin/ssh", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes",
@@ -529,7 +544,8 @@ def relay(args):
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("dispatch", "exchange", "relay", "status"))
-    for path in ("authorization", "runtime", "journal", "qualification", "model-lock", "remote-root"):
+    for path in ("authorization", "runtime", "journal", "qualification", "model-lock", "remote-root",
+                 "remote-deploy"):
         parser.add_argument(f"--{path}", type=Path)
     parser.add_argument("--ssh-port", type=int)
     deadline = parser.add_mutually_exclusive_group()

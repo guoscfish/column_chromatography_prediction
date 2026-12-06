@@ -32,7 +32,7 @@ def require(condition, message):
         raise RuntimeError(message)
 
 
-def qualification(args, packages, gpu):
+def qualification(args, packages, gpu, *, publish=True):
     source_path = args.source / "contract.json"
     route_path = args.source / "qualification_release.json"
     contract, route = read(source_path), read(route_path)
@@ -59,8 +59,9 @@ def qualification(args, packages, gpu):
               "qualification_sha256": sha(route_path), "route_key_slot": route["key_slot"],
               "route_wire_mode": route["wire_mode"], "main_fit_caps": {"A1": 35, "A2": 20},
               "accepted_llm_cap": 35, "gradient_bank_cap": 20, "test_truth_access_count": 0}
-    once(args.output / "contract.json", record)
-    once(args.output / "qualification_release.json", route)
+    if publish:
+        once(args.output / "contract.json", record)
+        once(args.output / "qualification_release.json", route)
     return stage, route
 
 
@@ -192,13 +193,13 @@ def prepare_state(args, seed, stage):
     return state
 
 
-def primary_id(seed, index):
-    return f"a-formal-B-{seed}-r{index}"
+def primary_id(seed, index, prefix="a"):
+    return f"{prefix}-formal-B-{seed}-r{index}"
 
 
 def scientific_stage(args, state, fit):
     stage = original._stage_state(state, args.data_root, fit)
-    path = args.output / "outbox" / primary_id(state.seed, state.round) / "request.json"
+    path = args.output / "outbox" / primary_id(state.seed, state.round, getattr(args, "job_prefix", "a")) / "request.json"
     if path.is_file():
         stage = resume.bind_existing_stage(stage, read(path), path.parent.name)
     request = {"job_id": path.parent.name, "kind": "formal", "attempt": 0,

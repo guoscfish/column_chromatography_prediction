@@ -1,6 +1,7 @@
 """Summarize sealed and partial continuation trajectories using development labels only."""
 
 import argparse
+import json
 from pathlib import Path
 import re
 
@@ -43,13 +44,13 @@ def archived_ivr(root, v3_path=V3):
                             source="V3 sealed IVR cross-checked with Task B")
 
 
-def read_grid(args):
+def read_grid(args, seeds=SEEDS):
     conditions, rows, lookups = [], [], {}
     data = None if args.metrics_only else prior.features()
     pure = args.run / "pure" / "rounds"
     switch = args.run / "switch" / "rounds"
     original = args.task_d / "phase_D" / "rounds"
-    for seed in SEEDS:
+    for seed in seeds:
         for arm in ("pure", "switch", "same_gpu_ivr"):
             for index, budget in enumerate(BUDGETS):
                 if arm == "same_gpu_ivr" and index > 3:
@@ -176,6 +177,45 @@ def trajectory_completion(frame, failures, technical_holds=()):
     return pd.DataFrame(rows)
 
 
+def merge_completed_2357(original, supplemental):
+    """Replace the missing 2357 trajectory while keeping the other four seeds unchanged."""
+    arms = ["pure", "switch"]
+    original_2357 = original.seed.eq(2357) & original.arm.isin(arms)
+    supplemental_2357 = supplemental.seed.eq(2357) & supplemental.arm.isin(arms)
+    old, followup = original[original_2357], supplemental[supplemental_2357]
+    keys = ["arm", "budget"]
+    expected = {(arm, budget) for arm in arms for budget in BUDGETS}
+    if len(followup) != len(expected) or set(zip(followup.arm, followup.budget)) != expected:
+        raise ValueError("supplemental 2357 archive must contain both full curves through L653")
+    new = followup[followup.budget.gt(493)]
+    if (new.groupby("arm").new_fit.sum().to_dict() != {"pure": 5, "switch": 4}
+            or new.groupby("arm").new_gradient_bank.sum().to_dict() != {"pure": 0, "switch": 4}):
+        raise ValueError("supplemental 2357 archive has an unexpected fit or gradient-bank count")
+    stable = ["checkpoint_sha256", SCORE, "V1_rmse", "V2_rmse"]
+    old_prefix = old.set_index(keys)[stable]
+    expected_prefix = {(arm, budget) for arm in arms for budget in BUDGETS if budget <= 493}
+    if set(old_prefix.index) != expected_prefix or not old_prefix.index.is_unique:
+        raise ValueError("original 2357 archive does not have exactly the two inherited L493 prefixes")
+    new_prefix = followup.set_index(keys).loc[old_prefix.index, stable]
+    pd.testing.assert_frame_equal(old_prefix, new_prefix, check_dtype=False, check_exact=True)
+    handoff = followup[followup.budget.eq(525)]
+    if handoff.checkpoint_sha256.nunique() != 1 or handoff[SCORE].nunique() != 1:
+        raise ValueError("supplemental 2357 switch does not start from the same measured L525 checkpoint")
+    merged_prefix = original.copy()
+    outgoing = original_2357 & original.arm.eq("pure") & original.budget.eq(493)
+    replayed_selection = followup.loc[followup.arm.eq("pure") & followup.budget.eq(493), "selection_wall_seconds"].item()
+    merged_prefix.loc[outgoing, "selection_wall_seconds"] += replayed_selection
+    return pd.concat([merged_prefix, new], ignore_index=True)
+
+
+def merge_supplemental_conditions(original, supplemental):
+    followup = supplemental[supplemental.seed.eq(2357) & supplemental.arm.isin(["pure", "switch"])
+                            & supplemental.budget.gt(493)]
+    if set(followup.loc[followup.budget.eq(653), "arm"]) != {"pure", "switch"}:
+        raise ValueError("supplemental 2357 archive must report both L653 development responses")
+    return pd.concat([original, followup], ignore_index=True)
+
+
 def summarize_pairs(effects):
     fields = ["comparison", "start", "end", "comparison_status"]
     rows = []
@@ -193,7 +233,7 @@ def summarize_pairs(effects):
     return pd.DataFrame(rows)
 
 
-def plot_curves(frame, path):
+def plot_curves(frame, path, *, supplemental_seed=None):
     import matplotlib.pyplot as plt
 
     styles = {
@@ -213,7 +253,8 @@ def plot_curves(frame, path):
             axis.plot(BUDGETS, curve, label=title, color=color, linestyle=linestyle,
                       marker=marker, markersize=3)
         axis.axvline(525, color="#b5b8bd", linewidth=0.8)
-        axis.set_title(f"Seed {seed}")
+        title = f"Seed {seed} (supplemental)" if seed == supplemental_seed else f"Seed {seed}"
+        axis.set_title(title)
         axis.set_xticks([333, 429, 525, 653])
         axis.grid(axis="y", alpha=0.2)
     axes.flat[-1].set_axis_off()
@@ -264,9 +305,15 @@ def main():
     parser.add_argument("--api-journal", type=Path)
     parser.add_argument("--unresolved-technical", type=int, choices=SEEDS, nargs="+", default=(),
                         help="report operator-confirmed technical holds without terminating trajectories")
+    parser.add_argument("--supplemental-2357", type=Path,
+                        help="merge a separately sealed 2357 follow-up with the original collected report")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--metrics-only", action="store_true")
     args = parser.parse_args()
+    if args.supplemental_2357:
+        if not args.collected or any(args.output.resolve().is_relative_to(archive.resolve()) for archive in
+                                     (args.collected, args.supplemental_2357)):
+            parser.error("supplemental reporting requires two archived inputs and a separate output directory")
     if args.run:
         if not args.task_d:
             parser.error("--task-d is required with --run")
@@ -285,6 +332,31 @@ def main():
         raise ValueError("invalid terminal scientific failure receipt in reporting inputs")
     if failures.keys() & set(args.unresolved_technical):
         parser.error("a scientific terminal seed cannot also be recorded as an unresolved technical hold")
+    if args.supplemental_2357:
+        original_failure = failures.get(2357)
+        if original_failure is None or original_failure["last_sealed_budget"] != 493:
+            raise ValueError("supplemental merge requires the original 2357 L493 failure receipt")
+        followup = args.supplemental_2357
+        rows = merge_completed_2357(rows, pd.read_csv(followup / "a_per_round.csv"))
+        if not args.metrics_only:
+            conditions = merge_supplemental_conditions(
+                conditions, pd.read_csv(followup / "a_condition_response.csv"),
+            )
+        provenance = {
+            "supplemental_seed": 2357,
+            "historical_failure": original_failure,
+            "original_per_round_sha256": prior.sha256_file(args.collected / "a_per_round.csv"),
+            "supplemental_per_round_sha256": prior.sha256_file(followup / "a_per_round.csv"),
+        }
+        if not args.metrics_only:
+            for name, archive in (("original", args.collected), ("supplemental", followup)):
+                provenance[f"{name}_condition_response_sha256"] = prior.sha256_file(
+                    archive / "a_condition_response.csv",
+                )
+        (args.output / "supplemental_2357_provenance.json").write_text(
+            json.dumps(provenance, indent=2, ensure_ascii=False) + "\n",
+        )
+        failures = {seed: failure for seed, failure in failures.items() if seed != 2357}
     points = pd.concat([rows, archived_ivr(args.historical, args.numerical_v3)], ignore_index=True)
     points = points.sort_values(["arm", "seed", "budget"])
     prior_score = points.groupby(["arm", "seed"])[SCORE].shift()
@@ -296,7 +368,8 @@ def main():
     summarize_pairs(effects).to_csv(args.output / "a_paired_summary.csv", index=False)
     trajectory_completion(points, failures, args.unresolved_technical).to_csv(
         args.output / "a_trajectory_completion.csv", index=False)
-    plot_curves(points, args.output / "a_learning_curves.png")
+    plot_curves(points, args.output / "a_learning_curves.png",
+                supplemental_seed=2357 if args.supplemental_2357 else None)
     if not args.metrics_only:
         prior_conditions = pd.read_csv(args.historical / "condition_response.csv").query(
             "method == 'current_ivr' and 525 <= budget <= 653").assign(arm=NUMERICAL)
