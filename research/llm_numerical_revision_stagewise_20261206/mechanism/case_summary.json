@@ -1,0 +1,263 @@
+{
+  "original_task_b_seed_157": {
+    "metrics": {
+      "L525": {
+        "V1_r2": 0.816807746887207,
+        "V1_rmse": 3.5564143657684326,
+        "V1_mae": 2.108933925628662,
+        "V2_r2": 0.8802676200866699,
+        "V2_rmse": 6.036284923553467,
+        "V2_mae": 3.433875560760498,
+        "combined_normalized_rmse": 0.5047420734848055,
+        "all_outputs_finite": true
+      },
+      "L557": {
+        "V1_r2": 0.8085323572158813,
+        "V1_rmse": 3.635854482650757,
+        "V1_mae": 2.045158624649048,
+        "V2_r2": 0.887007474899292,
+        "V2_rmse": 5.86392879486084,
+        "V2_mae": 3.314622163772583,
+        "combined_normalized_rmse": 0.505566085941685,
+        "all_outputs_finite": true
+      },
+      "L589": {
+        "V1_r2": 0.8533775210380554,
+        "V1_rmse": 3.18169903755188,
+        "V1_mae": 1.8466436862945557,
+        "V2_r2": 0.9239919781684875,
+        "V2_rmse": 4.809430122375488,
+        "V2_mae": 2.7475366592407227,
+        "combined_normalized_rmse": 0.43184160423433954,
+        "all_outputs_finite": true
+      }
+    },
+    "endpoint_scales_ml": {
+      "V1": 6.502957820892334,
+      "V2": 13.158523559570312
+    },
+    "LU": [
+      {
+        "state": "L525_L",
+        "rows": 525,
+        "molecules": 216,
+        "scaffolds": 41,
+        "EA_fraction_median": 0.16666666666666666,
+        "mass_mg_median": 109.00000000000001,
+        "distinct_model_input_keys": 524
+      },
+      {
+        "state": "L525_U",
+        "rows": 2805,
+        "molecules": 216,
+        "scaffolds": 41,
+        "EA_fraction_median": 0.16666666666666666,
+        "mass_mg_median": 105.0,
+        "distinct_model_input_keys": 2647
+      },
+      {
+        "state": "L557_L",
+        "rows": 557,
+        "molecules": 216,
+        "scaffolds": 41,
+        "EA_fraction_median": 0.16666666666666666,
+        "mass_mg_median": 110.7,
+        "distinct_model_input_keys": 556
+      },
+      {
+        "state": "L557_U",
+        "rows": 2773,
+        "molecules": 216,
+        "scaffolds": 41,
+        "EA_fraction_median": 0.16666666666666666,
+        "mass_mg_median": 104.91,
+        "distinct_model_input_keys": 2615
+      },
+      {
+        "state": "L589_L",
+        "rows": 589,
+        "molecules": 216,
+        "scaffolds": 41,
+        "EA_fraction_median": 0.16666666666666666,
+        "mass_mg_median": 111.4,
+        "distinct_model_input_keys": 588
+      },
+      {
+        "state": "L589_U",
+        "rows": 2741,
+        "molecules": 216,
+        "scaffolds": 41,
+        "EA_fraction_median": 0.16666666666666666,
+        "mass_mg_median": 104.77000000000001,
+        "distinct_model_input_keys": 2584
+      },
+      {
+        "state": "L525_to_L557",
+        "rows": 32,
+        "molecules": 29,
+        "scaffolds": 9,
+        "EA_fraction_median": 0.0196078431372549,
+        "mass_mg_median": 149.25,
+        "distinct_model_input_keys": 32,
+        "joint_cells": 27,
+        "new_joint_cells_vs_prior_L": 14,
+        "new_model_input_keys_vs_prior_L": 32
+      },
+      {
+        "state": "L557_to_L589",
+        "rows": 32,
+        "molecules": 30,
+        "scaffolds": 11,
+        "EA_fraction_median": 0.09090909090909091,
+        "mass_mg_median": 149.2499999805,
+        "distinct_model_input_keys": 32,
+        "joint_cells": 29,
+        "new_joint_cells_vs_prior_L": 14,
+        "new_model_input_keys_vs_prior_L": 32
+      }
+    ],
+    "concentration": {
+      "development_rows": 416,
+      "improving_rows": 229,
+      "worsening_rows": 187,
+      "net_normalized_sse_gain": 28.749710110927104,
+      "gross_positive_normalized_sse_gain": 42.05527579657801,
+      "gross_negative_normalized_sse_gain": -13.305565685650905,
+      "top_5_realized_gain_share_of_positive": 0.5792507553764153,
+      "top_10_realized_gain_share_of_positive": 0.6881710546772491,
+      "highest_prior_error_decile_count": 42,
+      "highest_prior_error_decile_gain": 27.043198953836207,
+      "highest_prior_error_decile_share_of_net": 0.9406424916805581
+    }
+  },
+  "original_task_d_seed_6101": {
+    "metrics": {
+      "L333": {
+        "V1_r2": 0.41255223751068115,
+        "V1_rmse": 5.810483932495117,
+        "V1_mae": 2.6931674480438232,
+        "V2_r2": 0.4595302939414978,
+        "V2_rmse": 11.752579689025879,
+        "V2_mae": 5.2043046951293945,
+        "combined_normalized_rmse": 1.0123001473536264,
+        "all_outputs_finite": true
+      },
+      "A": {
+        "V1_r2": 0.360981285572052,
+        "V1_rmse": 6.060164928436279,
+        "V1_mae": 2.8272056579589844,
+        "V2_r2": 0.4729408621788025,
+        "V2_rmse": 11.605855941772461,
+        "V2_mae": 5.232682228088379,
+        "combined_normalized_rmse": 1.0310357697088948,
+        "all_outputs_finite": true
+      },
+      "B": {
+        "V1_r2": 0.6991877555847168,
+        "V1_rmse": 4.1579132080078125,
+        "V1_mae": 2.189462184906006,
+        "V2_r2": 0.6965327262878418,
+        "V2_rmse": 8.806502342224121,
+        "V2_mae": 4.269287109375,
+        "combined_normalized_rmse": 0.7398801821744408,
+        "all_outputs_finite": true
+      },
+      "C": {
+        "V1_r2": 0.47377318143844604,
+        "V1_rmse": 5.499385356903076,
+        "V1_mae": 2.57193660736084,
+        "V2_r2": 0.5530827641487122,
+        "V2_rmse": 10.687129020690918,
+        "V2_mae": 4.798255443572998,
+        "combined_normalized_rmse": 0.9414589009288297,
+        "all_outputs_finite": true
+      }
+    },
+    "endpoint_scales_ml": {
+      "V1": 5.462151050567627,
+      "V2": 12.266972541809082
+    },
+    "overlap": {
+      "A_B": 1,
+      "A_C": 24,
+      "B_C": 9
+    },
+    "submitted_batch_review": "The initial observations support a chemical prior, but also delimit it. For 4-benzoylbenzonitrile at fixed 100 mg, O-1359 (5/1) measured 4.91/18.96 mL and O-2187 (20/1) measured 21.33/51.94 mL: less EA delayed both boundaries. For 4-nitrobenzophenone, O-2503 and O-1200 instead show almost no onset shift despite a 46 mL endpoint shift at matched loading. That is why C-2375 tests breakthrough in the same preparation and C-0750 tests a related nitro ketone rather than assuming its V1 follows V2. Neutral early bands need less sampling where measurements already agree: for example O-1670 and O-2351 barely change from 10/1 to 50/1. Anisole earns a slot not for a crossed quantile, but because the two point predictions themselves give an impossible band across a populated region. Other allocations address less obvious risks, including a predicted downturn for a basic heterocycle and a late 1/1 onset transferred between conjugated scaffolds. The deliberate same-molecule pairs are complementary: C-1515 and C-0002 use one measured anchor to separate two axes, while C-1038 and C-0847 separate a ratio extrapolation from a load test. Extra flow-only runs were lower priority: O-0746 and O-0384, for example, have different physical flows but identical modeled inputs, so a refit cannot learn separate flow-specific predictions. Raw interval widths were not treated as calibrated errors, candidate comparators remain unmeasured, and no improvement magnitude is assumed before refit.",
+    "submitted_batch_strategy": "I prioritized labels that could change the predicted start or end across several target rows: a missing part of a same-molecule solvent curve, a first label for a scaffold with several nearby conditions, or a loading contrast the model currently treats as negligible. With fixed scales of 5.46215 mL for V1 and 12.26697 mL for V2, a 5 mL onset error matters about as much as an 11 mL endpoint error. The batch therefore tests early breakthrough as well as late endpoints; it does not rank by V2, band width, or quantile spread. Most weak-eluent choices have an observed stronger-eluent anchor or a close chemical comparison. The strong-eluent choices target specific reversals or unusually long measured bands rather than resampling the common early-elution baseline.",
+    "dispositions": {
+      "accepted": 8,
+      "required_peer_absent": 3,
+      "original_ivr_overlap": 1,
+      "swap_cap": 20
+    },
+    "baseline_gain": 7.940898582853228,
+    "final_gain": 7.836860515567702,
+    "concentration": {
+      "L333_to_A": {
+        "development_rows": 416,
+        "improving_rows": 193,
+        "worsening_rows": 223,
+        "net_normalized_sse_gain": -15.925804846479316,
+        "gross_positive_normalized_sse_gain": 86.36299426259357,
+        "gross_negative_normalized_sse_gain": -102.28879910907287,
+        "top_5_realized_gain_share_of_positive": 0.6963346386985989,
+        "top_10_realized_gain_share_of_positive": 0.7848610538807661,
+        "highest_prior_error_decile_count": 42,
+        "highest_prior_error_decile_gain": 11.203374170262093,
+        "highest_prior_error_decile_share_of_net": null
+      },
+      "L333_to_B": {
+        "development_rows": 416,
+        "improving_rows": 221,
+        "worsening_rows": 195,
+        "net_normalized_sse_gain": 198.5688011055443,
+        "gross_positive_normalized_sse_gain": 236.75462524061354,
+        "gross_negative_normalized_sse_gain": -38.185824135069225,
+        "top_5_realized_gain_share_of_positive": 0.5882456626687536,
+        "top_10_realized_gain_share_of_positive": 0.8013236879407951,
+        "highest_prior_error_decile_count": 42,
+        "highest_prior_error_decile_gain": 207.12223876814107,
+        "highest_prior_error_decile_share_of_net": 1.0430754358941332
+      },
+      "L333_to_C": {
+        "development_rows": 416,
+        "improving_rows": 210,
+        "worsening_rows": 206,
+        "net_normalized_sse_gain": 57.5771988299177,
+        "gross_positive_normalized_sse_gain": 116.66488943237377,
+        "gross_negative_normalized_sse_gain": -59.08769060245607,
+        "top_5_realized_gain_share_of_positive": 0.6031512835452105,
+        "top_10_realized_gain_share_of_positive": 0.7237634927458206,
+        "highest_prior_error_decile_count": 42,
+        "highest_prior_error_decile_gain": 61.27276045807875,
+        "highest_prior_error_decile_share_of_net": 1.0641844636985154
+      },
+      "A_to_B": {
+        "development_rows": 416,
+        "improving_rows": 237,
+        "worsening_rows": 179,
+        "net_normalized_sse_gain": 214.49460595202362,
+        "gross_positive_normalized_sse_gain": 264.76068149863084,
+        "gross_negative_normalized_sse_gain": -50.266075546607254,
+        "top_5_realized_gain_share_of_positive": 0.4928082898021694,
+        "top_10_realized_gain_share_of_positive": 0.7188353401291585,
+        "highest_prior_error_decile_count": 42,
+        "highest_prior_error_decile_gain": 241.33398001188135,
+        "highest_prior_error_decile_share_of_net": 1.1251284336066751
+      },
+      "C_to_B": {
+        "development_rows": 416,
+        "improving_rows": 212,
+        "worsening_rows": 204,
+        "net_normalized_sse_gain": 140.9916022756266,
+        "gross_positive_normalized_sse_gain": 176.991710624632,
+        "gross_negative_normalized_sse_gain": -36.00010834900537,
+        "top_5_realized_gain_share_of_positive": 0.6304821865599127,
+        "top_10_realized_gain_share_of_positive": 0.7792816058652128,
+        "highest_prior_error_decile_count": 42,
+        "highest_prior_error_decile_gain": 155.82004485155358,
+        "highest_prior_error_decile_share_of_net": 1.1051725233034704
+      }
+    }
+  }
+}
