@@ -1,0 +1,160 @@
+{
+  "test_truth_access_count": 0,
+  "new_api_calls": 0,
+  "new_gradient_banks": 0,
+  "seed": 157,
+  "arm": "B",
+  "budget": 365,
+  "validation": {
+    "V1_r2": 0.6707831621170044,
+    "V1_rmse": 4.767600059509277,
+    "V1_mae": 2.7186660766601562,
+    "V2_r2": 0.7263577580451965,
+    "V2_rmse": 9.12547492980957,
+    "V2_mae": 4.927643775939941,
+    "combined_normalized_rmse": 0.7135984394925183,
+    "all_outputs_finite": true
+  },
+  "condition_response": [
+    {
+      "axis": "EA_fraction",
+      "endpoint": "V1",
+      "strict_level_pairs": 118,
+      "true_change_at_least_0p1ml": 111,
+      "sign_accuracy_0p1ml": 0.8018018018018018,
+      "direction_confirmed_at_least_0p1ml": 0.8018018018018018,
+      "near_flat_prediction_fraction": 0.009009009009009009,
+      "difference_mae_ml": 3.486154317855835,
+      "mean_abs_predicted_over_mean_abs_actual": 0.9468978643417358
+    },
+    {
+      "axis": "EA_fraction",
+      "endpoint": "V2",
+      "strict_level_pairs": 118,
+      "true_change_at_least_0p1ml": 117,
+      "sign_accuracy_0p1ml": 0.811965811965812,
+      "direction_confirmed_at_least_0p1ml": 0.7948717948717948,
+      "near_flat_prediction_fraction": 0.03418803418803419,
+      "difference_mae_ml": 6.3383564949035645,
+      "mean_abs_predicted_over_mean_abs_actual": 0.8414821624755859
+    },
+    {
+      "axis": "V/ul",
+      "endpoint": "V1",
+      "strict_level_pairs": 36,
+      "true_change_at_least_0p1ml": 28,
+      "sign_accuracy_0p1ml": 0.7857142857142857,
+      "direction_confirmed_at_least_0p1ml": 0.0,
+      "near_flat_prediction_fraction": 1.0,
+      "difference_mae_ml": 0.9458984732627869,
+      "mean_abs_predicted_over_mean_abs_actual": 0.0035544196143746376
+    },
+    {
+      "axis": "V/ul",
+      "endpoint": "V2",
+      "strict_level_pairs": 36,
+      "true_change_at_least_0p1ml": 34,
+      "sign_accuracy_0p1ml": 0.7058823529411765,
+      "direction_confirmed_at_least_0p1ml": 0.0,
+      "near_flat_prediction_fraction": 1.0,
+      "difference_mae_ml": 1.7266749143600464,
+      "mean_abs_predicted_over_mean_abs_actual": 0.004111903719604015
+    },
+    {
+      "axis": "Volume of loading solvent/ul",
+      "endpoint": "V1",
+      "strict_level_pairs": 1,
+      "true_change_at_least_0p1ml": 1,
+      "sign_accuracy_0p1ml": 1.0,
+      "direction_confirmed_at_least_0p1ml": 0.0,
+      "near_flat_prediction_fraction": 1.0,
+      "difference_mae_ml": 4.2326765060424805,
+      "mean_abs_predicted_over_mean_abs_actual": 0.00015521611203439534
+    },
+    {
+      "axis": "Volume of loading solvent/ul",
+      "endpoint": "V2",
+      "strict_level_pairs": 1,
+      "true_change_at_least_0p1ml": 1,
+      "sign_accuracy_0p1ml": 1.0,
+      "direction_confirmed_at_least_0p1ml": 0.0,
+      "near_flat_prediction_fraction": 1.0,
+      "difference_mae_ml": 7.566554069519043,
+      "mean_abs_predicted_over_mean_abs_actual": 0.0011148233897984028
+    },
+    {
+      "axis": "Flow mL/min",
+      "endpoint": "V1",
+      "strict_level_pairs": 2,
+      "true_change_at_least_0p1ml": 2,
+      "sign_accuracy_0p1ml": 0.0,
+      "direction_confirmed_at_least_0p1ml": 0.0,
+      "near_flat_prediction_fraction": 1.0,
+      "difference_mae_ml": 6.9900007247924805,
+      "mean_abs_predicted_over_mean_abs_actual": 0.0
+    },
+    {
+      "axis": "Flow mL/min",
+      "endpoint": "V2",
+      "strict_level_pairs": 2,
+      "true_change_at_least_0p1ml": 2,
+      "sign_accuracy_0p1ml": 0.0,
+      "direction_confirmed_at_least_0p1ml": 0.0,
+      "near_flat_prediction_fraction": 1.0,
+      "difference_mae_ml": 8.122499465942383,
+      "mean_abs_predicted_over_mean_abs_actual": 0.0
+    },
+    {
+      "axis": "loading solvent",
+      "endpoint": "V1",
+      "strict_level_pairs": 1,
+      "true_change_at_least_0p1ml": 1,
+      "sign_accuracy_0p1ml": 0.0,
+      "direction_confirmed_at_least_0p1ml": 0.0,
+      "near_flat_prediction_fraction": 1.0,
+      "difference_mae_ml": 0.40814781188964844,
+      "mean_abs_predicted_over_mean_abs_actual": 0.1945788562297821
+    },
+    {
+      "axis": "loading solvent",
+      "endpoint": "V2",
+      "strict_level_pairs": 1,
+      "true_change_at_least_0p1ml": 1,
+      "sign_accuracy_0p1ml": 1.0,
+      "direction_confirmed_at_least_0p1ml": 1.0,
+      "near_flat_prediction_fraction": 0.0,
+      "difference_mae_ml": 2.6596250534057617,
+      "mean_abs_predicted_over_mean_abs_actual": 0.06951901316642761
+    }
+  ],
+  "fit": {
+    "fit_contract_hash": "39850cec73b4a0aef63b86d91148e32ae9483e5a449129a7b66e13672c1cfc78",
+    "initialization_seed": 2000160,
+    "initialization_hash": "27933d44c40fa421228312c0940f971cf44564d39c1cf128e0b3b1acf85d75f6",
+    "train_ids_hash": "f74b7351fd04f41a99c985b6d6fb1b4f6f47def3e10c8e25e76b71ccd1001dad",
+    "validation_ids_hash": "1c7360ea30a5bb2bbc04c1160ce749a6592ce89a5314acb6d1aa7bd7ce5d6ead",
+    "train_rows": 365,
+    "validation_rows": 416,
+    "best_epoch": 65,
+    "epochs_run": 165,
+    "best_validation_combined_normalized_rmse": 0.7135984394925183,
+    "checkpoint_sha256": "08341fcb986b92d9617378550e05e6448e45b0aa2c5f8b837d647ea37660a1c7",
+    "checkpoint_state_hash": "f1d32638bcba32f647fd354dba103e8f57657df7f8941178e3299e411191b282",
+    "prediction_sha256": "1ce8332c0f85419ba706144269b728f4aca46292f52fea1e66bcc0516dffd9dc",
+    "prediction_rows": 416,
+    "training_seconds": 29.634664356708527,
+    "test_labels_used_for_fit_or_checkpoint_selection": 0,
+    "test_graph_label_state": "zero_sentinel",
+    "model_variant": "qgeognn_v2",
+    "parameter_count": 458952
+  },
+  "elapsed_seconds": 30.361640692688525,
+  "files": {
+    "selection.json": "500dc17330fdf43d3367ed92346414f536045b5a3e6c3476796ab18ab9a349c4",
+    "reveal.json": "0fbd44cce1d098c3a6314fdddd4bab0d52d5c1cc83f01951d2017e57242d314a",
+    "model/best.pt": "08341fcb986b92d9617378550e05e6448e45b0aa2c5f8b837d647ea37660a1c7",
+    "model/fit_audit.json": "70316d370575e5d2489655972fea18e47dc14a9efb86167d8ddd5d8b6cecd5a0",
+    "model/predictions.csv.gz": "1ce8332c0f85419ba706144269b728f4aca46292f52fea1e66bcc0516dffd9dc",
+    "model/timing.json": "df4e9a368f3928259146a16170c350cc96b77dde7c6912de1970913143283203"
+  }
+}

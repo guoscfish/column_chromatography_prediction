@@ -1,0 +1,160 @@
+{
+  "test_truth_access_count": 0,
+  "new_api_calls": 0,
+  "new_gradient_banks": 0,
+  "seed": 887,
+  "arm": "B",
+  "budget": 365,
+  "validation": {
+    "V1_r2": 0.5955303907394409,
+    "V1_rmse": 4.149615287780762,
+    "V1_mae": 2.029343605041504,
+    "V2_r2": 0.5762708783149719,
+    "V2_rmse": 8.903193473815918,
+    "V2_mae": 4.106752395629883,
+    "combined_normalized_rmse": 0.509795554448275,
+    "all_outputs_finite": true
+  },
+  "condition_response": [
+    {
+      "axis": "EA_fraction",
+      "endpoint": "V1",
+      "strict_level_pairs": 101,
+      "true_change_at_least_0p1ml": 97,
+      "sign_accuracy_0p1ml": 0.7731958762886598,
+      "direction_confirmed_at_least_0p1ml": 0.7525773195876289,
+      "near_flat_prediction_fraction": 0.030927835051546393,
+      "difference_mae_ml": 2.2559449672698975,
+      "mean_abs_predicted_over_mean_abs_actual": 0.9548870921134949
+    },
+    {
+      "axis": "EA_fraction",
+      "endpoint": "V2",
+      "strict_level_pairs": 101,
+      "true_change_at_least_0p1ml": 97,
+      "sign_accuracy_0p1ml": 0.845360824742268,
+      "direction_confirmed_at_least_0p1ml": 0.845360824742268,
+      "near_flat_prediction_fraction": 0.0,
+      "difference_mae_ml": 3.69767165184021,
+      "mean_abs_predicted_over_mean_abs_actual": 0.9672967195510864
+    },
+    {
+      "axis": "V/ul",
+      "endpoint": "V1",
+      "strict_level_pairs": 31,
+      "true_change_at_least_0p1ml": 25,
+      "sign_accuracy_0p1ml": 0.76,
+      "direction_confirmed_at_least_0p1ml": 0.0,
+      "near_flat_prediction_fraction": 1.0,
+      "difference_mae_ml": 1.029391884803772,
+      "mean_abs_predicted_over_mean_abs_actual": 0.0023481964599341154
+    },
+    {
+      "axis": "V/ul",
+      "endpoint": "V2",
+      "strict_level_pairs": 31,
+      "true_change_at_least_0p1ml": 29,
+      "sign_accuracy_0p1ml": 0.4827586206896552,
+      "direction_confirmed_at_least_0p1ml": 0.0,
+      "near_flat_prediction_fraction": 1.0,
+      "difference_mae_ml": 2.322089672088623,
+      "mean_abs_predicted_over_mean_abs_actual": 0.0006031595403328538
+    },
+    {
+      "axis": "Volume of loading solvent/ul",
+      "endpoint": "V1",
+      "strict_level_pairs": 0,
+      "true_change_at_least_0p1ml": 0,
+      "sign_accuracy_0p1ml": null,
+      "direction_confirmed_at_least_0p1ml": null,
+      "near_flat_prediction_fraction": null,
+      "difference_mae_ml": null,
+      "mean_abs_predicted_over_mean_abs_actual": null
+    },
+    {
+      "axis": "Volume of loading solvent/ul",
+      "endpoint": "V2",
+      "strict_level_pairs": 0,
+      "true_change_at_least_0p1ml": 0,
+      "sign_accuracy_0p1ml": null,
+      "direction_confirmed_at_least_0p1ml": null,
+      "near_flat_prediction_fraction": null,
+      "difference_mae_ml": null,
+      "mean_abs_predicted_over_mean_abs_actual": null
+    },
+    {
+      "axis": "Flow mL/min",
+      "endpoint": "V1",
+      "strict_level_pairs": 3,
+      "true_change_at_least_0p1ml": 3,
+      "sign_accuracy_0p1ml": 0.0,
+      "direction_confirmed_at_least_0p1ml": 0.0,
+      "near_flat_prediction_fraction": 1.0,
+      "difference_mae_ml": 0.9277777671813965,
+      "mean_abs_predicted_over_mean_abs_actual": 0.0
+    },
+    {
+      "axis": "Flow mL/min",
+      "endpoint": "V2",
+      "strict_level_pairs": 3,
+      "true_change_at_least_0p1ml": 3,
+      "sign_accuracy_0p1ml": 0.0,
+      "direction_confirmed_at_least_0p1ml": 0.0,
+      "near_flat_prediction_fraction": 1.0,
+      "difference_mae_ml": 4.019444942474365,
+      "mean_abs_predicted_over_mean_abs_actual": 0.0
+    },
+    {
+      "axis": "loading solvent",
+      "endpoint": "V1",
+      "strict_level_pairs": 0,
+      "true_change_at_least_0p1ml": 0,
+      "sign_accuracy_0p1ml": null,
+      "direction_confirmed_at_least_0p1ml": null,
+      "near_flat_prediction_fraction": null,
+      "difference_mae_ml": null,
+      "mean_abs_predicted_over_mean_abs_actual": null
+    },
+    {
+      "axis": "loading solvent",
+      "endpoint": "V2",
+      "strict_level_pairs": 0,
+      "true_change_at_least_0p1ml": 0,
+      "sign_accuracy_0p1ml": null,
+      "direction_confirmed_at_least_0p1ml": null,
+      "near_flat_prediction_fraction": null,
+      "difference_mae_ml": null,
+      "mean_abs_predicted_over_mean_abs_actual": null
+    }
+  ],
+  "fit": {
+    "fit_contract_hash": "941e898cfe0c384417281fbc3b109c574cbef015531e43a6c5bed2e3f032fadb",
+    "initialization_seed": 2000890,
+    "initialization_hash": "e8b80a6fa0e13af4ceeba87cca4c19aaa0d0938540f1b23a12735ab6b1248e71",
+    "train_ids_hash": "e0974867c4283cf8cd103bc8a47770abb6e806e8d0324e4a9509cc729b3f21a5",
+    "validation_ids_hash": "c9d69291ee84c64472ce3af1a9d4479ba63acacae4993a663d261576a29306c3",
+    "train_rows": 365,
+    "validation_rows": 416,
+    "best_epoch": 82,
+    "epochs_run": 182,
+    "best_validation_combined_normalized_rmse": 0.509795554448275,
+    "checkpoint_sha256": "41a794b5c50bbd882187a03a9bd1986443b45b944b7861ef889db562e5475e88",
+    "checkpoint_state_hash": "daa85d9d265f473f4f27569e199f49e9f8c6fed0bd42419806f8165b28b1e361",
+    "prediction_sha256": "d692d4d9bed0c7a0f49bfeda6b7783b361568161287e6c42e413dc098263fa11",
+    "prediction_rows": 416,
+    "training_seconds": 32.73419608268887,
+    "test_labels_used_for_fit_or_checkpoint_selection": 0,
+    "test_graph_label_state": "zero_sentinel",
+    "model_variant": "qgeognn_v2",
+    "parameter_count": 458952
+  },
+  "elapsed_seconds": 33.464922237209976,
+  "files": {
+    "selection.json": "f8815d17826f6ba3ded392d5601e9e9419f1b9354696bdabc1bc1eb207e21578",
+    "reveal.json": "60fbc66e99aebcb5c74fc55a54152f18cc6f6b3b9c829e9b9565115c76b8153e",
+    "model/best.pt": "41a794b5c50bbd882187a03a9bd1986443b45b944b7861ef889db562e5475e88",
+    "model/fit_audit.json": "ffed7d74a7717d3b720b189e7633dcc6e267935c33b9bc32e35e07abc731b57b",
+    "model/predictions.csv.gz": "d692d4d9bed0c7a0f49bfeda6b7783b361568161287e6c42e413dc098263fa11",
+    "model/timing.json": "263f8881035c5e40b323c68d1bf91845f208264d18e265281413562fd7a40a2f"
+  }
+}

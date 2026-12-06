@@ -1,0 +1,360 @@
+{
+  "coverage": "partial cohort, all three arms sealed for each listed seed",
+  "budget": 429,
+  "seeds": [
+    887,
+    2357,
+    6101,
+    12203
+  ],
+  "planned_seeds": [
+    157,
+    887,
+    2357,
+    6101,
+    12203
+  ],
+  "missing_seeds": [
+    157
+  ],
+  "scope": "development metrics only",
+  "test_truth_access_count": 0,
+  "nrmses": {
+    "887": {
+      "A": 0.4412857398110255,
+      "B": 0.49394846331402864,
+      "C": 0.5088277526321963
+    },
+    "2357": {
+      "A": 0.5177376346215594,
+      "B": 0.45060628635172095,
+      "C": 0.46258484692334984
+    },
+    "6101": {
+      "A": 0.6805172013124338,
+      "B": 0.5940487439572302,
+      "C": 0.6914671341944699
+    },
+    "12203": {
+      "A": 0.5634818300669008,
+      "B": 0.537547488796936,
+      "C": 0.5523693929799357
+    }
+  },
+  "mean_nrmse": {
+    "A": 0.5507556014529799,
+    "B": 0.519037745604979,
+    "C": 0.553812281682488
+  },
+  "pairwise": [
+    {
+      "contrast": "C-A",
+      "mean_endpoint_delta": 0.0030566802295080714,
+      "endpoint_wins": 2,
+      "mean_AULC_delta": -0.01101413690167724,
+      "AULC_wins": 3,
+      "per_seed": {
+        "887": {
+          "endpoint_delta": 0.06754201282117078,
+          "AULC_delta": 0.013776082985720639
+        },
+        "2357": {
+          "endpoint_delta": -0.05515278769820958,
+          "AULC_delta": -0.0028722498889035553
+        },
+        "6101": {
+          "endpoint_delta": 0.010949932882036162,
+          "AULC_delta": -0.03186306252886306
+        },
+        "12203": {
+          "endpoint_delta": -0.011112437086965077,
+          "AULC_delta": -0.023097318174662984
+        }
+      }
+    },
+    {
+      "contrast": "C-B",
+      "mean_endpoint_delta": 0.03477453607750898,
+      "endpoint_wins": 0,
+      "mean_AULC_delta": 0.024214336555377525,
+      "AULC_wins": 1,
+      "per_seed": {
+        "887": {
+          "endpoint_delta": 0.014879289318167621,
+          "AULC_delta": 0.007806711428834601
+        },
+        "2357": {
+          "endpoint_delta": 0.011978560571628882,
+          "AULC_delta": 0.0308102759668909
+        },
+        "6101": {
+          "endpoint_delta": 0.09741839023723975,
+          "AULC_delta": 0.08421314240253219
+        },
+        "12203": {
+          "endpoint_delta": 0.014821904182999668,
+          "AULC_delta": -0.025972783576747593
+        }
+      }
+    },
+    {
+      "contrast": "B-A",
+      "mean_endpoint_delta": -0.03171785584800091,
+      "endpoint_wins": 3,
+      "mean_AULC_delta": -0.035228473457054765,
+      "AULC_wins": 2,
+      "per_seed": {
+        "887": {
+          "endpoint_delta": 0.05266272350300316,
+          "AULC_delta": 0.005969371556886038
+        },
+        "2357": {
+          "endpoint_delta": -0.06713134826983846,
+          "AULC_delta": -0.033682525855794454
+        },
+        "6101": {
+          "endpoint_delta": -0.08646845735520359,
+          "AULC_delta": -0.11607620493139525
+        },
+        "12203": {
+          "endpoint_delta": -0.025934341269964745,
+          "AULC_delta": 0.0028754654020846093
+        }
+      }
+    }
+  ],
+  "compute": {
+    "A": {
+      "new_fits": 12,
+      "fit_wall_seconds": 428.6519717592746,
+      "training_seconds": 425.5260480772704,
+      "diagnostic_wall_seconds": 8.183794553391635,
+      "selection_wall_seconds": 2509.133280060254,
+      "gradient_bank_seconds": 2477.256021742709,
+      "gradient_selector_seconds": 0,
+      "gradient_bank_replay_seconds": 0,
+      "fusion_recomputation_seconds": 0.0,
+      "new_gradient_banks": 8
+    },
+    "B": {
+      "new_fits": 12,
+      "fit_wall_seconds": 448.3594858944416,
+      "training_seconds": 445.5915076090023,
+      "diagnostic_wall_seconds": 7.831737547181547,
+      "selection_wall_seconds": 1.461216852068901,
+      "gradient_bank_seconds": 0.0,
+      "gradient_selector_seconds": 0,
+      "gradient_bank_replay_seconds": 0,
+      "fusion_recomputation_seconds": 0.0,
+      "new_gradient_banks": 0
+    },
+    "C": {
+      "new_fits": 12,
+      "fit_wall_seconds": 455.80348339676857,
+      "training_seconds": 452.99874024279416,
+      "diagnostic_wall_seconds": 8.352972215041518,
+      "selection_wall_seconds": 1.1682732896879315,
+      "gradient_bank_seconds": 3725.902777106501,
+      "gradient_selector_seconds": 20.565953600220382,
+      "gradient_bank_replay_seconds": 23.130460364744067,
+      "fusion_recomputation_seconds": 18.502816142514348,
+      "new_gradient_banks": 12
+    }
+  },
+  "C_swap_batches": [
+    {
+      "seed": 887,
+      "source_budget": 333,
+      "accepted": 8,
+      "loss_fraction": 0.039202128675184134
+    },
+    {
+      "seed": 887,
+      "source_budget": 365,
+      "accepted": 8,
+      "loss_fraction": 0.04768815173182395
+    },
+    {
+      "seed": 887,
+      "source_budget": 397,
+      "accepted": 8,
+      "loss_fraction": 0.03855046923692573
+    },
+    {
+      "seed": 2357,
+      "source_budget": 333,
+      "accepted": 8,
+      "loss_fraction": 0.04656067172313472
+    },
+    {
+      "seed": 2357,
+      "source_budget": 365,
+      "accepted": 8,
+      "loss_fraction": 0.04693892367947916
+    },
+    {
+      "seed": 2357,
+      "source_budget": 397,
+      "accepted": 6,
+      "loss_fraction": 0.04982329238723893
+    },
+    {
+      "seed": 6101,
+      "source_budget": 333,
+      "accepted": 8,
+      "loss_fraction": 0.013101548420499265
+    },
+    {
+      "seed": 6101,
+      "source_budget": 365,
+      "accepted": 8,
+      "loss_fraction": 0.04445892673856977
+    },
+    {
+      "seed": 6101,
+      "source_budget": 397,
+      "accepted": 8,
+      "loss_fraction": 0.04472406247326777
+    },
+    {
+      "seed": 12203,
+      "source_budget": 333,
+      "accepted": 5,
+      "loss_fraction": 0.04311669663089346
+    },
+    {
+      "seed": 12203,
+      "source_budget": 365,
+      "accepted": 8,
+      "loss_fraction": 0.024375290530495475
+    },
+    {
+      "seed": 12203,
+      "source_budget": 397,
+      "accepted": 5,
+      "loss_fraction": 0.04906741910653156
+    }
+  ],
+  "C_swaps": 88,
+  "C_proposed": 384,
+  "C_candidate_decisions": {
+    "accepted": 88,
+    "swap_cap": 159,
+    "original_ivr_overlap": 29,
+    "risk_limit": 81,
+    "required_peer_absent": 21,
+    "coverage_tail": 6
+  },
+  "C_checked_accepted_steps": 88,
+  "endpoint_condition_support_by_seed": {
+    "EA_fraction": {
+      "887": 101,
+      "2357": 109,
+      "6101": 107,
+      "12203": 111
+    },
+    "Flow mL/min": {
+      "887": 3,
+      "2357": 2,
+      "6101": 2,
+      "12203": 5
+    },
+    "V/ul": {
+      "887": 31,
+      "2357": 35,
+      "6101": 33,
+      "12203": 28
+    },
+    "Volume of loading solvent/ul": {
+      "887": 0,
+      "2357": 0,
+      "6101": 0,
+      "12203": 0
+    },
+    "loading solvent": {
+      "887": 0,
+      "2357": 0,
+      "6101": 0,
+      "12203": 0
+    }
+  },
+  "C_max_proxy_loss_fraction": 0.04982329238723893,
+  "last_batch_coverage_mean": {
+    "A": {
+      "new_batch_molecules": 5.75,
+      "latent_mean_reduction_fraction": 0.14103500255020715,
+      "chemical_mean_reduction_fraction": 0.07651669709151676
+    },
+    "B": {
+      "new_batch_molecules": 7.25,
+      "latent_mean_reduction_fraction": 0.10201827468678798,
+      "chemical_mean_reduction_fraction": 0.08943995795734375
+    },
+    "C": {
+      "new_batch_molecules": 5.0,
+      "latent_mean_reduction_fraction": 0.13895961891443606,
+      "chemical_mean_reduction_fraction": 0.0828351733709578
+    }
+  },
+  "last_batch_strict_pairs_mean": {
+    "A": {
+      "EA_fraction": 17,
+      "Flow mL/min": 0,
+      "V/ul": 0,
+      "Volume of loading solvent/ul": 0,
+      "loading solvent": 0
+    },
+    "B": {
+      "EA_fraction": 26.5,
+      "Flow mL/min": 0.75,
+      "V/ul": 3,
+      "Volume of loading solvent/ul": 0.25,
+      "loading solvent": 0
+    },
+    "C": {
+      "EA_fraction": 19,
+      "Flow mL/min": 0,
+      "V/ul": 1.5,
+      "Volume of loading solvent/ul": 0.25,
+      "loading solvent": 0
+    }
+  },
+  "endpoint_condition_response_mean_difference_mae_ml": {
+    "A": {
+      "EA_fraction V1": 2.4050597846508026,
+      "EA_fraction V2": 4.842524528503418,
+      "Flow mL/min V1": 1.5864235162734985,
+      "Flow mL/min V2": 4.051319718360901,
+      "V/ul V1": 1.1891788244247437,
+      "V/ul V2": 1.7620434761047363,
+      "Volume of loading solvent/ul V1": null,
+      "Volume of loading solvent/ul V2": null,
+      "loading solvent V1": null,
+      "loading solvent V2": null
+    },
+    "B": {
+      "EA_fraction V1": 2.606423497200012,
+      "EA_fraction V2": 4.840440511703491,
+      "Flow mL/min V1": 1.5864235162734985,
+      "Flow mL/min V2": 4.051319718360901,
+      "V/ul V1": 1.1847986280918121,
+      "V/ul V2": 1.7616062462329865,
+      "Volume of loading solvent/ul V1": null,
+      "Volume of loading solvent/ul V2": null,
+      "loading solvent V1": null,
+      "loading solvent V2": null
+    },
+    "C": {
+      "EA_fraction V1": 2.381412595510483,
+      "EA_fraction V2": 4.5580607652664185,
+      "Flow mL/min V1": 1.5864235162734985,
+      "Flow mL/min V2": 4.051319718360901,
+      "V/ul V1": 1.183243751525879,
+      "V/ul V2": 1.7611400783061981,
+      "Volume of loading solvent/ul V1": null,
+      "Volume of loading solvent/ul V2": null,
+      "loading solvent V1": null,
+      "loading solvent V2": null
+    }
+  }
+}

@@ -1,0 +1,399 @@
+{
+  "coverage": "complete five seed cohort",
+  "budget": 429,
+  "seeds": [
+    157,
+    887,
+    2357,
+    6101,
+    12203
+  ],
+  "planned_seeds": [
+    157,
+    887,
+    2357,
+    6101,
+    12203
+  ],
+  "missing_seeds": [],
+  "scope": "development metrics only",
+  "test_truth_access_count": 0,
+  "nrmses": {
+    "157": {
+      "A": 0.5740317699022359,
+      "B": 0.6663946514099188,
+      "C": 0.6010368552057189
+    },
+    "887": {
+      "A": 0.4412857398110255,
+      "B": 0.49394846331402864,
+      "C": 0.5088277526321963
+    },
+    "2357": {
+      "A": 0.5177376346215594,
+      "B": 0.45060628635172095,
+      "C": 0.46258484692334984
+    },
+    "6101": {
+      "A": 0.6805172013124338,
+      "B": 0.5940487439572302,
+      "C": 0.6914671341944699
+    },
+    "12203": {
+      "A": 0.5634818300669008,
+      "B": 0.537547488796936,
+      "C": 0.5523693929799357
+    }
+  },
+  "mean_nrmse": {
+    "A": 0.5554108351428311,
+    "B": 0.548509126765967,
+    "C": 0.5632571963871341
+  },
+  "pairwise": [
+    {
+      "contrast": "C-A",
+      "mean_endpoint_delta": 0.007846361244303057,
+      "endpoint_wins": 2,
+      "mean_AULC_delta": -0.006214517026015676,
+      "AULC_wins": 3,
+      "per_seed": {
+        "157": {
+          "endpoint_delta": 0.027005085303483,
+          "AULC_delta": 0.012983962476630584
+        },
+        "887": {
+          "endpoint_delta": 0.06754201282117078,
+          "AULC_delta": 0.013776082985720639
+        },
+        "2357": {
+          "endpoint_delta": -0.05515278769820958,
+          "AULC_delta": -0.0028722498889035553
+        },
+        "6101": {
+          "endpoint_delta": 0.010949932882036162,
+          "AULC_delta": -0.03186306252886306
+        },
+        "12203": {
+          "endpoint_delta": -0.011112437086965077,
+          "AULC_delta": -0.023097318174662984
+        }
+      }
+    },
+    {
+      "contrast": "C-B",
+      "mean_endpoint_delta": 0.014748069621167204,
+      "endpoint_wins": 1,
+      "mean_AULC_delta": 0.0173133878189083,
+      "AULC_wins": 2,
+      "per_seed": {
+        "157": {
+          "endpoint_delta": -0.0653577962041999,
+          "AULC_delta": -0.010290407126968604
+        },
+        "887": {
+          "endpoint_delta": 0.014879289318167621,
+          "AULC_delta": 0.007806711428834601
+        },
+        "2357": {
+          "endpoint_delta": 0.011978560571628882,
+          "AULC_delta": 0.0308102759668909
+        },
+        "6101": {
+          "endpoint_delta": 0.09741839023723975,
+          "AULC_delta": 0.08421314240253219
+        },
+        "12203": {
+          "endpoint_delta": 0.014821904182999668,
+          "AULC_delta": -0.025972783576747593
+        }
+      }
+    },
+    {
+      "contrast": "B-A",
+      "mean_endpoint_delta": -0.006901708376864146,
+      "endpoint_wins": 3,
+      "mean_AULC_delta": -0.023527904844923973,
+      "AULC_wins": 2,
+      "per_seed": {
+        "157": {
+          "endpoint_delta": 0.0923628815076829,
+          "AULC_delta": 0.023274369603599188
+        },
+        "887": {
+          "endpoint_delta": 0.05266272350300316,
+          "AULC_delta": 0.005969371556886038
+        },
+        "2357": {
+          "endpoint_delta": -0.06713134826983846,
+          "AULC_delta": -0.033682525855794454
+        },
+        "6101": {
+          "endpoint_delta": -0.08646845735520359,
+          "AULC_delta": -0.11607620493139525
+        },
+        "12203": {
+          "endpoint_delta": -0.025934341269964745,
+          "AULC_delta": 0.0028754654020846093
+        }
+      }
+    }
+  ],
+  "compute": {
+    "A": {
+      "new_fits": 15,
+      "fit_wall_seconds": 584.1502719223499,
+      "training_seconds": 580.2189431833103,
+      "diagnostic_wall_seconds": 10.589704099111259,
+      "selection_wall_seconds": 3139.9044444877654,
+      "gradient_bank_seconds": 3102.17008900363,
+      "gradient_selector_seconds": 0,
+      "gradient_bank_replay_seconds": 0,
+      "fusion_recomputation_seconds": 0.0,
+      "new_gradient_banks": 10
+    },
+    "B": {
+      "new_fits": 15,
+      "fit_wall_seconds": 613.5301577597857,
+      "training_seconds": 610.0483562387526,
+      "diagnostic_wall_seconds": 9.810257916338742,
+      "selection_wall_seconds": 2.409294097684324,
+      "gradient_bank_seconds": 0.0,
+      "gradient_selector_seconds": 0,
+      "gradient_bank_replay_seconds": 0,
+      "fusion_recomputation_seconds": 0.0,
+      "new_gradient_banks": 0
+    },
+    "C": {
+      "new_fits": 15,
+      "fit_wall_seconds": 566.0451655453071,
+      "training_seconds": 562.6095284977928,
+      "diagnostic_wall_seconds": 10.303786320611835,
+      "selection_wall_seconds": 1.456888748332858,
+      "gradient_bank_seconds": 4664.742162071168,
+      "gradient_selector_seconds": 25.88578823581338,
+      "gradient_bank_replay_seconds": 30.691940614953637,
+      "fusion_recomputation_seconds": 23.106983672827482,
+      "new_gradient_banks": 15
+    }
+  },
+  "C_swap_batches": [
+    {
+      "seed": 157,
+      "source_budget": 333,
+      "accepted": 8,
+      "loss_fraction": 0.025484223460935262
+    },
+    {
+      "seed": 157,
+      "source_budget": 365,
+      "accepted": 8,
+      "loss_fraction": 0.049616388616281704
+    },
+    {
+      "seed": 157,
+      "source_budget": 397,
+      "accepted": 8,
+      "loss_fraction": 0.041851319783241636
+    },
+    {
+      "seed": 887,
+      "source_budget": 333,
+      "accepted": 8,
+      "loss_fraction": 0.039202128675184134
+    },
+    {
+      "seed": 887,
+      "source_budget": 365,
+      "accepted": 8,
+      "loss_fraction": 0.04768815173182395
+    },
+    {
+      "seed": 887,
+      "source_budget": 397,
+      "accepted": 8,
+      "loss_fraction": 0.03855046923692573
+    },
+    {
+      "seed": 2357,
+      "source_budget": 333,
+      "accepted": 8,
+      "loss_fraction": 0.04656067172313472
+    },
+    {
+      "seed": 2357,
+      "source_budget": 365,
+      "accepted": 8,
+      "loss_fraction": 0.04693892367947916
+    },
+    {
+      "seed": 2357,
+      "source_budget": 397,
+      "accepted": 6,
+      "loss_fraction": 0.04982329238723893
+    },
+    {
+      "seed": 6101,
+      "source_budget": 333,
+      "accepted": 8,
+      "loss_fraction": 0.013101548420499265
+    },
+    {
+      "seed": 6101,
+      "source_budget": 365,
+      "accepted": 8,
+      "loss_fraction": 0.04445892673856977
+    },
+    {
+      "seed": 6101,
+      "source_budget": 397,
+      "accepted": 8,
+      "loss_fraction": 0.04472406247326777
+    },
+    {
+      "seed": 12203,
+      "source_budget": 333,
+      "accepted": 5,
+      "loss_fraction": 0.04311669663089346
+    },
+    {
+      "seed": 12203,
+      "source_budget": 365,
+      "accepted": 8,
+      "loss_fraction": 0.024375290530495475
+    },
+    {
+      "seed": 12203,
+      "source_budget": 397,
+      "accepted": 5,
+      "loss_fraction": 0.04906741910653156
+    }
+  ],
+  "C_swaps": 112,
+  "C_proposed": 480,
+  "C_candidate_decisions": {
+    "swap_cap": 209,
+    "accepted": 112,
+    "required_peer_absent": 25,
+    "original_ivr_overlap": 34,
+    "risk_limit": 94,
+    "coverage_tail": 6
+  },
+  "C_checked_accepted_steps": 112,
+  "endpoint_condition_support_by_seed": {
+    "EA_fraction": {
+      "157": 118,
+      "887": 101,
+      "2357": 109,
+      "6101": 107,
+      "12203": 111
+    },
+    "Flow mL/min": {
+      "157": 2,
+      "887": 3,
+      "2357": 2,
+      "6101": 2,
+      "12203": 5
+    },
+    "V/ul": {
+      "157": 36,
+      "887": 31,
+      "2357": 35,
+      "6101": 33,
+      "12203": 28
+    },
+    "Volume of loading solvent/ul": {
+      "157": 1,
+      "887": 0,
+      "2357": 0,
+      "6101": 0,
+      "12203": 0
+    },
+    "loading solvent": {
+      "157": 1,
+      "887": 0,
+      "2357": 0,
+      "6101": 0,
+      "12203": 0
+    }
+  },
+  "C_max_proxy_loss_fraction": 0.04982329238723893,
+  "last_batch_coverage_mean": {
+    "A": {
+      "new_batch_molecules": 5.2,
+      "latent_mean_reduction_fraction": 0.13737363597489277,
+      "chemical_mean_reduction_fraction": 0.07533619869757657
+    },
+    "B": {
+      "new_batch_molecules": 7.2,
+      "latent_mean_reduction_fraction": 0.1023755328585512,
+      "chemical_mean_reduction_fraction": 0.07966387359595509
+    },
+    "C": {
+      "new_batch_molecules": 4.6,
+      "latent_mean_reduction_fraction": 0.1381157507455354,
+      "chemical_mean_reduction_fraction": 0.07953117864470624
+    }
+  },
+  "last_batch_strict_pairs_mean": {
+    "A": {
+      "EA_fraction": 18,
+      "Flow mL/min": 0,
+      "V/ul": 0,
+      "Volume of loading solvent/ul": 0,
+      "loading solvent": 0
+    },
+    "B": {
+      "EA_fraction": 27,
+      "Flow mL/min": 0.8,
+      "V/ul": 3.2,
+      "Volume of loading solvent/ul": 0.2,
+      "loading solvent": 0
+    },
+    "C": {
+      "EA_fraction": 19.2,
+      "Flow mL/min": 0,
+      "V/ul": 1.4,
+      "Volume of loading solvent/ul": 0.2,
+      "loading solvent": 0
+    }
+  },
+  "endpoint_condition_response_mean_difference_mae_ml": {
+    "A": {
+      "EA_fraction V1": 2.4631810426712035,
+      "EA_fraction V2": 4.825857830047608,
+      "Flow mL/min V1": 2.667138957977295,
+      "Flow mL/min V2": 4.865555667877198,
+      "V/ul V1": 1.1385714292526246,
+      "V/ul V2": 1.7539165496826172,
+      "Volume of loading solvent/ul V1": 4.23275089263916,
+      "Volume of loading solvent/ul V2": 7.554169654846191,
+      "loading solvent V1": 0.3974437713623047,
+      "loading solvent V2": 2.6912574768066406
+    },
+    "B": {
+      "EA_fraction V1": 2.677700328826904,
+      "EA_fraction V2": 5.153067874908447,
+      "Flow mL/min V1": 2.667138957977295,
+      "Flow mL/min V2": 4.865555667877198,
+      "V/ul V1": 1.1363542675971985,
+      "V/ul V2": 1.7518641710281373,
+      "Volume of loading solvent/ul V1": 4.240054607391357,
+      "Volume of loading solvent/ul V2": 7.552624702453613,
+      "loading solvent V1": 0.07656049728393555,
+      "loading solvent V2": 3.7266950607299805
+    },
+    "C": {
+      "EA_fraction V1": 2.41509153842926,
+      "EA_fraction V2": 4.733347320556641,
+      "Flow mL/min V1": 2.667138957977295,
+      "Flow mL/min V2": 4.865555667877198,
+      "V/ul V1": 1.1356833100318908,
+      "V/ul V2": 1.7539941549301148,
+      "Volume of loading solvent/ul V1": 4.232313632965088,
+      "Volume of loading solvent/ul V2": 7.555031776428223,
+      "loading solvent V1": 0.4040074348449707,
+      "loading solvent V2": 2.6048507690429688
+    }
+  }
+}

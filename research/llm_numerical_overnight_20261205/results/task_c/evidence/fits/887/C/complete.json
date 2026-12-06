@@ -1,0 +1,160 @@
+{
+  "test_truth_access_count": 0,
+  "new_api_calls": 0,
+  "new_gradient_banks": 0,
+  "seed": 887,
+  "arm": "C",
+  "budget": 365,
+  "validation": {
+    "V1_r2": 0.5681799650192261,
+    "V1_rmse": 4.2876200675964355,
+    "V1_mae": 2.185682773590088,
+    "V2_r2": 0.5986371040344238,
+    "V2_rmse": 8.665033340454102,
+    "V2_mae": 4.239314556121826,
+    "combined_normalized_rmse": 0.5111766523660322,
+    "all_outputs_finite": true
+  },
+  "condition_response": [
+    {
+      "axis": "EA_fraction",
+      "endpoint": "V1",
+      "strict_level_pairs": 101,
+      "true_change_at_least_0p1ml": 97,
+      "sign_accuracy_0p1ml": 0.7731958762886598,
+      "direction_confirmed_at_least_0p1ml": 0.7628865979381443,
+      "near_flat_prediction_fraction": 0.041237113402061855,
+      "difference_mae_ml": 2.564906597137451,
+      "mean_abs_predicted_over_mean_abs_actual": 0.9908588528633118
+    },
+    {
+      "axis": "EA_fraction",
+      "endpoint": "V2",
+      "strict_level_pairs": 101,
+      "true_change_at_least_0p1ml": 97,
+      "sign_accuracy_0p1ml": 0.8556701030927835,
+      "direction_confirmed_at_least_0p1ml": 0.8247422680412371,
+      "near_flat_prediction_fraction": 0.030927835051546393,
+      "difference_mae_ml": 3.8870232105255127,
+      "mean_abs_predicted_over_mean_abs_actual": 0.9964422583580017
+    },
+    {
+      "axis": "V/ul",
+      "endpoint": "V1",
+      "strict_level_pairs": 31,
+      "true_change_at_least_0p1ml": 25,
+      "sign_accuracy_0p1ml": 0.76,
+      "direction_confirmed_at_least_0p1ml": 0.0,
+      "near_flat_prediction_fraction": 1.0,
+      "difference_mae_ml": 1.0282479524612427,
+      "mean_abs_predicted_over_mean_abs_actual": 0.004341252613812685
+    },
+    {
+      "axis": "V/ul",
+      "endpoint": "V2",
+      "strict_level_pairs": 31,
+      "true_change_at_least_0p1ml": 29,
+      "sign_accuracy_0p1ml": 0.4827586206896552,
+      "direction_confirmed_at_least_0p1ml": 0.0,
+      "near_flat_prediction_fraction": 1.0,
+      "difference_mae_ml": 2.321955919265747,
+      "mean_abs_predicted_over_mean_abs_actual": 0.0007469458505511284
+    },
+    {
+      "axis": "Volume of loading solvent/ul",
+      "endpoint": "V1",
+      "strict_level_pairs": 0,
+      "true_change_at_least_0p1ml": 0,
+      "sign_accuracy_0p1ml": null,
+      "direction_confirmed_at_least_0p1ml": null,
+      "near_flat_prediction_fraction": null,
+      "difference_mae_ml": null,
+      "mean_abs_predicted_over_mean_abs_actual": null
+    },
+    {
+      "axis": "Volume of loading solvent/ul",
+      "endpoint": "V2",
+      "strict_level_pairs": 0,
+      "true_change_at_least_0p1ml": 0,
+      "sign_accuracy_0p1ml": null,
+      "direction_confirmed_at_least_0p1ml": null,
+      "near_flat_prediction_fraction": null,
+      "difference_mae_ml": null,
+      "mean_abs_predicted_over_mean_abs_actual": null
+    },
+    {
+      "axis": "Flow mL/min",
+      "endpoint": "V1",
+      "strict_level_pairs": 3,
+      "true_change_at_least_0p1ml": 3,
+      "sign_accuracy_0p1ml": 0.0,
+      "direction_confirmed_at_least_0p1ml": 0.0,
+      "near_flat_prediction_fraction": 1.0,
+      "difference_mae_ml": 0.9277777671813965,
+      "mean_abs_predicted_over_mean_abs_actual": 0.0
+    },
+    {
+      "axis": "Flow mL/min",
+      "endpoint": "V2",
+      "strict_level_pairs": 3,
+      "true_change_at_least_0p1ml": 3,
+      "sign_accuracy_0p1ml": 0.0,
+      "direction_confirmed_at_least_0p1ml": 0.0,
+      "near_flat_prediction_fraction": 1.0,
+      "difference_mae_ml": 4.019444942474365,
+      "mean_abs_predicted_over_mean_abs_actual": 0.0
+    },
+    {
+      "axis": "loading solvent",
+      "endpoint": "V1",
+      "strict_level_pairs": 0,
+      "true_change_at_least_0p1ml": 0,
+      "sign_accuracy_0p1ml": null,
+      "direction_confirmed_at_least_0p1ml": null,
+      "near_flat_prediction_fraction": null,
+      "difference_mae_ml": null,
+      "mean_abs_predicted_over_mean_abs_actual": null
+    },
+    {
+      "axis": "loading solvent",
+      "endpoint": "V2",
+      "strict_level_pairs": 0,
+      "true_change_at_least_0p1ml": 0,
+      "sign_accuracy_0p1ml": null,
+      "direction_confirmed_at_least_0p1ml": null,
+      "near_flat_prediction_fraction": null,
+      "difference_mae_ml": null,
+      "mean_abs_predicted_over_mean_abs_actual": null
+    }
+  ],
+  "fit": {
+    "fit_contract_hash": "116c6ebac5276246fed6ab970799f2bdbb363431825bc5f240828f11ea244193",
+    "initialization_seed": 2000890,
+    "initialization_hash": "e8b80a6fa0e13af4ceeba87cca4c19aaa0d0938540f1b23a12735ab6b1248e71",
+    "train_ids_hash": "86ab567fdd1d4b23290a240cf04f517cca94fb2bcf463bce7f171113c317ce33",
+    "validation_ids_hash": "c9d69291ee84c64472ce3af1a9d4479ba63acacae4993a663d261576a29306c3",
+    "train_rows": 365,
+    "validation_rows": 416,
+    "best_epoch": 140,
+    "epochs_run": 240,
+    "best_validation_combined_normalized_rmse": 0.5111766523660322,
+    "checkpoint_sha256": "a5402b1472d4309d0491ab8daddb50f9633707126d63875eeccba0188b9cf63e",
+    "checkpoint_state_hash": "7102afda1696cc9f8b01d653354b4ea242e9a3734800150dae38c76be0c97a4d",
+    "prediction_sha256": "ca2b4a0d84412da9058e04d6a14b772bbdc346a29dcf7bf641eb765dae1d6203",
+    "prediction_rows": 416,
+    "training_seconds": 43.453152099624276,
+    "test_labels_used_for_fit_or_checkpoint_selection": 0,
+    "test_graph_label_state": "zero_sentinel",
+    "model_variant": "qgeognn_v2",
+    "parameter_count": 458952
+  },
+  "elapsed_seconds": 44.18493255414069,
+  "files": {
+    "selection.json": "6edf552e59a749b217b403067c706a02a31fc120831d8f8920d1fbca15a4f519",
+    "reveal.json": "fdb9f1b6e90147703f3df9899ccfebc145098ba8b55a174f3d67bf60cfd13b11",
+    "model/best.pt": "a5402b1472d4309d0491ab8daddb50f9633707126d63875eeccba0188b9cf63e",
+    "model/fit_audit.json": "ce862a7c2b2cb76c68531a1ec10ea594082a9efd11b0499710ea4d8f6dc1311e",
+    "model/predictions.csv.gz": "ca2b4a0d84412da9058e04d6a14b772bbdc346a29dcf7bf641eb765dae1d6203",
+    "model/timing.json": "bce9f27b6767479e12313afe7698bd6dc22dad07eb218855db01f53b402ef256"
+  }
+}

@@ -18,6 +18,7 @@ LIFECYCLE_EVENTS = {
     "response.created", "response.queued", "response.in_progress", "response.completed",
     "response.incomplete", "response.failed", "error",
 }
+SSE_TERMINAL_EVENTS = {"response.completed", "response.incomplete", "response.failed", "error"}
 PROGRESS_MILESTONES = LIFECYCLE_EVENTS | {
     "response.output_item.added", "response.output_item.done", "response.output_text.delta", "response.output_text.done",
 }
@@ -59,12 +60,17 @@ def _progress_token(value):
     return None
 
 
+def _request_ids(headers):
+    request_id = _progress_token(headers.get("x-request-id"))
+    oneapi_id = _progress_token(headers.get("x-oneapi-request-id"))
+    upstream_id = _progress_token(headers.get("x-upstream-request-id"))
+    request_ids = {"provider_request_id": request_id or oneapi_id,
+                   "oneapi_request_id": oneapi_id, "upstream_request_id": upstream_id}
+    return {name: value for name, value in request_ids.items() if value is not None}
+
+
 def _headers_progress(response, report):
-    details = {"http_status": response.status_code}
-    provider_request_id = _progress_token(response.headers.get("x-request-id"))
-    if provider_request_id is not None:
-        details["provider_request_id"] = provider_request_id
-    report("http_headers", **details)
+    report("http_headers", http_status=response.status_code, **_request_ids(response.headers))
 
 
 class _EventDeadline(TransportFailure):
@@ -105,6 +111,24 @@ class _StreamEvidence:
             ("provider_error_param", getattr(error, "param", None)),
             ("provider_incomplete_reason", getattr(getattr(response, "incomplete_details", None), "reason", None)),
         ) if (value := _progress_token(raw)) is not None}
+        if kind in SSE_TERMINAL_EVENTS or kind == "response.created":
+            details.update(_request_ids(self.headers))
+            reasoning = getattr(response, "reasoning", None)
+            extras = getattr(response, "model_extra", None) or {}
+            version_id = extras.get("model_version") or self.headers.get("x-model-version")
+            reported_effort = getattr(reasoning, "effort", None) or getattr(response, "reasoning_effort", None)
+            for name, raw in (("response_status", getattr(response, "status", None)),
+                              ("reported_model_version", version_id),
+                              ("reported_reasoning_effort", reported_effort)):
+                if (value := _progress_token(raw)) is not None:
+                    details[name] = value
+            if kind in SSE_TERMINAL_EVENTS:
+                usage = getattr(response, "usage", None)
+                usage_fields = (("input_tokens", usage), ("output_tokens", usage), ("total_tokens", usage),
+                                ("cached_tokens", getattr(usage, "input_tokens_details", None)),
+                                ("reasoning_tokens", getattr(usage, "output_tokens_details", None)))
+                details.update({name: value for name, source in usage_fields
+                                if type(value := getattr(source, name, None)) is int and value >= 0})
         if interval is not None:
             details["sse_interval_seconds"] = interval
         self.report("sse_event", observed_at=received, sse_event_count=self.event_count, **details)
@@ -150,7 +174,8 @@ class _StreamEvidence:
         declared = {"model_version": self.headers.get("x-model-version") if model_version is None else model_version,
                     "reported_reasoning_effort": getattr(reasoning, "effort", None)}
         reply = collect_completed((event,))
-        reply = replace(reply, provider_request_id=reply.provider_request_id or self.headers.get("x-request-id"))
+        reply = replace(reply, provider_request_id=reply.provider_request_id or
+                        _request_ids(self.headers).get("provider_request_id"))
         if capture_response is not None:
             raw = terminal.model_dump(mode="json", exclude_unset=True)
             if capture_receipt is not None:
@@ -263,14 +288,10 @@ def recover_completed_response(raw, config, *, model_lock, metadata=None):
 
 async def _collect_json(response, deadline, key, capture_response, capture_receipt, report):
     headers = response.headers
-    provider_request_id = _progress_token(headers.get("x-request-id")) or _progress_token(
-        headers.get("x-oneapi-request-id")
-    )
+    request_ids = _request_ids(headers)
+    provider_request_id = request_ids.get("provider_request_id")
     if report is not None:
-        details = {"http_status": response.http_response.status_code}
-        if provider_request_id is not None:
-            details["provider_request_id"] = provider_request_id
-        report("http_headers", **details)
+        report("http_headers", http_status=response.http_response.status_code, **request_ids)
     media_type = headers.get("content-type", "").split(";", 1)[0].strip().lower()
     if media_type != "application/json" and not media_type.endswith("+json"):
         raise TransportFailure("json_response_content_type_mismatch", ambiguous=True)

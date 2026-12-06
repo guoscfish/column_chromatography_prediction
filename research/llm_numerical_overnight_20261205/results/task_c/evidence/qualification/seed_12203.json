@@ -1,0 +1,76 @@
+{
+  "bank_source": "archived_CUDA_V4_current_u",
+  "bank_sha256": "348035e5cee0ba31184f5e0202b4bfe426c098c11bcdde7147b378cfdce37500",
+  "bank_selection_receipt_sha256": "39adf4f730c42975ba3e5a09c78a6bd76faf972272919962b7dc2130c86ce607",
+  "bank_physical_gpu_uuid": "GPU-96f867df-160e-9c31-0c4c-de29195f6d70",
+  "archived_cuda_IVR_gain": {
+    "A": 9.052433846271427,
+    "B": 9.043923804186957,
+    "C": 9.041547944066863
+  },
+  "archived_cuda_relative_risk_loss_pct": {
+    "A": 0.0,
+    "B": 0.09400833222300564,
+    "C": 0.12025387193574932
+  },
+  "archived_cuda_B_vs_C_risk_gap_percentage_points": 0.026245539712743682,
+  "coverage_tail_delta_from_A": {
+    "B": {
+      "chemical_p95": -0.0006555424892067951,
+      "chemical_p99": 0.0,
+      "chemical_max": 0.0,
+      "latent_p95": -3.7012142678429996,
+      "latent_p99": -10.731403633621198,
+      "latent_max": -1298.8161527212815
+    },
+    "C": {
+      "chemical_p95": -0.0006555424892067951,
+      "chemical_p99": 0.0,
+      "chemical_max": 0.0,
+      "latent_p95": 0.0,
+      "latent_p99": 0.0,
+      "latent_max": 0.0
+    }
+  },
+  "strict_edges": {
+    "B": [
+      {
+        "axis": "ea",
+        "counterpart_id": "9ffee2813aef5c26f96f",
+        "counterpart_role": "retained_B31",
+        "row_level": "0.09090909090909091",
+        "counterpart_level": "0.0196078431372549"
+      }
+    ],
+    "C": [
+      {
+        "axis": "ea",
+        "counterpart_id": "9ffee2813aef5c26f96f",
+        "counterpart_role": "retained_B31",
+        "row_level": "0.16666666666666666",
+        "counterpart_level": "0.0196078431372549"
+      }
+    ]
+  },
+  "new_banks": 0,
+  "test_truth_access_count": 0,
+  "L333_validation": {
+    "V1_r2": 0.5163270235061646,
+    "V1_rmse": 5.519355297088623,
+    "V1_mae": 2.665085792541504,
+    "V2_r2": 0.6249178647994995,
+    "V2_rmse": 9.475407600402832,
+    "V2_mae": 4.738517761230469,
+    "combined_normalized_rmse": 0.6388879604378802,
+    "all_outputs_finite": true
+  },
+  "L333_max_q50_difference_ml": 0.0,
+  "L333_abs_NRMSE_difference": 0.0,
+  "anchor_checkpoint_sha256": "e056a9924b408e8885e7fa619f0ce63a44b8b3b47a2126d57c1fdc80e3df428d",
+  "ordered_development_ids_sha256": "6db22adbc5dbb2da72b0592ca81f5f11decfdc12d6277d9a1d77e75e5e87f407",
+  "target_scales": {
+    "V1": 7.939393997192383,
+    "V2": 16.41832160949707
+  },
+  "initialization_hash": "55c4f0a50df1a2836d1f1319de2ffe0fb6810d085764fbb6368246d326cd7410"
+}

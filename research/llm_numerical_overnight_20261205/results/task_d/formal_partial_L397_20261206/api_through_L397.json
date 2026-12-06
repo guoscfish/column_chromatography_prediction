@@ -1,0 +1,580 @@
+{
+  "scope": "all physical formal requests for selections before L397, including repairs and stopped attempts; qualification excluded",
+  "recorded_at": "2026-12-06T12:48:51+08:00",
+  "rounds": {
+    "0": {
+      "physical_dispatches": 6,
+      "status_counts": {
+        "completed": 6
+      },
+      "estimated_completed_fee_units": "6.0382816",
+      "budget_hold_units": "6.0382816",
+      "completed_usage": {
+        "input_tokens": 1520873,
+        "output_tokens": 73218,
+        "cached_tokens": 0,
+        "reasoning_tokens": 40352
+      }
+    },
+    "1": {
+      "physical_dispatches": 18,
+      "status_counts": {
+        "completed": 17,
+        "stopped": 1
+      },
+      "estimated_completed_fee_units": "15.1373248",
+      "budget_hold_units": "18.3462336",
+      "completed_usage": {
+        "input_tokens": 4490008,
+        "output_tokens": 95870,
+        "cached_tokens": 251520,
+        "reasoning_tokens": 36482
+      }
+    }
+  },
+  "segments": {
+    "shared": {
+      "physical_dispatches": 6,
+      "status_counts": {
+        "completed": 6
+      },
+      "estimated_completed_fee_units": "6.0382816",
+      "budget_hold_units": "6.0382816",
+      "completed_usage": {
+        "input_tokens": 1520873,
+        "output_tokens": 73218,
+        "cached_tokens": 0,
+        "reasoning_tokens": 40352
+      }
+    },
+    "B": {
+      "physical_dispatches": 10,
+      "status_counts": {
+        "completed": 10
+      },
+      "estimated_completed_fee_units": "8.1576288",
+      "budget_hold_units": "8.9222496",
+      "completed_usage": {
+        "input_tokens": 2525833,
+        "output_tokens": 52474,
+        "cached_tokens": 251520,
+        "reasoning_tokens": 19746
+      }
+    },
+    "C": {
+      "physical_dispatches": 8,
+      "status_counts": {
+        "completed": 7,
+        "stopped": 1
+      },
+      "estimated_completed_fee_units": "6.9796960",
+      "budget_hold_units": "9.4239840",
+      "completed_usage": {
+        "input_tokens": 1964175,
+        "output_tokens": 43396,
+        "cached_tokens": 0,
+        "reasoning_tokens": 16736
+      }
+    }
+  },
+  "total": {
+    "physical_dispatches": 24,
+    "status_counts": {
+      "completed": 23,
+      "stopped": 1
+    },
+    "estimated_completed_fee_units": "21.1756064",
+    "budget_hold_units": "24.3845152",
+    "completed_usage": {
+      "input_tokens": 6010881,
+      "output_tokens": 169088,
+      "cached_tokens": 251520,
+      "reasoning_tokens": 76834
+    }
+  },
+  "verified_gateway_charge_for_stopped_attempt": {
+    "job_id": "d-formal-C-157-r1",
+    "provider_request_id": "202612060324397782641688268d9d67tJjqS7z",
+    "gateway_billed_units": "0.807034",
+    "gateway_input_tokens": 251308,
+    "gateway_output_tokens": 178,
+    "gateway_logged_at": "2026-12-06T11:27:21+08:00"
+  },
+  "all_gateway_settlements_verified": false,
+  "physical_attempts": [
+    {
+      "round": 1,
+      "arm": "B",
+      "seed": 12203,
+      "job_id": "d-formal-B-12203-r1",
+      "dispatch_started": true,
+      "status": "completed",
+      "error": null,
+      "estimated_fee_units": "0.980416",
+      "budget_hold_units": "0.980416",
+      "provider_request_id": "202612060344259433477458268d9d6bUzF2zeT",
+      "usage": {
+        "cached_tokens": 0,
+        "input_tokens": 256030,
+        "output_tokens": 10070,
+        "reasoning_tokens": 4329,
+        "total_tokens": 266100
+      },
+      "terminal_receipt_sha256": "a8c4ff02fdf51624f5a803fe043c07f6cf7024544524e93757b17bb7dbb035a9"
+    },
+    {
+      "round": 1,
+      "arm": "B",
+      "seed": 12203,
+      "job_id": "d-formal-B-12203-r1-repair",
+      "dispatch_started": true,
+      "status": "completed",
+      "error": null,
+      "estimated_fee_units": "0.81504",
+      "budget_hold_units": "0.81504",
+      "provider_request_id": "202612060401246760604908268d9d6kihJyv9r",
+      "usage": {
+        "cached_tokens": 0,
+        "input_tokens": 251560,
+        "output_tokens": 628,
+        "reasoning_tokens": 269,
+        "total_tokens": 252188
+      },
+      "terminal_receipt_sha256": "ab3c9e941c4598b2dbf7ab362cb73666d299e132fd510b283544ba674334e006"
+    },
+    {
+      "round": 1,
+      "arm": "B",
+      "seed": 157,
+      "job_id": "d-formal-B-157-r1",
+      "dispatch_started": true,
+      "status": "completed",
+      "error": null,
+      "estimated_fee_units": "0.9462752",
+      "budget_hold_units": "0.9462752",
+      "provider_request_id": "202612060322135676158548268d9d63FwN8dw9",
+      "usage": {
+        "cached_tokens": 0,
+        "input_tokens": 251316,
+        "output_tokens": 8879,
+        "reasoning_tokens": 2815,
+        "total_tokens": 260195
+      },
+      "terminal_receipt_sha256": "285cd0039453e66fca852e0a3796e4b5bd9d6f41136756eb548a057b8b6d0196"
+    },
+    {
+      "round": 1,
+      "arm": "B",
+      "seed": 157,
+      "job_id": "d-formal-B-157-r1-repair",
+      "dispatch_started": true,
+      "status": "completed",
+      "error": null,
+      "estimated_fee_units": "0.8304032",
+      "budget_hold_units": "0.8304032",
+      "provider_request_id": "202612060359598428031558268d9d6cawiMI20",
+      "usage": {
+        "cached_tokens": 0,
+        "input_tokens": 251956,
+        "output_tokens": 1509,
+        "reasoning_tokens": 677,
+        "total_tokens": 253465
+      },
+      "terminal_receipt_sha256": "db3dec256ba2fdcfc4f861c70885a08045f0c694296ff73d56f1a694cb15b7e8"
+    },
+    {
+      "round": 1,
+      "arm": "B",
+      "seed": 2357,
+      "job_id": "d-formal-B-2357-r1",
+      "dispatch_started": true,
+      "status": "completed",
+      "error": null,
+      "estimated_fee_units": "0.9628544",
+      "budget_hold_units": "0.9628544",
+      "provider_request_id": "202612060332494993665978268d9d6ltFdUyV3",
+      "usage": {
+        "cached_tokens": 0,
+        "input_tokens": 251627,
+        "output_tokens": 9853,
+        "reasoning_tokens": 3896,
+        "total_tokens": 261480
+      },
+      "terminal_receipt_sha256": "241cb3c20123216c2efa5a5d8c10f9e606e257f63f850279ee179c215e794897"
+    },
+    {
+      "round": 1,
+      "arm": "B",
+      "seed": 2357,
+      "job_id": "d-formal-B-2357-r1-repair",
+      "dispatch_started": true,
+      "status": "completed",
+      "error": null,
+      "estimated_fee_units": "0.8183168",
+      "budget_hold_units": "0.8183168",
+      "provider_request_id": "202612060401418654274978268d9d6GhdnFE6F",
+      "usage": {
+        "cached_tokens": 0,
+        "input_tokens": 252224,
+        "output_tokens": 700,
+        "reasoning_tokens": 227,
+        "total_tokens": 252924
+      },
+      "terminal_receipt_sha256": "05fb565b59e0802d019af3ca4d33149d2616274e676a47039ee50bc50c052f20"
+    },
+    {
+      "round": 1,
+      "arm": "B",
+      "seed": 6101,
+      "job_id": "d-formal-B-6101-r1",
+      "dispatch_started": true,
+      "status": "completed",
+      "error": null,
+      "estimated_fee_units": "0.9604544",
+      "budget_hold_units": "0.9604544",
+      "provider_request_id": "202612060338456918334328268d9d6Ifu4mmMW",
+      "usage": {
+        "cached_tokens": 0,
+        "input_tokens": 251677,
+        "output_tokens": 9693,
+        "reasoning_tokens": 3660,
+        "total_tokens": 261370
+      },
+      "terminal_receipt_sha256": "2e3cc36d748635cd85f4176d4d91359fa808350461da855cff3e4626dfa2cacf"
+    },
+    {
+      "round": 1,
+      "arm": "B",
+      "seed": 6101,
+      "job_id": "d-formal-B-6101-r1-repair",
+      "dispatch_started": true,
+      "status": "completed",
+      "error": null,
+      "estimated_fee_units": "0.8215168",
+      "budget_hold_units": "0.8215168",
+      "provider_request_id": "202612060402010610325428268d9d6QsQIHCVL",
+      "usage": {
+        "cached_tokens": 0,
+        "input_tokens": 255739,
+        "output_tokens": 197,
+        "reasoning_tokens": 165,
+        "total_tokens": 255936
+      },
+      "terminal_receipt_sha256": "b64172f64307d375c75445d601a1a8e91eda33d700f191935e6774463ea9fec4"
+    },
+    {
+      "round": 1,
+      "arm": "B",
+      "seed": 887,
+      "job_id": "d-formal-B-887-r1",
+      "dispatch_started": true,
+      "status": "completed",
+      "error": null,
+      "estimated_fee_units": "0.9639552",
+      "budget_hold_units": "0.9639552",
+      "provider_request_id": "202612060327387370893808268d9d6xRt8rzMK",
+      "usage": {
+        "cached_tokens": 0,
+        "input_tokens": 251546,
+        "output_tokens": 9938,
+        "reasoning_tokens": 3548,
+        "total_tokens": 261484
+      },
+      "terminal_receipt_sha256": "dc415ea9e41d1d2be5553405c7552440383e222be027741c840dc89b4f03e1a0"
+    },
+    {
+      "round": 1,
+      "arm": "B",
+      "seed": 887,
+      "job_id": "d-formal-B-887-r1-repair",
+      "dispatch_started": true,
+      "status": "completed",
+      "error": null,
+      "estimated_fee_units": "0.0583968",
+      "budget_hold_units": "0.8230176",
+      "provider_request_id": "202612060400338331762618268d9d6IGgXBQuj",
+      "usage": {
+        "cached_tokens": 251520,
+        "input_tokens": 252158,
+        "output_tokens": 1007,
+        "reasoning_tokens": 160,
+        "total_tokens": 253165
+      },
+      "terminal_receipt_sha256": "4194f336b0606e57d6a70b6e2e11a41ab0967fb7b37bac6707af5e1d9669a36c"
+    },
+    {
+      "round": 1,
+      "arm": "C",
+      "seed": 12203,
+      "job_id": "d-formal-C-12203-r1",
+      "dispatch_started": true,
+      "status": "completed",
+      "error": null,
+      "estimated_fee_units": "0.9430944",
+      "budget_hold_units": "0.9430944",
+      "provider_request_id": "202612060348561368446938268d9d65IJCUoCX",
+      "usage": {
+        "cached_tokens": 0,
+        "input_tokens": 250947,
+        "output_tokens": 8754,
+        "reasoning_tokens": 2998,
+        "total_tokens": 259701
+      },
+      "terminal_receipt_sha256": "29b671aa7b9840ab254fd0b87f04e57c67d83fd62ab245bab48ea3ae1994c1e8"
+    },
+    {
+      "round": 1,
+      "arm": "C",
+      "seed": 12203,
+      "job_id": "d-formal-C-12203-r1-repair",
+      "dispatch_started": true,
+      "status": "completed",
+      "error": null,
+      "estimated_fee_units": "0.8133312",
+      "budget_hold_units": "0.8133312",
+      "provider_request_id": "202612060402114402271858268d9d6oaFeXT4m",
+      "usage": {
+        "cached_tokens": 0,
+        "input_tokens": 251521,
+        "output_tokens": 529,
+        "reasoning_tokens": 219,
+        "total_tokens": 252050
+      },
+      "terminal_receipt_sha256": "b7b04b98ed8c5cb7898e6cf485e7d3d632163d33a8bba691472f7aa2f731fcff"
+    },
+    {
+      "round": 1,
+      "arm": "C",
+      "seed": 157,
+      "job_id": "d-formal-C-157-r1",
+      "dispatch_started": true,
+      "status": "stopped",
+      "error": "sse_missing_completion",
+      "estimated_fee_units": null,
+      "budget_hold_units": "2.444288",
+      "provider_request_id": "202612060324397782641688268d9d67tJjqS7z",
+      "usage": {},
+      "terminal_receipt_sha256": "7bf0f1b5773718e25dcbd63fdac47fe1c673f10c76cec24972a7fe2668f11986"
+    },
+    {
+      "round": 1,
+      "arm": "C",
+      "seed": 2357,
+      "job_id": "d-formal-C-2357-r1",
+      "dispatch_started": true,
+      "status": "completed",
+      "error": null,
+      "estimated_fee_units": "0.98216",
+      "budget_hold_units": "0.98216",
+      "provider_request_id": "202612060335345718134458268d9d6RiexT3ix",
+      "usage": {
+        "cached_tokens": 0,
+        "input_tokens": 251645,
+        "output_tokens": 11056,
+        "reasoning_tokens": 4578,
+        "total_tokens": 262701
+      },
+      "terminal_receipt_sha256": "f3307a5a0bc42052864b8e911200a9b0d5d73ed42b9bcd93850501d0967eb847"
+    },
+    {
+      "round": 1,
+      "arm": "C",
+      "seed": 6101,
+      "job_id": "d-formal-C-6101-r1",
+      "dispatch_started": true,
+      "status": "completed",
+      "error": null,
+      "estimated_fee_units": "0.9640512",
+      "budget_hold_units": "0.9640512",
+      "provider_request_id": "202612060341357019804858268d9d6M2uxUA8f",
+      "usage": {
+        "cached_tokens": 0,
+        "input_tokens": 251686,
+        "output_tokens": 9916,
+        "reasoning_tokens": 4132,
+        "total_tokens": 261602
+      },
+      "terminal_receipt_sha256": "92cf899bf3096b6f26be30974cece68b42748d5fc19618690b3bb0ea581b7a17"
+    },
+    {
+      "round": 1,
+      "arm": "C",
+      "seed": 6101,
+      "job_id": "d-formal-C-6101-r1-repair",
+      "dispatch_started": true,
+      "status": "completed",
+      "error": null,
+      "estimated_fee_units": "0.8378528",
+      "budget_hold_units": "0.8378528",
+      "provider_request_id": "202612060402277745524948268d9d6mohfN6ZN",
+      "usage": {
+        "cached_tokens": 0,
+        "input_tokens": 256679,
+        "output_tokens": 1030,
+        "reasoning_tokens": 620,
+        "total_tokens": 257709
+      },
+      "terminal_receipt_sha256": "cf6feabfc0598773ec995e7ec6971209fda7e885c8716b1e5a0cebba23c90911"
+    },
+    {
+      "round": 1,
+      "arm": "C",
+      "seed": 887,
+      "job_id": "d-formal-C-887-r1",
+      "dispatch_started": true,
+      "status": "completed",
+      "error": null,
+      "estimated_fee_units": "0.9489664",
+      "budget_hold_units": "0.9489664",
+      "provider_request_id": "202612060330191802712048268d9d6ry41nhLF",
+      "usage": {
+        "cached_tokens": 0,
+        "input_tokens": 251562,
+        "output_tokens": 8998,
+        "reasoning_tokens": 2404,
+        "total_tokens": 260560
+      },
+      "terminal_receipt_sha256": "b50f0d9f0d8111ae7a26dded0b628d1fea6940acb8a7a887f9232673a33609e7"
+    },
+    {
+      "round": 1,
+      "arm": "C",
+      "seed": 887,
+      "job_id": "d-formal-C-887-r1-repair",
+      "dispatch_started": true,
+      "status": "completed",
+      "error": null,
+      "estimated_fee_units": "1.49024",
+      "budget_hold_units": "1.49024",
+      "provider_request_id": "202612060400533291259638268d9d6JzenMlOr",
+      "usage": {
+        "cached_tokens": 0,
+        "input_tokens": 450135,
+        "output_tokens": 3113,
+        "reasoning_tokens": 1785,
+        "total_tokens": 453248
+      },
+      "terminal_receipt_sha256": "f8886220705017c3f61cf895baf707ed92ca08980a05a11baa3e51214969e8b2"
+    },
+    {
+      "round": 0,
+      "arm": "shared",
+      "seed": 12203,
+      "job_id": "d-formal-shared-12203-r0",
+      "dispatch_started": true,
+      "status": "completed",
+      "error": null,
+      "estimated_fee_units": "1.1411648",
+      "budget_hold_units": "1.1411648",
+      "provider_request_id": "202612060237167244794838268d9d60MOEyi4E",
+      "usage": {
+        "cached_tokens": 0,
+        "input_tokens": 254174,
+        "output_tokens": 20488,
+        "reasoning_tokens": 14627,
+        "total_tokens": 274662
+      },
+      "terminal_receipt_sha256": "92f471ffe698631344a6a3ef821257b61196bbaba81996166df111809f027735"
+    },
+    {
+      "round": 0,
+      "arm": "shared",
+      "seed": 12203,
+      "job_id": "d-formal-shared-12203-r0-repair",
+      "dispatch_started": true,
+      "status": "completed",
+      "error": null,
+      "estimated_fee_units": "1.1001888",
+      "budget_hold_units": "1.1001888",
+      "provider_request_id": "202612060307256820373958268d9d6wSTTVYaU",
+      "usage": {
+        "cached_tokens": 0,
+        "input_tokens": 267089,
+        "output_tokens": 15344,
+        "reasoning_tokens": 10412,
+        "total_tokens": 282433
+      },
+      "terminal_receipt_sha256": "2c51d8e1f2ffe65f418dec4a1e91499e49d6495f043fe1138afc4042b003af65"
+    },
+    {
+      "round": 0,
+      "arm": "shared",
+      "seed": 157,
+      "job_id": "d-formal-shared-157-r0",
+      "dispatch_started": true,
+      "status": "completed",
+      "error": null,
+      "estimated_fee_units": "0.9312448",
+      "budget_hold_units": "0.9312448",
+      "provider_request_id": "202612060243505643392908268d9d6cUq0uBUH",
+      "usage": {
+        "cached_tokens": 0,
+        "input_tokens": 249824,
+        "output_tokens": 8238,
+        "reasoning_tokens": 2864,
+        "total_tokens": 258062
+      },
+      "terminal_receipt_sha256": "6a22f1cef31b082899d21d08411bebc6c73de70c67f31abe58955c1b3bfac5e9"
+    },
+    {
+      "round": 0,
+      "arm": "shared",
+      "seed": 2357,
+      "job_id": "d-formal-shared-2357-r0",
+      "dispatch_started": true,
+      "status": "completed",
+      "error": null,
+      "estimated_fee_units": "0.9525824",
+      "budget_hold_units": "0.9525824",
+      "provider_request_id": "202612060246310002559458268d9d6Is8OlV8h",
+      "usage": {
+        "cached_tokens": 0,
+        "input_tokens": 249917,
+        "output_tokens": 9553,
+        "reasoning_tokens": 3841,
+        "total_tokens": 259470
+      },
+      "terminal_receipt_sha256": "ec867f593a0becdcae04fc2354b2d322401b3632c949b8bcd8854497bc264771"
+    },
+    {
+      "round": 0,
+      "arm": "shared",
+      "seed": 6101,
+      "job_id": "d-formal-shared-6101-r0",
+      "dispatch_started": true,
+      "status": "completed",
+      "error": null,
+      "estimated_fee_units": "0.9525888",
+      "budget_hold_units": "0.9525888",
+      "provider_request_id": "202612060249116846979808268d9d6LE1b6lu4",
+      "usage": {
+        "cached_tokens": 0,
+        "input_tokens": 249964,
+        "output_tokens": 9544,
+        "reasoning_tokens": 3976,
+        "total_tokens": 259508
+      },
+      "terminal_receipt_sha256": "30d837c44f19aa1bab2e24c8abb0017df4b41f453bd0caec46c66461f876387d"
+    },
+    {
+      "round": 0,
+      "arm": "shared",
+      "seed": 887,
+      "job_id": "d-formal-shared-887-r0",
+      "dispatch_started": true,
+      "status": "completed",
+      "error": null,
+      "estimated_fee_units": "0.960512",
+      "budget_hold_units": "0.960512",
+      "provider_request_id": "202612060252005761979998268d9d69KRfZUmr",
+      "usage": {
+        "cached_tokens": 0,
+        "input_tokens": 249905,
+        "output_tokens": 10051,
+        "reasoning_tokens": 4632,
+        "total_tokens": 259956
+      },
+      "terminal_receipt_sha256": "9bdd3b999e4c7447e742393bb3b77baad56750e016f4799a5041c5d054f3ccff"
+    }
+  ]
+}

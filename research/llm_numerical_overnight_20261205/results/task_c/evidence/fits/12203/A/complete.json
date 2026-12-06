@@ -1,0 +1,160 @@
+{
+  "test_truth_access_count": 0,
+  "new_api_calls": 0,
+  "new_gradient_banks": 0,
+  "seed": 12203,
+  "arm": "A",
+  "budget": 365,
+  "validation": {
+    "V1_r2": 0.5766499042510986,
+    "V1_rmse": 5.16371488571167,
+    "V1_mae": 2.9932172298431396,
+    "V2_r2": 0.6293898820877075,
+    "V2_rmse": 9.41875171661377,
+    "V2_mae": 5.663974285125732,
+    "combined_normalized_rmse": 0.6132333044437672,
+    "all_outputs_finite": true
+  },
+  "condition_response": [
+    {
+      "axis": "EA_fraction",
+      "endpoint": "V1",
+      "strict_level_pairs": 111,
+      "true_change_at_least_0p1ml": 109,
+      "sign_accuracy_0p1ml": 0.8990825688073395,
+      "direction_confirmed_at_least_0p1ml": 0.8990825688073395,
+      "near_flat_prediction_fraction": 0.0,
+      "difference_mae_ml": 3.881981611251831,
+      "mean_abs_predicted_over_mean_abs_actual": 1.0096960067749023
+    },
+    {
+      "axis": "EA_fraction",
+      "endpoint": "V2",
+      "strict_level_pairs": 111,
+      "true_change_at_least_0p1ml": 106,
+      "sign_accuracy_0p1ml": 0.8679245283018868,
+      "direction_confirmed_at_least_0p1ml": 0.8679245283018868,
+      "near_flat_prediction_fraction": 0.009433962264150943,
+      "difference_mae_ml": 7.204286098480225,
+      "mean_abs_predicted_over_mean_abs_actual": 0.9030987620353699
+    },
+    {
+      "axis": "V/ul",
+      "endpoint": "V1",
+      "strict_level_pairs": 28,
+      "true_change_at_least_0p1ml": 25,
+      "sign_accuracy_0p1ml": 0.8,
+      "direction_confirmed_at_least_0p1ml": 0.0,
+      "near_flat_prediction_fraction": 1.0,
+      "difference_mae_ml": 1.3216339349746704,
+      "mean_abs_predicted_over_mean_abs_actual": 0.0017898052465170622
+    },
+    {
+      "axis": "V/ul",
+      "endpoint": "V2",
+      "strict_level_pairs": 28,
+      "true_change_at_least_0p1ml": 26,
+      "sign_accuracy_0p1ml": 0.5384615384615384,
+      "direction_confirmed_at_least_0p1ml": 0.0,
+      "near_flat_prediction_fraction": 1.0,
+      "difference_mae_ml": 1.6558482646942139,
+      "mean_abs_predicted_over_mean_abs_actual": 0.0019994773901998997
+    },
+    {
+      "axis": "Volume of loading solvent/ul",
+      "endpoint": "V1",
+      "strict_level_pairs": 0,
+      "true_change_at_least_0p1ml": 0,
+      "sign_accuracy_0p1ml": null,
+      "direction_confirmed_at_least_0p1ml": null,
+      "near_flat_prediction_fraction": null,
+      "difference_mae_ml": null,
+      "mean_abs_predicted_over_mean_abs_actual": null
+    },
+    {
+      "axis": "Volume of loading solvent/ul",
+      "endpoint": "V2",
+      "strict_level_pairs": 0,
+      "true_change_at_least_0p1ml": 0,
+      "sign_accuracy_0p1ml": null,
+      "direction_confirmed_at_least_0p1ml": null,
+      "near_flat_prediction_fraction": null,
+      "difference_mae_ml": null,
+      "mean_abs_predicted_over_mean_abs_actual": null
+    },
+    {
+      "axis": "Flow mL/min",
+      "endpoint": "V1",
+      "strict_level_pairs": 5,
+      "true_change_at_least_0p1ml": 5,
+      "sign_accuracy_0p1ml": 0.0,
+      "direction_confirmed_at_least_0p1ml": 0.0,
+      "near_flat_prediction_fraction": 1.0,
+      "difference_mae_ml": 1.441666603088379,
+      "mean_abs_predicted_over_mean_abs_actual": 0.0
+    },
+    {
+      "axis": "Flow mL/min",
+      "endpoint": "V2",
+      "strict_level_pairs": 5,
+      "true_change_at_least_0p1ml": 5,
+      "sign_accuracy_0p1ml": 0.0,
+      "direction_confirmed_at_least_0p1ml": 0.0,
+      "near_flat_prediction_fraction": 1.0,
+      "difference_mae_ml": 4.999166965484619,
+      "mean_abs_predicted_over_mean_abs_actual": 0.0
+    },
+    {
+      "axis": "loading solvent",
+      "endpoint": "V1",
+      "strict_level_pairs": 0,
+      "true_change_at_least_0p1ml": 0,
+      "sign_accuracy_0p1ml": null,
+      "direction_confirmed_at_least_0p1ml": null,
+      "near_flat_prediction_fraction": null,
+      "difference_mae_ml": null,
+      "mean_abs_predicted_over_mean_abs_actual": null
+    },
+    {
+      "axis": "loading solvent",
+      "endpoint": "V2",
+      "strict_level_pairs": 0,
+      "true_change_at_least_0p1ml": 0,
+      "sign_accuracy_0p1ml": null,
+      "direction_confirmed_at_least_0p1ml": null,
+      "near_flat_prediction_fraction": null,
+      "difference_mae_ml": null,
+      "mean_abs_predicted_over_mean_abs_actual": null
+    }
+  ],
+  "fit": {
+    "fit_contract_hash": "eb8fbf356dbd266251a8a0f05249c2cb9164c230028c5dc2f94319bd1225cdcd",
+    "initialization_seed": 2012206,
+    "initialization_hash": "55c4f0a50df1a2836d1f1319de2ffe0fb6810d085764fbb6368246d326cd7410",
+    "train_ids_hash": "23494a83b3965315468d1a58abc5555a7ca1df37b0156cfd764c90b8f814f3c1",
+    "validation_ids_hash": "a17378c88592bc6117515c9305a6e9536da627388ce6c275eb143ff3a6d3a491",
+    "train_rows": 365,
+    "validation_rows": 416,
+    "best_epoch": 44,
+    "epochs_run": 144,
+    "best_validation_combined_normalized_rmse": 0.6132333044437672,
+    "checkpoint_sha256": "ac7530743763d2517787dc07a7cbfa3bc59e61845a6df1215cc98e00d214e13d",
+    "checkpoint_state_hash": "71cd1684208264254f50295c0ad9e5db707a08b9de2188408ec1919ca95641d2",
+    "prediction_sha256": "f9b7685c5560fb1e694fb3d6df9a70d6e3344dee343c9739bb7a9fb26d42e11a",
+    "prediction_rows": 416,
+    "training_seconds": 25.977710265666246,
+    "test_labels_used_for_fit_or_checkpoint_selection": 0,
+    "test_graph_label_state": "zero_sentinel",
+    "model_variant": "qgeognn_v2",
+    "parameter_count": 458952
+  },
+  "elapsed_seconds": 27.098069722764194,
+  "files": {
+    "selection.json": "551e27529dfd274691b53aa2ad4e230ca62fd4c0d6d7778150a08637f9685ff9",
+    "reveal.json": "dbc9df3bee5dc56fde5134798574811cbc16c7a7126233a9e019169f45f670f5",
+    "model/best.pt": "ac7530743763d2517787dc07a7cbfa3bc59e61845a6df1215cc98e00d214e13d",
+    "model/fit_audit.json": "12f2c88a880bea1c615b2a8439fb1e6efdb95d7255d1c577ed15a754f1648b12",
+    "model/predictions.csv.gz": "f9b7685c5560fb1e694fb3d6df9a70d6e3344dee343c9739bb7a9fb26d42e11a",
+    "model/timing.json": "14321e26850a0dabfceb42622547157dfb2266026fa23ce08cc236c863bb15c2"
+  }
+}

@@ -1,0 +1,295 @@
+{
+  "coverage": "partial cohort, all three arms sealed for each listed seed",
+  "budget": 397,
+  "seeds": [
+    887,
+    2357,
+    6101,
+    12203
+  ],
+  "planned_seeds": [
+    157,
+    887,
+    2357,
+    6101,
+    12203
+  ],
+  "missing_seeds": [
+    157
+  ],
+  "scope": "development metrics only",
+  "test_truth_access_count": 0,
+  "nrmses": {
+    "887": {
+      "A": 0.48145987665337037,
+      "B": 0.4702423443827492,
+      "C": 0.49717288976251167
+    },
+    "2357": {
+      "A": 0.4904569811938104,
+      "B": 0.4628686903788485,
+      "C": 0.5123356466722913
+    },
+    "6101": {
+      "A": 0.7755646842289627,
+      "B": 0.7617258856468322,
+      "C": 0.7640773989814205
+    },
+    "12203": {
+      "A": 0.6083483769581766,
+      "B": 0.6117982618520958,
+      "C": 0.5643999798969196
+    }
+  },
+  "mean_nrmse": {
+    "A": 0.58895747975858,
+    "B": 0.5766587955651314,
+    "C": 0.5844964788282857
+  },
+  "pairwise": [
+    {
+      "contrast": "C-A",
+      "mean_endpoint_delta": -0.004461000930294279,
+      "endpoint_wins": 2,
+      "mean_AULC_delta": -0.01617012517731936,
+      "AULC_wins": 3,
+      "per_seed": {
+        "887": {
+          "endpoint_delta": 0.015713013109141305,
+          "AULC_delta": -0.0001496320039970911
+        },
+        "2357": {
+          "endpoint_delta": 0.02187866547848083,
+          "AULC_delta": 0.0040101557215767025
+        },
+        "6101": {
+          "endpoint_delta": -0.011487285247542278,
+          "AULC_delta": -0.04766025570191812
+        },
+        "12203": {
+          "endpoint_delta": -0.04394839706125697,
+          "AULC_delta": -0.020880768724938936
+        }
+      }
+    },
+    {
+      "contrast": "C-B",
+      "mean_endpoint_delta": 0.007837683263154316,
+      "endpoint_wins": 1,
+      "mean_AULC_delta": 0.025668449997900467,
+      "AULC_wins": 1,
+      "per_seed": {
+        "887": {
+          "endpoint_delta": 0.02693054537976247,
+          "AULC_delta": 0.0012576084687693223
+        },
+        "2357": {
+          "endpoint_delta": 0.049466956293442776,
+          "AULC_delta": 0.030854034734068336
+        },
+        "6101": {
+          "endpoint_delta": 0.0023515133345882733,
+          "AULC_delta": 0.1013772377108415
+        },
+        "12203": {
+          "endpoint_delta": -0.04739828195517626,
+          "AULC_delta": -0.030815080922077298
+        }
+      }
+    },
+    {
+      "contrast": "B-A",
+      "mean_endpoint_delta": -0.012298684193448595,
+      "endpoint_wins": 3,
+      "mean_AULC_delta": -0.04183857517521983,
+      "AULC_wins": 3,
+      "per_seed": {
+        "887": {
+          "endpoint_delta": -0.011217532270621167,
+          "AULC_delta": -0.0014072404727664134
+        },
+        "2357": {
+          "endpoint_delta": -0.027588290814961947,
+          "AULC_delta": -0.026843879012491634
+        },
+        "6101": {
+          "endpoint_delta": -0.013838798582130551,
+          "AULC_delta": -0.14903749341275963
+        },
+        "12203": {
+          "endpoint_delta": 0.003449884893919286,
+          "AULC_delta": 0.009934312197138362
+        }
+      }
+    }
+  ],
+  "compute": {
+    "A": {
+      "new_fits": 8,
+      "fit_wall_seconds": 258.57519640866667,
+      "training_seconds": 256.51158881373703,
+      "diagnostic_wall_seconds": 6.169381815940142,
+      "selection_wall_seconds": 1241.2534535117447,
+      "gradient_bank_seconds": 1226.117939456366,
+      "gradient_selector_seconds": 0,
+      "gradient_bank_replay_seconds": 0,
+      "fusion_recomputation_seconds": 0.0,
+      "new_gradient_banks": 4
+    },
+    "B": {
+      "new_fits": 8,
+      "fit_wall_seconds": 283.4889010088518,
+      "training_seconds": 281.82159116026014,
+      "diagnostic_wall_seconds": 5.860476109199226,
+      "selection_wall_seconds": 1.066854614764452,
+      "gradient_bank_seconds": 0.0,
+      "gradient_selector_seconds": 0,
+      "gradient_bank_replay_seconds": 0,
+      "fusion_recomputation_seconds": 0.0,
+      "new_gradient_banks": 0
+    },
+    "C": {
+      "new_fits": 8,
+      "fit_wall_seconds": 303.7538024839014,
+      "training_seconds": 301.7921242490411,
+      "diagnostic_wall_seconds": 6.389640539884567,
+      "selection_wall_seconds": 0.7748785531148314,
+      "gradient_bank_seconds": 2511.4770943811163,
+      "gradient_selector_seconds": 13.848425190895796,
+      "gradient_bank_replay_seconds": 15.416591400280595,
+      "fusion_recomputation_seconds": 12.355115958489478,
+      "new_gradient_banks": 8
+    }
+  },
+  "C_swap_batches": [
+    {
+      "seed": 887,
+      "source_budget": 333,
+      "accepted": 8,
+      "loss_fraction": 0.039202128675184134
+    },
+    {
+      "seed": 887,
+      "source_budget": 365,
+      "accepted": 8,
+      "loss_fraction": 0.04768815173182395
+    },
+    {
+      "seed": 2357,
+      "source_budget": 333,
+      "accepted": 8,
+      "loss_fraction": 0.04656067172313472
+    },
+    {
+      "seed": 2357,
+      "source_budget": 365,
+      "accepted": 8,
+      "loss_fraction": 0.04693892367947916
+    },
+    {
+      "seed": 6101,
+      "source_budget": 333,
+      "accepted": 8,
+      "loss_fraction": 0.013101548420499265
+    },
+    {
+      "seed": 6101,
+      "source_budget": 365,
+      "accepted": 8,
+      "loss_fraction": 0.04445892673856977
+    },
+    {
+      "seed": 12203,
+      "source_budget": 333,
+      "accepted": 5,
+      "loss_fraction": 0.04311669663089346
+    },
+    {
+      "seed": 12203,
+      "source_budget": 365,
+      "accepted": 8,
+      "loss_fraction": 0.024375290530495475
+    }
+  ],
+  "C_swaps": 61,
+  "C_proposed": 256,
+  "C_max_proxy_loss_fraction": 0.04768815173182395,
+  "last_batch_coverage_mean": {
+    "A": {
+      "new_batch_molecules": 4.75,
+      "latent_mean_reduction_fraction": 0.13358970564256892,
+      "chemical_mean_reduction_fraction": 0.06970076223655616
+    },
+    "B": {
+      "new_batch_molecules": 10.0,
+      "latent_mean_reduction_fraction": 0.14253722227909701,
+      "chemical_mean_reduction_fraction": 0.09095343917775764
+    },
+    "C": {
+      "new_batch_molecules": 6.0,
+      "latent_mean_reduction_fraction": 0.1485310632745729,
+      "chemical_mean_reduction_fraction": 0.07067002602314734
+    }
+  },
+  "last_batch_strict_pairs_mean": {
+    "A": {
+      "EA_fraction": 15.5,
+      "Flow mL/min": 0,
+      "V/ul": 0,
+      "Volume of loading solvent/ul": 0,
+      "loading solvent": 0
+    },
+    "B": {
+      "EA_fraction": 26.25,
+      "Flow mL/min": 0.25,
+      "V/ul": 1.5,
+      "Volume of loading solvent/ul": 0.25,
+      "loading solvent": 0.75
+    },
+    "C": {
+      "EA_fraction": 23.5,
+      "Flow mL/min": 0,
+      "V/ul": 1,
+      "Volume of loading solvent/ul": 0.25,
+      "loading solvent": 0
+    }
+  },
+  "endpoint_condition_response_mean_difference_mae_ml": {
+    "A": {
+      "EA_fraction V1": 2.514840692281723,
+      "EA_fraction V2": 4.83639258146286,
+      "Flow mL/min V1": 1.5864235162734985,
+      "Flow mL/min V2": 4.051319718360901,
+      "V/ul V1": 1.1923544108867645,
+      "V/ul V2": 1.76286780834198,
+      "Volume of loading solvent/ul V1": null,
+      "Volume of loading solvent/ul V2": null,
+      "loading solvent V1": null,
+      "loading solvent V2": null
+    },
+    "B": {
+      "EA_fraction V1": 2.626408129930496,
+      "EA_fraction V2": 4.828534245491028,
+      "Flow mL/min V1": 1.5864235162734985,
+      "Flow mL/min V2": 4.051319718360901,
+      "V/ul V1": 1.1930029690265656,
+      "V/ul V2": 1.7633551061153412,
+      "Volume of loading solvent/ul V1": null,
+      "Volume of loading solvent/ul V2": null,
+      "loading solvent V1": null,
+      "loading solvent V2": null
+    },
+    "C": {
+      "EA_fraction V1": 2.5707051157951355,
+      "EA_fraction V2": 4.710961759090424,
+      "Flow mL/min V1": 1.5864235162734985,
+      "Flow mL/min V2": 4.051319718360901,
+      "V/ul V1": 1.1867358982563019,
+      "V/ul V2": 1.7636742293834686,
+      "Volume of loading solvent/ul V1": null,
+      "Volume of loading solvent/ul V2": null,
+      "loading solvent V1": null,
+      "loading solvent V2": null
+    }
+  }
+}
