@@ -1,10 +1,10 @@
 # 运行进度
 
-## 2026-12-08 21:51 封存快照
+## 2026-12-08 22:12 封存快照
 
-N0 和 H2 各完成 50/50 轮，五个 seed 均到 L653。P1、H1、A1 分别封存 7/50、11/50、5/50，最远分别到 L429、L429、L397。N1 的正式比较仍待资格审查。 [逐轮封存](results/42030_paid_trajectories_verified.json) · [学习曲线](figures/paid_short_window_learning_curves.png)
+N0 和 H2 各完成 50/50 轮，五个 seed 均到 L653。P1、H1、A1 分别封存 7/50、12/50、5/50，最远分别到 L429、L429、L397。训练感知选点另完成八次独立重训。L333 和历史 L525 对照的平均 NRMSE 差均为正，N1 保持 Hold。 [逐轮封存](results/42030_paid_trajectories_verified.json) · [学习曲线](figures/paid_short_window_learning_curves.png) · [数值复验](results/track_a_candidate_confirmation_42030/summary.json)
 
-已有 66 笔 API 调用对账，实扣 62.066106 网关单位，预付余额为 15.120532 单位。实验在 42030 上继续使用现有预付额度。P1 seed 12203 的第三轮规划以原始请求字节恢复，通过提交校验后完成了下一次真实重训。 [扣费快照](results/provider_usage_42030_66_calls.json)
+21:51 的计费快照已核对 66 笔 API 调用，实扣 62.066106 网关单位，当时预付余额为 15.120532 单位。P1 seed 12203 的第三轮规划以原始请求字节恢复，通过提交校验后完成了下一次真实重训。 [扣费快照](results/provider_usage_42030_66_calls.json)
 
 ## 初始阶段记录
 

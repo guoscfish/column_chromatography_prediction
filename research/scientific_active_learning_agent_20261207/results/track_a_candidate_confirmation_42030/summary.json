@@ -1,0 +1,105 @@
+{
+  "independent_seeds": [
+    887,
+    2357,
+    6101,
+    12203
+  ],
+  "paired_batches": 8,
+  "new_main_fits": 8,
+  "delta_definition": "training_aware_minus_archived_current_u",
+  "origins": {
+    "333": "common_L333_Current_U",
+    "525": "historical_A7_M2_L525_handoff_IVR"
+  },
+  "origin_effects": {
+    "333": {
+      "delta_nrmse": {
+        "n": 4,
+        "mean": 0.002789817386335547,
+        "median": 0.0061605431913786535,
+        "minimum": -0.019195597873318038,
+        "maximum": 0.018033781035902918,
+        "improved": 1,
+        "worse": 3,
+        "equal": 0
+      },
+      "delta_v1_rmse_ml": {
+        "n": 4,
+        "mean": 0.05569887161254883,
+        "median": 0.0436549186706543,
+        "minimum": -0.078460693359375,
+        "maximum": 0.21394634246826172,
+        "improved": 1,
+        "worse": 3,
+        "equal": 0
+      },
+      "delta_v2_rmse_ml": {
+        "n": 4,
+        "mean": -0.016183137893676758,
+        "median": -0.11260843276977539,
+        "minimum": -0.3072090148925781,
+        "maximum": 0.4676933288574219,
+        "improved": 3,
+        "worse": 1,
+        "equal": 0
+      }
+    },
+    "525": {
+      "delta_nrmse": {
+        "n": 4,
+        "mean": 0.00010246911124153768,
+        "median": 0.0008090838512206933,
+        "minimum": -0.02730520068718445,
+        "maximum": 0.026096909429709214,
+        "improved": 2,
+        "worse": 2,
+        "equal": 0
+      },
+      "delta_v1_rmse_ml": {
+        "n": 4,
+        "mean": 0.08677911758422852,
+        "median": 0.09026539325714111,
+        "minimum": -0.09127330780029297,
+        "maximum": 0.2578589916229248,
+        "improved": 1,
+        "worse": 3,
+        "equal": 0
+      },
+      "delta_v2_rmse_ml": {
+        "n": 4,
+        "mean": -0.10709810256958008,
+        "median": 0.0028612613677978516,
+        "minimum": -0.7977414131164551,
+        "maximum": 0.36362648010253906,
+        "improved": 2,
+        "worse": 2,
+        "equal": 0
+      }
+    }
+  },
+  "seed_mean_deltas": {
+    "887": 0.01422580158138309,
+    "2357": 0.01271099838524492,
+    "6101": -0.023250399280251244,
+    "12203": 0.002098172308777402
+  },
+  "seed_averaged_nrmse": {
+    "n": 4,
+    "mean": 0.0014461432487885423,
+    "median": 0.007404585347011161,
+    "minimum": -0.023250399280251244,
+    "maximum": 0.01422580158138309,
+    "improved": 1,
+    "worse": 3,
+    "equal": 0
+  },
+  "fit_wall_seconds": 342.24249992892146,
+  "summed_fit_seconds": 314.7548486571759,
+  "summed_cpu_screen_case_seconds": 1606.6806062366813,
+  "max_historical_q50_forward_error_ml": 0.0,
+  "api_calls": 0,
+  "test_truth_access_count": 0,
+  "gpu_uuid": "GPU-0e1e1de5-432b-d649-2272-2e526ce6b2b4",
+  "n1_promotion": "hold"
+}

@@ -1,10 +1,10 @@
 {
   "endpoint": "eias-member.eitech.edu.cn:42030",
   "hardware_parity_sha256": "3b9c8f208f90faf63980563d619ab49890993172543b5b841e7a80414df2cd40",
-  "source_snapshot_sha256": "925471a3d5d39718aa447541d56f6042866805af32bdedcde8fc067784668829",
+  "source_snapshot_sha256": "450a95c20dec8725225f3a1bf00326578528c4d9b59363fce4c54198b5e86827",
   "verified_updates": {
     "P1": 7,
-    "H1": 11,
+    "H1": 12,
     "A1": 5
   },
   "completed_by_seed": {
@@ -17,7 +17,7 @@
     "H1-887": 3,
     "H1-2357": 3,
     "H1-6101": 0,
-    "H1-12203": 2,
+    "H1-12203": 3,
     "A1-157": 0,
     "A1-887": 1,
     "A1-2357": 2,
@@ -994,10 +994,10 @@
           "method": "H1",
           "provenance": "current",
           "seed": 12203,
-          "fits_through_window": 2,
-          "max_budget": 397,
-          "aulc": null,
-          "endpoint": null
+          "fits_through_window": 3,
+          "max_budget": 429,
+          "aulc": 0.5947703567388738,
+          "endpoint": 0.5640358931733842
         },
         {
           "method": "H2",
@@ -1244,6 +1244,11 @@
             "seed": 2357,
             "aulc_delta": -0.008275762272281773,
             "endpoint_delta": 0.013708457155152953
+          },
+          {
+            "seed": 12203,
+            "aulc_delta": 0.018155953880575226,
+            "endpoint_delta": 0.03994853681785915
           }
         ],
         "H1_vs_H2": [
@@ -1261,6 +1266,11 @@
             "seed": 2357,
             "aulc_delta": -0.05302369551815156,
             "endpoint_delta": -0.039016067580116
+          },
+          {
+            "seed": 12203,
+            "aulc_delta": -0.027017337604432368,
+            "endpoint_delta": -0.04184350732428044
           }
         ],
         "H1_vs_N0": [
@@ -1278,6 +1288,11 @@
             "seed": 2357,
             "aulc_delta": -0.014911006028817564,
             "endpoint_delta": -0.016276484716647555
+          },
+          {
+            "seed": 12203,
+            "aulc_delta": -0.012818502145904298,
+            "endpoint_delta": 0.0005540631064834267
           }
         ],
         "H2_vs_N0": [
@@ -1402,8 +1417,8 @@
           "method": "H1",
           "provenance": "current",
           "seed": 12203,
-          "fits_through_window": 2,
-          "max_budget": 397,
+          "fits_through_window": 3,
+          "max_budget": 429,
           "aulc": null,
           "endpoint": null
         },
@@ -2034,6 +2049,19 @@
       "checkpoint_sha256": "edc977dde754b9ce979086ec506cf3a6f60fdd7bc6938934f82db720d70ed742",
       "receipt_sha256": "d824551b6aea6d8e109c56b90740fb971f44489ca2dfd86ebd2c39dbf5292062",
       "receipt": "/1/column_chromatography_prediction/scientific_active_learning_agent_20261207/experiment/trajectories/H1-12203/round_02/fit_receipt.json",
+      "test_truth_access_count": 0,
+      "provenance": "current"
+    },
+    {
+      "method": "H1",
+      "seed": 12203,
+      "budget": 429,
+      "combined_normalized_rmse": 0.5640358931733842,
+      "V1_rmse": 4.858619213104248,
+      "V2_rmse": 8.400240898132324,
+      "checkpoint_sha256": "37f6b549a2bcf24cf358de892790c0819bfa72ce6861472aa301ebf0f678ed08",
+      "receipt_sha256": "3aa3b82e9daffe95099a6367425339e5f6d5d4e415667172076505032e2950ca",
+      "receipt": "/1/column_chromatography_prediction/scientific_active_learning_agent_20261207/experiment/trajectories/H1-12203/round_03/fit_receipt.json",
       "test_truth_access_count": 0,
       "provenance": "current"
     },
