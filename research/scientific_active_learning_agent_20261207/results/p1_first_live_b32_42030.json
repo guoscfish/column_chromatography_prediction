@@ -1,0 +1,63 @@
+{
+  "endpoint": "eias-member.eitech.edu.cn:42030",
+  "seed": 2357,
+  "source_budget": 333,
+  "target_budget": 365,
+  "selected_rows": 32,
+  "test_truth_access_count": 0,
+  "development": {
+    "V1_r2": 0.792510449886322,
+    "V1_rmse": 3.51084303855896,
+    "V1_mae": 2.0732743740081787,
+    "V2_r2": 0.6999430656433105,
+    "V2_rmse": 9.038143157958984,
+    "V2_mae": 4.423903465270996,
+    "combined_normalized_rmse": 0.5275408691528131,
+    "all_outputs_finite": true
+  },
+  "receipt_sha256": {
+    "selection_receipt.json": "d64802ed3bda244d8b91b5fb71a332ab01d7583d7d8f27322a2deebd6a2ba78e",
+    "reveal_receipt.json": "75fcc1e1cbaf3c2d5e7fdbee85bebd5a5abbfa5bd0111e1a4d572d52c5a9aa98",
+    "fit_receipt.json": "d42c37355cda414191d7adbdd5f2d911d96dd970ebae46d07194abe0fdf6140b"
+  },
+  "providers": [
+    {
+      "phase": "plan",
+      "model": "gpt-6.2-astra",
+      "reply_sha256": "0728316ca5c90e9aa0b11efe656e50b00b6adf5416773f5a150bd91a03139771",
+      "request_sha256": "be256c4a282c4382869da7686076dba19f2010d8180a41beb43d3037ce33ac4c",
+      "usage": {
+        "cached_tokens": 0,
+        "input_tokens": 250254,
+        "output_tokens": 2710,
+        "reasoning_tokens": 1407,
+        "total_tokens": 252964
+      }
+    },
+    {
+      "phase": "submit",
+      "model": "gpt-6.2-astra",
+      "reply_sha256": "07de9ea19015286a4243bbd122e039aaec706c9555279ff9ad310e1e52a48c30",
+      "request_sha256": "6f907469a761c516e1c90f1bf78fe3dd5b15fecdce617090b712b633d1bb5172",
+      "usage": {
+        "cached_tokens": 0,
+        "input_tokens": 251337,
+        "output_tokens": 9169,
+        "reasoning_tokens": 3737,
+        "total_tokens": 260506
+      }
+    }
+  ],
+  "paired_comparators": {
+    "H2": {
+      "target_budget": 365,
+      "development_nrmse": 0.5990907045208061,
+      "fit_receipt_sha256": "8e2b7d1de69a19a74390899465d8714e883b677af68ed7bcf55f7019c11d5d0d"
+    },
+    "N0": {
+      "target_budget": 365,
+      "development_nrmse": 0.5734148864276905,
+      "fit_receipt_sha256": "66d7b2e685594a4dedddf71a97201edffcb85ab73803d6aade5b537cd703de03"
+    }
+  }
+}

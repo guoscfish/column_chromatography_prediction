@@ -1,0 +1,58 @@
+{
+  "method": "A1",
+  "seed": 157,
+  "source_budget": 333,
+  "planned_primary_calls": 2,
+  "live_planning_used_one_validated_repair": true,
+  "final_request_sha256": "b3a0e2dd515afb7aa7671864660c17465ae74f5c5db75fa5821d2698e69f5e92",
+  "source_state_sha256": "bcf90d8162497ae0b3416a04491b4b45a1c64c0b39866aab0d5891588ef9b132",
+  "tools": [
+    {
+      "tool_name": "inspect_learning_state",
+      "receipt_id": "T-3464b67f18ab23bf",
+      "support_count": 3330,
+      "evidence_kind": "mixed_typed_learning_state",
+      "reliability_status": "descriptive",
+      "compute_cost": {
+        "tool_units": 0,
+        "wall_seconds": 2.5527551770210266e-06
+      }
+    },
+    {
+      "tool_name": "search_candidate_region",
+      "receipt_id": "T-5e343aef05e005a6",
+      "support_count": 318,
+      "evidence_kind": "candidate_features_and_predictions",
+      "reliability_status": "descriptive",
+      "compute_cost": {
+        "tool_units": 1,
+        "wall_seconds": 0.0019706906750798225
+      }
+    },
+    {
+      "tool_name": "analyze_model_response",
+      "receipt_id": "T-84a2f228bf5674be",
+      "support_count": 50,
+      "evidence_kind": "strict_pair_comparison",
+      "reliability_status": "descriptive",
+      "compute_cost": {
+        "tool_units": 2,
+        "wall_seconds": 0.4863631874322891
+      }
+    },
+    {
+      "tool_name": "find_scientific_contrasts",
+      "receipt_id": "T-19d22bdf201a448b",
+      "support_count": 7,
+      "evidence_kind": "strict_pair_comparison",
+      "reliability_status": "descriptive",
+      "compute_cost": {
+        "tool_units": 1,
+        "wall_seconds": 0.0026394035667181015
+      }
+    }
+  ],
+  "source_observation_only": true,
+  "new_label_reveals_before_final": 0,
+  "test_truth_access_count": 0
+}

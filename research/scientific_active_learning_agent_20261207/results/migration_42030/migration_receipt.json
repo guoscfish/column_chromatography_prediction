@@ -1,0 +1,52 @@
+{
+  "observed_local_time": "2026-12-08T11:01:06+08:00",
+  "source_endpoint": "eias-member.eitech.edu.cn:42023",
+  "active_endpoint": "eias-member.eitech.edu.cn:42030",
+  "source_gpu_uuid": "GPU-b7680d2c-434f-c1a3-1272-a875a0e2025f",
+  "shared_gpfs": "/1/column_chromatography_prediction/scientific_active_learning_agent_20261207",
+  "gpu0": {
+    "uuid": "GPU-96f867df-160e-9c31-0c4c-de29195f6d70",
+    "role": "P1/H1/A1",
+    "P0_L365_replay": "5/5 exact development NRMSE match"
+  },
+  "gpu1": {
+    "uuid": "GPU-0e1e1de5-432b-d649-2272-2e526ce6b2b4",
+    "role": "N0",
+    "P0_L365_replay": "5/5 exact development NRMSE match"
+  },
+  "old_gpu_queue": "paused after sealed round; no compute process on 42023 at 11:12",
+  "new_source": "migration_42030.etslFn",
+  "orchestration_source": "orchestration_42030.KiiY3R",
+  "counts": {
+    "H2": 50,
+    "N0": 41,
+    "H1": 1,
+    "P1": 0,
+    "A1": 0
+  },
+  "n0_budget_by_seed": {
+    "157": 653,
+    "887": 653,
+    "2357": 653,
+    "6101": 525,
+    "12203": 493
+  },
+  "paid_requests": 8,
+  "cumulative_paid_cap_units": "72",
+  "cumulative_physical_call_cap": 45,
+  "accounting_booked_units": "22.9009528",
+  "isolated_timeouts": [
+    {
+      "job_id": "agent-formal-P1-157-r0-submit",
+      "cell": [
+        "P1",
+        157,
+        0
+      ],
+      "budget_charge_units": "4.844288"
+    }
+  ],
+  "test_truth_access_count": 0,
+  "last_verified_eit_local": "2026-12-08T11:12:42+08:00",
+  "a1_live_tools": "results/a1_first_live_tools_42030.json"
+}

@@ -1,0 +1,46 @@
+{
+  "qualification": "one frozen checkpoint per state and one observed B32; label-scrubbed X-only graph batches; temporary model disposable",
+  "label_reads": 0,
+  "gpu_fits": 0,
+  "states": [
+    {
+      "budget": 333,
+      "arm": "current_ivr",
+      "checkpoint_sha256": "affd5fc2c046beb35a666ba2d81bce6e5293244d8e0e0e58deaf5b7879ca8e46",
+      "batch_order_sha256": "6b928837cb0fd06f6e9c60b7f891a57adffa7f87048fc9c715b3083077063a9f",
+      "l_rows": 333,
+      "train_vs_eval_endpoint_rms_z": [
+        0.09145199733778711,
+        0.09442512678801634
+      ],
+      "old_rows_eval_context_effect_rms_z": [
+        0.0,
+        0.0
+      ],
+      "old_rows_train_context_effect_rms_z": [
+        0.20759757318316893,
+        0.2070290859502451
+      ]
+    },
+    {
+      "budget": 525,
+      "arm": "handoff_ivr",
+      "checkpoint_sha256": "4150abe1a06d88b831ec2aa9d967e9fc73487b0ad43dff77819bed81472e5a98",
+      "batch_order_sha256": "848b57b0af87241c17964de3a6419238c029a1bbef7a9ee3f0d96350e9fce24f",
+      "l_rows": 525,
+      "train_vs_eval_endpoint_rms_z": [
+        0.07748275735942492,
+        0.06677776296946121
+      ],
+      "old_rows_eval_context_effect_rms_z": [
+        0.0,
+        0.0
+      ],
+      "old_rows_train_context_effect_rms_z": [
+        0.0904542849676733,
+        0.07134569242275908
+      ]
+    }
+  ],
+  "cpu_wall_seconds": 1.6266526249237359
+}

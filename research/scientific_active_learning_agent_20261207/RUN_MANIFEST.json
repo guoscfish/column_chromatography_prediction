@@ -1,0 +1,227 @@
+{
+  "study": "scientific_active_learning_agent_20261207",
+  "source_commit": "5f2d3f86ec2e7ed14a599294aad244858d3906d5",
+  "as_of_local_date": "2026-12-08",
+  "user_protocol_sha256": "6f1556686742ac5a3387618d371b1a0661bea130efb5381184da3dde1cb3f506",
+  "seed_cohort": [
+    157,
+    887,
+    2357,
+    6101,
+    12203
+  ],
+  "first_budget": 333,
+  "batch_size": 32,
+  "formal_target_budget": 653,
+  "host": "eias-member.eitech.edu.cn:42023",
+  "device": "NVIDIA A100 80GB PCIe",
+  "device_uuid": "GPU-b7680d2c-434f-c1a3-1272-a875a0e2025f",
+  "run_root": "/1/column_chromatography_prediction/scientific_active_learning_agent_20261207",
+  "deployed_sources": {
+    "mechanism_pilot": "release.HD6mIP",
+    "cohort": "release.cnY72o",
+    "continuation": "continuation_source.6jC7wJ",
+    "relay": "relay_source.bL3OmS"
+  },
+  "test_truth_access_count": 0,
+  "scientific_results": {
+    "A": {
+      "pilot_sealed": {
+        "main_fits": 6,
+        "hardware_replay_fits": 1,
+        "paired_batches": 4,
+        "gpu_uuid": "GPU-b7680d2c-434f-c1a3-1272-a875a0e2025f",
+        "seed": 157,
+        "test_truth_access_count": 0,
+        "api_calls": 0,
+        "wall_seconds": 276.27224701829255
+      },
+      "candidate_sealed": {
+        "main_fits": 2,
+        "reused_current_ivr_fits": 2,
+        "wall_seconds": 121.85875723138452,
+        "test_truth_access_count": 0,
+        "api_calls": 0
+      },
+      "N1_qualification": "Hold"
+    },
+    "B": {
+      "P1_planning_packets": 5,
+      "L397_paired_feedback_inputs": 25,
+      "P1_formal_fits": 7,
+      "P1_sealed_updates_by_seed": {
+        "157": 0,
+        "887": 0,
+        "2357": 3,
+        "6101": 1,
+        "12203": 3
+      },
+      "P1_complete_L653_seeds": 0,
+      "formal_fit_denominator": 50
+    },
+    "C": {
+      "historical_H2_preview_seeds": 5,
+      "H1_formal_fits": 11,
+      "H2_state": "SEALED_L653",
+      "H1_planning_packets": 5,
+      "H2_real_L365_completed_seeds": 5,
+      "H2_real_L653_completed_seeds": 5,
+      "first_H1_evidence": "results/h1_first_live_b32_42030.json",
+      "H2_ablation_fits": 8,
+      "H2_ablation_receipt": "results/h2_matched_42030/results.json",
+      "H2_confirmation_fits": 16,
+      "H2_confirmation_receipt": "results/h2_strict_confirmation_42030/results.json",
+      "H1_sealed_updates_by_seed": {
+        "157": 3,
+        "887": 3,
+        "2357": 3,
+        "6101": 0,
+        "12203": 2
+      },
+      "H1_complete_L653_seeds": 0,
+      "formal_fit_denominator": 50
+    },
+    "D": {
+      "A1_archived_preview_seeds": 5,
+      "A1_formal_fits": 5,
+      "A1_frozen_common_planning_packets": 5,
+      "scripted_host_tool_smoke_seeds": 5,
+      "live_tool_cycle_evidence": "results/a1_first_live_tools_42030.json",
+      "first_A1_b32_evidence": "results/a1_first_live_b32_42030.json",
+      "A1_sealed_updates_by_seed": {
+        "157": 0,
+        "887": 1,
+        "2357": 2,
+        "6101": 0,
+        "12203": 2
+      },
+      "A1_complete_L653_seeds": 0,
+      "formal_fit_denominator": 50
+    }
+  },
+  "hardware": {
+    "P0_L365_replay": "PASS",
+    "passed_seeds": [
+      157,
+      887,
+      2357,
+      6101,
+      12203
+    ],
+    "mean_abs_nrmse_delta": 0.0
+  },
+  "paid_provider": {
+    "model": "gpt-6.2-astra@effort:xhigh",
+    "provider": "Tremend",
+    "status": "RUNNING_WITH_EXISTING_PREPAID",
+    "physically_dispatched": 66,
+    "qualified_terminal_outputs": 60,
+    "provider_terminal_status_counts": {
+      "completed": 60,
+      "stopped": 6
+    },
+    "eit_relay_verified": true,
+    "completed_live_H1_rounds": 11,
+    "authorization_revision": 8,
+    "max_physical_attempts": 90,
+    "max_spend_units": "163.7897488",
+    "authorization_expires_beijing": "2026-12-08T23:50:17+08:00",
+    "budget_charge_units": "149.6831936",
+    "verified_billed_units": "62.066106",
+    "billed_usage_evidence": "results/provider_usage_42030_66_calls.json",
+    "opening_usage_evidence": "results/provider_usage_42030_15_calls.json",
+    "wallet": {
+      "observed_beijing_time": "2026-12-08T21:51:16+08:00",
+      "available_prepaid_units": "15.120532",
+      "worst_observed_reservation_units": "4.991456",
+      "posted_attempts": 66
+    },
+    "isolated_cells": [
+      {
+        "budget_charge_units": "4.844288",
+        "cell": [
+          "P1",
+          157,
+          0
+        ],
+        "disposition": "recovered_settled_timeout_block_same_cell",
+        "job_id": "agent-formal-P1-157-r0-submit"
+      },
+      {
+        "budget_charge_units": "4.991456",
+        "cell": [
+          "A1",
+          157,
+          0
+        ],
+        "disposition": "recovered_settled_timeout_block_same_cell",
+        "job_id": "a1-adaptive-157-r0-final-retry"
+      },
+      {
+        "budget_charge_units": "4.991456",
+        "cell": [
+          "H1",
+          6101,
+          0
+        ],
+        "disposition": "retain_charge_and_block_same_cell",
+        "job_id": "agent-formal-H1-6101-r0-submit"
+      },
+      {
+        "budget_charge_units": "4.991456",
+        "cell": [
+          "A1",
+          2357,
+          2
+        ],
+        "disposition": "retain_charge_and_block_same_cell",
+        "job_id": "a1-adaptive-2357-r2-plan"
+      },
+      {
+        "budget_charge_units": "4.991456",
+        "cell": [
+          "P1",
+          6101,
+          1
+        ],
+        "disposition": "requalify_route_and_block_omitted_identity_cell",
+        "job_id": "agent-formal-P1-6101-r1-plan"
+      }
+    ]
+  },
+  "gpu_queue": {
+    "output": "experiment",
+    "serial_jobs": [
+      "H2 L365",
+      "N0 L365",
+      "H2 L653",
+      "N0 L653"
+    ],
+    "latest_observed": {
+      "H2_L365": "5/5",
+      "N0_L365": "5/5",
+      "H2_L653_complete": 5,
+      "N0_L653_complete": 5,
+      "N0_sealed_updates": 50,
+      "N0_remaining_seeds": [],
+      "observed_beijing_time": "2026-12-08T12:09:25+08:00",
+      "N0_seed_budgets": {
+        "157": 653,
+        "887": 653,
+        "2357": 653,
+        "6101": 653,
+        "12203": 653
+      }
+    },
+    "continuation_output": "experiment/n0-continuation",
+    "current_N0_H2_pairing_receipt": "results/n0_h2_l653_42030/snapshot_receipt.json"
+  },
+  "active_endpoint": "eias-member.eitech.edu.cn:42030",
+  "gpu_migration_receipt": "results/migration_42030/migration_receipt.json",
+  "paid_development_fit_snapshot": "results/42030_paid_trajectories_verified.json",
+  "paid_execution_device": {
+    "gpu_uuid": "GPU-96f867df-160e-9c31-0c4c-de29195f6d70",
+    "endpoint": "eias-member.eitech.edu.cn:42030",
+    "hardware_parity_sha256": "3b9c8f208f90faf63980563d619ab49890993172543b5b841e7a80414df2cd40"
+  }
+}

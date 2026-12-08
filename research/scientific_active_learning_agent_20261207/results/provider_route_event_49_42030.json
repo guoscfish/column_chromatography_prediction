@@ -1,0 +1,38 @@
+{
+  "job_id": "agent-formal-P1-6101-r1-plan",
+  "request_sha256": "debcb89c4b4894daa12fecfa147dbd848870c9585fa23344db9041ee58bbf8c7",
+  "http_status": 200,
+  "terminal_event": "response.completed",
+  "provider_model_field_present": false,
+  "provider_reasoning_field_present": false,
+  "accepted_for_science": false,
+  "failure_code": "served_model_mismatch",
+  "booked_units": "4.991456",
+  "usage": {
+    "input_tokens": 251449,
+    "output_tokens": 2637,
+    "total_tokens": 254086
+  },
+  "source_receipt_sha256": {
+    "http_headers.json": "bb1b84caaa98c39d615f7b76c369a8bc34f826a44a722e8d2f28039e83b3bc37",
+    "sse_created.json": "0d7d6de1b8e09b1082d309987d269a057c1bf7c328570e8d9187390f3826cb4c",
+    "sse_terminal.json": "762373ebf02c32c7395d44353c5c240feca3fed98a43f4d96b2a50342dd1250c",
+    "provider_reply.json": "db8f150bb867b8c8bc460ef7f7231607ae0c58c319657712e371ff60288eac4f",
+    "raw_provider_response.json": "5f220af9d074264055b958bcf43f9ab6094500e7d698f8caa7e65827d10781be",
+    "raw_provider_receipt.json": "d41aa38bf1679695d88483a423be675529f57a537086ef2133a8595f3ba5b8fa",
+    "reservation.json": "4e2bc02b04f191875850b4a875b4995e42b56268d2e8021c1072a599f33d48fd"
+  },
+  "requalification": {
+    "job_id": "agent-formal-P1-12203-r1-plan",
+    "status": "qualified_same_route",
+    "blocked_cell": [
+      "P1",
+      6101,
+      1
+    ],
+    "qualified_reply_sha256": "8dc2c874ba48a5e363c78f5fc06a7e4d065f649a60822cce383d5e886b5f67a8",
+    "disposition_sha256": "2b6a9e3bbfcbd45b0e0daea3e318bf12610380fb50db7a90a1094ec4188a3b01",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "xhigh"
+  }
+}

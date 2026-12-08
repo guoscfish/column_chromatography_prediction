@@ -1,0 +1,98 @@
+{
+  "endpoint": "eias-member.eitech.edu.cn:42030",
+  "gpu_uuid": "GPU-96f867df-160e-9c31-0c4c-de29195f6d70",
+  "seed": 887,
+  "source_budget": 333,
+  "sealed_budget": 365,
+  "selected_rows": 32,
+  "test_truth_access_count": 0,
+  "development": {
+    "V1_mae": 2.3213412761688232,
+    "V1_r2": 0.5594297647476196,
+    "V1_rmse": 4.330843448638916,
+    "V2_mae": 4.784399509429932,
+    "V2_r2": 0.5699276328086853,
+    "V2_rmse": 8.969586372375488,
+    "all_outputs_finite": true,
+    "combined_normalized_rmse": 0.522604572926509
+  },
+  "source_receipt_sha256": {
+    "selection_receipt.json": "433b963e97ba0eef888073b99c49b81965ce3ecc0bc0fcece844fcab10565d1d",
+    "reveal_receipt.json": "48abd437f5333d650bccc9cdb2b8a0c27e333bdcd3172e025b696797a78217fc",
+    "tool_receipts.json": "8a78bac0b9f700b5fb65761fd37c814279e3a0ccde92c79f9f987d967c56847a",
+    "sealed.json": "435881e25f73220b3a98b287cf59e709270e596d31e6a9827d93d59fc5a48507",
+    "fit_receipt.json": "38250b60db6b1f63907c1d44934efc79bed3fb26778c9bbf3cfad7a758e21ee1"
+  },
+  "provider": [
+    {
+      "phase": "plan",
+      "reply_sha256": "60a6b8e9add2bbd49d2a8cb1a62edaab8b003e976581464b36a0369680f64d73",
+      "request_sha256": "bf553734848a2bb241a05c2b3b9176a783591af529877846e8f87070e16f8e8c",
+      "model": "gpt-6.2-astra",
+      "effort": "xhigh",
+      "usage": {
+        "cached_tokens": 0,
+        "input_tokens": 252762,
+        "output_tokens": 4024,
+        "reasoning_tokens": 2653,
+        "total_tokens": 256786
+      }
+    },
+    {
+      "phase": "final",
+      "reply_sha256": "e57d7a59be75cf950514b0d74666e666b8d042adefcea5e8d6388ab33edcf194",
+      "request_sha256": "644e91763b1e0b85d2ef0325113efb4b01f2b421cee10766f03782defc034cbf",
+      "model": "gpt-6.2-astra",
+      "effort": "xhigh",
+      "usage": {
+        "cached_tokens": 0,
+        "input_tokens": 260005,
+        "output_tokens": 8291,
+        "reasoning_tokens": 2759,
+        "total_tokens": 268296
+      }
+    }
+  ],
+  "tool_checks": [
+    {
+      "tool_name": "inspect_learning_state",
+      "support_count": 3330,
+      "evidence_kind": "mixed_typed_learning_state",
+      "reliability_status": "descriptive",
+      "compute_cost": {
+        "tool_units": 0,
+        "wall_seconds": 2.3478642106056213e-06
+      }
+    },
+    {
+      "tool_name": "analyze_model_response",
+      "support_count": 76,
+      "evidence_kind": "strict_pair_comparison",
+      "reliability_status": "descriptive",
+      "compute_cost": {
+        "tool_units": 2,
+        "wall_seconds": 0.5003155823796988
+      }
+    },
+    {
+      "tool_name": "analyze_model_response",
+      "support_count": 17,
+      "evidence_kind": "strict_pair_comparison",
+      "reliability_status": "descriptive",
+      "compute_cost": {
+        "tool_units": 2,
+        "wall_seconds": 0.005132402293384075
+      }
+    },
+    {
+      "tool_name": "analyze_coverage",
+      "support_count": 2997,
+      "evidence_kind": "label_free_geometry",
+      "reliability_status": "descriptive",
+      "compute_cost": {
+        "tool_units": 2,
+        "wall_seconds": 0.9232350699603558
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "method": "handoff_ivr",
+  "seed": 157,
+  "round": 6,
+  "active_labels": 525,
+  "labeled_ids_hash": "d7446b5f4f27c8b354d4fe029b6a8294a06259a8bb15667651adbee4a8a5818d",
+  "pool_ids_hash": "3ef257811b8db25638fb172b3df183c66e4c78d5e607fdcda5571ec536358d8c",
+  "test_truth_access_count": 0,
+  "fit": {
+    "fit_contract_hash": "05a74ffb80ba5bd8ed2c23fbb95b1513194f92f0480544439f879695a44240e5",
+    "initialization_seed": 2000160,
+    "initialization_hash": "27933d44c40fa421228312c0940f971cf44564d39c1cf128e0b3b1acf85d75f6",
+    "train_ids_hash": "1f66d92de4d963971302bfb482d960ac5ecec998a48416df0d3c1cf0f70b60fd",
+    "validation_ids_hash": "1c7360ea30a5bb2bbc04c1160ce749a6592ce89a5314acb6d1aa7bd7ce5d6ead",
+    "train_rows": 525,
+    "validation_rows": 416,
+    "best_epoch": 234,
+    "epochs_run": 334,
+    "best_validation_combined_normalized_rmse": 0.504742093347176,
+    "checkpoint_sha256": "4150abe1a06d88b831ec2aa9d967e9fc73487b0ad43dff77819bed81472e5a98",
+    "checkpoint_state_hash": "427ead4ac61f0d8ed116410770e7acc43df60bf5a225cf64a5c8d2eb60caddc4",
+    "prediction_sha256": "79b0c975c3280d020af49d4170f84615812a4aed3081d1f9695581b5f75c7401",
+    "prediction_rows": 2805,
+    "training_seconds": 63.463790733832866,
+    "test_labels_used_for_fit_or_checkpoint_selection": 0,
+    "test_graph_label_state": "zero_sentinel",
+    "model_variant": "qgeognn_v2",
+    "parameter_count": 458952
+  },
+  "validation": {
+    "V1_r2": 0.816807746887207,
+    "V1_rmse": 3.5564143657684326,
+    "V1_mae": 2.108933925628662,
+    "V2_r2": 0.8802676200866699,
+    "V2_rmse": 6.036284923553467,
+    "V2_mae": 3.433875560760498,
+    "combined_normalized_rmse": 0.5047420734848055,
+    "all_outputs_finite": true
+  },
+  "fit_wall_seconds": 0.007104318588972092,
+  "diagnostic_wall_seconds": 0.48409875202924013,
+  "training_timing": {},
+  "reused_stage_a": true,
+  "source_fit_receipt_sha256": "8153b96e6490b619405bfa131de0b169ebb60c4f6d1a270107c62fe483f1942e",
+  "files": {
+    "labeled_indices.npy": "f08a05956d90c07b5ac78563255a8c90cbb789c302a01b5e4dcd46332fe932c5",
+    "latent.npy": "df3b22b327266210a58a34f37b34bf26131ab4bbcfb1391a5e023878740dede5",
+    "model/best.pt": "4150abe1a06d88b831ec2aa9d967e9fc73487b0ad43dff77819bed81472e5a98",
+    "unlabeled_indices.npy": "c57864147b90b9f31e81b1400a4f165058bb213d5e1f1c387dc90622b51ee240",
+    "validation_indices.npy": "8050503f0a4e0f5c17c3213de82888611dcf6a60c312db39ac89e8f744356392",
+    "validation_predictions.npy": "d0d6d693e961eabce2fb524625bac7d718dbe7914afb91a4842bc783e7de0aaf"
+  }
+}

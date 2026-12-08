@@ -1,0 +1,60 @@
+{
+  "seed": 157,
+  "gpu_uuid": "GPU-b7680d2c-434f-c1a3-1272-a875a0e2025f",
+  "control": "checkpoint_continuation_L_only_reset_adam",
+  "training_config": {
+    "model_variant": "qgeognn_v2",
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "batch_size": 2048,
+    "maximum_epochs": 1000,
+    "patience": 100,
+    "shuffle": "deterministic_each_epoch",
+    "loss_weights": {
+      "V1": 1.0,
+      "V2": 1.0
+    },
+    "checkpoint_selection": "validation_combined_normalized_rmse",
+    "test_during_training": false,
+    "architecture_changed": false,
+    "head_changed": false,
+    "condition_branch_changed": false,
+    "seed": 3000174,
+    "outer_seed": 157,
+    "cpu_threads": 2,
+    "split_sha256": "04c95c597835cc930f318d0f05177f274aec3112212ea39ab6ab62472cab5969"
+  },
+  "warm_fits": 4,
+  "controls": 2,
+  "hardware_replay_fits": 1,
+  "api_calls": 0,
+  "test_truth_access_count": 0,
+  "pilot_source_sha256": "58aa942548e8108507a76c2f1c2b18fd70f23f1c0bd364c028d706ce9ed2c06e",
+  "endpoints": {
+    "L333/current_ivr": {
+      "source": "1b016ce1104b5dddc4014f5eec5c9793f2d740625dcce31b976609ac5ce7710d",
+      "outcome": "1ece7c611cc2e37169edc7fe7535a86a1f9dcff1dff7b2202d72e3343f8bc2a0",
+      "selection": "7180e017de38522579a54d9d2fc0f3733f27f32091c677e84461c65fcac4a6c6",
+      "reveal": "12b127455e0034a29a26ffef524c7b1b50625338acce273b9b2c2eb98c53efd6"
+    },
+    "L333/purellm_replay": {
+      "source": "97ad43797a682b519f4e74d8a0d80eb94466fe4dc060f7f99ec87bc58f797572",
+      "outcome": "f0ba6353cce81b76c04e63615ac18434df9a74064fa11d8e1f29a4dc5af58990",
+      "selection": "4835c1702b0e7ebe97a56acec76d8e1d998139eac7276575f99c2755d4bc8f0d",
+      "reveal": "0432ba87eeb7136086c1124b77e6fd3a29d26d1595cd197eb7e4be91e264c537"
+    },
+    "L525/handoff_ivr": {
+      "source": "fc52035e0a4035cbeeb118d6df67749f55bfb14cfaca5415849c9557b9378ea4",
+      "outcome": "711b8c908132005023aa517f917792918046c283e605cfd10ce6793c6eb69c93",
+      "selection": "5899fef69340af727838f1ac518674eea253ac0226700b3e5ac95e7468db4398",
+      "reveal": "27770c05bd4eadd3c027718b5fe84dcb5bd896e03385ccbe847538e05b65df5e"
+    },
+    "L525/historical_replay": {
+      "source": "bdaf531da29a405be897d7d03fcab95d93ddd6269a245ee99127b270c7cd7998",
+      "outcome": "1a00a3ce2778bef449bf7217a61513bff4007701832895e76a6673005b4d7049",
+      "selection": "bd17a540602dca53dd2c49f7cbce5c3a64ae576afbfa65a88ea57ce72d6b34cd",
+      "reveal": "568cf98b7bea65b6912a79f133a659333a3cc327166a717713eb01d2dad067a0"
+    }
+  }
+}
