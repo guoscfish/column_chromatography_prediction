@@ -33,10 +33,24 @@
 
 L333 终点相对恶化 6.72%，L525 终点相对改善 7.78%。V1/V2 对照与新方法的绝对 RMSE 在 L333 分别为 4.884→5.016、9.016→10.040 mL，在 L525 为 3.636→3.447、5.864→5.159 mL。两次新增拟合共 121.86 秒，API 调用与封存测试标签访问为零。[配对明细](first_refit_results/paired_first_refits.csv) · [完成回执](first_refit_results/completed.json) · [首批重训入口](candidate_refit.py)
 
-**裁决为 Hold。** 对照中的 L333 回归与 L525 改善说明值得独立复验历史起点，但没有足够证据将该方法作为统一 N1。种子相同而预算与来源共同变化。当前只完成两个首批比较，尚未达到两起点三至四轮、五 seed 的正式连续窗口。
+**seed 157 筛查裁决为 Hold。** L333 回归与 L525 改善支持在其余预定种子上复验。两组试验共用一个种子，且预算与来源共同变化。
 
 ## 独立种子首批复验
 
 按登记顺序纳入余下四个 seed 887、2357、6101、12203。L333 使用同期 N0 的共同起点和首批重训，四个种子的源 checkpoint、终点 checkpoint、有序 L/U 及 B32 均与原 V4 Current-U 对应工件相同。L525 使用与 seed 157 相同的历史 A7/M2 起点，以配对的 Task B handoff IVR 为对照。数值策略自身的 N0 L525 属于不同来源，另有独立的轨迹含义。
 
 复验复用原全 U 六输出梯度、512 维 CountSketch 与种子偏移，选点阶段只读取已有 L 标签和公开候选特征。八组有序 B32 先封存，再在通过五 seed 训练资格的 GPU 1 上核验冻结 checkpoint 的开发预测与训练合同。训练使用原 QGeoGNN 冷启动和早停支持，仅揭示当前已封存 B32 的候选标签。最多八次新增拟合，API 和封存测试标签预算均为零。该检查仍属于单轮机制复验，N1 的连续配对资格沿用冻结标准。[独立复验入口](candidate_confirmation.py)
+
+42030 GPU 1 完成 8/8 次新增冷启动重训。全部 16 个源模型及对照重训模型通过固定开发集前向核验，q50 最大绝对偏差为 0 mL。八个归档对照的训练配置与对应种子的冻结合同一致。GPU 阶段用时 342.24 秒，八次候选拟合累计用时 314.75 秒，API 调用与封存测试标签访问均为零。[完成回执](../results/track_a_candidate_confirmation_42030/receipts/completed.json) · [前向核验](../results/track_a_candidate_confirmation_42030/receipts/forward_parity.json)
+
+下表为 Training-aware 减去对应 Current-U 对照的开发 NRMSE。负值表示 Training-aware 的误差较低。
+
+| Seed | L333 → L365 | 历史 L525 → L557 | 两起点平均 |
+| ---: | ---: | ---: | ---: |
+| 887 | +0.002355 | +0.026097 | +0.014226 |
+| 2357 | +0.018034 | +0.007388 | +0.012711 |
+| 6101 | −0.019196 | −0.027305 | −0.023250 |
+| 12203 | +0.009966 | −0.005770 | +0.002098 |
+| 四 seed 平均 | +0.002790 | +0.000102 | +0.001446 |
+
+L333 起点有 1/4 个种子改善，历史 L525 起点有 2/4 个种子改善。按种子平均两起点后，只有 6101 改善。两个起点的 V1 平均 RMSE 分别上升 0.056 和 0.087 mL，V2 分别下降 0.016 和 0.107 mL。seed 157 的历史 L525 收益未稳定重现。**N1 维持 Hold，Current-U 保留为基线。** 该设计每个起点只执行一个 B32，连续三至四轮的 AULC 资格仍未建立。[配对数据](../results/track_a_candidate_confirmation_42030/paired_cases.csv) · [种子级汇总](../results/track_a_candidate_confirmation_42030/summary.json) · [逐案证据](../results/track_a_candidate_confirmation_42030/results.json)
