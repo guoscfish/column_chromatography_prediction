@@ -18,19 +18,34 @@
       "canonical_lease": "physical-gpu-0.lock",
       "run_root": "card_42058",
       "new_parity_fits": 5,
-      "worker_order": ["Residual common-state cross-fitting", "R0–R3 continuous", "Fixed-U0 late", "Fixed-U0 full"]
+      "worker_order": ["Residual common-state cross-fitting", "R0–R3 continuous", "Fixed-U0 late"]
     }
   ],
+  "idt_a800_parallel": {
+    "project_root": "/fw2604697tvh/column_chromatography_prediction",
+    "run_root": "numerical_al_v5_comprehensive_20261209/idt_a800_parallel_20261209",
+    "lanes": {
+      "fixed_first": {"port": 42002, "slot": 0, "seeds": [157, 887, 2357]},
+      "fixed_second": {"port": 42038, "slot": 0, "seeds": [6101, 12203]},
+      "fusion": {"port": 42038, "slot": 1, "methods": ["Fusion Core-set", "Fusion FL"]}
+    },
+    "new_hardware_parity_fits": 15,
+    "identical_checkpoint_tensors": 15,
+    "mean_absolute_combined_nrmse_delta": 0.0,
+    "activation_receipt": "results/live_start/idt_parallel/idt/armed.json",
+    "eias_handoff_receipt": "results/live_start/idt_parallel/eias_handoff.json"
+  },
   "shared_tail_dispatch": {
     "armed_at_cst": "2026-12-09T15:29:06+08:00",
     "candidates": [42058, 42111],
     "order": ["Fusion Core-set", "Fusion FL", "Common-state batch utility", "Outcome analysis", "Optimization repeats"],
     "claim": "The first predecessor-free qualified host creates an exclusive owner receipt through a same-GPFS atomic hard link.",
-    "activation_receipt": "results/live_start/shared_tail/armed.json"
+    "activation_receipt": "results/live_start/shared_tail/armed.json",
+    "status": "superseded_by_idt_fusion_and_eias_utility_only"
   },
   "fixed_reference_control_reuse": {
     "preflight_queued_at_cst": "2026-12-09T15:33:48+08:00",
-    "status": "conditional_on_sealed_live_C1",
+    "status": "superseded_by_fresh_paired_idt_shards",
     "native_cpu_dispatched_archive_sample_order_matches": "30/30",
     "required_same_device_C1_refits": 15,
     "required_ordered_archive_batches": 180,

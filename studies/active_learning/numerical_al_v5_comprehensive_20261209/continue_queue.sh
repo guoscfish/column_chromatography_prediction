@@ -43,6 +43,10 @@ run_job() {
 }
 
 case "$profile" in
+    fixed-reference-late-only)
+        run_job fixed_reference_late -m "$module.run_fixed_reference" --mode late --output "$card/fixed_reference_late" \
+            --archive-authorization "$authorization" "${common[@]}"
+        ;;
     fixed-reference)
         run_job fixed_reference_late -m "$module.run_fixed_reference" --mode late --output "$card/fixed_reference_late" \
             --archive-authorization "$authorization" "${common[@]}" || true

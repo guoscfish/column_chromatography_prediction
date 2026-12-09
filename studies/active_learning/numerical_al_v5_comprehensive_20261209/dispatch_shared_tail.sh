@@ -5,11 +5,17 @@ set -euo pipefail
 base=${1:?GPFS project root}
 port=${2:?EIT port}
 release=${3:?source release}
+profile=${4:-fusion-and-utility}
 root="$base/numerical_al_v5_comprehensive_20261209"
 formal="$base/formal_cuda/row4g_b32_20261124"
 study="$base/scientific_active_learning_agent_20261207"
 night="$base/llm_numerical_overnight_20261205"
 dispatch="$root/shared_tail"
+case "$profile" in
+    fusion-and-utility) ;;
+    utility-only) dispatch="$root/shared_tail_utility" ;;
+    *) exit 2 ;;
+esac
 card="$root/card_$port"
 output="$root/card_42058"
 python="$base/environment/venv/bin/python"
@@ -23,6 +29,10 @@ case "$port" in
         last_job=fixed_reference_full
         terminal="$card/fixed_reference_full/complete.json"
         parity="$root/hardware/$expected/hardware_parity.json"
+        if [[ "$profile" == utility-only ]]; then
+            last_job=fixed_reference_late
+            terminal="$card/fixed_reference_late/complete.json"
+        fi
         ;;
     42111)
         expected=GPU-0e1e1de5-432b-d649-2272-2e526ce6b2b4
@@ -85,12 +95,14 @@ run_job() {
 }
 
 failed=0
-for phase in fusion_core fusion_fl; do
-    if [[ ! -s "$output/committee_and_representation/$phase/complete.json" ]]; then
-        run_job "$phase" -m "$module.run_ensemble_fusion" --phase "$phase" \
-            --output "$output/committee_and_representation" "${common[@]}" || failed=1
-    fi
-done
+if [[ "$profile" == fusion-and-utility ]]; then
+    for phase in fusion_core fusion_fl; do
+        if [[ ! -s "$output/committee_and_representation/$phase/complete.json" ]]; then
+            run_job "$phase" -m "$module.run_ensemble_fusion" --phase "$phase" \
+                --output "$output/committee_and_representation" "${common[@]}" || failed=1
+        fi
+    done
+fi
 e="$output/batch_utility"
 if [[ ! -s "$e/run_completion.json" ]]; then
     run_job batch_utility -m "$module.run_task_e" --output "$e" \
