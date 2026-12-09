@@ -5,6 +5,8 @@ from studies.active_learning.numerical_al_v2_20261127.posterior import gradient_
 from studies.active_learning.numerical_al_v4_method_improvement_20261202.residuals import noise_models
 from studies.active_learning.numerical_al_v5_comprehensive_20261209.crossfit import FOLDS, split_folds
 from studies.active_learning.numerical_al_v5_comprehensive_20261209.replay_learning_proxy import virtual_gain
+from studies.active_learning.numerical_al_v5_comprehensive_20261209.reuse_gradient_banks import store_bank
+from src.qgeognn_al.active_learning_v2.protocol import stable_hash
 
 
 @pytest.mark.parametrize("scheme", ["row", "compound"])
@@ -46,3 +48,12 @@ def test_virtual_update_includes_uncertainty_from_the_pseudo_labels():
     bias = residual[0]
     covariance = np.diag([1.0, 4.0])
     np.testing.assert_allclose(virtual_gain(jacobian, jacobian, residual, bias, covariance), [1.25, 1.25, .625])
+
+
+def test_archived_row_staging_preserves_existing_cache(tmp_path):
+    identity = {"checkpoint_sha256": "same", "ordered_ids_hash": "sequence"}
+    raw = np.ones((4, 2, 3), dtype=np.float32)
+    evidence = {"exact_common_gpu_bank_and_l365_refit": True}
+    assert store_bank(tmp_path, "archive", raw, identity, evidence) == "staged"
+    assert store_bank(tmp_path, "other", -raw, identity, evidence) == "present"
+    np.testing.assert_array_equal(np.load(tmp_path / f"{stable_hash(identity)}.npy"), raw)

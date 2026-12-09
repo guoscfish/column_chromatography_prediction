@@ -12,7 +12,7 @@ from scipy.stats import t
 from src.qgeognn_al.artifacts import sha256_file
 
 SCORE = "combined_normalized_rmse"
-WINDOWS = ((333, 525), (525, 813), (813, 1005), (333, 1005), (813, 1485), (333, 1485), (1229, 1325))
+WINDOWS = ((333, 525), (525, 813), (813, 909), (813, 1005), (333, 1005), (813, 1485), (333, 1485), (1229, 1325))
 
 
 def read_round(path):
@@ -118,12 +118,13 @@ def label_savings(crossings, baseline):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--rounds", type=Path, required=True)
+    parser.add_argument("--rounds", type=Path, action="append", required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--baseline")
     parser.add_argument("--thresholds", type=float, nargs="+", required=True)
     args = parser.parse_args()
-    points = pd.DataFrame([read_round(path) for path in sorted(args.rounds.glob("*/round_*/fit_receipt.json"))])
+    points = pd.DataFrame([read_round(path) for root in args.rounds
+                           for path in sorted(root.glob("*/round_*/fit_receipt.json"))])
     if points.empty:
         raise RuntimeError("No sealed round receipts available")
     areas, crossings = summarize(points, args.thresholds)

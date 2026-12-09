@@ -33,13 +33,15 @@
     "E3_optimization_repeats": {"extra_fits": 24, "seeds": [157, 2357], "budgets": [333, 653, 1005]},
     "E4_replay": {"new_gpu_fits": 0, "cpu_fold_gradient_banks": 5, "scored_historical_batches": 20}
   },
-  "observed_at_2026_12_09_13_12_cst": {
+  "observed_at_2026_12_09_13_25_cst": {
     "A_common_crossfit_fits_sealed": 100,
     "A_common_crossfit_training_seconds": 2698.1353,
-    "B2_K5_K10_main_fits_sealed": 14,
+    "A_continuous_main_fits_sealed": 6,
+    "B2_K5_K10_main_fits_sealed": 17,
+    "verified_archived_row_banks_available_through_L1005": 36,
     "hardware_parity_fits_sealed_this_study": 5,
     "sealed_test_truth_access_count": 0,
     "paid_llm_calls": 0
   },
-  "counting_rule": "Count a main fit when its own receipt is sealed. Auxiliary costs count newly created fits only. Peer cache lookups and historical fit reuse are tracked separately."
+  "counting_rule": "Count a main fit when its own receipt is sealed. Auxiliary costs count newly created fits only. Peer cache lookups and historical fit reuse are tracked separately. A bank staged for an exact model and ordered support is only credited as a saved extraction when a production acquisition receipt records a cache hit."
 }

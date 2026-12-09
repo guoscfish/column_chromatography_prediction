@@ -46,4 +46,8 @@ Compound 留出的相关模型 R3 在这一状态降低联合 NLL；row 留出�
 
 L813 两种留出的联合 NLL 均支持 R3；共同标量 R1 与对角 R2 的效果小得多。L333 的种子表现分散，说明只有相关性强还不足以保证概率收益，方差稳定性和有限校准样本也影响联合 NLL。R3 对区间覆盖的边际预测与 R2 基本相同，联合改善来自端点交叉项。该诊断的 L813 来源是同一个已封存 Current-U 起点。正式 R0–R3 连续比较以及各臂内部更新是另外的试验。
 
-[逐 seed 完整表](results/live_start/metrics/crossfit/residual_crossfit_by_seed.csv) · [平均覆盖、区间宽度及 NLL](results/live_start/metrics/crossfit/residual_crossfit_summary.csv) · [封存回执](results/live_start/card_42058/crossfit/diagnostics_complete.json)
+[逐 seed 完整表](results/live_start/metrics/crossfit/residual_crossfit_by_seed.csv) · [平均覆盖、区间宽度及 NLL](results/live_start/metrics/crossfit/residual_crossfit_summary.csv) · [配对图](results/live_start/metrics/crossfit/paired_residual_nll.png) · [封存回执](results/live_start/card_42058/crossfit/diagnostics_complete.json)
+
+完整尺度重放共 20 个种子、预算与留出组合。全部 R1 与等效先验的有序 B32 相同，候选分数校正后最大绝对差为 `2.28e-11`。以 compound 留出为例，把 R2 的迹归一到 2 时，对 R0 的集合交集中位数从 L333 的 25/32 变为 29/32，在 L813 则都是 31/32。R3 迹归一前后分别在 L333 保留 19/32、L813 保留 14/32 的中位交集。L813 将 R3 的相关项清零同时保持两个边际方差，交集中位数只有 13/32；相关性比整体尺度更能解释本阶段的批次分离。[完整尺度对照](results/live_start/metrics/common_residual_scale/)
+
+正式 R0–R3 的首个 seed 157 L365 已封存，Combined NRMSE 分别为 0.71889、0.69079、0.69079、0.69243。四臂首轮重复提取由缓存消除，同一个 L333 梯度 bank 的首次提取耗时 267.7 秒，其余三臂的取用分别不超过 0.04 秒。R0 的 L365 checkpoint 张量精确复现 Stage A；L333 梯度 bank 与同源历史 GPU 的全文件 SHA 完全一致。对其余 seed 按相同的初批梯度和实际复训标准资格检查，再允许复用经封存的历史 bank；后续缓存仍要求模型文件和有序 L/U 精确一致。

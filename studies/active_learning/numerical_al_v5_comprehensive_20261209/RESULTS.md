@@ -8,6 +8,7 @@ EIT 42111 负责 Hybrid K5/K10，42058 负责残差交叉拟合。两端是不�
 - 用新 K10 的前三名重放原 Hybrid K3，五个 seed 的 B32 顺序都与历史起始批次不同。因此已排队同卡 K3。已计算的确定性成员可从同一签名的缓存复用。
 - 残差诊断已完成 100 次端到端交叉拟合。L813 的 row 和 compound 留出中，R3 的联合 NLL 都低于 R0，均为 5/5 seed。L333 没有同样稳定的改善。seed 157 的尺度重放验证标量噪声与对应先验的解析等价，迹归一化后 R3 对 R0 的批次交集仍为 19/32。[残差报告](RESIDUAL_IVR_REPORT.md)
 - 已用独立分子折模型回放五个 L333 历史菜单。一步虚拟更新与梯度对齐首选的平均真实 NRMSE 收益，相对 Current-U 分别低 0.00439 和 0.00831。代理得分在连接真实结果前封存。[逐种子与分母](ACQUISITION_UTILITY_AND_HEADROOM_REPORT.md)
+- 首批两个 R0 种子的完整梯度、同标签复训和归档一致，已为相符的未来状态预填 36 个历史 Jacobian bank。新拟合分叉时继续提取新 bank。该资格不计作新增训练或预测收益。[精确缓存回执](results/live_start/metrics/gradient_bank_reuse/)
 
 ## 历史证据及本轮的边界
 
