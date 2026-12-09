@@ -1,0 +1,45 @@
+{
+  "observed_beijing": "2026-12-09T00:52:21+08:00",
+  "remote_run_root": "/1/column_chromatography_prediction/numerical_al_v5_training_dynamics_20261208/phase1.fast.DaCCU6",
+  "worker_pid": 14366,
+  "worker_parent_pid": 1,
+  "worker_state": "GPU row fallback active after epoch30 bank sealed",
+  "operations_cutoff_unix": 1796751774,
+  "operations_cutoff_beijing": "2026-12-09T01:42:54+08:00",
+  "platform_lease_expiration_known": false,
+  "completed_cases_at_observation": 0,
+  "new_candidate_fits_at_observation": 0,
+  "seed157_L333_completed_128D_checkpoint_stages": ["epoch_10", "epoch_30"],
+  "reused_gpu_row_epoch10": {
+    "original_run": "phase1.1iF82M",
+    "matrix_sha256": "5fad9e23a028cc08c90806de9d7d827d683328879d528ff25f027641d47ea988",
+    "receipt_sha256": "5f5c9ad20d42e91037ccdc4da1d53e12ab141ba0e7b58b636bd76ec5d279f779",
+    "original_approx_wall_seconds": 310.2564768791199,
+    "nonoverwriting_verified_copy_beijing": "2026-12-09T00:45:07+08:00"
+  },
+  "accelerated_bank_disposition": {
+    "engine": "cpu_chunk",
+    "epoch10_sample_probe": "pass",
+    "epoch30_sample_probe": "fails strict elementwise allclose against on-GPU row oracle",
+    "engine_after_failure": "gpu_row",
+    "epoch10_full_cpu_chunk_seconds_in_independent_check": 65.82594858668745,
+    "epoch10_full_cpu_row_seconds_in_independent_check": 75.88627788238227
+  },
+  "reused_same_device_control_training": {
+    "observer_enabled_seconds_training_validation_checkpoint": 34.6211657775566,
+    "observer_enabled_peak_allocated_cuda_bytes": 452301824,
+    "observer_enabled_peak_reserved_cuda_bytes": 589299712,
+    "observer_disabled_seconds_training_validation_checkpoint": 34.78868482168764,
+    "observer_disabled_peak_allocated_cuda_bytes": 454059008,
+    "observer_disabled_peak_reserved_cuda_bytes": 591396864,
+    "budget_booking": "These two real full replay fits belong to phase1.1iF82M and are reused without new training in phase1.fast.DaCCU6."
+  },
+  "other_device": {
+    "protected_gpu0_rechecked_beijing": "2026-12-09T00:49:16+08:00",
+    "gpu0_compute_process_seen": false,
+    "gpu0_lock_held_during_probe": false,
+    "gpu0_reserved_for_existing_trajectories": true,
+    "known_protected_local_or_remote_supervisors_matched": 0,
+    "protected_outbox_still_exists": true
+  }
+}

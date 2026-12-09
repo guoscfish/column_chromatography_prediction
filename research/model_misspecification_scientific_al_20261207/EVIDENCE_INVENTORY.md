@@ -1,0 +1,21 @@
+# 证据清单与资格
+
+本地提交 `5f2d3f86ec2e7ed14a599294aad244858d3906d5`。以下判断以工件的冻结状态、目标支持和干预方式为单位。开发集曾用于 checkpoint 选择。历史轨迹、已执行批次、复算与条件推进分别保留。
+
+| 证据 | 核对的工件及原始分母 | 资格与限度 |
+|---|---|---|
+| 正式 4g 数据与切分 | canonical X、五 seed 角色、V2/V3 实际 B32，零测试响应 | **实际验证。** 有同分子、同模型输入、同完整条件跨角色。无法估计未观测物理量的真实效应。 [审计](DATA_AND_EVALUATION_AUDIT.md) |
+| V2 早期与 Random L813 分叉 | `receipts/a100_stage_{a,b}/full` 的训练/选择结果，读取后验与梯度资格、历史 CUDA 来源 | **实际验证**原实现与规定窗口的真实重训。后期 Random、IVR 和 Core-set 来源不能混为同一状态。 [V2 结果](../../studies/active_learning/numerical_al_v2_20261127/RESULTS.md) · [原归档校验](../../studies/active_learning/numerical_al_v2_20261127/PROTOCOL_COMPATIBILITY.md) |
+| V3 七类 L1485 轨迹 | complete development curve 和实际 outgoing IDs，含 V2 初段回执。V3 本地 2.3 GB resume 包的五 seed L429–653 历史 bank、latent、验证预测、L/U 和绑定回执 | **实际验证**历史曲线、当前 U 漂移和一阶核稳定性。四预算横跨策略的归因仅描述性。 [V3 结果](../../studies/active_learning/numerical_al_v3_long_horizon_20261129/RESULTS.md) · [轨迹复算](results/history_stage_by_seed.csv) · [40 个状态绑定](results/gradient_drift/gradient_drift_bindings.csv) |
+| V4 共同分叉 A/B/D | 逐轮 fit、source、L/U 和 selection receipts，逐 seed 开发与响应表，L333/813 后验筛查及 Fixed-U0 机制 | **实际验证**原 A/B 配对推进条件未过，首批共同状态；Phase C/E 尚未运行。固定 U0 是反事实参考，遗留检验无法隔离固定部署分布全部影响。 [结果](../../studies/active_learning/numerical_al_v4_method_improvement_20261202/RESULTS.md) · [参考机制](../../studies/active_learning/numerical_al_v4_method_improvement_20261202/FIXED_REFERENCE_IVR_MECHANISM.md) |
+| 历史 A7/M2 | 实际选择、理由、引用与假设版本，已观测反馈、模型与干预回执 | **实际验证**历史运行和部分信念更新。**无法解释**为没有人工介入的对照或文本理由的因果收益。 [纵向回复审计](../purellm_protocol_value_audit_20261205/longitudinal_report.md) · [干预回执](../../reports/PURELLM_A7_EXTERNAL_INTERVENTION_AUDIT_20261130.md) · [V4 纵向机制](../../studies/active_learning/numerical_al_v4_method_improvement_20261202/PURELLM_LONGITUDINAL_MECHANISM.md) |
+| Task C | 5×3 个完整 L333→365 拟合，B31 锚、归档 CUDA gain 和逐 seed 结果 | **实际验证**特定严格 EA 单行替换短窗优于原 IVR。**部分支持**相较确定性同轴对照的小收益，latent 尾部不等及单独负 seed 保留。 [执行与逐 seed 结果](../llm_numerical_overnight_20261205/TASK_C.md) |
+| Task D | 首轮三臂五个共同 L333；随后臂各自用实际历史，至 L429。局部原预测、条件和选择可追踪 | **实际验证**真实排序逆转的个案。C 的选择依赖数值 shortlist、科学引用与替换额度。在后两轮该方法差包含状态演化。 [合同](../llm_numerical_overnight_20261205/TASK_D.md) · [执行结果](../llm_numerical_overnight_20261205/results/task_d/formal_L429_20261206/) |
+| 最新 LLM-first 六臂 | 5×6 决策，E-887 复用 B；实际 E/F 配对请求、修订、依赖、训练和失败记录 | **已否定**按原门槛推广这版 F 修订的提议。**无法解释**E 相对 B 的组合收益为独立额外推理效应。四轮闭环和大范围候选价值尚未运行。 [原合同与汇总](../llm_numerical_revision_stagewise_20261206/RESULTS.md) |
+| 历史与新版 L525 切换 | 历史四臂 5×9 步，新版 A1/A2 五完整四轮配对含 2357 补跑。对照来源的 L525 已明确 | **部分支持**特定 PureLLM-origin 的窗口化切换收益。一般阶段效应、最优切换点和反向分叉为证据不足。 [历史合同与结果](../llm_numerical_overnight_20261205/TASK_B_RUN.md) · [最新补完](../llm_numerical_revision_stagewise_20261206/SUPPLEMENTAL_2357.md) |
+| R0/R1/R2/R3 后验 | V2 五 seed 开发边际/条件预测，V4 已冻结 L333/813 缩放及 residual OOF；本轮 L333 实际开发 Jacobian 再评分 | **已否定**R0 在名义 80% 区间的原开发资格。**实际验证**改变 R 会改排序和概率行为。独立概率评分及真实 R1–R3 主模型重训尚未运行。 [V4 资格](../../studies/active_learning/numerical_al_v4_method_improvement_20261202/POSTERIOR_QUALIFICATION.md) · [本轮复核](phase1_proxy_reliability/POSTERIOR_REASSESSMENT.md) |
+| EPIG | 已有 posterior qualification、最终曲线和逐 seed 真实开发配对 | **实际验证**冻结 EPIG v2 至 L1005 的轨迹，EPIG−IVR 全窗平均 AULC −0.01527。其概率代理与目标设计证据按原资格适用，新近 R0/R1–R3 不能继承。 [EPIG v2 结果](../../studies/active_learning/epig_prediction_oriented_v2_20261117/RESULTS.md) · [原资格方案](../../studies/active_learning/epig_prediction_oriented_v2_20261117/README.md) |
+| 语言表示 + GP | 20 状态 720 历史端点拟合和额外有限消融，加性对照、等义模板诊断 | **已否定**现有 Qwen/GNN 融合或加性实现的正式推进资格。绝对校准和重训收益均须单验。真实 T5/LoRA 仍未运行。 [GP 对照](../../studies/active_learning/representation_gp_benchmark_20261104/NEXT_STAGE_DECISION.md) · [GOLLuM 适配](../../studies/active_learning/gollum_adaptation_fusion_20261106/NEXT_STAGE_DECISION.md) |
+| 上样与响应 | 严格条件分类、读数、已冻结预测审计、原 15 次控制模型拟合 | **部分支持**可表达变量响应幅度压缩。**已否定**已冻结的两个简单 Skip 在原判据下的升级资格。具有同模型 X 的遗漏轴是可表达性反例。新增靶向标签能否纠偏尚未确认。 [4g 差值](../../studies/active_learning/4g_single_factor_response_20261123/MODEL_RESPONSE.md) · [架构 pilot](../../studies/active_learning/volume_response_retry_audit_20261117/FINAL_DECISION.md) |
+
+本轮本地摘要不等同于远程运行目录的完整字节镜像。对未来最重要的缺口是新版 L525 科学与切换两臂的整批共同代理分、L813/L1229 可绑定开发 Jacobian 的真实分叉，以及同一硬件中 warm-start、重复训练与固定初始化重训。各分析逐行标明证据来源和无法回收的工件。 [共同状态报告](phase1_proxy_reliability/PROXY_RELIABILITY_REPORT.md) · [局部线性化](phase1_proxy_reliability/LINEARIZATION_AUDIT.md)

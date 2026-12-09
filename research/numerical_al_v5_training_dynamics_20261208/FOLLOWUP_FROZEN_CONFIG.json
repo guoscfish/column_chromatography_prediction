@@ -1,0 +1,28 @@
+{
+  "protocol": "numerical-al-v5-followup-20261209",
+  "seeds": [157, 887, 2357, 6101, 12203],
+  "source": "N0 own L525",
+  "source_budget": 525,
+  "end_budget": 557,
+  "batch_size": 32,
+  "candidate_menu": ["current_ivr", "contrast_ivr", "core_set", "random"],
+  "random_seed_offset": 908190,
+  "minimum_mean_improvement_for_followup": 0.005,
+  "minimum_improved_seeds": 3,
+  "scenario": {
+    "endpoint_update_scale": [0.22646319, 0.26527397],
+    "candidate_teacher_mean_mix": 0.5,
+    "reference": "current U excluding the union of the 4 frozen candidate batches",
+    "reference_teacher": "grouped cross-fitted X-only ridge on current L",
+    "correlated_residuals": "centered N0 prequential residual covariance; same seed and observed L only; independent across rows",
+    "covariance_diagonal_shrinkage": 0.25,
+    "eigenvalue_floor": 0.05,
+    "score": "analytic expected squared-risk reduction in fixed L333 endpoint units",
+    "feedback_sha256": "2624b1d7c51187a4ebcad9c088710ee337bed55f71db95e76f4027ab90d380b8"
+  },
+  "contrast_axis_weights": {"current_U": 0.5, "EA_fraction": 0.25, "V/ul": 0.25},
+  "contrast_max_trace_scale": 8,
+  "new_full_fit_cap": 15,
+  "test_truth_budget": 0,
+  "paid_llm_calls_budget": 0
+}

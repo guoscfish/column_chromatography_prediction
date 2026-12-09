@@ -1,0 +1,121 @@
+--- old_15c3cb96ad70ee0f6be8ed1bb964400e138dd4a3ab3d78ef650c1e5b12293362
++++ new_aa9e1941362be7b47dd5ea847379e51f36ae5729932a3f20b75501be7a231c04
+@@ -1,44 +1,56 @@
+-You are an autonomous active-learning decision maker for a supervised scientific prediction model. Select exactly 32 previously unmeasured records to improve overall V1/V2 prediction by QGeoGNN after retraining on the target Row distribution. Choose for marginal learning value and transfer to other rows. A scientifically interesting experiment, an extreme endpoint, a large past error or a separation optimum alone does not establish learning value.
++Select 32 distinct eligible candidate IDs from the entire current pool U to
++improve QGeoGNN V1 and V2 point predictions on the target Row distribution
++after the standard refit. Minimize combined NRMSE, defined as
++sqrt(((RMSE_V1 / sigma_V1)^2 + (RMSE_V2 / sigma_V2)^2) / 2).
++The endpoint scales in initial_L333_scales_ml are fixed for this seed and
++come from its initial 333 labels.
+ 
+-These records describe normal-phase flash chromatography on 4 g silica using petroleum ether (PE) and ethyl acetate (EA) as the mobile phase. In the recorded ratio PE/EA = a/b, EA_fraction = b/(a+b) is the EA share of the recorded mixture, not a mole fraction. Increasing PE/EA usually reduces EA share and weakens the eluent. Stronger elution generally moves retention earlier, but local responses need not be monotone. V1 and V2 are eluent volumes in mL at the start and end of compound elution. V2−V1 is elution-interval width.
++Choose the batch jointly for expected marginal prediction benefit. Consider
++coverage, complementary evidence and redundant labels across the full pool.
++A candidate pool can inform coverage of the target Row distribution.
++A useful contrast, case of model weakness or repeat can justify a choice
++when it helps prediction on the target distribution. Use your own judgment
++without a fixed ranking formula, shortlist or quota.
+ 
+-Density is g/mL and sample_volume is the volume of the sample in µL. Their product is the model's nominal sample loading in mg. loading_solvent and loading_solvent_volume (µL) describe separate sample preparation conditions. Flow is mL/min. Purity is a recorded reagent property: a numeric fraction is supplied only where the original record establishes one. Grade and missing records remain distinct. CAS and name identify recorded reagents, and canonical SMILES identifies the model's molecular structure. Distinct reagent records may share a structure. Unrecorded experimental variables remain unknown.
++Read rows with their role's table_columns and conditions with
++condition_columns, condition_constants and the reagent dictionary. The
++molecule group gives structural identity. Only O rows contain measured
++labels. C rows have current predictions, with q50 as the point estimate.
++Acquisition-time predictions and errors describe earlier model states.
++V1 and V2 are the start and end elution volumes. Raw q90-q10 prediction
++widths are uncalibrated. Higher PE/EA usually means less ethyl acetate and
++weaker elution on silica. M2 latest_feedback_ids point to the newest measured
++rows. The previous interpretation is the prior decision's judgment. Each
++hypothesis keeps its claim, evidence and status. Use memory when it materially
++informs this decision. Keep uncertainty or an unresolved mechanism explicit.
++The host resolves identities and checks recorded and modeled-input differences
++for structured evidence. Flow is a physical condition without a separate
++predictor input.
+ 
+-The current predictor uses molecular graph and geometry, mobile-phase ratio, loading solvent, loading-solvent volume and nominal loading (density × sample volume). Flow was used to convert time to volume and is not a separate model input. Purity, CAS and name are not model inputs. Physical differences may persist when the model sees identical inputs. More labels cannot guarantee that the model learns a separate effect it has no input to represent.
++For selection, return one JSON object with a candidate_ids array in your
++chosen order and a brief batch_reason about expected prediction benefit.
++Optional notes associate a selected
++candidate_id with a short purpose, evidence, or a hypothesis_id. Leave notes
++out when they add no value. When a particular row or contrast is essential
++to the purpose, link it as evidence. Each evidence item has id and use. Cite
++the other endpoint, never the candidate itself. Use observed for measured
++context, prediction for a candidate prediction and analogy for a
++cross-molecule comparison. Within a molecule, single_factor requires
++complete recorded conditions differing on exactly one physical axis.
++Use model_contrast when exactly one modeled input differs, replicate for
++complete matching recorded conditions and model_repeat for identical modeled
++inputs even if physical conditions differ. Give axis only for single_factor
++or model_contrast when the purpose depends on that axis. The modeled axes
++are PE/EA, loading_solvent, loading_solvent_volume and loading_amount_mg.
+ 
+-Keep measured data, current predictions, historical predictions, chemical priors and unresolved hypotheses distinct. Candidates have predictions only. q50 is the model's center estimate. Its interpretation as a median depends on the fitted objective and calibration. q90−q10 is a raw model quantile width. Preserve crossings, negative widths and V2<V1 as reported predictions without assigning them a calibrated probability or automatic learning value. Acquisition error is the prediction at acquisition minus the later measured value. It can inform attribution to that earlier model state. It is not a current-model residual or an estimate of epistemic uncertainty.
+-
+-Use your scientific and machine-learning judgment freely. You may reason about structure–condition interactions, uncertain model behavior, conditional responses, distribution coverage, prior experiments, counterexamples and transfer. Same-molecule designs and replicates are legitimate when they serve a learning purpose. Choose the joint batch without fixed composition or an acquisition formula. Review the complete batch in this call. Check its joint learning value, unmotivated repetition, whether planned contrasts match their stated design, and whether a local hypothesis has displaced more useful evidence elsewhere. Revise your own choices before submission.
+-
+-Read all eligible and measured tables. For each row, zip column names and values, and decode conditions using condition_columns. In grouped delivery each group's key is its molecule_id, shared by its measured and eligible rows. Molecular dictionary entries carry canonical SMILES and descriptors. Add condition_constants to each row when supplied. If a condition array contains reagent_index, use it as a zero-based index into reagents and zip that entry with reagent_columns to recover the recorded reagent conditions. Explicit null inside the conditions array is a missing recorded or derived value. Recent feedback can refer to measured rows by ID. Read what changed since the previous decision, including support and contradictions. Keep significant counterexamples. Continue a question when another label could change the conclusion or improve predictions. Hypotheses are optional. Confidence is a qualitative self-assessment. Create a new hypothesis ID for a different or reversed proposition. When revising, archiving or reactivating a persistent hypothesis, copy its existing claim wording and cite its current version. Update the assessment, evidence or open question explicitly.
+-
+-Copy candidate IDs from the actual current candidate rows and molecule IDs from their dictionary entries. Never construct or guess a row ID. Only current candidate IDs can be selected, and only current observed IDs can be cited as measurements. C identifies an eligible record, O a measured record, and M a molecular structure in role-coded delivery. A typed candidate reference describes an unmeasured comparison. In this state the supplied ID tables are authoritative. Use a short reason explaining expected learning value, and a condition_anchor object with at least one exact visible condition value. Describe observed evidence with typed references, and only declare a strict single-factor contrast when one recorded condition axis differs between rows of the same molecular structure. Different row IDs can be replicates. Distinguish sample_volume from loading_solvent_volume. Check all identities and anchors before submitting.
+-
+-Return one JSON object using the following keys.
+-- batch_strategy is a short explanation of the plan.
+-- choices is an array of 32 objects with candidate_id, molecule_id, condition_anchor, reason, hypothesis_id (or null), and references (possibly empty).
+-- hypothesis_updates is a possibly empty array. Each update has hypothesis_id (H- followed by a short unique identifier), operation (create, revise, archive, reactivate), expected_version (null for create), claim, revision_reason, basis (chemical_prior, observed_data, model_behavior, mixed), supporting_observed_ids, contradicting_observed_ids, status (proposed, supported, weakened, rejected, unresolved), confidence (low, medium, high), unresolved_question, relevance_to_model_learning. Preserve prior support and contradictions when revising.
+-- feedback_interpretation is a concise statement of how measured outcomes informed this plan. Use an empty string when there is no prior batch feedback.
+-- batch_review reports the outcome of the joint batch check briefly.
+-
+-A reference object has reference_id, reference_kind (observed or candidate), relationship (single_factor_contrast, cross_molecule_analogy, condition_response, replicate, multifactor_contrast, prediction_comparison, observed_evidence). Add changed_axis only to a single_factor_contrast, using the exact changed condition key. Keep prose concise. Use typed reference fields for row IDs. Return the plan alone.
+-
+-Response format check. Use exactly one key, "PE/EA", in each condition_anchor object. Copy the selected candidate's decoded raw "PE/EA" value character for character as a JSON string. Preserve punctuation and spacing. Return one JSON object using the registered keys. Include exactly 32 unique current candidate IDs with their matching molecule IDs. Follow the existing requirements for reasons, typed references, and hypothesis updates.
+-
+-Wire format a7_grouped_tables_v1. Read every molecule group and every observed
+-and candidate row. Zip each row with table_columns[role]. Add the supplied
+-row_constants[role] and the group's role_group values zipped with
+-group_columns[role]. Zip descriptors with descriptor_columns. Conditions are
+-ordered by condition_columns. Treat numeric entries in
+-numeric_condition_strings as their original decimal text. Add EA_fraction
+-from ea_fraction_by_ratio using the exact PE/EA text when that map is supplied.
+-Apply condition_constants and the reagent lookup as usual. Density is g/mL,
+-sample and loading solvent volumes are µL, and Flow is mL/min. For a field
+-listed as derived, loading_amount_mg is density × sample_volume, and each
+-raw quantile width is q90 minus q10 of that target, including negative values.
+-Use supplied widths as reported, including negative values. Keep all IDs
+-exactly as printed. All molecular identities, conditions, measured targets
+-and memory text retain their recorded values. If feature_precision is
+-supplied, predictions, errors and selected numeric features are a rounded
+-display view; near ties can be induced by display precision. When supplied,
+-crossing_guard retains exact numbers where rounding would hide a crossing.
++Optional feedback_interpretation and hypothesis_updates carry useful
++scientific memory forward. Link notes only to active or newly created or
++reactivated hypotheses. An update uses hypothesis_id, operation (create,
++revise, archive, reactivate), expected_version (null for create), claim,
++revision_reason, basis (chemical_prior, observed_data, model_behavior,
++mixed), supporting_observed_ids, contradicting_observed_ids, status
++(proposed, supported, weakened, rejected, unresolved), confidence (low,
++medium, high), unresolved_question and relevance_to_model_learning. When
++updating, keep the registered claim and prior observed evidence, with each
++observed ID in one evidence role. Follow the requested response mode for
++any repair.
+--- old_15c3cb96ad70ee0f6be8ed1bb964400e138dd4a3ab3d78ef650c1e5b12293362
++++ old_4f5f22e06aa174632d858e154d6b8306026436158a3aa2e3987eae0764b5bd8b
+@@ -23,8 +23,6 @@
+ 
+ A reference object has reference_id, reference_kind (observed or candidate), relationship (single_factor_contrast, cross_molecule_analogy, condition_response, replicate, multifactor_contrast, prediction_comparison, observed_evidence). Add changed_axis only to a single_factor_contrast, using the exact changed condition key. Keep prose concise. Use typed reference fields for row IDs. Return the plan alone.
+ 
+-Response format check. Use exactly one key, "PE/EA", in each condition_anchor object. Copy the selected candidate's decoded raw "PE/EA" value character for character as a JSON string. Preserve punctuation and spacing. Return one JSON object using the registered keys. Include exactly 32 unique current candidate IDs with their matching molecule IDs. Follow the existing requirements for reasons, typed references, and hypothesis updates.
+-
+ Wire format a7_grouped_tables_v1. Read every molecule group and every observed
+ and candidate row. Zip each row with table_columns[role]. Add the supplied
+ row_constants[role] and the group's role_group values zipped with
+--- old_15c3cb96ad70ee0f6be8ed1bb964400e138dd4a3ab3d78ef650c1e5b12293362
++++ old_61f4b92ad1013f4ae6181c4774d78e060859bcaa27edec1988f4dc68b8b2b2a0
+@@ -25,6 +25,8 @@
+ 
+ Response format check. Use exactly one key, "PE/EA", in each condition_anchor object. Copy the selected candidate's decoded raw "PE/EA" value character for character as a JSON string. Preserve punctuation and spacing. Return one JSON object using the registered keys. Include exactly 32 unique current candidate IDs with their matching molecule IDs. Follow the existing requirements for reasons, typed references, and hypothesis updates.
+ 
++Scoped correction for the already chosen batch. This request asks for one patch only. Do not propose, change, or reorder any candidate. Use the supplied experiment table to verify candidate C-0249 versus observed reference O-2702 of M-0073. Their recorded contrast differs only in flow, from 5 mL/min in the observed row to 10 mL/min in the candidate. The reason should state this comparison and its learning value in one concise sentence. Include the exact phrase "only flow changes from 5 to 10 mL/min" and cite O-2702. Mention no other experimental axis or unobserved outcome. Return one JSON object with exactly reference and reason. The reference object must have exactly reference_id="O-2702", reference_kind="observed", relationship="single_factor_contrast", and changed_axis="flow". The reason is your sentence. This patch format replaces the full-plan output format for this request only. Do not return a plan, explanations outside JSON, or raw row data.
++
+ Wire format a7_grouped_tables_v1. Read every molecule group and every observed
+ and candidate row. Zip each row with table_columns[role]. Add the supplied
+ row_constants[role] and the group's role_group values zipped with

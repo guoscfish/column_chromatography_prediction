@@ -1,0 +1,13 @@
+{
+  "scope": "Retrospective L525 own-N0 B2/B3 scenario reranking. Score process seals before outcome process opens historical V5 cold-start metrics.",
+  "seed_order": [157, 887, 2357, 6101, 12203],
+  "development_seed": 157,
+  "source_budget": 525,
+  "fit_support": "current L excluding every molecule in each five-fold GroupKFold heldout partition",
+  "scenario_donor_support": "current training-fold L selected at earlier N0 rounds only; fit same ridge independently using only earlier training-fold observations",
+  "scenario": "paired raw rolling teacher residuals, i.i.d. across imagined rows. Direct empirical expected squared-risk improvement.",
+  "comparators": ["paired-prequential expected MSE gain", "same-feature heldout IVR", "zero-centered paired residual sensitivity", "replay-best A0 fallback"],
+  "decision": "Treat ranking as exploratory because menu has three arms per seed. Require independent Spearman median greater than zero and mean regret smaller than replay-best A0 for promotion to engine-matched online reranking. No threshold changes from observed outcome.",
+  "geometry_and_regularization": "online_teacher.py fixed public structure and condition features, ridge alpha 1; fold risk normalized by standard deviations computed on each fold's own L0 rows",
+  "sealed_test_labels_budget": 0
+}

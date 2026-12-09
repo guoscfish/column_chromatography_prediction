@@ -1,0 +1,117 @@
+{
+  "contract": {
+    "study": "qgeognn_v2_row_sequential_b32",
+    "preregistration_commit": "a419ea75e7894004aef393cb3734a7ae5e1356a1",
+    "outer_seed": 6101,
+    "source_sha256": "6cbe81311177ae178d10ff75a8f07c41c99a18648ec6104d2ffedca6e912d51c",
+    "source_graph_cache_sha256": "a48f8ea1ce4f89c5a1ea6d17466e7c7ffa0439edb8ec79bd8b765bad3a97c3ee",
+    "partition_hash": "36fe19ff3e173f21046ef4ec8fa3eedfbd8c98f720df23d93ee0a409e6137988",
+    "l0_ids_hash": "38793e6f1eda734757c562de4973830b27cf13b2c0e97fbf110c5a1e61fb860e",
+    "u0_ids_hash": "2b9590b3a68506f0c2cab57988232d3bc220911d12e680709ae02259f81aa149",
+    "validation_ids_hash": "247750c1d939b88b0869fc235e77b9db721b357703d85933996189915abaeb8d",
+    "test_ids_hash": "ecb7ff19582c1a90bb1182476e3e3db6c1655216f9521c04acd90ea593b162f5",
+    "normalization": {
+      "loading_amount_min": 30.0,
+      "loading_amount_max": 327.29998779296875,
+      "loading_volume_min": 200.0,
+      "loading_volume_max": 2000.0,
+      "fit_dataset": "4g",
+      "fit_role": "source_train",
+      "fit_row_count": 3330,
+      "fit_ids_hash": "d3f58ee5d80894933f5524c850e5571cc90dfbd149661f1204491d899260ecfb",
+      "eluent_scaler_sha256": "858d5afa5b5861427031dfea1f3d82189070af8f61b7710337de9e08b13e8266"
+    },
+    "preprocessing": {
+      "scaler": {
+        "descriptor": {
+          "min": [
+            106.00885009765625,
+            0.0,
+            0.0,
+            0.0,
+            -0.6642000079154968,
+            1.87009596824646,
+            317.4486083984375,
+            0.11138497292995453,
+            0.052911177277565,
+            0.023961281403899193,
+            0.0,
+            0.20014657080173492,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            408.01220703125,
+            12.0,
+            1.0,
+            5.0,
+            7.736499786376953,
+            7.203703880310059,
+            24009.255859375,
+            0.5370063185691833,
+            0.3233283460140228,
+            0.33165669441223145,
+            0.38679033517837524,
+            2.5147390365600586,
+            69.66999816894531,
+            69.66999816894531,
+            0.11178451031446457,
+            90.9955062866211
+          ]
+        },
+        "eluent": {
+          "min": [
+            86.1287841796875,
+            0.2603960335254669,
+            1.0,
+            0.0,
+            0.019801979884505272,
+            0.5694000124931335
+          ],
+          "max": [
+            88.05242919921875,
+            26.299999237060547,
+            2.9801981449127197,
+            0.0,
+            2.0,
+            2.5666277408599854
+          ]
+        }
+      },
+      "target_scales": {
+        "V1": 5.462151050567627,
+        "V2": 12.266972541809082
+      },
+      "fit_role": "source_train",
+      "fit_rows": 3330,
+      "fit_ids_hash": "d3f58ee5d80894933f5524c850e5571cc90dfbd149661f1204491d899260ecfb",
+      "covariate_fit_role": "outer_train_X_only",
+      "covariate_fit_rows": 3330,
+      "covariate_fit_ids_hash": "d3f58ee5d80894933f5524c850e5571cc90dfbd149661f1204491d899260ecfb",
+      "target_scale_fit_role": "l0_labels_only",
+      "target_scale_fit_rows": 333,
+      "target_scale_fit_ids_hash": "38793e6f1eda734757c562de4973830b27cf13b2c0e97fbf110c5a1e61fb860e",
+      "validation_rows_used_for_scaling": 0,
+      "u0_rows_used_for_scaling": 0,
+      "test_rows_used": 0
+    },
+    "code_hashes": {
+      "scripts/studies/run_qgeognn_v2_row_sequential_b32.py": "4a1fccfbe3bb3439e65f341bb991ad11d2745dc2fcda1001e5b52e2e2e08a386",
+      "src/qgeognn_al/active_learning_v2/cache.py": "5be887cd6e42b92e4a2c5ab9dcb5898bc5f321cc9bf817cc6aaaaf9f2b6f4559",
+      "src/qgeognn_al/active_learning_v2/coverage.py": "48aaa70c8be2ef20c12a7dac3e43ecfd031e143c528bfe213f0faa04aaad9b3f",
+      "src/qgeognn_al/active_learning_v2/gradient_features.py": "ac0c2d36912efeb97eddeae3484fc601de1b5b3b94dd5e4570699b8d1c53b278",
+      "src/qgeognn_al/active_learning_v2/lcmd.py": "9c0ede83a898394aa501815f7ae3641bc5f16c7c0343e75ac0a72cecf726e67d",
+      "src/qgeognn_al/active_learning_v2/protocol.py": "919f7382544e1f89eeb8381ca1b53bf0a206637580c6019b966348b8fb8777d1",
+      "src/qgeognn_al/active_learning_v2/runner.py": "4f6e7e3b3ac32342366423eb8d7b75159e17da7cb64fa3734db0d7e55f5ebe2b",
+      "src/qgeognn_al/active_learning_v2/sequential_acquisition.py": "412e5b69d61a915da5ea0e3d14eece735dca290bbcc8f9596905fe0969168e1b",
+      "src/qgeognn_al/active_learning_v2/sequential_protocol.py": "1ed843625f9eaa808be2b093e942c14bcc7c835c3635afa1df003ae30def3063",
+      "src/qgeognn_al/active_learning_v2/sequential_reporting.py": "f565977429aad3bc24b52c18cad50d5d0a5713f94247b5c8398d6976cc13102f",
+      "src/qgeognn_al/active_learning_v2/sequential_runner.py": "571fa5ddd64c2777226fcf59fde707309852f9e91bcd073a28068eeb611545e7",
+      "src/qgeognn_al/active_learning_v2/uncertainty.py": "7de33df299d5309852174f1f95442625f54d02ae5e5771971722221af4004ca4"
+    }
+  },
+  "contract_hash": "2e93e463762f0065f491f9bb0e7c50c0d018361d66739e8a8dc06460ac8b8c97",
+  "test_truth_access_count": 0
+}

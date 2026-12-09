@@ -1,0 +1,555 @@
+{
+  "scope": "Task B read-only anchor and continuation lineage audit. No API requests, GPU fits, or new inference.",
+  "archive_tag": "archive/purellm-a7-final-20261130",
+  "archive_commit": "1dbbdee0a732fad48156d957805c6b8a115bc575",
+  "archive_root": "reports/purellm_a7_final_20261130",
+  "canonical_source_sha256": "6cbe81311177ae178d10ff75a8f07c41c99a18648ec6104d2ffedca6e912d51c",
+  "archive_counts": {
+    "initial_labeled": 333,
+    "initial_pool": 2997,
+    "handoff_labeled": 525,
+    "handoff_pool": 2805,
+    "development": 416,
+    "original_test_truth_values_decoded": 0
+  },
+  "hash_convention": "Raw SHA-256 for files. Ordered ID digests hash compact UTF-8 JSON lists; membership digests sort IDs first.",
+  "reconstruction": "Read frozen split in canonical row order, take L0/U0 as role-filtered subsequences, append each frozen ordered B32 to L and stably delete it from U. Check both ordered hashes in every fit scope, sorted membership, checkpoint archive, fit audit and transition. Compare authorized B32 values with canonical source only for already selected IDs. L333 scale reproduced using ordered float32 endpoint labels and ddof=0. Read checkpoint primitive metadata without tensor deserialization and compare V4 source training config.",
+  "random_input_note": "Registered Random seed shown for provenance. Branch from PureLLM L525 needs a permutation restricted to its actual ordered U525 or the original seeded U0 permutation filtered to U525 with fresh cursor zero. The standalone historical Random round-7 slice is inapplicable.",
+  "same_card_qualification_status": "Existing CPU inference parity and archived V4 numerical/first-PureLLM-round A100 evidence only. Historical RTX 3090 L525 to current A100 strict checkpoint load, inference and CUDA gradient checks remain pending authorization/qualification.",
+  "sources": {
+    "historical_CPU_replay": "studies/active_learning/numerical_al_v4_method_improvement_20261202/longitudinal/purellm_same_state_replay.csv",
+    "historical_CPU_replay_code": "studies/active_learning/numerical_al_v4_method_improvement_20261202/purellm_longitudinal_replay.py",
+    "numerical_V4_published_state_arrays": "studies/active_learning/numerical_al_v4_method_improvement_20261202/results/sample_predictions_and_indices.tar.gz",
+    "numerical_V4_L525_local_V3_crosscheck": "studies/active_learning/numerical_al_v4_method_improvement_20261202/local_l525_ivr_crosscheck.json",
+    "numerical_V4_phase_A_completion": "studies/active_learning/numerical_al_v4_method_improvement_20261202/receipts/completed_v4/phase_A/complete.json",
+    "numerical_V3_full_historical_curve": "studies/active_learning/numerical_al_v3_long_horizon_20261129/reports/sealed_L1485/per_round.csv",
+    "numerical_V3_full_historical_selections": "studies/active_learning/numerical_al_v3_long_horizon_20261129/reports/sealed_L1485/batches.csv"
+  },
+  "seeds": [
+    {
+      "seed": 157,
+      "split": "studies/active_learning/qgeognn_v2_row_sequential_b32/splits/row_seed_157.csv",
+      "split_file_sha256": "e1718212472ae86f5ca3f16c4d8e3905c043b06bf4830e87b5a9d0bb64577472",
+      "initial_L333_checkpoint_sha256": "affd5fc2c046beb35a666ba2d81bce6e5293244d8e0e0e58deaf5b7879ca8e46",
+      "initial_ordered_L_sha256": "2e48068e9d55fee6bbcb0a3d4e8fe89c821cc925732f95e06205b7cc66d1d9e7",
+      "initial_ordered_U_sha256": "9875d5046e97390458db6971fc55635092c579e1e753369d66aeb919a92316da",
+      "development_ids_membership_sha256": "1c7360ea30a5bb2bbc04c1160ce749a6592ce89a5314acb6d1aa7bd7ce5d6ead",
+      "initialization_seed": 2000160,
+      "initialization_state_sha256": "27933d44c40fa421228312c0940f971cf44564d39c1cf128e0b3b1acf85d75f6",
+      "fit_shuffle_seed": 3000174,
+      "gradient_countsketch_seed": 4000194,
+      "registered_random_trajectory_seed": 157900472,
+      "endpoint_scale_ml": {
+        "V1": 6.502957820892334,
+        "V2": 13.158523559570312
+      },
+      "training_config_sha256": "c7bf44133f21e5e95f63df9a334572426cc72171739d982b58cee8ea8e948ba9",
+      "model_input_schema_sha256": "523d755f101cc322b3ad79a316d147a6ed441706f3bab00d391ea8b8b938e516",
+      "historical_purellm_A7_M2_with_external_repairs": {
+        "archive_shards": {
+          "archives/seed_157_fits_00-12.tar.gz": "4867ec6372014dfb8d82e8331c21b2fcb0a1ffc40926bb4ed8086673e63319a4",
+          "archives/seed_157_fits_13-24.tar.gz": "0432c5523c71a5ca77e2996a86dae056a38b55e21868b7d77044e8854fc1744a"
+        },
+        "checkpoint_member": "seed_157/L525/fit/best.pt",
+        "checkpoint_sha256": "4150abe1a06d88b831ec2aa9d967e9fc73487b0ad43dff77819bed81472e5a98",
+        "checkpoint_state_sha256": "427ead4ac61f0d8ed116410770e7acc43df60bf5a225cf64a5c8d2eb60caddc4",
+        "fit_contract_sha256": "05a74ffb80ba5bd8ed2c23fbb95b1513194f92f0480544439f879695a44240e5",
+        "ordered_L_sha256": "d7446b5f4f27c8b354d4fe029b6a8294a06259a8bb15667651adbee4a8a5818d",
+        "ordered_U_sha256": "3ef257811b8db25638fb172b3df183c66e4c78d5e607fdcda5571ec536358d8c",
+        "fit_device": "NVIDIA GeForce RTX 3090",
+        "fit_device_capability": [
+          8,
+          6
+        ],
+        "cublas_workspace_config": ":4096:8",
+        "deterministic_algorithms": true,
+        "float32_precision": "ieee",
+        "L525_development_combined_nrmse": 0.504742093347176,
+        "L525_development_V1_rmse_ml": 3.5564146041870117,
+        "L525_development_V2_rmse_ml": 6.036284923553467,
+        "L0_label_rows": 333,
+        "archived_acquired_label_rows": 192,
+        "archived_acquired_labels_match_canonical_float32": true,
+        "archived_feedback_and_freeze_by_postfit_budget": {
+          "365": {
+            "ordered_batch_sha256": "3edc512537e80418312649ac3a53d20dd93b757aeb409a6452c465fa1b0883c5",
+            "batch_freeze_sha256": "8e62149999f73f9aad1045812d4d7e5e0d892d14ef99ccbce1f4a258a8b484d5",
+            "authorized_feedback_file_sha256": "cbaa6c3d4cce5aab3bb76a686803cf9b44b836ce182ff5f2a0dbcbe3fab699aa"
+          },
+          "397": {
+            "ordered_batch_sha256": "32d292411f304f2de47dd057143e4a27c3c0ad2a5482e3f01b61f35091d1d8b4",
+            "batch_freeze_sha256": "7c3e99c2a075cbb064187a4059b3c0ebb5f424c70c92afc36fcda6e33dacd18a",
+            "authorized_feedback_file_sha256": "54ad10f06cecf366f66934c11e6db9389bd002e173f45daa803e79a25cd204ea"
+          },
+          "429": {
+            "ordered_batch_sha256": "30d8b3dcf00bb05378a8b9622cda58bbe89ed3e65d19effffd953b6ecc42e8c7",
+            "batch_freeze_sha256": "5aa08474dcc948fb7e6eeeec3086fea2a7fb2359a50da943c2772b65d9bdb408",
+            "authorized_feedback_file_sha256": "24a9c1469842f5f5cd21d31c8a93155db911d71a88c11e384748d76eab5f2e1a"
+          },
+          "461": {
+            "ordered_batch_sha256": "491e2c0bcff79b0012887293e29fa63b1871a006190bf5c9f72b86dd27f1ce08",
+            "batch_freeze_sha256": "c08566979fb97938c67a50a9e66840a7bdf827e65608679ca5578ebeca60dbd4",
+            "authorized_feedback_file_sha256": "87095ddd69cf69dd0498462a4ec1a99fae79a3dcde4a23f76ed721e64aea3630"
+          },
+          "493": {
+            "ordered_batch_sha256": "537a075dbd37ea9e2bdd5f5e402df8d614f69867465ca1993a80ffabe753700e",
+            "batch_freeze_sha256": "750f620462b175b0902e090621bdd69df7926ae67a8e0ddc8fb8906c9c2ed19f",
+            "authorized_feedback_file_sha256": "bccc62fdc6c6c0dcaa5fc13384c655a5149861b69184509c228504e3fd356f44"
+          },
+          "525": {
+            "ordered_batch_sha256": "f3b76cfddc97d2ff7b482f05646f3ea3cd61456d7ed628dc5b32d1fd41609ced",
+            "batch_freeze_sha256": "42bfba810e4b1257cc25da446edda28d667ae3ca426c2df24e03d66ab9bee9f4",
+            "authorized_feedback_file_sha256": "b5c55b5b6a23e83311ac2db8670c2b04ee0028f3f44265b528ee3bdc7662ccd8"
+          }
+        },
+        "L525_through_L813_archived_continuation_B32_count_verified": 9,
+        "cpu_checkpoint_and_order_match_published_replay": true
+      },
+      "current_U_gradient_IVR_own_path": {
+        "phase_A_gpu_uuid": "GPU-96f867df-160e-9c31-0c4c-de29195f6d70",
+        "phase_A_fit_receipt": "studies/active_learning/numerical_al_v4_method_improvement_20261202/receipts/completed_v4/phase_A/rounds/common-current_ivr-157/round_06/fit_receipt.json",
+        "phase_A_fit_receipt_sha256": "a6c82c1bcaa3221f35845ca42045a79145f90019b851193097caba1b255fb788",
+        "phase_A_ordered_array_members": [
+          "paired_runs/GPU-96f867df-160e-9c31-0c4c-de29195f6d70/phase_A/rounds/common-current_ivr-157/round_06/labeled_indices.npy",
+          "paired_runs/GPU-96f867df-160e-9c31-0c4c-de29195f6d70/phase_A/rounds/common-current_ivr-157/round_06/unlabeled_indices.npy"
+        ],
+        "ordered_L_sha256": "574426d1bf815514310229aff430db35d1e5dbd7a9d3191180eb7379cd805f89",
+        "ordered_U_sha256": "d9d1399a72ea9b693b07e4de38e204cbf1217ab4a099dd4a775b43209a0cd13b",
+        "L525_checkpoint_sha256": "b7375724cb649e195e4a3267d8636f69d5bb2549197c4bac83557398a58990f1",
+        "L525_checkpoint_state_sha256": "81b52c9aa261a3249d058b87ec9181e9d60188ad8adb40a0aa86b885066c78e1",
+        "L525_checkpoint_local_V3_path": "/private/tmp/nalv4-local-l525/trajectories_a100/rounds/gradient_ivr32-157/round_06/model/best.pt",
+        "L525_gradient_bank_local_V3_path": "/private/tmp/nalv4-local-l525/trajectories_a100/rounds/gradient_ivr32-157/round_06/acquisition_artifacts/gradient_bank.npy",
+        "L525_gradient_bank_sha256": "6cd9cf58b6551a29d236a15343a70000efb35db53b0700ba352b328a6fa6a07c",
+        "L525_B32_selection_receipt_sha256": "f863ad49b4a8185bec52552b705f35ee108374fc3bb7dc8c0b6a23841ba206eb",
+        "L525_B32_ordered_ids_sha256": "ed5c4154e8e50a7c00ae400fc093bfec720535569c41efe3b604b1a18bc3f805",
+        "L525_development_combined_nrmse": 0.5032234941687458,
+        "V3_V4_L333_through_L525_match_checkpoint_and_combined_metric_at_all_seven_budgets": true,
+        "V3_V4_L333_through_L525_match_all_six_ordered_B32": true,
+        "V3_L525_through_L813_continuation_B32_count_verified": 9,
+        "V3_L813_ordered_L_sha256": "e0348518e5f559d01bab204635d820be38f52e196bc26b6f27d35daa2e55f6af",
+        "V3_L813_ordered_U_sha256": "6a26fec9f1e0946e7d0117c03a4dd44d5a10f692428051cb996255eb66933e8c",
+        "V3_L813_checkpoint_sha256": "badfb38abb10e7fde6c4a33c9b5ef7ef3a92a4bbfba9067ab5390682b84c3316"
+      }
+    },
+    {
+      "seed": 887,
+      "split": "studies/active_learning/qgeognn_v2_row_sequential_b32/splits/row_seed_887.csv",
+      "split_file_sha256": "0413fb5c356dc14b1d2c056379ef09f1925835e64fa41fa86dc12aa8703a1807",
+      "initial_L333_checkpoint_sha256": "78e6a2fc8edcdd6fa11361e6b2ca28342ce17640babd4a85a95098c5678ed588",
+      "initial_ordered_L_sha256": "8c0ef236aa556a8de1b6bee92eef46b9108433d701288b6eb78d7ca61e3d9958",
+      "initial_ordered_U_sha256": "4768b8a2f82ef83f4e80acc827a179cdfbe9b34f77232fb6da99435ff5ae4172",
+      "development_ids_membership_sha256": "c9d69291ee84c64472ce3af1a9d4479ba63acacae4993a663d261576a29306c3",
+      "initialization_seed": 2000890,
+      "initialization_state_sha256": "e8b80a6fa0e13af4ceeba87cca4c19aaa0d0938540f1b23a12735ab6b1248e71",
+      "fit_shuffle_seed": 3000904,
+      "gradient_countsketch_seed": 4000924,
+      "registered_random_trajectory_seed": 887902662,
+      "endpoint_scale_ml": {
+        "V1": 8.277901649475098,
+        "V2": 17.182220458984375
+      },
+      "training_config_sha256": "028450c6cae91e91beb2737680db5fe1873489a8200d0e78c0fc3e157ae5cd05",
+      "model_input_schema_sha256": "523d755f101cc322b3ad79a316d147a6ed441706f3bab00d391ea8b8b938e516",
+      "historical_purellm_A7_M2_with_external_repairs": {
+        "archive_shards": {
+          "archives/seed_887_fits_00-12.tar.gz": "c1145f7a27488bbd628753e0fdf01726261bd26268a8c8d78e2f48e705d67d04",
+          "archives/seed_887_fits_13-24.tar.gz": "3d37fb8a8ae954f8a80ffd1e93f1717b623ee6a2c547aa42a4ebc787fb282a4d"
+        },
+        "checkpoint_member": "seed_887/L525/fit/best.pt",
+        "checkpoint_sha256": "98131ab8d54496a69b4369b12b23a6c7f630f57be2b35afa2c486b4e5ed83f46",
+        "checkpoint_state_sha256": "ca6af9f89aaad385c5e467ac2106a9749f26364be59feeeba789c208695a4ede",
+        "fit_contract_sha256": "5799b1cb97509db4e48be03cfd2c1ef07233b1179a90481f0394a8677e18150d",
+        "ordered_L_sha256": "bf77ac26368a05d81595b6686a6f9953c71086b5d3dc7b06e51c1f4384bd7372",
+        "ordered_U_sha256": "42f1f075232544a251d0a1dc95b2865389cdbabf02effe923b91eea6e98ffe20",
+        "fit_device": "NVIDIA GeForce RTX 3090",
+        "fit_device_capability": [
+          8,
+          6
+        ],
+        "cublas_workspace_config": ":4096:8",
+        "deterministic_algorithms": true,
+        "float32_precision": "ieee",
+        "L525_development_combined_nrmse": 0.39473723436858354,
+        "L525_development_V1_rmse_ml": 3.0278828144073486,
+        "L525_development_V2_rmse_ml": 7.245941638946533,
+        "L0_label_rows": 333,
+        "archived_acquired_label_rows": 192,
+        "archived_acquired_labels_match_canonical_float32": true,
+        "archived_feedback_and_freeze_by_postfit_budget": {
+          "365": {
+            "ordered_batch_sha256": "b14001e92d604fcb908044a965b378e218aa7520f935dba2c84662d47e2014c5",
+            "batch_freeze_sha256": "6a06fa64f750ac1ffa439d7c7d5487b318081c0a69d4444cee3fa6c88db0c7a6",
+            "authorized_feedback_file_sha256": "05862e2eec59bf315efd2d8dcdde0cd6102cebb8613f6f1c299e304fc97826ef"
+          },
+          "397": {
+            "ordered_batch_sha256": "bddf985fe6e9d6c6f31dbeb2949890fbc4eb7551301ba8cfeecb70401b1e2eaa",
+            "batch_freeze_sha256": "d9ddc5c14f3a1bfe51b6bd5c320fc34b787c8d1c0e5d93ee1abf5eece91eed28",
+            "authorized_feedback_file_sha256": "0b5098ecdc9527453b91ea903d9424d667211598747e38b5de9f4a9a94639a9a"
+          },
+          "429": {
+            "ordered_batch_sha256": "447b05ef97bb4b3e2fd74d59aaf4d04989b6bc8a2549e4678dfe56bb258b8dab",
+            "batch_freeze_sha256": "d6fabaa36f36ad1418c8a941b60bca1c4a82471bec8bf56dcfa3e7418c1e1a58",
+            "authorized_feedback_file_sha256": "2165082dec95e551ed1142e445fd33b5f0d3a009c9a1c28b6fdcb9f30577b27e"
+          },
+          "461": {
+            "ordered_batch_sha256": "b02d7e7eeda81362887daef4bf56b4b5b7c5d75a5eb7a36b5241dfcc27d1db26",
+            "batch_freeze_sha256": "a2f793c88a3e46388f322cab3a74651acaa9ac6c617b227f4fbaef7a55ba6a00",
+            "authorized_feedback_file_sha256": "beef14e10db86018191f706da7d975c54c4ab1d719a2304dca1e4f999df695aa"
+          },
+          "493": {
+            "ordered_batch_sha256": "3fa63f4720c17a84e13b2b63a303683e28a9fd2a20cf140599d84634dfb713d9",
+            "batch_freeze_sha256": "19ec4a966b8b0f86540562a7c51e84330e1ee902a84066be0941e1db4973fdc4",
+            "authorized_feedback_file_sha256": "134adfb9f39645cd7f7981b257748500cd426446d81d63d67e0d7190a40ae5ac"
+          },
+          "525": {
+            "ordered_batch_sha256": "da78437a449155bfb93080f4c239617b9c88b906176a0d169181882c62478e1a",
+            "batch_freeze_sha256": "f3ce799cf1df941d4b8d4298461fa85e91f2284776f969965daa46175895fcbd",
+            "authorized_feedback_file_sha256": "38e10dd53543693fe052d441670476d92a9817d3bf6d4a0fbef49654e7a68f09"
+          }
+        },
+        "L525_through_L813_archived_continuation_B32_count_verified": 9,
+        "cpu_checkpoint_and_order_match_published_replay": true
+      },
+      "current_U_gradient_IVR_own_path": {
+        "phase_A_gpu_uuid": "GPU-96f867df-160e-9c31-0c4c-de29195f6d70",
+        "phase_A_fit_receipt": "studies/active_learning/numerical_al_v4_method_improvement_20261202/receipts/completed_v4/phase_A/rounds/common-current_ivr-887/round_06/fit_receipt.json",
+        "phase_A_fit_receipt_sha256": "68bcdfa8c2e8d42e2a158156117fc7da145b15ec742961eced5592c2fd951fc7",
+        "phase_A_ordered_array_members": [
+          "paired_runs/GPU-96f867df-160e-9c31-0c4c-de29195f6d70/phase_A/rounds/common-current_ivr-887/round_06/labeled_indices.npy",
+          "paired_runs/GPU-96f867df-160e-9c31-0c4c-de29195f6d70/phase_A/rounds/common-current_ivr-887/round_06/unlabeled_indices.npy"
+        ],
+        "ordered_L_sha256": "42901546382396fd12cd31f907512ea503a2f9c529c22731dbdd143cf83fea82",
+        "ordered_U_sha256": "b9522e46d03ff0c668caa064712da399a148892ab00dc2ef71ad7395bbd16197",
+        "L525_checkpoint_sha256": "04bc302c1c62b6a33d09ab0f0c3eaaf4637c7d596c4e1f6f096862f01a3faf99",
+        "L525_checkpoint_state_sha256": "a47656159bb0f7bc75cad12b58a3956b72e05bb6ac012826863f57c935c60710",
+        "L525_checkpoint_local_V3_path": "/private/tmp/nalv4-local-l525/trajectories_a100/rounds/gradient_ivr32-887/round_06/model/best.pt",
+        "L525_gradient_bank_local_V3_path": "/private/tmp/nalv4-local-l525/trajectories_a100/rounds/gradient_ivr32-887/round_06/acquisition_artifacts/gradient_bank.npy",
+        "L525_gradient_bank_sha256": "7d1ed45e97ee36aed17404e83bb8e3dfa4a7df221a71267ec9a90aa1cdb69e74",
+        "L525_B32_selection_receipt_sha256": "b7edfc72143065d52e9570bdc1881f9940c32928252c4e45dc6e2e83b0cd37e1",
+        "L525_B32_ordered_ids_sha256": "74e61c1e39b0ffbc4161109d92481a0ef84094f2594e758d248a36f8a1c1514e",
+        "L525_development_combined_nrmse": 0.38336626360248477,
+        "V3_V4_L333_through_L525_match_checkpoint_and_combined_metric_at_all_seven_budgets": true,
+        "V3_V4_L333_through_L525_match_all_six_ordered_B32": true,
+        "V3_L525_through_L813_continuation_B32_count_verified": 9,
+        "V3_L813_ordered_L_sha256": "5d9de47b34f3c17b3fb498095fb0ad4b63d3e15e16a296987e560b2cb6b9f5fd",
+        "V3_L813_ordered_U_sha256": "bec92aa06b92de5bade09dfd757728e33f63de1cc679f5f5db562588dd46a5bf",
+        "V3_L813_checkpoint_sha256": "487a7ce5d1e81ee55975449a06a3d86b06d0263d5dda7e06e5006eee1d0ef301"
+      }
+    },
+    {
+      "seed": 2357,
+      "split": "studies/active_learning/qgeognn_v2_row_sequential_b32/splits/row_seed_2357.csv",
+      "split_file_sha256": "360d81a9e239d7bbf6e2f89f5ce7db7e119f0783f5e134df122ac08a6fc1f1e7",
+      "initial_L333_checkpoint_sha256": "81b3d29462746e26f7634d5e911375067708c6d0d739cab565be6aea7c4591ca",
+      "initial_ordered_L_sha256": "146703e076968d0f0ec18c0a663d517096d347fad8dc0731f809556b62ba1946",
+      "initial_ordered_U_sha256": "428495885c2d9b4097c46aaa57c19961436ce0b1057c3f6568244a3cccac4637",
+      "development_ids_membership_sha256": "feec528b1659a310aaa38f4d0a01839349e00247504b3b62a3ae3afa021ecf79",
+      "initialization_seed": 2002360,
+      "initialization_state_sha256": "761e40935fce4cc37fdc21db5be633cb18f6cf02ce4362e6355a055575290877",
+      "fit_shuffle_seed": 3002374,
+      "gradient_countsketch_seed": 4002394,
+      "registered_random_trajectory_seed": 2357907072,
+      "endpoint_scale_ml": {
+        "V1": 7.703535079956055,
+        "V2": 15.301406860351562
+      },
+      "training_config_sha256": "e3deaad15def4a879c614ab1a0d5ab4719e04b9cf07815649fc21a4bc897bec7",
+      "model_input_schema_sha256": "523d755f101cc322b3ad79a316d147a6ed441706f3bab00d391ea8b8b938e516",
+      "historical_purellm_A7_M2_with_external_repairs": {
+        "archive_shards": {
+          "archives/seed_2357_fits_00-12.tar.gz": "7a70c20b9bebf9506faa58d23062215c30f19c071f888f43e72295dacf18ff1f",
+          "archives/seed_2357_fits_13-24.tar.gz": "0aa813e67cc4cacfbbbaa7a8d6d647050923f65e190dc1a1ce8442da3e068642"
+        },
+        "checkpoint_member": "seed_2357/L525/fit/best.pt",
+        "checkpoint_sha256": "21b5339314d0262747a7d99812221afcded090c842d761953759750fc12990bb",
+        "checkpoint_state_sha256": "1e139bb258be164625bea231f902d8926729a6768bd3619ec89e1e03d183c274",
+        "fit_contract_sha256": "e852f222b24b0a76133ba8067c74ad44603ffdb703425a920db24dd4ff4c42b0",
+        "ordered_L_sha256": "cd888e32857a413b34b0d787d880e6f66dac33e25ead377047c1eaa72bbcac16",
+        "ordered_U_sha256": "6c43871f31545695c13b40a38d480e89485f77ed8da878d5afe21547d53f9cf1",
+        "fit_device": "NVIDIA GeForce RTX 3090",
+        "fit_device_capability": [
+          8,
+          6
+        ],
+        "cublas_workspace_config": ":4096:8",
+        "deterministic_algorithms": true,
+        "float32_precision": "ieee",
+        "L525_development_combined_nrmse": 0.4212603467156219,
+        "L525_development_V1_rmse_ml": 3.004680871963501,
+        "L525_development_V2_rmse_ml": 6.890561103820801,
+        "L0_label_rows": 333,
+        "archived_acquired_label_rows": 192,
+        "archived_acquired_labels_match_canonical_float32": true,
+        "archived_feedback_and_freeze_by_postfit_budget": {
+          "365": {
+            "ordered_batch_sha256": "7583c84fc48cfd8008f4e4e99b956870c74f0eb1b5e484b5527772123c6fc1be",
+            "batch_freeze_sha256": "e75da168b4c75b240417fd99da96e06e7f208da9e6a5c8ad22e2460c5960b57b",
+            "authorized_feedback_file_sha256": "f2b2794b406f49f7d35ba1c16f9e9bcf68645efd00933680b72d39c9627afd7e"
+          },
+          "397": {
+            "ordered_batch_sha256": "ff4ba00e33d28adaa7b295fb2e3f34653b8c67ed3fb8206a2f65816e0b866210",
+            "batch_freeze_sha256": "16dd7e64bb3cb38ddcdf4ab737860a822d49b5e2e99b669c1b785e4c7d618a07",
+            "authorized_feedback_file_sha256": "d28ec12a56ca25e70c9093ea01dbe70e53c09315e5d431228fa61ae3c402bfd9"
+          },
+          "429": {
+            "ordered_batch_sha256": "604981ff07fac8b6b5bd0df20950f6ce0186370a918d4626b69cc8177aaf73f0",
+            "batch_freeze_sha256": "4b29b3d62e6407e622131e06176f746de51d3636a4894cbb45f6aea1077397c9",
+            "authorized_feedback_file_sha256": "c6727fb2c7a6986d9e41eba7df5b65fab5cc344bf3065cc0b644afb45b753a6c"
+          },
+          "461": {
+            "ordered_batch_sha256": "796042730e9e8d0b1936c36d73ee7a5099c0c14acf9fb2fd38c2542f910a9333",
+            "batch_freeze_sha256": "273a2837d8bda22f8638ba14b43f4a6a59eb865dec0a13d557c96de12ff40ae3",
+            "authorized_feedback_file_sha256": "eaa51182be64e19e854193e5b04d926069273bff030ff3573c6dc672b96005ff"
+          },
+          "493": {
+            "ordered_batch_sha256": "67e51028f6ef3e123ec6111ec8febdefc25e7839bdaba4eb08fd23965be7aa04",
+            "batch_freeze_sha256": "54660ed0cb3910c18f5215b195ba3691aa091283b47e28a8e9124962152e3da0",
+            "authorized_feedback_file_sha256": "953049a3225c7ac616ae81d42700f4cd8863df589228193ce7ec24c640975f04"
+          },
+          "525": {
+            "ordered_batch_sha256": "b10bac9f225cf3fbf83a83f620fb87a79ab690002aeea8583ca9081e6430dfe3",
+            "batch_freeze_sha256": "a691c10aa66e52ac173f7a97100c4e517a06e659b7f4ff83b4222eee68d6e911",
+            "authorized_feedback_file_sha256": "25ef5739dfa2dbc9f3010f9150b69a56ae441aafa4756f38434711f6879f6616"
+          }
+        },
+        "L525_through_L813_archived_continuation_B32_count_verified": 9,
+        "cpu_checkpoint_and_order_match_published_replay": true
+      },
+      "current_U_gradient_IVR_own_path": {
+        "phase_A_gpu_uuid": "GPU-96f867df-160e-9c31-0c4c-de29195f6d70",
+        "phase_A_fit_receipt": "studies/active_learning/numerical_al_v4_method_improvement_20261202/receipts/completed_v4/phase_A/rounds/common-current_ivr-2357/round_06/fit_receipt.json",
+        "phase_A_fit_receipt_sha256": "c48bf140457dbd5a36984bd2beed21aa9b8b030e9587f4b7bf668fcb79690082",
+        "phase_A_ordered_array_members": [
+          "paired_runs/GPU-96f867df-160e-9c31-0c4c-de29195f6d70/phase_A/rounds/common-current_ivr-2357/round_06/labeled_indices.npy",
+          "paired_runs/GPU-96f867df-160e-9c31-0c4c-de29195f6d70/phase_A/rounds/common-current_ivr-2357/round_06/unlabeled_indices.npy"
+        ],
+        "ordered_L_sha256": "71cee554b7b657e9f42299617fee75bb40bef08c7c5ce60fbc98d9b8277c08d7",
+        "ordered_U_sha256": "54d17b52fde7d21462b222fa231713fa2c3dc79992d7bb827722231385e35fb6",
+        "L525_checkpoint_sha256": "df03cd814ce018e6873eb244c5d0eeb73b755ee78a1cba14c34221ec3636c7f4",
+        "L525_checkpoint_state_sha256": "787d297130504b2dc20c292f7896651d0c3806153afd8d2c80dd48eced1c5628",
+        "L525_checkpoint_local_V3_path": "/private/tmp/nalv4-local-l525/trajectories_a100/rounds/gradient_ivr32-2357/round_06/model/best.pt",
+        "L525_gradient_bank_local_V3_path": "/private/tmp/nalv4-local-l525/trajectories_a100/rounds/gradient_ivr32-2357/round_06/acquisition_artifacts/gradient_bank.npy",
+        "L525_gradient_bank_sha256": "1083a02e59fd38d99943366653adad729a617d5500a08710fc444302551abafc",
+        "L525_B32_selection_receipt_sha256": "021c634fca5e2bba2aa3400b5124abf967f910ec1c11f5fb04102748b148d042",
+        "L525_B32_ordered_ids_sha256": "8a582d73ff4a20c9173ac3270f4f8409be8b1c1ffaa1357814941047d46dbb44",
+        "L525_development_combined_nrmse": 0.4465114014460106,
+        "V3_V4_L333_through_L525_match_checkpoint_and_combined_metric_at_all_seven_budgets": true,
+        "V3_V4_L333_through_L525_match_all_six_ordered_B32": true,
+        "V3_L525_through_L813_continuation_B32_count_verified": 9,
+        "V3_L813_ordered_L_sha256": "3fe1dcf3191e7d47cd0f0c037079d329119d23fa6049a11718ad1dff019f198f",
+        "V3_L813_ordered_U_sha256": "8a3f30f7ce1e98cf13443d0eef70013304c6993bdcbff4ed471648d25a953558",
+        "V3_L813_checkpoint_sha256": "2b3aa669684c367254420a356556b67ab9ce4b7544f51a3fd8e3dd0a21b28456"
+      }
+    },
+    {
+      "seed": 6101,
+      "split": "studies/active_learning/qgeognn_v2_row_sequential_b32/splits/row_seed_6101.csv",
+      "split_file_sha256": "3c8c809b2b6e63bd0b3d2f28032f0ae60adc66078fafb5e459d4d510d599e338",
+      "initial_L333_checkpoint_sha256": "6959c9417166245403dad173ca82347336de53a37d643591ca449b0cf2a929c4",
+      "initial_ordered_L_sha256": "6dbdf532541c71db5f04077f28c2045000c524a2e6dd37592dd497e524a4ed4c",
+      "initial_ordered_U_sha256": "b3d1575e14176c0b9548149527bc4e3b83d28073f99afdaaee72b94c96a456a7",
+      "development_ids_membership_sha256": "247750c1d939b88b0869fc235e77b9db721b357703d85933996189915abaeb8d",
+      "initialization_seed": 2006104,
+      "initialization_state_sha256": "ef0ea4900be1f13286fc526f0879dd94042983508662334d8032785ced026f7d",
+      "fit_shuffle_seed": 3006118,
+      "gradient_countsketch_seed": 4006138,
+      "registered_random_trajectory_seed": 6101918304,
+      "endpoint_scale_ml": {
+        "V1": 5.462151050567627,
+        "V2": 12.266972541809082
+      },
+      "training_config_sha256": "43ebbf0092e79a5a49e3236091eff325278e8d8316c7282beca4c4062b4d3945",
+      "model_input_schema_sha256": "523d755f101cc322b3ad79a316d147a6ed441706f3bab00d391ea8b8b938e516",
+      "historical_purellm_A7_M2_with_external_repairs": {
+        "archive_shards": {
+          "archives/seed_6101_fits_00-12.tar.gz": "00b37a3fff38f0a665ee05f435418b65a89cee2960805fc8b059cbd9f5db6826",
+          "archives/seed_6101_fits_13-24.tar.gz": "74a07fbb1b313a2f4c6e4e8185667731c7b2a53f9c0f04fb2ab2bd8c71557953"
+        },
+        "checkpoint_member": "seed_6101/L525/fit/best.pt",
+        "checkpoint_sha256": "5f2b2b644f40d3e2dbc91ca5da7bab9003eadbeb37623ee9bd0c2d777d1f1a9a",
+        "checkpoint_state_sha256": "4f2af392a5b7b645db421ee7682f14d51ea46a489041defb8334fd87f67a25ee",
+        "fit_contract_sha256": "44192b72bc852caa47d8c38a935ceed638d0c68db4682a13b2a1b72fa8dba572",
+        "ordered_L_sha256": "aa6bfad1705b01d69f3deb865337a789dd643b036a00e68ff53e46a78bad4cda",
+        "ordered_U_sha256": "efc1e49715640f1199ef7b2ab23bb191a52a6ae270736e29b14dbfbe5c03fd41",
+        "fit_device": "NVIDIA GeForce RTX 3090",
+        "fit_device_capability": [
+          8,
+          6
+        ],
+        "cublas_workspace_config": ":4096:8",
+        "deterministic_algorithms": true,
+        "float32_precision": "ieee",
+        "L525_development_combined_nrmse": 0.5452335744382586,
+        "L525_development_V1_rmse_ml": 3.0637941360473633,
+        "L525_development_V2_rmse_ml": 6.490322589874268,
+        "L0_label_rows": 333,
+        "archived_acquired_label_rows": 192,
+        "archived_acquired_labels_match_canonical_float32": true,
+        "archived_feedback_and_freeze_by_postfit_budget": {
+          "365": {
+            "ordered_batch_sha256": "a4b37be64aecfdf8fb970467c1677c540a75053255e56aabe9bacda3642ab9ed",
+            "batch_freeze_sha256": "6395d7f0214dee70ada7a62de3c3fe7eb7f4c0ef0c13cc7616fdbd7a07a40581",
+            "authorized_feedback_file_sha256": "933413bc6b5c1cb6dc032ef6f518bb7e1882cd88ba1251ae72400db9430f6b65"
+          },
+          "397": {
+            "ordered_batch_sha256": "2825173ed00f7896dbc8081396b95bb92a5f539e2735ba50c0846a82a9517310",
+            "batch_freeze_sha256": "f7af5828e7623464798b5420b52c16b1598a855003d69acf68d2dd0a9ded3e29",
+            "authorized_feedback_file_sha256": "c0fdaef58dd85930966ad91032f8e728864def8ab585695e73a9eceb6f49d985"
+          },
+          "429": {
+            "ordered_batch_sha256": "5e7a5fbbf242e002c8a9adee45d4aab3a888f6266ecb7bbe8d225a45ec4156aa",
+            "batch_freeze_sha256": "ed3d2e410799a947e28302669e15ef2c11f269af6a20d990fa1a3ffc056fa31e",
+            "authorized_feedback_file_sha256": "7523f484980d186df549090c5949ca07bdf7be0d55538b0d067522a945c2ec19"
+          },
+          "461": {
+            "ordered_batch_sha256": "445348511f7d039bd63a4ba48fe6700ca430e87287d09bf6382ac79c736474da",
+            "batch_freeze_sha256": "0f6d3ad2748d435f984d46e65f487658f9246d286c0bc38e0ada7da6c60f61e5",
+            "authorized_feedback_file_sha256": "0d87db6c5f922d2a2dbcc619a237bf98a40c908428598d36ed2dc883cfbba567"
+          },
+          "493": {
+            "ordered_batch_sha256": "27781e476a036022f8de5816008c94c9b3ceefe7aa611e0e18417728b890349d",
+            "batch_freeze_sha256": "c5698b89d0b6f29d41330e8fa162aa519826135e3e877fbab5e1afa2be4dd652",
+            "authorized_feedback_file_sha256": "cabbb7b752fd3ce874a3dc110b2a4f7b2210c5a15829baed37bf114eab4548d6"
+          },
+          "525": {
+            "ordered_batch_sha256": "b8fc026f839ecf877c7b2985e128d779f212db753e5b9c0ed400d7771acd68cd",
+            "batch_freeze_sha256": "6dbade356cac58ef256082277d41241afe8d1433b9cfc07e2f1dfc95c0bd9c7e",
+            "authorized_feedback_file_sha256": "45a2766063161c84f0ac051215c3918c7349d53aa0f167e10acc458f23a2d427"
+          }
+        },
+        "L525_through_L813_archived_continuation_B32_count_verified": 9,
+        "cpu_checkpoint_and_order_match_published_replay": true
+      },
+      "current_U_gradient_IVR_own_path": {
+        "phase_A_gpu_uuid": "GPU-96f867df-160e-9c31-0c4c-de29195f6d70",
+        "phase_A_fit_receipt": "studies/active_learning/numerical_al_v4_method_improvement_20261202/receipts/completed_v4/phase_A/rounds/common-current_ivr-6101/round_06/fit_receipt.json",
+        "phase_A_fit_receipt_sha256": "f2d45ace2556028cdda378a3725861fad066f76e6e8ff56beda55fa0cf778afa",
+        "phase_A_ordered_array_members": [
+          "paired_runs/GPU-96f867df-160e-9c31-0c4c-de29195f6d70/phase_A/rounds/common-current_ivr-6101/round_06/labeled_indices.npy",
+          "paired_runs/GPU-96f867df-160e-9c31-0c4c-de29195f6d70/phase_A/rounds/common-current_ivr-6101/round_06/unlabeled_indices.npy"
+        ],
+        "ordered_L_sha256": "79079fa5bef8e6b57e5dce1bd7aacdff73b2b560f3c4834cd9684ac1b90a21b8",
+        "ordered_U_sha256": "57ccb751f7f87d494f9896bde1d8cb8685669d4d28c28ad64cda06ec344d3a0e",
+        "L525_checkpoint_sha256": "bbe7c7022a841c65c474877c47b6ba4efefd686d47aab8a311dd1aa44aecdf78",
+        "L525_checkpoint_state_sha256": "2f9ed32b4b0435d9ba21df2dec3366029416683d10cfc71e2f0e31c5e55a6eb4",
+        "L525_checkpoint_local_V3_path": "/private/tmp/nalv4-local-l525/trajectories_a100/rounds/gradient_ivr32-6101/round_06/model/best.pt",
+        "L525_gradient_bank_local_V3_path": "/private/tmp/nalv4-local-l525/trajectories_a100/rounds/gradient_ivr32-6101/round_06/acquisition_artifacts/gradient_bank.npy",
+        "L525_gradient_bank_sha256": "310e744099266c2c12c1411e5dc5db0e99645f8969fdbedbb7aea4653fbbc2e4",
+        "L525_B32_selection_receipt_sha256": "a2b23fa09ed221632136d2c199fcd0d6c14a18893d21fc6437ebed12b6cd2f07",
+        "L525_B32_ordered_ids_sha256": "1d3fdc46e441f8f2bded778847b12334a3162e58aa39d410d3c870cf0e314621",
+        "L525_development_combined_nrmse": 0.6082777468730364,
+        "V3_V4_L333_through_L525_match_checkpoint_and_combined_metric_at_all_seven_budgets": true,
+        "V3_V4_L333_through_L525_match_all_six_ordered_B32": true,
+        "V3_L525_through_L813_continuation_B32_count_verified": 9,
+        "V3_L813_ordered_L_sha256": "6e0651909e379068ef4e1cbc260209e110c6d28a95fa565d15dccf539b4ec877",
+        "V3_L813_ordered_U_sha256": "32194da9b1d1f5ce1cf0d1a8266ecb6e5e4871181b287a511801ffe6d814bafe",
+        "V3_L813_checkpoint_sha256": "79f57eafb54ab5299f759e809bb6856798f12c2c060d6cba4544f896290c5d69"
+      }
+    },
+    {
+      "seed": 12203,
+      "split": "studies/active_learning/qgeognn_v2_row_sequential_b32/splits/row_seed_12203.csv",
+      "split_file_sha256": "48f674a428b2c05d788074753105c3bba9bd3e3764f32c1c633d87d228961d35",
+      "initial_L333_checkpoint_sha256": "e056a9924b408e8885e7fa619f0ce63a44b8b3b47a2126d57c1fdc80e3df428d",
+      "initial_ordered_L_sha256": "1e0b0c06296c4e657abebe8fff0a2976c69763830948c6a504a14cb487b05a57",
+      "initial_ordered_U_sha256": "2db5c3181b5e3b6fc14463eaf3e892cf1ad43988fd1ee8e4e6830a8504a41803",
+      "development_ids_membership_sha256": "a17378c88592bc6117515c9305a6e9536da627388ce6c275eb143ff3a6d3a491",
+      "initialization_seed": 2012206,
+      "initialization_state_sha256": "55c4f0a50df1a2836d1f1319de2ffe0fb6810d085764fbb6368246d326cd7410",
+      "fit_shuffle_seed": 3012220,
+      "gradient_countsketch_seed": 4012240,
+      "registered_random_trajectory_seed": 12203936610,
+      "endpoint_scale_ml": {
+        "V1": 7.939393997192383,
+        "V2": 16.41832160949707
+      },
+      "training_config_sha256": "d7e55999a6d3d4790a51cc1b81eef406a838c04b4ff52c63bf14b84f767ba03b",
+      "model_input_schema_sha256": "523d755f101cc322b3ad79a316d147a6ed441706f3bab00d391ea8b8b938e516",
+      "historical_purellm_A7_M2_with_external_repairs": {
+        "archive_shards": {
+          "archives/seed_12203_fits_00-12.tar.gz": "106a2afe8912f43f4dd65442cfc3d0dc215ab5e58b7996a21e351179e926f7a8",
+          "archives/seed_12203_fits_13-24.tar.gz": "54e821c1e9069804492fab46e4731444e16fbcff3665fcdeac9623c675b4d187"
+        },
+        "checkpoint_member": "seed_12203/L525/fit/best.pt",
+        "checkpoint_sha256": "fe43c5d9346b30e541bc6ff8d13aee70315536a780097c18140c5b1d88242be1",
+        "checkpoint_state_sha256": "14be41f282d400ae4a5558ee8770395655757b82f7589e3fa98e2fa3c9bada5b",
+        "fit_contract_sha256": "01b696a0afc3d4c85d0e341ef72dd54692795f04e52c839fe62feb331e2f9bb9",
+        "ordered_L_sha256": "cc2873bd6d0a7bb2d62e98e915807af01913eb5b13d771a5edd2dc7a1009856a",
+        "ordered_U_sha256": "ca2836f9b97e9a67d7ce07ee57615b5641fc4dcab1f03e3f5b1d7682a4479055",
+        "fit_device": "NVIDIA GeForce RTX 3090",
+        "fit_device_capability": [
+          8,
+          6
+        ],
+        "cublas_workspace_config": ":4096:8",
+        "deterministic_algorithms": true,
+        "float32_precision": "ieee",
+        "L525_development_combined_nrmse": 0.4574455055735372,
+        "L525_development_V1_rmse_ml": 3.9416277408599854,
+        "L525_development_V2_rmse_ml": 6.809858322143555,
+        "L0_label_rows": 333,
+        "archived_acquired_label_rows": 192,
+        "archived_acquired_labels_match_canonical_float32": true,
+        "archived_feedback_and_freeze_by_postfit_budget": {
+          "365": {
+            "ordered_batch_sha256": "e9beabefaf50fee2c60854f987fd8f477c74dc13e4becd8b55acf2a8c28cb0f9",
+            "batch_freeze_sha256": "2e0f382c3434640bd7c623ac0ac632fc7a7283eed71ace3a0d9a4d396c6eebb7",
+            "authorized_feedback_file_sha256": "e6c30dfc181d08f635c41ba7c32bcaa7fa1ed2dbb478fcbb066dc2fbf4daff56"
+          },
+          "397": {
+            "ordered_batch_sha256": "6e67ce1a7373222e949a989dbe2358319f2414d7653acf55683b9a0379eb2fdd",
+            "batch_freeze_sha256": "1f16c3cdd15d7ead7454fdcc506ea2e0adacae6725a2bca12abc5d44df762673",
+            "authorized_feedback_file_sha256": "2975766d390cdef030cef39a2a329fbb5cbcbe8fd9a46b372dde86b7863b8dae"
+          },
+          "429": {
+            "ordered_batch_sha256": "1e2eb15ad45945490d12c38384c4b51918f647ff4d4864d01b93ce60481c48f5",
+            "batch_freeze_sha256": "95413848a894844db24a03f15ac327b9062b7a91f2ff3e21945e902083611c17",
+            "authorized_feedback_file_sha256": "c90881d77f7f6dbff748d950b1118341bcee2d308d0afd71b580a7e076266dfe"
+          },
+          "461": {
+            "ordered_batch_sha256": "01818420bfad0f4fb5f603527256b0bd1207dcf2dbae014e3517056e2c976dc4",
+            "batch_freeze_sha256": "1bec93ab99c30f9f1ff26df6a27d698b9a31dbd01e080ab43fbbb6edcf9b7f91",
+            "authorized_feedback_file_sha256": "fcbd28dcbaa5b82b83daf30fe25d3792138b4ee3a06183d1c15a4ff957601404"
+          },
+          "493": {
+            "ordered_batch_sha256": "160c115af049ae0d4bba16b18ccbfc6f044a8ece5f560fdd464707992a7b7357",
+            "batch_freeze_sha256": "f42797189b88b62be6d8d1c5d643ed8e6677bc58bec06d62445bd19d22d00130",
+            "authorized_feedback_file_sha256": "3f90b08c2a2418516c18a6738289075044457f6f2d81c75f2c4853426bd90682"
+          },
+          "525": {
+            "ordered_batch_sha256": "65b2cf34b4a167693dd06e0185a65e06f93551a22b3b772139306a06782e2354",
+            "batch_freeze_sha256": "b8e455b2dcf6d11ead476e0cecbce22fb4b9b8afeb12bc0b57001f7ee9b66016",
+            "authorized_feedback_file_sha256": "280f2584afc6140353746de092ddd613fa2f7ac8253ef483369be95d238d53d7"
+          }
+        },
+        "L525_through_L813_archived_continuation_B32_count_verified": 9,
+        "cpu_checkpoint_and_order_match_published_replay": true
+      },
+      "current_U_gradient_IVR_own_path": {
+        "phase_A_gpu_uuid": "GPU-96f867df-160e-9c31-0c4c-de29195f6d70",
+        "phase_A_fit_receipt": "studies/active_learning/numerical_al_v4_method_improvement_20261202/receipts/completed_v4/phase_A/rounds/common-current_ivr-12203/round_06/fit_receipt.json",
+        "phase_A_fit_receipt_sha256": "939e3c3ee09ed5963534a529fa63e5d4820d438f8c6caa570c9b6f568806bdbc",
+        "phase_A_ordered_array_members": [
+          "paired_runs/GPU-96f867df-160e-9c31-0c4c-de29195f6d70/phase_A/rounds/common-current_ivr-12203/round_06/labeled_indices.npy",
+          "paired_runs/GPU-96f867df-160e-9c31-0c4c-de29195f6d70/phase_A/rounds/common-current_ivr-12203/round_06/unlabeled_indices.npy"
+        ],
+        "ordered_L_sha256": "10750efb8da31a5419864987ee419e9a096519d3275b8ad59c217d11f55f7d56",
+        "ordered_U_sha256": "f7484d1aa6d207e118ef7514bf75ec7807497ec29e52480d5b2b91bf200484ff",
+        "L525_checkpoint_sha256": "956906720ebd584d07949b0dd0d3bce4c7666b68df699a54401413e9ff4187f6",
+        "L525_checkpoint_state_sha256": "1dcb6e4ddc9b3f718c1b17745a3253cd74635690f8f48dd5aed6e434ca4b17ef",
+        "L525_checkpoint_local_V3_path": "/private/tmp/nalv4-local-l525/trajectories_a100/rounds/gradient_ivr32-12203/round_06/model/best.pt",
+        "L525_gradient_bank_local_V3_path": "/private/tmp/nalv4-local-l525/trajectories_a100/rounds/gradient_ivr32-12203/round_06/acquisition_artifacts/gradient_bank.npy",
+        "L525_gradient_bank_sha256": "b4becaac20e2c2eb9c222bd883e0763fc322b710a6875572656798b8aabd4697",
+        "L525_B32_selection_receipt_sha256": "c84ee75ed07f9cf8d063e4dc9ad4c562a482b877857874a9895454037392e33c",
+        "L525_B32_ordered_ids_sha256": "dc38a4a0ea9929cf7ee6df3fb9416042b01e4cd2b6346fcb86f8ff05372064db",
+        "L525_development_combined_nrmse": 0.4701778979361554,
+        "V3_V4_L333_through_L525_match_checkpoint_and_combined_metric_at_all_seven_budgets": true,
+        "V3_V4_L333_through_L525_match_all_six_ordered_B32": true,
+        "V3_L525_through_L813_continuation_B32_count_verified": 9,
+        "V3_L813_ordered_L_sha256": "39e111e44e9aff0e8fd2479a2e91b6a04f4eef7ff03d4eedfda03b448fd08926",
+        "V3_L813_ordered_U_sha256": "88c9c278f38f15c4283cf378be51874d4117304b5dfa06605f606911876f56b3",
+        "V3_L813_checkpoint_sha256": "135beb086dac34a9be53c70686a80c939339d6dd1a9719f4db26dfbbf34b9b06"
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "best_epoch": 87,
+  "best_sha256": "b103e52ad3e74f6e418f3b5c7fefae493bf935b3298a21ca344477c42f2a3891",
+  "epochs": {
+    "10": {
+      "sha256": "a99f0f91cc02283200054d490b53c99ce198e99efc7eca7739be09464d4f0c3a",
+      "state_sha256": "8dbcd151091d82bed4cd5b4507d20df7beeab7c67ccb7252d0b2e53cfabea41c"
+    },
+    "30": {
+      "sha256": "141fa9d78b12165600d434c1dd790abbc39b62a32816c985192928e42486309a",
+      "state_sha256": "e8a9694e60c029e6a950b41aa7c321653a0a0660054fdf2d07a9e0d67b55d6db"
+    },
+    "80": {
+      "sha256": "4d8a181307d627eca9cb0af293826f6cfb6fb90f327a4e8b284d95c986c3b5bc",
+      "state_sha256": "4471574e8dc35d1b9a32023204372d8cad962fe3a47c4ffab13295181b4f225d"
+    }
+  },
+  "epochs_run": 187,
+  "training_config": {
+    "model_variant": "qgeognn_v2",
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "batch_size": 2048,
+    "maximum_epochs": 1000,
+    "patience": 100,
+    "shuffle": "deterministic_each_epoch",
+    "loss_weights": {
+      "V1": 1.0,
+      "V2": 1.0
+    },
+    "checkpoint_selection": "validation_combined_normalized_rmse",
+    "test_during_training": false,
+    "architecture_changed": false,
+    "head_changed": false,
+    "condition_branch_changed": false,
+    "seed": 3012220,
+    "outer_seed": 12203,
+    "cpu_threads": 2,
+    "split_sha256": "ce62ca6052deb5b5c21203095651f1df16c43fdd7e55869afbad15339753d72b"
+  }
+}

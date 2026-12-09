@@ -1,0 +1,32 @@
+{
+  "run": "phase1.Ek6ur9",
+  "remote_root": "/1/column_chromatography_prediction/numerical_al_v5_training_dynamics_20261208/phase1.Ek6ur9",
+  "worker_pid": 13941,
+  "observed_detached_beijing": "2026-12-09T00:30:55+08:00",
+  "observed_training_beijing": "2026-12-09T00:31:54+08:00",
+  "observed_stop_beijing": "2026-12-09T00:32:28+08:00",
+  "status": "stopped_at_archived_checkpoint_bitwise_gate",
+  "operations_cutoff_unix": 1796751013,
+  "platform_gpu_lease_expiration_known": false,
+  "seed": 157,
+  "source_budget": 333,
+  "new_full_replay_fits": 1,
+  "new_candidate_fits": 0,
+  "new_candidate_reveals": 0,
+  "paid_api_calls": 0,
+  "sealed_test_labels_read": 0,
+  "archive": {
+    "receipt": "scientific_active_learning_agent_20261207/experiment/trajectories/N0-157/round_00/fit_receipt.json",
+    "copied_historical_random_anchor": true,
+    "checkpoint_state_hash": "fa79af53da5e22a3a64f2407e3d15f73e015d3c7086d7f15c6bb541aa65e9b8f",
+    "combined_nrmse": 0.8258719408804218
+  },
+  "replay": {
+    "receipt": "seed_157/L333/replay/fit_audit.json",
+    "checkpoint_state_hash": "c0bd3aee3dcc41f38cbdfd5ff81d68900f3080573fd7f16687c8ac432a95a745",
+    "combined_nrmse": 0.8260896222185832,
+    "training_seconds": 35.040044425055385,
+    "matching_archived_controls": ["initialization_seed", "initialization_hash", "training_configuration", "training_rows", "shared_validation_rows"]
+  },
+  "interpretation": "The full refit cannot be declared bitwise identical to the copied historical anchor. Isolate any contribution from checkpoint recording with a plain versus observed replay on this exact device and report bounded archived-state differences separately."
+}

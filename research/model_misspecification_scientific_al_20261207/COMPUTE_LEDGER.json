@@ -1,0 +1,94 @@
+{
+  "status": "Completed authorized CPU-only audit",
+  "local_cpu": "Apple M4, arm64",
+  "new_gpu_uuid": null,
+  "gpu_training_seconds": 0,
+  "new_main_model_fits": 0,
+  "new_gpu_gradient_banks": 0,
+  "new_llm_api_requests": 0,
+  "sealed_test_truth_accesses": 0,
+  "analysis_passes": {
+    "role_overlap_and_current_u": {
+      "receipt": "results/data/data_audit_receipt.json",
+      "analysis_wall_seconds": 0.7381922076456249
+    },
+    "bound_gradient_drift": {
+      "receipt": "results/gradient_drift/gradient_drift_receipt.json",
+      "analysis_wall_seconds": 1.8234331673011184
+    },
+    "historical_windows": {
+      "receipt": "results/trajectory_audit_receipt.json",
+      "analysis_wall_seconds": 5.834314208012074
+    },
+    "joint_probability": {
+      "receipt": "results/posterior_reassessment_receipt.json",
+      "analysis_wall_seconds": 7.9440344157628715
+    },
+    "common_state_batches": {
+      "receipt": "results/common_state_compute.json",
+      "analysis_wall_seconds": 5.1552954162471
+    },
+    "residual_conditional_update": {
+      "receipt": "results/linearization_compute.json",
+      "analysis_wall_seconds": 23.730342416092753
+    },
+    "physical_pair_analysis": {
+      "receipt": "results/physical_response_receipt.json",
+      "analysis_wall_seconds": 4.618144917301834
+    },
+    "scientific_choices": {
+      "receipt": "results/physical_scientific_choice_receipt.json",
+      "analysis_wall_seconds": 10.983393542002887
+    },
+    "matched_response_screen_l333": {
+      "receipt": "results/physical_pilot_screen_receipt.json",
+      "analysis_wall_seconds": 12.437350583262742
+    },
+    "matched_response_screen_l525": {
+      "receipt": "results/physical_pilot_screen_receipt_l525.json",
+      "analysis_wall_seconds": 37.982975292019546
+    }
+  },
+  "checkpoint_cpu_derivatives": {
+    "physical_and_posterior_shared_development_states": 10,
+    "shared_forward_backward_wall_seconds": 40.130344707053155,
+    "historical_l525_seed_157_auxiliary_wall_seconds": 36.838822999969125,
+    "historical_l525_receipt": {
+      "seed": 157,
+      "checkpoint_sha256": "4150abe1a06d88b831ec2aa9d967e9fc73487b0ad43dff77819bed81472e5a98",
+      "checkpoint_state_hash": "427ead4ac61f0d8ed116410770e7acc43df60bf5a225cf64a5c8d2eb60caddc4",
+      "sha256": "7df85148c943b859969e489d777f5c4e8fef650e6bfe28aa3a55ff27f0fbf298",
+      "validation_rows": 416,
+      "additional_x_only_rows": 3330,
+      "ids_hash": "14874720735dd247b57315097c14254e77c17ce0bc0361a164d2885d886500bf",
+      "source_sha256": "6cbe81311177ae178d10ff75a8f07c41c99a18648ec6104d2ffedca6e912d51c",
+      "source_graph_cache_sha256": "a48f8ea1ce4f89c5a1ea6d17466e7c7ffa0439edb8ec79bd8b765bad3a97c3ee",
+      "torch": "2.10.0",
+      "gradient_engine": "CPU chunk",
+      "forward_rows": 4,
+      "block_size": 4,
+      "target_reads": 0,
+      "gpu_fits": 0,
+      "api_calls": 0,
+      "wall_seconds": 36.838822999969125
+    },
+    "preserved_array_root": "results/dev_jacobians",
+    "note": "Retrospective extraction only. Shared bank costs appear once. Individual analysis wall times do not include artifact discovery, transient smoke runs, plotting outside scripts or manuscript work."
+  },
+  "tests": {
+    "existing_numerical_cases_passed": 41,
+    "study_regressions_passed": 1,
+    "logs": [
+      "tests/numerical_regression.txt",
+      "tests/study_regression.txt"
+    ]
+  },
+  "pending": {
+    "initial_gpu_mechanism_pilot_executed": 0,
+    "initial_gpu_mechanism_pilot_upper_bound": 6,
+    "warm_start_executed": 0,
+    "same_data_noise_control_executed": 0,
+    "qualified_matched_physical_batches": 0,
+    "independent_confirmation_executed": 0
+  }
+}

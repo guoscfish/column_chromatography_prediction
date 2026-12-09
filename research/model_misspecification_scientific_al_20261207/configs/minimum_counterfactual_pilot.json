@@ -1,0 +1,66 @@
+{
+  "status": "HOLD_PENDING_ARTIFACT_QUALIFICATION_AND_GPU_AUTHORIZATION",
+  "task": "4g Row-level QGeoGNN-V2",
+  "primary_mechanism": "Separate refit-regime mismatch from fixed Jacobian transfer and test learnability of a strict loading-response contrast",
+  "budgets": [
+    333,
+    525
+  ],
+  "seed_order": [
+    157,
+    887,
+    2357,
+    6101,
+    12203
+  ],
+  "selection_rule": "Start with seed 157 at two eligible, contrastable source states (V4 common L333 and Task B historical A7/M2-origin L525), freezing two already executed B32s per state by method identity: IVR and an alternative that is not numerically guided where eligible. Replication adds seed 887 first if both budgets qualify. Report missing artifacts and never substitute based on effect direction.",
+  "batch_size": 32,
+  "preexisting_full_refits": "Two existing complete B32 per state when available. For the full-retrain control, use the original fit procedure.",
+  "primary_fit_counts": {
+    "initial_states": 2,
+    "initial_warm_start_new_batch_fits": 4,
+    "initial_repeat_same_data_controls": 2,
+    "initial_maximum_total": 6,
+    "additional_replication_fits_upper_bound": 6,
+    "matched_response_extension_fits_upper_bound": 4,
+    "maximum_total_with_all_extensions": 16,
+    "new_llm_calls": 0
+  },
+  "warm_start": "Initialize at frozen checkpoint, reset optimizer, match subsequent fit seed, ordered L plus B32, loss, validation support, patience and epoch cap to the full refit.",
+  "same_data_control": "Repeat the selected source model with the predeclared changed training RNG seed + 3000018 instead of seed + 3000017, the same original initialization, ordered L and development support. Use equivalent hardware and keep exact deterministic replay qualification separate.",
+  "primary_mechanism_readout": "V1/V2 standardized dev q50 update RMSE of A vs B and A vs C, relative to zero-update and same-L variability. Report paired update direction, strict contrast updates, kernel CKA and top-10 overlap.",
+  "secondary_readout": "Compare ranking of existing complete batches, combined NRMSE, validation squared risk, V1/V2 RMSE, physical contrasts and preselected regional metrics.",
+  "matched_response_extension": "Use at most two states. Each adds two B32s to one existing current IVR baseline. Preserve a common B30 where feasible, select a candidate contrast and a matched ordinary contrast using only known observations and X; freeze full-batch proxy cost, composition and matching report before revealing labels.",
+  "stage_rule": "Run the initial six-fit mechanism pilot first. Compare A-versus-B and A-versus-C update RMSE to zero update and same-L variability separately at both budgets. Replicate before claiming state dependence. Consider the four-fit matched response extension only if the target axis has cross-molecule support before selection and development support for evaluation.",
+  "gpu_budget_estimate": {
+    "historic_main_fit_wall_seconds_range": [
+      35,
+      90
+    ],
+    "12_fit_training_only_seconds_range": [
+      420,
+      1080
+    ],
+    "16_fit_training_only_seconds_range": [
+      560,
+      1440
+    ],
+    "optional_new_gradient_banks_upper_bound": 4,
+    "optional_gradient_total_seconds_estimate_range": [
+      1160,
+      1300
+    ],
+    "additional_costs": "Preflight, development Jacobian, validation, data staging and I/O. Require hardware parity and actual GPU UUID before scheduling.",
+    "6_fit_training_only_seconds_range": [
+      210,
+      540
+    ],
+    "prerequisite": "Matching historical hardware or a separately authorized bridge if exact device unavailable. Before fitting, require held historical q50 parity and record training-replay qualification. If a replication pair requires replacing its full retrains, budget separately."
+  },
+  "test_label_access_budget": 0,
+  "within_state_decision_rules": [
+    "If warm-start is closer to A than C and the A-to-C discrepancy exceeds both the A-to-warm-start difference and same-L drift, treat full refit regime as a supported explanation within that state. Exact one-repeat controls give one noise reference per state, not an estimated variance.",
+    "If A diverges from warm-start and full refit in the same direction, prioritize local transfer and noise sensitivity. If same-L drift is comparable, improve the training baseline before attributing the discrepancy.",
+    "No fixed L525 switching claim follows from the pilot. Within-state contrasts are primary and any cross-budget pattern is exploratory."
+  ]
+}

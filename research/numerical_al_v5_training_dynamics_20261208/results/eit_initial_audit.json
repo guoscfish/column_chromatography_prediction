@@ -1,0 +1,83 @@
+{
+  "observed_beijing": "2026-12-09T00:25:59+08:00",
+  "audit_completed_beijing_approx": "2026-12-09T00:28:00+08:00",
+  "remote_endpoint": "eias-member.eitech.edu.cn:42030",
+  "hostname": "bitahub-a22120615425601536833567",
+  "verified_host_key_alias": "[eias-member.eitech.edu.cn]:42003",
+  "platform_lease_expiration_beijing": null,
+  "platform_lease_evidence": "SSH and container time metadata did not expose an expiry. The prior study's API budget cutoff does not specify the EIT platform GPU lease.",
+  "gpfs_root": "/1/column_chromatography_prediction",
+  "gpfs_type": "gpfs",
+  "gpfs_reported_capacity": "2.1P",
+  "gpfs_reported_available": "267T",
+  "git": {
+    "github_main": "5f2d3f86ec2e7ed14a599294aad244858d3906d5",
+    "github_scientific_active_learning_branch": "e2fbe3a6618b082d2daa59afea696ef01ae1b668",
+    "local_refs_match": true,
+    "remote_worktree_frozen_export": true,
+    "remote_worktree_has_research_package": false,
+    "worktree_sequential_runner_sha256": "571fa5ddd64c2777226fcf59fde707309852f9e91bcd073a28068eeb611545e7",
+    "task_d_contract": "llm_numerical_overnight_20261205/task_d/contract.json",
+    "task_d_contract_sha256": "9a67fd313fe4373da609b7a7c24249909d1e3d26d1522a0c2f24cb7ebbe7cd9d"
+  },
+  "devices": [
+    {
+      "index": 0,
+      "uuid": "GPU-96f867df-160e-9c31-0c4c-de29195f6d70",
+      "name": "NVIDIA A100-SXM4-80GB",
+      "memory_total_mib": 81920,
+      "memory_used_mib": 0,
+      "compute_processes": 0,
+      "lock_held_during_probe": false,
+      "lock_inode": 377964799550,
+      "existing_queue": "P1/H1/A1",
+      "device_parity_receipt_sha256": "3b9c8f208f90faf63980563d619ab49890993172543b5b841e7a80414df2cd40"
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-0e1e1de5-432b-d649-2272-2e526ce6b2b4",
+      "name": "NVIDIA A100-SXM4-80GB",
+      "memory_total_mib": 81920,
+      "memory_used_mib": 0,
+      "compute_processes": 0,
+      "lock_held_during_probe": false,
+      "lock_inode": 377964763090,
+      "existing_queue": "N0 completed, previously used for isolated mechanism replays",
+      "device_parity_receipt_sha256": "462f7857882f94c3aa4fdebb4fe82265e40343cf41418c0c8f3f235feed30d78",
+      "device_parity_qualified_seeds": [157, 887, 2357, 6101, 12203],
+      "device_parity_mean_absolute_development_nrmse_delta": 0.0
+    }
+  ],
+  "python": "3.12.3",
+  "nvidia_driver_reconfirmed": "595.91.07",
+  "gpu_compute_capability_reconfirmed": "8.0",
+  "driver_observed_beijing": "2026-12-09T01:14:19+08:00",
+  "python_packages": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.5",
+    "rdkit": "2025.9.3",
+    "scikit-learn": "1.9.0",
+    "scipy": "1.17.1",
+    "torch": "2.10.0+cu128",
+    "torch-geometric": "2.7.0"
+  },
+  "historical_scientific_trajectory_fit_receipts_including_five_anchors": {
+    "N0": 55,
+    "H2": 55,
+    "P1": 12,
+    "H1": 17,
+    "A1": 10
+  },
+  "n0_state_files": {
+    "rounds_checked": [0, 6, 7],
+    "seeds_checked": [157, 887, 2357, 6101, 12203],
+    "best_checkpoints_found": 15,
+    "row_gradient_banks_found": 15,
+    "reveal_receipts_found": 15,
+    "mid_training_model_pt_files_found": 0,
+    "n0_round6_7_historical_training_seconds": [35.297356, 32.320872, 65.267558, 51.393186, 33.139289, 43.594475, 36.65734, 55.415696, 40.086087, 48.759077]
+  },
+  "label_values_read": 0,
+  "new_compute_instances": 0,
+  "paid_api_calls": 0
+}

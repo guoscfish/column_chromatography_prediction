@@ -1,0 +1,98 @@
+{
+  "observed_beijing": "2026-12-09T01:14:56+08:00",
+  "active_processes": {
+    "phase1.fast.DaCCU6": {
+      "pid": 14366,
+      "parent_pid": 1,
+      "state": "S"
+    },
+    "continuation.E2xJmY": {
+      "pid": 14367,
+      "parent_pid": 1,
+      "state": "S"
+    },
+    "overnight.y07zYi": {
+      "pid": 14676,
+      "parent_pid": 1,
+      "state": "S"
+    },
+    "observer.nAXr5H": {
+      "pid": 15369,
+      "parent_pid": 1,
+      "state": "S"
+    }
+  },
+  "status_path": "/1/column_chromatography_prediction/numerical_al_v5_training_dynamics_20261208/live_summary/status.json",
+  "status_sha256": "514acbf87ff8a6d1f3895810024efd064f724a9b248e3a4a653943a35ff70d20",
+  "snapshot": {
+    "complete_origins": [
+      {
+        "seed": 157,
+        "budget": 333,
+        "receipt_sha256": "438a460c25c8a3020e3fa66c9ea847f3ed538b8b51ff232dfb7c2e5974251a30"
+      }
+    ],
+    "verified_outcomes": [
+      {
+        "seed": 157,
+        "budget": 333,
+        "method": "replay_best_512",
+        "candidate_nrmse": 0.7155697185563782,
+        "matched_a0_nrmse": 0.7155697185563782,
+        "paired_delta": 0.0,
+        "archive_n0_nrmse": 0.71888537187578,
+        "new_full_fits": 1,
+        "fit_wall_seconds": 50.394417049363256
+      },
+      {
+        "seed": 157,
+        "budget": 333,
+        "method": "trajectory_kernel",
+        "candidate_nrmse": 0.8043641607218532,
+        "matched_a0_nrmse": 0.7155697185563782,
+        "paired_delta": 0.08879444216547505,
+        "archive_n0_nrmse": 0.71888537187578,
+        "new_full_fits": 1,
+        "fit_wall_seconds": 71.3515692120418
+      },
+      {
+        "seed": 157,
+        "budget": 333,
+        "method": "trajectory_marginal",
+        "candidate_nrmse": 0.7488203720184551,
+        "matched_a0_nrmse": 0.7155697185563782,
+        "paired_delta": 0.033250653462076896,
+        "archive_n0_nrmse": 0.71888537187578,
+        "new_full_fits": 1,
+        "fit_wall_seconds": 51.99966584704816
+      }
+    ],
+    "continuation": {}
+  },
+  "current_summary": {
+    "path": "/1/column_chromatography_prediction/numerical_al_v5_training_dynamics_20261208/live_summary/phase1_current.csv",
+    "sha256": "8d66eb763e73284bafc29d1bc499f31c03be275e9c7785097fa2720468169cdd",
+    "bytes": 465
+  },
+  "observer_log": {
+    "path": "/1/column_chromatography_prediction/numerical_al_v5_training_dynamics_20261208/observer.nAXr5H/worker.log",
+    "sha256": "cd50a6e849ec4ed2bf00b3cccf8a8075ef43c4fa5d55f924b478de90b0c786d8",
+    "bytes": 23,
+    "tail": [
+      "V5 sealed origins 1/10"
+    ]
+  },
+  "overnight_log": {
+    "path": "/1/column_chromatography_prediction/numerical_al_v5_training_dynamics_20261208/overnight.y07zYi/worker.log",
+    "sha256": "cc3ebdf1274e138a2c5c2e6f67c6757a50746d8be9312cd829b48310c4a81134",
+    "bytes": 81,
+    "tail": [
+      "FOLLOW_THROUGH waiting for original V5 phase1, final operating cutoff 1796767200"
+    ]
+  },
+  "cpu_probe_fallback": {
+    "path": "/1/column_chromatography_prediction/numerical_al_v5_training_dynamics_20261208/phase1.fast.DaCCU6/seed_157/L525/fast_bank_failure.json",
+    "sha256": "90ff4dc1461182c048ff0c54f5356a996dee22ecd6255ff2bd034f1421cdf944",
+    "bytes": 405
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "scope": "seed 157, canonical L333, epoch 10, stage-specific 128D IVR",
+  "source": "experiments/e0_4g_baseline/canonical_4g.csv",
+  "examined_public_fields": ["canonical_smiles", "CAS", "Purity", "Density g/ml", "V/ul", "loading solvent", "Volume of loading solvent/ul", "PE/EA", "Flow mL/min", "column_specs"],
+  "GPU_to_CPU_substitutions": [
+    {"rank": 13, "GPU_row": 411, "CPU_row": 413, "CAS": "7318-00-5", "PE_EA": "20/1", "GPU_Flow_mL_min": 10, "CPU_Flow_mL_min": 5},
+    {"rank": 24, "GPU_row": 241, "CPU_row": 244, "CAS": "582-33-2", "PE_EA": "0/1", "GPU_Flow_mL_min": 10, "CPU_Flow_mL_min": 5}
+  ],
+  "only_differing_examined_public_field": "Flow mL/min",
+  "QGeoGNN_V2_uses_flow_in_predictor": false,
+  "posterior_risk_delta_on_shared_GPU_oracle": 0.0,
+  "label_values_used": 0
+}
