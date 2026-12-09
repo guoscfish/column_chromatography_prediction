@@ -46,8 +46,16 @@ case "$profile" in
     fixed-reference)
         run_job fixed_reference_late -m "$module.run_fixed_reference" --mode late --output "$card/fixed_reference_late" \
             --archive-authorization "$authorization" "${common[@]}" || true
-        run_job fixed_reference_full -m "$module.run_fixed_reference" --mode full --output "$card/fixed_reference_full" \
-            "${common[@]}"
+        reuse=(--late "$card/fixed_reference_late" --archive-authorization "$authorization" "${common[@]}")
+        if [[ ${V5_ARCHIVE_CONTROL_REUSE:-0} == 1 && -s "$card/fixed_reference_late/complete.json" ]] &&
+            run_job fixed_reference_reuse_preflight -m "$module.run_fixed_reference_reuse" --prove-only \
+                --output "$card/fixed_reference_reuse_preflight" "${reuse[@]}"; then
+            run_job fixed_reference_full -m "$module.run_fixed_reference_reuse" \
+                --output "$card/fixed_reference_full" "${reuse[@]}"
+        else
+            run_job fixed_reference_full -m "$module.run_fixed_reference" --mode full --output "$card/fixed_reference_full" \
+                "${common[@]}"
+        fi
         ;;
     ensemble)
         diagnostics="$card/committee_and_representation"

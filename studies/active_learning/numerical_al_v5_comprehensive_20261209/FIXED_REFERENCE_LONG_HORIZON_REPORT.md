@@ -47,4 +47,8 @@ python -m studies.active_learning.numerical_al_v5_comprehensive_20261209.run_fix
 
 C2 使用 `--mode full` 和另一输出目录。两个模式都使用相同输出目录重启来复验并接续封存状态。明确提供 `--deadline-unix` 时，进入下一 GPU 操作前保留 420 秒。未提供时持续到任务完成或资源不可用。现场 C1 全部完成后，可运行只读复用审计，将 20 个 Current-U 锚点及实际重训点、15 次有序 B32 和完整 V3 轨迹同时绑定。在审计通过前继续保留新训练的配对控制。 [执行入口](run_fixed_reference.py) · [统一设备资格](runtime.py) · [历史控制复用审计](verify_fixed_reference_control.py)
 
+可选 C2 入口先在 CPU 上核对当前物理 GPU 的五个已封存 C1 种子，要求其中 15 次真实 Current-U 重训的 checkpoint 张量状态及验证 q50 逐元素相等，三轮每种子的有序 B32 和揭示封存均匹配。随后核对 V2 Stage A 与 V3 的 L429 拼接，按已封存的行序和梯度重新运行五种子全部 180 次历史 Current-U 有序选择。输出 `control_reuse_proof.json` 记录 185 个历史点及源文件摘要。入口通过后只新训练 Fixed-U0，最多 180 次拟合，并保留统一的 C2 完成态、每轮开发集预测和分析格式。历史 Current-U 权重和原始证据保存在 V2/V3。可先用 `--prove-only` 和独立输出目录验证，预检失败时可在新的正式 C2 路径启动原定新训练。当前尚无现场 C1 完整结果供此可选入口通过审计。 [可选复用入口](run_fixed_reference_reuse.py) · [复用检查测试](test_fixed_reference_reuse.py)
+
+42058 的只读 CPU 抽查覆盖五个种子的 L333、L365、L397、L429、L1229 和 L1453。30 次有序 B32 回放全部与双重摘要认证的源记录精确匹配，用时 55.24 秒。五个 L429 拼接的拟合记录一致，180 个历史采集状态都有行式梯度和封存摘要。15 个本地 C 测试通过。现有分析入口也完成了 74 个合成格式测试点的复核，未读取测试标签。正式 C2 仍须通过完整回放及 C1 同设备重训门槛。
+
 完成态分析程序按原始预测独立重算误差，再输出配对分窗 AULC、逐 seed 终点、精确枚举五 seed bootstrap 区间、阈值事件及右截尾标记、严格条件差分和计算耗时。分析只在封存后访问开发集标签。 [完成态分析](analyze_fixed_reference.py)

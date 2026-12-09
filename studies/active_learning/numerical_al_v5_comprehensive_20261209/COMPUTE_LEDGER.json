@@ -18,9 +18,25 @@
       "canonical_lease": "physical-gpu-0.lock",
       "run_root": "card_42058",
       "new_parity_fits": 5,
-      "worker_order": ["Residual common-state cross-fitting", "R0–R3 continuous", "Fixed-U0 late", "Fixed-U0 full", "Fusion Core-set", "Fusion FL", "Common-state batch utility"]
+      "worker_order": ["Residual common-state cross-fitting", "R0–R3 continuous", "Fixed-U0 late", "Fixed-U0 full"]
     }
   ],
+  "shared_tail_dispatch": {
+    "armed_at_cst": "2026-12-09T15:29:06+08:00",
+    "candidates": [42058, 42111],
+    "order": ["Fusion Core-set", "Fusion FL", "Common-state batch utility", "Outcome analysis", "Optimization repeats"],
+    "claim": "The first predecessor-free qualified host creates an exclusive owner receipt through a same-GPFS atomic hard link.",
+    "activation_receipt": "results/live_start/shared_tail/armed.json"
+  },
+  "fixed_reference_control_reuse": {
+    "preflight_queued_at_cst": "2026-12-09T15:33:48+08:00",
+    "status": "conditional_on_sealed_live_C1",
+    "native_cpu_dispatched_archive_sample_order_matches": "30/30",
+    "required_same_device_C1_refits": 15,
+    "required_ordered_archive_batches": 180,
+    "fallback": "fresh paired C2",
+    "activation_receipt": "results/live_start/shared_tail/fixed_reference_dispatch.json"
+  },
   "planned_counts": {
     "A": {"main_fits": 420, "common_crossfit_fits": 100, "own_L813_crossfit_fits": 75, "gradient_banks_upper_bound": 420},
     "B2": {"main_fits": 315, "auxiliary_fits_before_shared_states": 1575},
