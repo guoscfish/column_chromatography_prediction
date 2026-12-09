@@ -1,0 +1,35 @@
+{
+  "study": "numerical_al_v5_comprehensive_20261209",
+  "predictor": "QGeoGNN-V2",
+  "dataset": "4g row-level",
+  "seeds": [157, 887, 2357, 6101, 12203],
+  "initial_labels": 333,
+  "batch_size": 32,
+  "primary_terminal_labels": 1005,
+  "extension_terminal_labels": 1485,
+  "evaluation": "sealed validation only, raw nonmonotone curves, L333-normalized NRMSE, member 0",
+  "test_truth_access": false,
+  "residual": {
+    "arms": ["R0", "R1", "R2", "R3"],
+    "common_diagnostic_budgets": [333, 813],
+    "diagnostic_schemes": ["compound", "row"],
+    "selection_scheme": "compound",
+    "update_budgets": [333, 813],
+    "update_support": "only the current trajectory's revealed labels",
+    "outer_folds": 5,
+    "inner_folds": 8,
+    "risk_weights": [0.5, 0.5],
+    "prior_precision": 1.0,
+    "reference": "current_U"
+  },
+  "ensemble": {
+    "nested_prefixes": [3, 5, 10],
+    "early_budget_range": [333, 525],
+    "middle_budget_range": [813, 909],
+    "hybrid_terminal": 1005,
+    "uncertainty_top_fraction": 0.25
+  },
+  "fixed_reference": {"late_budget_range": [1229, 1325], "terminal": 1485},
+  "fusion": {"screen_alphas": [0.0, 0.25, 0.5, 0.75, 1.0], "formal_coreset_alphas": [0.5, 0.75], "fl_alpha": 0.75},
+  "utility": {"common_budgets": [333, 653, 1005], "candidate_menu_target": 12}
+}

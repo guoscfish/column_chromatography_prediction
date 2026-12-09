@@ -1,0 +1,690 @@
+{
+  "context_hash": "2e93e463762f0065f491f9bb0e7c50c0d018361d66739e8a8dc06460ac8b8c97",
+  "source_receipt_sha256": "98c197e230127234ba5dfaa28eed01ed1b476ed1eb57de17fbeb6373a855f63d",
+  "labeled_ids_hash": "2859c2ddc963b39df6ed417899fda64a0a6354ad15251a3e5489942ac892aff2",
+  "rows": 813,
+  "scheme": "compound",
+  "outer_folds": 5,
+  "inner_folds": 8,
+  "measurement_noise_identified": false,
+  "test_truth_access_count": 0,
+  "official_validation_fit_or_tuning_rows": 0,
+  "OOF_csv_sha256": "9aa356cbc1ae8edc2f46a2ccd728559d5537989a2e1504bb415ee16654d022b8",
+  "covariance": {
+    "residual_rows": 813,
+    "mean_residual": [
+      0.2683100158582918,
+      0.21964713250185275
+    ],
+    "sample_covariance": [
+      [
+        2.0807980914487603,
+        1.5427386865454653
+      ],
+      [
+        1.5427386865454653,
+        1.6316763473951545
+      ]
+    ],
+    "shrinkage_alpha": 0.017327411795189727,
+    "shrinkage_offdiagonal_sampling_variance": 0.04123997917267836,
+    "shrinkage_sampling_unit": "molecule",
+    "shrinkage_sampling_units": 211,
+    "variance_floor": 1e-08,
+    "eigenvalues": {
+      "R0": [
+        1.0,
+        1.0
+      ],
+      "R1": [
+        1.8562372194219574,
+        1.8562372194219574
+      ],
+      "R2": [
+        1.6316763473951545,
+        2.0807980914487603
+      ],
+      "R3": [
+        0.3236887427613694,
+        3.3887857160825456
+      ]
+    },
+    "condition_numbers": {
+      "R0": 1.0,
+      "R1": 1.0,
+      "R2": 1.2752517340651497,
+      "R3": 10.469272694419388
+    }
+  },
+  "noise": {
+    "R0": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "R1": [
+      [
+        1.8562372194219574,
+        0.0
+      ],
+      [
+        0.0,
+        1.8562372194219574
+      ]
+    ],
+    "R2": [
+      [
+        2.0807980914487603,
+        0.0
+      ],
+      [
+        0.0,
+        1.6316763473951545
+      ]
+    ],
+    "R3": [
+      [
+        2.0807981014487607,
+        1.5160070180313219
+      ],
+      [
+        1.5160070180313219,
+        1.6316763573951545
+      ]
+    ]
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "scope_sha256": "dac9c1947ded48a89c5e7ccd393477cc95a0e9a7cab1755043eba665cb6cc05c",
+      "elapsed_seconds": 23.57745367474854
+    },
+    {
+      "fold": 1,
+      "scope_sha256": "2b74ccfe99810fe7c24139f0378ea7271b637064f16a201c9594ca31879fc398",
+      "elapsed_seconds": 37.20651632361114
+    },
+    {
+      "fold": 2,
+      "scope_sha256": "2936f9818b06cf2f434dd182a57b72c9bdc3cb67092c05f57a2d4ecccb280e7b",
+      "elapsed_seconds": 25.67465317528695
+    },
+    {
+      "fold": 3,
+      "scope_sha256": "13924601bcc79a0ade54eeb6fa922cbfa940c5c32b0d075d824021b27ccd4ef7",
+      "elapsed_seconds": 21.496631110087037
+    },
+    {
+      "fold": 4,
+      "scope_sha256": "725fa96dbd34115c58291d3e3f409f16e152ae43cc14ae8748cd2622fea0d275",
+      "elapsed_seconds": 21.733811281621456
+    }
+  ],
+  "heldout_residual_only_probability": [
+    {
+      "variant": "R0",
+      "heldout_rows": 163,
+      "fold": 0,
+      "rows": 163,
+      "nominal_coverage": 0.8,
+      "endpoint_coverage": [
+        0.7852760736196319,
+        0.8466257668711656
+      ],
+      "endpoint_mean_interval_width": [
+        2.563103131089195,
+        2.563103131089195
+      ],
+      "endpoint_mean_nll": [
+        1.9236822562478249,
+        1.5117687144166057
+      ],
+      "endpoint_spearman_squared_residual_variance": [
+        null,
+        null
+      ],
+      "joint_mean_nll": 3.4354509706644305,
+      "residual_correlation": 0.8435136555177809,
+      "mean_predictive_correlation": 0.0,
+      "min_predictive_eigenvalue": 1.0,
+      "max_predictive_condition_number": 1.0
+    },
+    {
+      "variant": "R1",
+      "heldout_rows": 163,
+      "fold": 0,
+      "rows": 163,
+      "nominal_coverage": 0.8,
+      "endpoint_coverage": [
+        0.8650306748466258,
+        0.901840490797546
+      ],
+      "endpoint_mean_interval_width": [
+        3.7676657950004353,
+        3.7676657950004353
+      ],
+      "endpoint_mean_nll": [
+        1.7691645482915008,
+        1.5785335653043966
+      ],
+      "endpoint_spearman_squared_residual_variance": [
+        null,
+        null
+      ],
+      "joint_mean_nll": 3.3476981135958965,
+      "residual_correlation": 0.8435136555177809,
+      "mean_predictive_correlation": 0.0,
+      "min_predictive_eigenvalue": 2.1607901054525143,
+      "max_predictive_condition_number": 1.0
+    },
+    {
+      "variant": "R2",
+      "heldout_rows": 163,
+      "fold": 0,
+      "rows": 163,
+      "nominal_coverage": 0.8,
+      "endpoint_coverage": [
+        0.8711656441717791,
+        0.8957055214723927
+      ],
+      "endpoint_mean_interval_width": [
+        4.010150048041726,
+        3.5084622953401827
+      ],
+      "endpoint_mean_nll": [
+        1.7770041383174555,
+        1.5492921354979412
+      ],
+      "endpoint_spearman_squared_residual_variance": [
+        null,
+        null
+      ],
+      "joint_mean_nll": 3.326296273815396,
+      "residual_correlation": 0.8435136555177809,
+      "mean_predictive_correlation": 0.0,
+      "min_predictive_eigenvalue": 1.8737060752223287,
+      "max_predictive_condition_number": 1.306434433902469
+    },
+    {
+      "variant": "R3",
+      "heldout_rows": 163,
+      "fold": 0,
+      "rows": 163,
+      "nominal_coverage": 0.8,
+      "endpoint_coverage": [
+        0.8711656441717791,
+        0.8957055214723927
+      ],
+      "endpoint_mean_interval_width": [
+        4.0101500562327965,
+        3.508462304702552
+      ],
+      "endpoint_mean_nll": [
+        1.7770041386832598,
+        1.5492921364778474
+      ],
+      "endpoint_spearman_squared_residual_variance": [
+        null,
+        null
+      ],
+      "joint_mean_nll": 2.828138473888542,
+      "residual_correlation": 0.8435136555177809,
+      "mean_predictive_correlation": 0.7122874790879692,
+      "min_predictive_eigenvalue": 0.6085520846582818,
+      "max_predictive_condition_number": 6.101413896777153
+    },
+    {
+      "variant": "R0",
+      "heldout_rows": 163,
+      "fold": 1,
+      "rows": 163,
+      "nominal_coverage": 0.8,
+      "endpoint_coverage": [
+        0.8343558282208589,
+        0.8282208588957055
+      ],
+      "endpoint_mean_interval_width": [
+        2.563103131089195,
+        2.563103131089195
+      ],
+      "endpoint_mean_nll": [
+        1.8611915772088525,
+        1.997511843802116
+      ],
+      "endpoint_spearman_squared_residual_variance": [
+        null,
+        null
+      ],
+      "joint_mean_nll": 3.858703421010969,
+      "residual_correlation": 0.7436147226504712,
+      "mean_predictive_correlation": 0.0,
+      "min_predictive_eigenvalue": 1.0,
+      "max_predictive_condition_number": 1.0
+    },
+    {
+      "variant": "R1",
+      "heldout_rows": 163,
+      "fold": 1,
+      "rows": 163,
+      "nominal_coverage": 0.8,
+      "endpoint_coverage": [
+        0.8834355828220859,
+        0.8588957055214724
+      ],
+      "endpoint_mean_interval_width": [
+        3.3430809918404627,
+        3.3430809918404627
+      ],
+      "endpoint_mean_nll": [
+        1.7384802243871575,
+        1.8186108978070454
+      ],
+      "endpoint_spearman_squared_residual_variance": [
+        null,
+        null
+      ],
+      "joint_mean_nll": 3.5570911221942016,
+      "residual_correlation": 0.7436147226504712,
+      "mean_predictive_correlation": 0.0,
+      "min_predictive_eigenvalue": 1.701224522087061,
+      "max_predictive_condition_number": 1.0
+    },
+    {
+      "variant": "R2",
+      "heldout_rows": 163,
+      "fold": 1,
+      "rows": 163,
+      "nominal_coverage": 0.8,
+      "endpoint_coverage": [
+        0.8957055214723927,
+        0.8282208588957055
+      ],
+      "endpoint_mean_interval_width": [
+        3.8647528768541397,
+        2.7232455337074843
+      ],
+      "endpoint_mean_nll": [
+        1.7440524250834215,
+        1.934994815329069
+      ],
+      "endpoint_spearman_squared_residual_variance": [
+        null,
+        null
+      ],
+      "joint_mean_nll": 3.6790472404124874,
+      "residual_correlation": 0.7436147226504712,
+      "mean_predictive_correlation": 0.0,
+      "min_predictive_eigenvalue": 1.1288635174247523,
+      "max_predictive_condition_number": 2.0140481924121727
+    },
+    {
+      "variant": "R3",
+      "heldout_rows": 163,
+      "fold": 1,
+      "rows": 163,
+      "nominal_coverage": 0.8,
+      "endpoint_coverage": [
+        0.8957055214723927,
+        0.8282208588957055
+      ],
+      "endpoint_mean_interval_width": [
+        3.8647528853533775,
+        2.7232455457693736
+      ],
+      "endpoint_mean_nll": [
+        1.7440524254597656,
+        1.934994811294473
+      ],
+      "endpoint_spearman_squared_residual_variance": [
+        null,
+        null
+      ],
+      "joint_mean_nll": 3.552308784109353,
+      "residual_correlation": 0.7436147226504712,
+      "mean_predictive_correlation": 0.8069833712346299,
+      "min_predictive_eigenvalue": 0.2873635266617197,
+      "max_predictive_condition_number": 10.840225875914436
+    },
+    {
+      "variant": "R0",
+      "heldout_rows": 163,
+      "fold": 2,
+      "rows": 163,
+      "nominal_coverage": 0.8,
+      "endpoint_coverage": [
+        0.754601226993865,
+        0.7975460122699386
+      ],
+      "endpoint_mean_interval_width": [
+        2.563103131089195,
+        2.563103131089195
+      ],
+      "endpoint_mean_nll": [
+        2.141109485819383,
+        1.7552408959672607
+      ],
+      "endpoint_spearman_squared_residual_variance": [
+        null,
+        null
+      ],
+      "joint_mean_nll": 3.896350381786643,
+      "residual_correlation": 0.8771455851738158,
+      "mean_predictive_correlation": 0.0,
+      "min_predictive_eigenvalue": 1.0,
+      "max_predictive_condition_number": 1.0
+    },
+    {
+      "variant": "R1",
+      "heldout_rows": 163,
+      "fold": 2,
+      "rows": 163,
+      "nominal_coverage": 0.8,
+      "endpoint_coverage": [
+        0.8650306748466258,
+        0.9079754601226994
+      ],
+      "endpoint_mean_interval_width": [
+        4.30848459997151,
+        4.30848459997151
+      ],
+      "endpoint_mean_nll": [
+        1.870834889232462,
+        1.7342752061185405
+      ],
+      "endpoint_spearman_squared_residual_variance": [
+        null,
+        null
+      ],
+      "joint_mean_nll": 3.6051100953510016,
+      "residual_correlation": 0.8771455851738158,
+      "mean_predictive_correlation": 0.0,
+      "min_predictive_eigenvalue": 2.825640636044986,
+      "max_predictive_condition_number": 1.0
+    },
+    {
+      "variant": "R2",
+      "heldout_rows": 163,
+      "fold": 2,
+      "rows": 163,
+      "nominal_coverage": 0.8,
+      "endpoint_coverage": [
+        0.8895705521472392,
+        0.8957055214723927
+      ],
+      "endpoint_mean_interval_width": [
+        4.793897357038979,
+        3.760934355523668
+      ],
+      "endpoint_mean_nll": [
+        1.894434416314809,
+        1.6908094162943237
+      ],
+      "endpoint_spearman_squared_residual_variance": [
+        null,
+        null
+      ],
+      "joint_mean_nll": 3.585243832609132,
+      "residual_correlation": 0.8771455851738158,
+      "mean_predictive_correlation": 0.0,
+      "min_predictive_eigenvalue": 2.153075921069438,
+      "max_predictive_condition_number": 1.6247477930471523
+    },
+    {
+      "variant": "R3",
+      "heldout_rows": 163,
+      "fold": 2,
+      "rows": 163,
+      "nominal_coverage": 0.8,
+      "endpoint_coverage": [
+        0.8895705521472392,
+        0.8957055214723927
+      ],
+      "endpoint_mean_interval_width": [
+        4.7938973638909,
+        3.7609343642575377
+      ],
+      "endpoint_mean_nll": [
+        1.894434416745398,
+        1.6908094168125491
+      ],
+      "endpoint_spearman_squared_residual_variance": [
+        null,
+        null
+      ],
+      "joint_mean_nll": 2.99572797408392,
+      "residual_correlation": 0.8771455851738158,
+      "mean_predictive_correlation": 0.7635538807202459,
+      "min_predictive_eigenvalue": 0.6248336454437334,
+      "max_predictive_condition_number": 8.044457406061486
+    },
+    {
+      "variant": "R0",
+      "heldout_rows": 162,
+      "fold": 3,
+      "rows": 162,
+      "nominal_coverage": 0.8,
+      "endpoint_coverage": [
+        0.8765432098765432,
+        0.8395061728395061
+      ],
+      "endpoint_mean_interval_width": [
+        2.563103131089195,
+        2.563103131089195
+      ],
+      "endpoint_mean_nll": [
+        1.8220378714277023,
+        1.6502112926730328
+      ],
+      "endpoint_spearman_squared_residual_variance": [
+        null,
+        null
+      ],
+      "joint_mean_nll": 3.4722491641007336,
+      "residual_correlation": 0.8703995556903138,
+      "mean_predictive_correlation": 0.0,
+      "min_predictive_eigenvalue": 1.0,
+      "max_predictive_condition_number": 1.0
+    },
+    {
+      "variant": "R1",
+      "heldout_rows": 162,
+      "fold": 3,
+      "rows": 162,
+      "nominal_coverage": 0.8,
+      "endpoint_coverage": [
+        0.8765432098765432,
+        0.8580246913580247
+      ],
+      "endpoint_mean_interval_width": [
+        2.855741012342151,
+        2.855741012342151
+      ],
+      "endpoint_mean_nll": [
+        1.754546267346871,
+        1.6161307220625374
+      ],
+      "endpoint_spearman_squared_residual_variance": [
+        null,
+        null
+      ],
+      "joint_mean_nll": 3.3706769894094086,
+      "residual_correlation": 0.8703995556903138,
+      "mean_predictive_correlation": 0.0,
+      "min_predictive_eigenvalue": 1.2413820889965999,
+      "max_predictive_condition_number": 1.0
+    },
+    {
+      "variant": "R2",
+      "heldout_rows": 162,
+      "fold": 3,
+      "rows": 162,
+      "nominal_coverage": 0.8,
+      "endpoint_coverage": [
+        0.8888888888888888,
+        0.8271604938271605
+      ],
+      "endpoint_mean_interval_width": [
+        3.2058811576069965,
+        2.4561839227644113
+      ],
+      "endpoint_mean_nll": [
+        1.7199686717441462,
+        1.6726527147078443
+      ],
+      "endpoint_spearman_squared_residual_variance": [
+        null,
+        null
+      ],
+      "joint_mean_nll": 3.3926213864519896,
+      "residual_correlation": 0.8703995556903138,
+      "mean_predictive_correlation": 0.0,
+      "min_predictive_eigenvalue": 0.9183106188816399,
+      "max_predictive_condition_number": 1.7036213313277613
+    },
+    {
+      "variant": "R3",
+      "heldout_rows": 162,
+      "fold": 3,
+      "rows": 162,
+      "nominal_coverage": 0.8,
+      "endpoint_coverage": [
+        0.8888888888888888,
+        0.8271604938271605
+      ],
+      "endpoint_mean_interval_width": [
+        3.2058811678530112,
+        2.456183936137794
+      ],
+      "endpoint_mean_nll": [
+        1.7199686712502877,
+        1.6726527114810046
+      ],
+      "endpoint_spearman_squared_residual_variance": [
+        null,
+        null
+      ],
+      "joint_mean_nll": 2.7457585074041306,
+      "residual_correlation": 0.8703995556903138,
+      "mean_predictive_correlation": 0.7704239484156146,
+      "min_predictive_eigenvalue": 0.2630642797630984,
+      "max_predictive_condition_number": 8.43786134791483
+    },
+    {
+      "variant": "R0",
+      "heldout_rows": 162,
+      "fold": 4,
+      "rows": 162,
+      "nominal_coverage": 0.8,
+      "endpoint_coverage": [
+        0.8024691358024691,
+        0.8395061728395061
+      ],
+      "endpoint_mean_interval_width": [
+        2.563103131089195,
+        2.563103131089195
+      ],
+      "endpoint_mean_nll": [
+        2.2225906109520053,
+        1.8748020668352208
+      ],
+      "endpoint_spearman_squared_residual_variance": [
+        null,
+        null
+      ],
+      "joint_mean_nll": 4.097392677787226,
+      "residual_correlation": 0.896292313030273,
+      "mean_predictive_correlation": 0.0,
+      "min_predictive_eigenvalue": 1.0,
+      "max_predictive_condition_number": 1.0
+    },
+    {
+      "variant": "R1",
+      "heldout_rows": 162,
+      "fold": 4,
+      "rows": 162,
+      "nominal_coverage": 0.8,
+      "endpoint_coverage": [
+        0.8580246913580247,
+        0.8765432098765432
+      ],
+      "endpoint_mean_interval_width": [
+        3.6770405351664968,
+        3.6770405351664968
+      ],
+      "endpoint_mean_nll": [
+        1.9132557411751865,
+        1.7442697902630524
+      ],
+      "endpoint_spearman_squared_residual_variance": [
+        null,
+        null
+      ],
+      "joint_mean_nll": 3.657525531438239,
+      "residual_correlation": 0.896292313030273,
+      "mean_predictive_correlation": 0.0,
+      "min_predictive_eigenvalue": 2.0580914699685224,
+      "max_predictive_condition_number": 1.0
+    },
+    {
+      "variant": "R2",
+      "heldout_rows": 162,
+      "fold": 4,
+      "rows": 162,
+      "nominal_coverage": 0.8,
+      "endpoint_coverage": [
+        0.8641975308641975,
+        0.8641975308641975
+      ],
+      "endpoint_mean_interval_width": [
+        3.9630692828545073,
+        3.366799081295186
+      ],
+      "endpoint_mean_nll": [
+        1.9000324121868308,
+        1.7456617650455029
+      ],
+      "endpoint_spearman_squared_residual_variance": [
+        null,
+        null
+      ],
+      "joint_mean_nll": 3.6456941772323326,
+      "residual_correlation": 0.896292313030273,
+      "mean_predictive_correlation": 0.0,
+      "min_predictive_eigenvalue": 1.7254494391243955,
+      "max_predictive_condition_number": 1.385571461326541
+    },
+    {
+      "variant": "R3",
+      "heldout_rows": 162,
+      "fold": 4,
+      "rows": 162,
+      "nominal_coverage": 0.8,
+      "endpoint_coverage": [
+        0.8641975308641975,
+        0.8641975308641975
+      ],
+      "endpoint_mean_interval_width": [
+        3.963069291142914,
+        3.3667990910514645
+      ],
+      "endpoint_mean_nll": [
+        1.9000324119973748,
+        1.74566176473266
+      ],
+      "endpoint_spearman_squared_residual_variance": [
+        null,
+        null
+      ],
+      "joint_mean_nll": 2.9645241319774605,
+      "residual_correlation": 0.896292313030273,
+      "mean_predictive_correlation": 0.7323827452363868,
+      "min_predictive_eigenvalue": 0.5338589186124281,
+      "max_predictive_condition_number": 6.710244816431209
+    }
+  ]
+}

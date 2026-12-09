@@ -1,0 +1,21 @@
+{
+  "scope": "sealed counterfactual B32 on historical V3 Gradient-IVR coordinates; current full refits",
+  "current_u_reference": "fixed within each menu",
+  "batch_size": 32,
+  "menu_size": 12,
+  "random_offset": 202612091,
+  "perturbation_trials": 128,
+  "near_iv_ratio_floor": 0.99,
+  "near_iv_ratio_fallback_floor": 0.97,
+  "strict_axes": ["EA_fraction", "V/ul"],
+  "committee_members": 3,
+  "ridge_folds": 5,
+  "ridge_penalty": 1,
+  "reuse": "paired arm outcomes newly fitted on one qualified device; old outcomes supplied separately only when source and physical-device contract are proven",
+  "maximum_main_fits": 180,
+  "maximum_auxiliary_fits": 30,
+  "same_label_training_repeats": 0,
+  "evaluation": "416 original development rows after menu seal only",
+  "test_truth_access": 0,
+  "new_llm_calls": 0
+}

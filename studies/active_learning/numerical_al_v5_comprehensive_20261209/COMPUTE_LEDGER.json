@@ -1,0 +1,45 @@
+{
+  "study": "numerical_al_v5_comprehensive_20261209",
+  "gpu_assignments": [
+    {
+      "port": 42111,
+      "uuid": "GPU-0e1e1de5-432b-d649-2272-2e526ce6b2b4",
+      "kind": "NVIDIA A100-SXM4-80GB",
+      "local_index": 0,
+      "canonical_lease": "physical-gpu-1.lock",
+      "run_root": "card_42111",
+      "worker_order": ["Hybrid K5/K10", "Hybrid K3 matched control", "Ensemble-IVR early", "Ensemble-IVR middle"]
+    },
+    {
+      "port": 42058,
+      "uuid": "GPU-5f7ff664-939c-b7c4-c3a7-21ffd14ac07f",
+      "kind": "NVIDIA A100 80GB PCIe",
+      "local_index": 0,
+      "canonical_lease": "physical-gpu-0.lock",
+      "run_root": "card_42058",
+      "new_parity_fits": 5,
+      "worker_order": ["Residual common-state cross-fitting", "R0–R3 continuous", "Fixed-U0 late", "Fixed-U0 full", "Fusion Core-set", "Fusion FL", "Common-state batch utility"]
+    }
+  ],
+  "planned_counts": {
+    "A": {"main_fits": 420, "common_crossfit_fits": 100, "own_L813_crossfit_fits": 75, "gradient_banks_upper_bound": 420},
+    "B2": {"main_fits": 315, "auxiliary_fits_before_shared_states": 1575},
+    "B3_mandatory_windows": {"main_fits": 135, "auxiliary_fits_before_shared_states": 675},
+    "C1": {"main_fits": 30, "gradient_banks_before_reuse": 30},
+    "C2": {"main_fits_maximum": 360, "gradient_banks_before_reuse": 360},
+    "D2": {"new_main_fits": 210, "auxiliary_fits": 0},
+    "D3_early": {"new_main_fits": 60, "auxiliary_fits": 0},
+    "E2": {"main_fits": 180, "auxiliary_fits_maximum": 30, "gradient_banks_before_reuse": 15},
+    "E3_optimization_repeats": {"extra_fits": 24, "seeds": [157, 2357], "budgets": [333, 653, 1005]},
+    "E4_replay": {"new_gpu_fits": 0, "cpu_fold_gradient_banks": 5, "scored_historical_batches": 20}
+  },
+  "observed_at_2026_12_09_13_12_cst": {
+    "A_common_crossfit_fits_sealed": 100,
+    "A_common_crossfit_training_seconds": 2698.1353,
+    "B2_K5_K10_main_fits_sealed": 14,
+    "hardware_parity_fits_sealed_this_study": 5,
+    "sealed_test_truth_access_count": 0,
+    "paid_llm_calls": 0
+  },
+  "counting_rule": "Count a main fit when its own receipt is sealed. Auxiliary costs count newly created fits only. Peer cache lookups and historical fit reuse are tracked separately."
+}
