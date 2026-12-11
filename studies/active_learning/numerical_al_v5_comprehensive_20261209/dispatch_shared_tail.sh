@@ -6,6 +6,8 @@ base=${1:?GPFS project root}
 port=${2:?EIT port}
 release=${3:?source release}
 profile=${4:-fusion-and-utility}
+ensemble_predecessor=${5:-ensemble}
+budget_worker=${6:-native}
 root="$base/numerical_al_v5_comprehensive_20261209"
 formal="$base/formal_cuda/row4g_b32_20261124"
 study="$base/scientific_active_learning_agent_20261207"
@@ -39,18 +41,34 @@ case "$port" in
         predecessor=ensemble
         last_job=ensemble_middle
         terminal="$card/committee_and_representation/ensemble_middle/complete.json"
+        if [[ "$profile" == utility-only && "$ensemble_predecessor" == hybrid-k3 ]]; then
+            last_job=hybrid_k3_control
+            terminal="$card/committee_and_representation/hybrid/complete.json"
+        fi
         parity="$study/experiment/hardware/$expected/hardware_parity.json"
+        ;;
+    42055)
+        [[ "$profile" == utility-only ]]
+        expected=GPU-3622e954-8ac2-855a-a506-7ea0f1729122
+        predecessor=parity
+        last_job=hardware_parity
+        parity="$root/hardware/$expected/hardware_parity.json"
+        terminal="$parity"
         ;;
     *) exit 2 ;;
 esac
 
 lease=("$formal/physical_gpu_leases/$expected"/physical-gpu-*.lock)
-[[ ${#lease[@]} == 1 && -f ${lease[0]} && -s "$parity" && -s "$authorization" ]]
+[[ ${#lease[@]} == 1 && -f ${lease[0]} && -s "$authorization" ]]
+if [[ "$port" != 42055 ]]; then test -s "$parity"; fi
 [[ "$(nvidia-smi --query-gpu=uuid --format=csv,noheader -i 0)" == "$expected" ]]
 cd "$base/worktree"
 
 predecessor_finished() {
     local pid
+    if [[ "$port" == 42111 && "$ensemble_predecessor" == hybrid-k3 && ! -s "$terminal" ]]; then
+        return 1
+    fi
     if [[ ! -s "$terminal" ]] &&
         ! awk -v task="$last_job" '$2==task && $3~/^[0-9]+$/ {done=1} END {exit !done}' "$card/jobs.tsv" 2>/dev/null; then
         return 1
@@ -64,8 +82,27 @@ predecessor_finished() {
 while [[ ! -s "$dispatch/armed.json" ]]; do sleep 15; done
 while ! predecessor_finished; do
     if [[ -s "$dispatch/owner.json" ]]; then exit 0; fi
+    if [[ "$port" == 42055 && ! -s "$parity" ]]; then
+        read -r parity_pid < "$card/parity.pid"
+        if [[ ! -r "/proc/$parity_pid/status" ]] || awk '$1=="State:" {exit ($2!="Z")}' "/proc/$parity_pid/status"; then
+            printf 'Hardware parity ended without a completion receipt on %s\n' "$port" >&2
+            exit 1
+        fi
+    fi
     sleep 30
 done
+if [[ "$port" == 42055 ]]; then
+    "$python" - "$parity" "$expected" <<'PY'
+import json
+import sys
+
+receipt = json.load(open(sys.argv[1]))
+if (receipt['status'], receipt['gpu_uuid'], receipt['passed_seeds']) != (
+    'PASS', sys.argv[2], [157, 887, 2357, 6101, 12203]
+):
+    raise SystemExit('New device did not pass five-seed hardware parity')
+PY
+fi
 
 # GPFS must arbitrate the pathname creation across hosts, where flock alone is insufficient.
 if [[ ! -s "$dispatch/owner.json" ]]; then
@@ -104,8 +141,14 @@ if [[ "$profile" == fusion-and-utility ]]; then
     done
 fi
 e="$output/batch_utility"
+utility_worker=run_task_e
+repeat_worker=repeat_utility_fits
+if [[ "$budget_worker" == long ]]; then
+    utility_worker=run_task_e_long
+    repeat_worker=repeat_utility_fits_long
+fi
 if [[ ! -s "$e/run_completion.json" ]]; then
-    run_job batch_utility -m "$module.run_task_e" --output "$e" \
+    run_job batch_utility -m "$module.$utility_worker" --output "$e" \
         --archive-authorization "$authorization" --committee-cache "$card/nested_committee_cache" \
         "${common[@]}" || failed=1
 fi
@@ -113,7 +156,7 @@ if [[ -s "$e/run_completion.json" ]]; then
     run_job utility_analysis -m "$module.analyze_task_e" --shard "$e" \
         --output "$output/utility_analysis" || failed=1
     if [[ ! -s "$output/utility_repeats/complete.json" ]]; then
-        run_job utility_repeats -m "$module.repeat_utility_fits" --shard "$e" \
+        run_job utility_repeats -m "$module.$repeat_worker" --shard "$e" \
             --output "$output/utility_repeats" "${device[@]}" || failed=1
     fi
 fi
@@ -121,5 +164,6 @@ if (( failed )); then
     date -Is > "$dispatch/needs_recovery"
     exit 1
 fi
+rm -f -- "$dispatch/needs_recovery"
 printf '{"port":%s,"completed_at":"%s"}\n' "$port" "$(date -Is)" > "$dispatch/.complete.tmp"
 mv "$dispatch/.complete.tmp" "$dispatch/complete.json"

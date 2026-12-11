@@ -8,7 +8,7 @@
       "local_index": 0,
       "canonical_lease": "physical-gpu-1.lock",
       "run_root": "card_42111",
-      "worker_order": ["Hybrid K5/K10", "Hybrid K3 matched control", "Ensemble-IVR early", "Ensemble-IVR middle"]
+      "worker_order": ["Hybrid K5/K10", "Hybrid K3 matched control"]
     },
     {
       "port": 42058,
@@ -18,7 +18,7 @@
       "canonical_lease": "physical-gpu-0.lock",
       "run_root": "card_42058",
       "new_parity_fits": 5,
-      "worker_order": ["Residual common-state cross-fitting", "R0–R3 continuous", "Fixed-U0 late"]
+      "worker_order": ["Residual common-state cross-fitting", "R0–R3 continuation for seeds 157, 887, 2357", "Fixed-U0 late"]
     }
   ],
   "idt_a800_parallel": {
@@ -42,6 +42,50 @@
     "claim": "The first predecessor-free qualified host creates an exclusive owner receipt through a same-GPFS atomic hard link.",
     "activation_receipt": "results/live_start/shared_tail/armed.json",
     "status": "superseded_by_idt_fusion_and_eias_utility_only"
+  },
+  "gpu_rebalance": {
+    "armed_at_cst": "2026-12-09T21:24:12+08:00",
+    "eias_residual_continued_seeds": [157, 887, 2357],
+    "idt_residual_fresh_seeds": [12203, 6101],
+    "idt_claim_order": ["residual_12203", "residual_6101", "early_first", "early_second", "middle"],
+    "idt_ensemble_early_shards": [[157, 887, 2357], [6101, 12203]],
+    "idt_ensemble_middle_seeds": [157, 887, 2357, 6101, 12203],
+    "idt_random_l813_verified_files": 552,
+    "idt_random_l813_cpu_admissions": 5,
+    "eias_utility_predecessors": ["Fixed-U0 late", "Hybrid K3 matched control"],
+    "dispatch_receipt": "idt_a800_parallel_20261209/rebalance/armed.json"
+  },
+  "utility_handoff_20261210": {
+    "port": 42055,
+    "uuid": "GPU-3622e954-8ac2-855a-a506-7ea0f1729122",
+    "five_seed_parity": "PASS",
+    "mean_nrmse_delta": 0.0,
+    "claimed_at_cst": "2026-12-10T11:20:33+08:00",
+    "dispatch_receipt": "shared_tail_utility/owner.json",
+    "order": ["Common-state batch utility", "Outcome analysis", "Optimization repeats"]
+  },
+  "recovery_20261210": {
+    "idt_ssh_port": 42042,
+    "fixed_reference_issue": "The legacy budget metadata helper rejected the first extension fit at L1037 after L1005 was sealed.",
+    "architecture": "Restore the registered long budget only inside the seed or evaluation callback, after frozen input and device admission.",
+    "idt_gpu_0": ["Resume C2 seed 157 on its original UUID using 44 copied, checksum-verified fit receipts", "C2 seed 887", "B3 middle"],
+    "idt_gpu_1": ["Resume residual seed 12203 on its original UUID", "C2 seed 12203"],
+    "eias_42055": ["E utility and optimization repeats with same-device L1037 recovery", "Residual seed 6101"],
+    "eias_42058": ["Finish the retained residual cohort", "C1 late", "C2 seed 6101", "B3 early seeds 157, 887, 2357"],
+    "eias_42111": ["Finish Hybrid K5/K10", "Matched Hybrid K3", "C2 seed 2357", "B3 early seeds 6101, 12203"],
+    "confirmed": "2026-12-10T11:37:00+08:00, both C2 seed 157 arms sealed L1037 and all five assigned physical GPUs active",
+    "formal_result_policy": "One GPU per seed and paired comparison. Preserve the inactive 6101 source separately and reconstruct C2 from complete disjoint sealed seeds."
+  },
+  "evening_handoff_42071": {
+    "port": 42071,
+    "uuid": "GPU-8e717cff-4dcb-a0a1-b8c8-2cd79d37919f",
+    "five_seed_parity": "PASS",
+    "handoff_at_cst": "2026-12-10T20:18:30+08:00",
+    "phase": "ensemble_early",
+    "seeds": [6101, 12203],
+    "displaced_port": 42111,
+    "continued_on_42111": "Fixed-U0 long-horizon seed 2357",
+    "dispatch_receipt": "dispatch_20261210/b3_early_second_handoff.tsv"
   },
   "fixed_reference_control_reuse": {
     "preflight_queued_at_cst": "2026-12-09T15:33:48+08:00",

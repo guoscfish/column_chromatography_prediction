@@ -8,9 +8,16 @@ eias_metrics=${3:?EIAS final metrics root}
 local_state=${4:?local relay state directory}
 mode=${5:-wait}
 [[ "$mode" == wait || "$mode" == once ]]
+phases=(fixed_reference_full fusion_core fusion_fl)
+if (( $# > 5 )); then
+    phases=("${@:6}")
+    for phase in "${phases[@]}"; do [[ "$phase" =~ ^[a-z0-9_]+$ ]]; done
+fi
 mkdir -p "$local_state"
 options=(-i "$key" -o 'HostKeyAlias=[eias-member.eitech.edu.cn]:42003' -o IdentitiesOnly=yes
     -o BatchMode=yes -o StrictHostKeyChecking=yes -o UpdateHostKeys=no -o ConnectTimeout=8)
+read -r -a idt_ports <<< "${V5_IDT_REPORT_PORTS:-42002 42038}"
+for port in "${idt_ports[@]}"; do [[ "$port" =~ ^[0-9]+$ ]]; done
 
 quote() {
     local value=$1
@@ -48,7 +55,7 @@ mirror() {
     local phase=$1 src idt_port eias_port
     if [[ -s "$local_state/$phase.done" ]]; then return; fi
     src="$idt_run/publish/$phase"
-    for idt_port in 42002 42038; do
+    for idt_port in "${idt_ports[@]}"; do
         if ssh "${options[@]}" -p "$idt_port" root@idt-member.eitech.edu.cn \
             "test -s $(quote "$src/manifest.sha256")"; then
             for eias_port in 42058 42111; do
@@ -68,8 +75,11 @@ mirror() {
 }
 
 while :; do
-    for phase in fixed_reference_full fusion_core fusion_fl; do mirror "$phase"; done
-    if [[ "$mode" == once || ( -s "$local_state/fixed_reference_full.done" && -s "$local_state/fusion_core.done" &&
-          -s "$local_state/fusion_fl.done" ) ]]; then break; fi
+    pending=0
+    for phase in "${phases[@]}"; do
+        mirror "$phase"
+        if [[ ! -s "$local_state/$phase.done" ]]; then pending=1; fi
+    done
+    if [[ "$mode" == once || "$pending" == 0 ]]; then break; fi
     sleep 60
 done

@@ -43,6 +43,11 @@ run_job() {
 }
 
 case "$profile" in
+    fixed-reference-late-after-subset)
+        test -s "$card/residual/trajectory_subset_complete.json"
+        run_job fixed_reference_late -m "$module.run_fixed_reference" --mode late --output "$card/fixed_reference_late" \
+            --archive-authorization "$authorization" "${common[@]}"
+        ;;
     fixed-reference-late-only)
         run_job fixed_reference_late -m "$module.run_fixed_reference" --mode late --output "$card/fixed_reference_late" \
             --archive-authorization "$authorization" "${common[@]}"
@@ -60,6 +65,11 @@ case "$profile" in
             run_job fixed_reference_full -m "$module.run_fixed_reference" --mode full --output "$card/fixed_reference_full" \
                 "${common[@]}"
         fi
+        ;;
+    ensemble-k3-only)
+        test -s "$card/hybrid/complete.json"
+        run_job hybrid_k3_control -m "$module.run_ensemble_fusion" --phase hybrid --methods hybrid_k3 \
+            --committee-cache "$card/nested_committee_cache" --output "$card/committee_and_representation" "${common[@]}"
         ;;
     ensemble)
         diagnostics="$card/committee_and_representation"
