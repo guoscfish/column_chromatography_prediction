@@ -1,0 +1,194 @@
+{
+  "budget_grid": [
+    429,
+    461,
+    493
+  ],
+  "expected_states": 10,
+  "expected_task_d_gpu_uuid": "GPU-a610f2f9-1387-88fd-7e51-e701958157aa",
+  "expected_task_d_packages": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.5",
+    "rdkit": "2025.9.3",
+    "scikit-learn": "1.9.0",
+    "scipy": "1.17.1",
+    "torch": "2.10.0+cu128",
+    "torch-geometric": "2.7.0"
+  },
+  "historical_reference": {
+    "historical_a1_l429_l493_estimated_api_units": 12.0214912,
+    "historical_a1_l429_l493_physical_attempts": 12,
+    "v3_ivr_adjacent_nrmse_abs_change_median": 0.01843646945887173,
+    "v3_ivr_adjacent_nrmse_change_n": 35
+  },
+  "resource_counts": {
+    "archive_main_fit_candidates": 10,
+    "controller_first_request_slots": 10,
+    "gross_main_fit_slots": 40,
+    "new_fits_this_run": 0,
+    "new_gradient_banks_this_run": 0,
+    "new_main_fits_if_candidates_admitted": 30,
+    "new_paid_calls_this_run": 0,
+    "numerical_acquisition_slots_before_exact_bank_reuse": 20,
+    "scientific_first_requests_if_candidates_admitted": 10
+  },
+  "scope": "archive metrics and receipt digests only; no raw outcome or model artifacts opened",
+  "states": [
+    {
+      "checkpoint_sha256": "329b12ada503b53634b0dec9146b7d906f3e50d1c650b8e48f7b198327c6ec6f",
+      "fit_receipt_sha256": "6a14e07bbdf1e23a21d4b90b88d7c18bf93bc1928431eff1287026bcbc51235c",
+      "historical_scientific_prefix_checkpoints": [
+        "d04983ac0700e3879919aedc435b618fd1f057c4d152996a6c74ffb17710130d",
+        "cdeb37562a2d62558d12b4d5b418179aaa599ec027194cce52e19b8a577cd942"
+      ],
+      "new_fit_slots_if_archive_admitted": 2,
+      "numerical_bank_slots": 2,
+      "origin": "S",
+      "phase1_prospective_status": "EXPLORATORY_KNOWN_S_OUTCOME",
+      "prefix_status": "ARCHIVE_MATCH_LIVE_UNVERIFIED",
+      "scientific_first_requests_if_archive_admitted": 0,
+      "scientific_live_status": "ORIGINAL_CONTINUATION",
+      "seed": 157,
+      "task_d_arm": "B"
+    },
+    {
+      "checkpoint_sha256": "27a2532745576feeb605e61d84e3b0a9f0690bd81fd215a244f76da81cda9a90",
+      "fit_receipt_sha256": "4ca846f663b5f6eb71faa3145d79e2c68a631867c1ba10f393661d0b810bd556",
+      "historical_scientific_prefix_checkpoints": [],
+      "new_fit_slots_if_archive_admitted": 4,
+      "numerical_bank_slots": 2,
+      "origin": "N",
+      "phase1_prospective_status": "CANDIDATE_REQUIRES_AUDIT",
+      "prefix_status": "NO_CANDIDATE",
+      "scientific_first_requests_if_archive_admitted": 2,
+      "scientific_live_status": "N_TO_S_MOCK_ONLY",
+      "seed": 157,
+      "task_d_arm": "A"
+    },
+    {
+      "checkpoint_sha256": "091773e7ab71af562efaba4b74b021987b5a7b15c342e5a52153d90bc0ab0ccf",
+      "fit_receipt_sha256": "ba677b037c98e32ab1b0fb32b0150bd92d901a0306017cf88db9c1824bb7df57",
+      "historical_scientific_prefix_checkpoints": [
+        "23a1a24c9c760e184105dc43b4ed61c10227a25bbce2258f6872e9cc0e32ac38",
+        "6898698ae8f83e212a43f56ca5003700c657c319e960bd50e41544f9f9d1e7cd"
+      ],
+      "new_fit_slots_if_archive_admitted": 2,
+      "numerical_bank_slots": 2,
+      "origin": "S",
+      "phase1_prospective_status": "EXPLORATORY_KNOWN_S_OUTCOME",
+      "prefix_status": "ARCHIVE_MATCH_LIVE_UNVERIFIED",
+      "scientific_first_requests_if_archive_admitted": 0,
+      "scientific_live_status": "ORIGINAL_CONTINUATION",
+      "seed": 887,
+      "task_d_arm": "B"
+    },
+    {
+      "checkpoint_sha256": "1cb8480f7343b96f97f35f72769b4608dc98eebd2abb5ec3cc493a0c2e6848ac",
+      "fit_receipt_sha256": "7f72ba4f5a7ab7847f27a3bbae9dc59f8f0b7e20d517cc46306714bcb410dbfa",
+      "historical_scientific_prefix_checkpoints": [],
+      "new_fit_slots_if_archive_admitted": 4,
+      "numerical_bank_slots": 2,
+      "origin": "N",
+      "phase1_prospective_status": "CANDIDATE_REQUIRES_AUDIT",
+      "prefix_status": "NO_CANDIDATE",
+      "scientific_first_requests_if_archive_admitted": 2,
+      "scientific_live_status": "N_TO_S_MOCK_ONLY",
+      "seed": 887,
+      "task_d_arm": "A"
+    },
+    {
+      "checkpoint_sha256": "5b3d73b9d9510c967dc50194a1d0d3197ee3a15d79c742157c161ed3a61e689f",
+      "fit_receipt_sha256": "77184824d5dd4fdb2d693046914468bef76d157cb6e18ff53419514c0c409323",
+      "historical_scientific_prefix_checkpoints": [
+        "dea11ecf7f745e3db23c2c4f4c3b2713173024535f54bb58e48fecb111c9e4c5",
+        "1479737709223496fdbf8bedeba5096eab66b6c793424bbdf09922e0a6ff6364"
+      ],
+      "new_fit_slots_if_archive_admitted": 2,
+      "numerical_bank_slots": 2,
+      "origin": "S",
+      "phase1_prospective_status": "EXPLORATORY_KNOWN_S_OUTCOME",
+      "prefix_status": "ARCHIVE_MATCH_LIVE_UNVERIFIED",
+      "scientific_first_requests_if_archive_admitted": 0,
+      "scientific_live_status": "ORIGINAL_CONTINUATION",
+      "seed": 2357,
+      "task_d_arm": "B"
+    },
+    {
+      "checkpoint_sha256": "ae5d78af188be44521b2af88e04fff158def6ee35483a3c6953125a896f3eea8",
+      "fit_receipt_sha256": "51f69bf1d68319e9385599ee1d2557631f6db02914b7f138c71741b1ed8fc5d4",
+      "historical_scientific_prefix_checkpoints": [],
+      "new_fit_slots_if_archive_admitted": 4,
+      "numerical_bank_slots": 2,
+      "origin": "N",
+      "phase1_prospective_status": "CANDIDATE_REQUIRES_AUDIT",
+      "prefix_status": "NO_CANDIDATE",
+      "scientific_first_requests_if_archive_admitted": 2,
+      "scientific_live_status": "N_TO_S_MOCK_ONLY",
+      "seed": 2357,
+      "task_d_arm": "A"
+    },
+    {
+      "checkpoint_sha256": "b10853aeb66d9843a26f7810d9339d464e2502dcb7ddcdd3afcd5f10c6baf451",
+      "fit_receipt_sha256": "c043b0c17e27a7bbff186ff366e320632ad44b971c3c03f1b29598abe84f4b04",
+      "historical_scientific_prefix_checkpoints": [
+        "c5902e7fa972b87574f95a429ce7e0faf86b7cccf08de8f5f20d3c5b131af940",
+        "3ce4a2ee5c9befa88704d565a1588f23a72339909629992f606a25479ade6756"
+      ],
+      "new_fit_slots_if_archive_admitted": 2,
+      "numerical_bank_slots": 2,
+      "origin": "S",
+      "phase1_prospective_status": "EXPLORATORY_KNOWN_S_OUTCOME",
+      "prefix_status": "ARCHIVE_MATCH_LIVE_UNVERIFIED",
+      "scientific_first_requests_if_archive_admitted": 0,
+      "scientific_live_status": "ORIGINAL_CONTINUATION",
+      "seed": 6101,
+      "task_d_arm": "B"
+    },
+    {
+      "checkpoint_sha256": "ebae2d41784072bdffc350d6bc50b02b804e5642784e5b487ab978d10ae7dba4",
+      "fit_receipt_sha256": "0ab903fb26edc25f162aeab23ce2f7d1f28b93049cce666ba5e80f03fd8c3e6a",
+      "historical_scientific_prefix_checkpoints": [],
+      "new_fit_slots_if_archive_admitted": 4,
+      "numerical_bank_slots": 2,
+      "origin": "N",
+      "phase1_prospective_status": "CANDIDATE_REQUIRES_AUDIT",
+      "prefix_status": "NO_CANDIDATE",
+      "scientific_first_requests_if_archive_admitted": 2,
+      "scientific_live_status": "N_TO_S_MOCK_ONLY",
+      "seed": 6101,
+      "task_d_arm": "A"
+    },
+    {
+      "checkpoint_sha256": "3efd1c0e20857672bb7d6f001297ce746b1c1ad8fbb83d30957a01879f635e50",
+      "fit_receipt_sha256": "23bcdb0969caed80cb7019499259b32d9bb7bcd34560c27a7f1063476a056d2c",
+      "historical_scientific_prefix_checkpoints": [
+        "7f07a1a48d90a02902c672725af8965dd1443bcc28532c71bdbaae61e655b1d0",
+        "fd063699784e5d0a0272c2e8d4e47083d2c7de9a6faa2d02941d3aa38bb56f2b"
+      ],
+      "new_fit_slots_if_archive_admitted": 2,
+      "numerical_bank_slots": 2,
+      "origin": "S",
+      "phase1_prospective_status": "EXPLORATORY_KNOWN_S_OUTCOME",
+      "prefix_status": "ARCHIVE_MATCH_LIVE_UNVERIFIED",
+      "scientific_first_requests_if_archive_admitted": 0,
+      "scientific_live_status": "ORIGINAL_CONTINUATION",
+      "seed": 12203,
+      "task_d_arm": "B"
+    },
+    {
+      "checkpoint_sha256": "fe254f1f09c989d1175c89ff2d4ed0c72349f8b3a835cd06d8cda31735328aab",
+      "fit_receipt_sha256": "772545a1a5fa28b8b31b3e8004bc70d2c3594154ac6810ff08c883f7f135cfa6",
+      "historical_scientific_prefix_checkpoints": [],
+      "new_fit_slots_if_archive_admitted": 4,
+      "numerical_bank_slots": 2,
+      "origin": "N",
+      "phase1_prospective_status": "CANDIDATE_REQUIRES_AUDIT",
+      "prefix_status": "NO_CANDIDATE",
+      "scientific_first_requests_if_archive_admitted": 2,
+      "scientific_live_status": "N_TO_S_MOCK_ONLY",
+      "seed": 12203,
+      "task_d_arm": "A"
+    }
+  ],
+  "status": "NOT_RUN"
+}
