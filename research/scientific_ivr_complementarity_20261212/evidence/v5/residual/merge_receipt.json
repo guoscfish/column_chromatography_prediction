@@ -1,0 +1,73 @@
+{
+  "source_reports_sha256": [
+    "e7c8957a953b041fa6077562b30c44702925d7e5de9c228c5c49fb666601af8c",
+    "ab97bb86dad0d2f6c5a77cb5786efc2a011901d1e77ae9c9b360ef811fdfbaa3",
+    "596b77bfff1d0309868a23682cdeb4138274c9af9befb2712aca99f3d7bf9296"
+  ],
+  "seeds": {
+    "157": {
+      "gpu_uuid": "GPU-5f7ff664-939c-b7c4-c3a7-21ffd14ac07f",
+      "report_sha256": "e7c8957a953b041fa6077562b30c44702925d7e5de9c228c5c49fb666601af8c",
+      "mode": "continued"
+    },
+    "887": {
+      "gpu_uuid": "GPU-5f7ff664-939c-b7c4-c3a7-21ffd14ac07f",
+      "report_sha256": "e7c8957a953b041fa6077562b30c44702925d7e5de9c228c5c49fb666601af8c",
+      "mode": "continued"
+    },
+    "2357": {
+      "gpu_uuid": "GPU-5f7ff664-939c-b7c4-c3a7-21ffd14ac07f",
+      "report_sha256": "e7c8957a953b041fa6077562b30c44702925d7e5de9c228c5c49fb666601af8c",
+      "mode": "continued"
+    },
+    "6101": {
+      "gpu_uuid": "GPU-3622e954-8ac2-855a-a506-7ea0f1729122",
+      "report_sha256": "ab97bb86dad0d2f6c5a77cb5786efc2a011901d1e77ae9c9b360ef811fdfbaa3",
+      "mode": "fresh"
+    },
+    "12203": {
+      "gpu_uuid": "GPU-339921cb-542f-11c9-4a5a-2d9b5a0aa5f4",
+      "report_sha256": "596b77bfff1d0309868a23682cdeb4138274c9af9befb2712aca99f3d7bf9296",
+      "mode": "fresh"
+    }
+  },
+  "scientific_contract": {
+    "methods": [
+      "R0",
+      "R1",
+      "R2",
+      "R3"
+    ],
+    "frozen_config_sha256": "fb2c4f8b0799da3c13d494879001ae42e32319c16fec19a3c9d1662c948aad2e",
+    "stage_a_queue_sha256": "02dec3b9675bb8d8cdc59faf7e48ac1f52c31eb7fc506d41ab15a7599eae9b50",
+    "code_sha256": {
+      "run_residual.py": "f576c1fd7f8ab68ad68c9b68aaae068bdd49f252ccb48819636cc9d171221bdd",
+      "crossfit.py": "0bd242c72feb50ffec8aeebc761c0fddb1b2c8210c58529f205f1622266966d0",
+      "runtime.py": "ee22a9ee214894a37c45ed021c657eda181404f00930705a3f08598dc671baf7"
+    }
+  },
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.5",
+    "torch": "2.10.0+cu128",
+    "torch-geometric": "2.7.0",
+    "rdkit": "2025.9.3",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.0"
+  },
+  "selection": "one qualified physical GPU for all four paired methods within each outer seed",
+  "round_points": 440,
+  "formal_main_fits": 420,
+  "files": {
+    "rounds.csv": "c01d649436e6cafd84f4f4c0af91a10221e0e5062f00ac80996aa66b7f33b8fa",
+    "coverage.csv": "dc95efe9579f2b2c6d74ffb69f382ad6c18182dc12d564ad80ec0d2e60e35c05",
+    "strict_validation_response.csv": "d0757db7093c9340d55f58ac51b41ef0a1a1f7e5d6cc4808a2709f3e4557fed6",
+    "strict_batch_pairs.csv": "c90b804d1abcf739a68582d236715d91ccf8f3a3a0e41382d4a7d1edb83383f1",
+    "aulc.csv": "144c0b862a310ff1a33ebea0cf7c90fbaa2c9de1f5112cb188257c4316f7c9ee",
+    "thresholds.csv": "d673956bec1a29c1bc0d0e824992f0ac6223593a4bf52354843d300c369e9c05",
+    "paired_aulc.csv": "d7371cbe677999d7e3f701064947d84519dd49daf76f8576780116dd8126e6fb",
+    "paired_effects.csv": "ebb12e3102c7a2a8ca84af374878e9dc6bc387cba959caf69a27b4c193a6223b",
+    "paired_label_savings.csv": "ecf514c97bd42cf02ed6636032a442ad0fbf3cdeeea5fee555111768eec642a9"
+  },
+  "test_truth_access_count": 0
+}

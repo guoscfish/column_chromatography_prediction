@@ -1,0 +1,72 @@
+{
+  "phase": "ensemble_middle",
+  "seeds": {
+    "157": "GPU-6b59d6fc-27b5-452c-c42d-967269823e3b",
+    "887": "GPU-6b59d6fc-27b5-452c-c42d-967269823e3b",
+    "2357": "GPU-6b59d6fc-27b5-452c-c42d-967269823e3b",
+    "6101": "GPU-6b59d6fc-27b5-452c-c42d-967269823e3b",
+    "12203": "GPU-6b59d6fc-27b5-452c-c42d-967269823e3b"
+  },
+  "source_shards": [
+    {
+      "phase_root": "/fw2604697tvh/column_chromatography_prediction/numerical_al_v5_comprehensive_20261209/idt_a800_parallel_20261209/rebalance/middle/results/ensemble_middle",
+      "seeds": [
+        157,
+        887,
+        2357,
+        6101,
+        12203
+      ],
+      "qualified_device": {
+        "gpu_uuid": "GPU-6b59d6fc-27b5-452c-c42d-967269823e3b",
+        "packages": {
+          "numpy": "2.4.6",
+          "pandas": "3.0.5",
+          "torch": "2.10.0+cu128",
+          "torch-geometric": "2.7.0",
+          "rdkit": "2025.9.3",
+          "scipy": "1.17.1",
+          "scikit-learn": "1.9.0"
+        },
+        "lease_file": "/fw2604697tvh/column_chromatography_prediction/formal_cuda/row4g_b32_20261124/physical_gpu_leases/GPU-6b59d6fc-27b5-452c-c42d-967269823e3b/physical-gpu-0.lock",
+        "hardware_parity_sha256": "16c57f09a10205bf0d12d8b3fb3d30aa8250f6b61a3d83ece5a17dd069ec13c0"
+      },
+      "contract_sha256": "f2ad67122c0421721565400a00d0a2450706c325329de5c21398ed1594642a4f",
+      "complete_sha256": "86ebe6d7bca04986388578fe9fc67ae08d134f688810aa15b60d5020f8d626a2",
+      "rounds_sha256": {
+        "ensemble_ivr_k3-157": "8760dfaaa89841facf9474b25e0c6e2ba0b2ba9c8ae240ea49bc8a8a92760585",
+        "ensemble_ivr_k5-157": "e0f6f3bca4ec35653fb0e0a24d401280861027daf6553cbd1de0d04657067593",
+        "ensemble_ivr_k10-157": "c9ca270d364ab7b732ecd1782bc194457c1043feefc4d05efc0e7a577ca292cc",
+        "ensemble_ivr_k3-887": "169c594234fd1230f248795d5421fde0c3ec9cabc9667a0d41c8e6e2019af1e0",
+        "ensemble_ivr_k5-887": "c7f78b41a45aac5f34c0c7805fcc4ff2670b734e98c0976ea685636443997b6c",
+        "ensemble_ivr_k10-887": "921c43932f9aae1852746c966b34c4721bdaba7af9310aa313e249fc92b32613",
+        "ensemble_ivr_k3-2357": "2b6a30a0916c61deea4cae43d09e656fc53bf2a44a822dfdefa3e19cf7b3d762",
+        "ensemble_ivr_k5-2357": "657d924397a6150e87459d71392ba7f2ffc79de00282cad794876fe6183351f4",
+        "ensemble_ivr_k10-2357": "f15d19d6c1841152c50d120e977b96120e8912581f170400a21d2092fec9e158",
+        "ensemble_ivr_k3-6101": "bd5f644bd0533d41a31b81d5df3dac16a093adc7ac9ca3eb0f78da0e3f7e2ed5",
+        "ensemble_ivr_k5-6101": "4c295a1e0ef3a5aca07aad833074354673120913f6111e4aae6cba122f796321",
+        "ensemble_ivr_k10-6101": "519824cab4706643b294cee85f5bb107021f6d52dd6aac9d1977fffe14ea47de",
+        "ensemble_ivr_k3-12203": "100474f3dc761c79de16d013ed9951a0561a58ceb62b9f83379de7c0311a7391",
+        "ensemble_ivr_k5-12203": "63b871176174fd105d12adca5f1175c9c4a4d24286bcd54350c563b5ecbe2c23",
+        "ensemble_ivr_k10-12203": "0f43f68f55cde564d3a8167aecd3baff0eb7bd2a736b8da9dc1c00be0ca36f62"
+      },
+      "auxiliary_created_fits": 195
+    }
+  ],
+  "completed_main_fits": 45,
+  "completed_budget_points": 60,
+  "auxiliary_created_fits": 195,
+  "common_state_overlap_pairs": 15,
+  "committee_baseline": "ensemble_ivr_k3",
+  "expected_seed_subset": [
+    157,
+    887,
+    2357,
+    6101,
+    12203
+  ],
+  "additional_development_access_for_geometry": 2080,
+  "test_truth_access_count": 0,
+  "new_paid_llm_calls": 0,
+  "collector_sha256": "5b12e5c82003a4f03bb8dbaa598fc88b41451067a5074c102d5e93b60b811c3b"
+}

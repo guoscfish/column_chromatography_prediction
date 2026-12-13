@@ -112,3 +112,17 @@ studies/active_learning/volume_response_retry_audit_20261117/training_status.jso
 studies/active_learning/volume_response_retry_audit_20261117/retry_audit_inputs.json
 studies/active_learning/volume_response_retry_audit_20261117/retry_transport_attempts.csv
 studies/active_learning/volume_response_retry_audit_20261117/VERIFICATION.json
+
+# V5 snapshots retain their verified summaries and compact inputs in Git.
+/research/numerical_al_v5_training_dynamics_20261208/results/**/*.log
+/research/numerical_al_v5_training_dynamics_20261208/results/**/*.pid
+/research/numerical_al_v5_training_dynamics_20261208/results/adam/seed_*/source_best.pt
+/research/numerical_al_v5_training_dynamics_20261208/results/layerwise_cpu_refits/**/model/best.pt
+/research/numerical_al_v5_training_dynamics_20261208/results/trajectory_cpu_seed157_L333/*.npy
+# Keep local launch transcripts and the per-pair input behind the published summary.
+/research/scientific_active_learning_agent_20261207/results/*/receipts/launch*.txt
+/research/scientific_active_learning_agent_20261207/results/*/receipts/worker_attempt_*.log
+/research/scientific_active_learning_agent_20261207/track_a_numerical/pilot_results/pilot_strict_contrast_updates.csv
+# Keep study evidence logs. Live process IDs are local only.
+/research/scientific_ivr_*/**/logs/pid
+/research/scientific_ivr_*/**/logs/*.pid

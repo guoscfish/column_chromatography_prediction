@@ -6,6 +6,7 @@
 
 | 想了解什么 | 阅读入口 |
 | --- | --- |
+| 4g Scientific 与 IVR 的切换时机、重复训练和分子覆盖 | [12 月 13 日研究报告](research/scientific_ivr_generalization_20261213/REPORT.md) · [三轮研究与复核入口](research/README.md) |
 | 已完成的研究及其适用范围 | [当前研究状态](docs/NEXT_STAGE_DECISION.md) |
 | 五种子 CW-visible Free LLM | [L1485 最终报告](reports/free_cw_final_20261112/README.md) |
 | 五种子 NoCW 与 CW-gradient LCMD | [L1485 验收记录](studies/active_learning/nocw_vs_cw_lcmd_five_to1485_20261112/reports/final_export_acceptance_20261116.json) |
