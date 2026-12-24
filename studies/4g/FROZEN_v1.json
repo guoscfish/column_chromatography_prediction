@@ -1,0 +1,53 @@
+{
+  "version": "20261220.v1",
+  "start": 1797703849,
+  "gpu_stop": 1797723649,
+  "end": 1797725449,
+  "gpu": "GPU-dd12e9cc-6b93-2370-4f2a-3aa71461818a",
+  "max_concurrent": 1,
+  "source_head": "28924262b76af9c5542ac193dcaf3a003923af6d",
+  "csv_sha256": "6cbe81311177ae178d10ff75a8f07c41c99a18648ec6104d2ffedca6e912d51c",
+  "graph_sha256": "a48f8ea1ce4f89c5a1ea6d17466e7c7ffa0439edb8ec79bd8b765bad3a97c3ee",
+  "row157_sha256": "e1718212472ae86f5ca3f16c4d8e3905c043b06bf4830e87b5a9d0bb64577472",
+  "A": {
+    "group": "achiral parent, outer k=5 seed157, repeat887/2357 secondary",
+    "EES": "measured >=1.3. P(hit by 2) continuous minus same-first static; exact fixed pairs, greedy, random, shuffled 20; 2 external untouched",
+    "A2": "abs(log alpha_RS) two-action regret",
+    "A3": "binary system coverage",
+    "local": "4g157 l0+u0. parent MAE V1,V2,W at 20+50 vs 0,1,2,5,10. fixed10 OLS & median ratio; no test",
+    "rules": "subprotocols must precede outcomes"
+  },
+  "B": {
+    "seeds": [
+      157,
+      887,
+      2357,
+      6101,
+      12203
+    ],
+    "units": "row157 l0+u0 only, sorted RDKit largest neutral fragment no stereo parents permute PCG64 seed; first round(20%) outer then round(10%) val rest pool; uniformly sample L0 without replacement",
+    "l0": 333,
+    "batch": 32,
+    "rounds": 3,
+    "extension": 6,
+    "methods": [
+      "random",
+      "ivr",
+      "cost",
+      "safe",
+      "cheap"
+    ],
+    "ablation": "cap",
+    "model": "QGeoGNN-V2 project benchmark seed_config, L0 fixed endpoint population sd, X fit only on candidate train. Full batch 2048, fixed order (one deterministic permutation), 400 steps, checkpoint minimum validation joint row NRMSE. No outer labels in fitting or acquisition.",
+    "grad": "Current U V2 two q50 singleton, sketch512 seed+4000037, V3 endpoint scaling, noise I, prior 1, weights .5, replay ordered B32 reference",
+    "cost": "max(L0 positive V2 p05, current V2 q50)+10 mL. cost=conditional IVR/cost. safe=IVR/(cost+max(0, p80 of OOF L0 y2-q50)), cap 2 per parent per batch then relax one at time only if exhausted. cheap=cost ascending. cap=IVR+same cap. OOF grouped 3fold QGeoGNN-V2 inner validation only from remaining L0. random PCG64 seed+100000*r",
+    "metric": "sqrt(mean_parent(mean_row(mean_endpoints((resid/L0sd)^2)))) trapezoid normalized by added rows. outer only. difficulty highest quartile L0 model per-parent error. no dropping invalid points. 4/5 + stable LOO warrants replication.",
+    "cost_eval": "inc V2 (invalid V1/V2 order or negative charged 0; +120 sensitivity), V2/flow, mL +10 +30, fixed duration. hold prior complete. L0 mean V2 times 32/64/96, common support step area no extrapolation."
+  },
+  "C": {
+    "plan": "H L1005 no new acquisitions, A vs adjacent strict pairs q50 penalty, >=10 groups/seed, isolation from val, weights and batches detailed in C before fitting",
+    "gate": "4/5 improve mean relative >=20%, global degradation <=1%, flat decreases, no directional harm",
+    "additional": "structural cancellation of same molecule differences, preregister in C"
+  },
+  "failure": "2 transient retries max; quarantine leakage, no proxy relabel, no posthoc balancing or metric change; no API or rentals"
+}

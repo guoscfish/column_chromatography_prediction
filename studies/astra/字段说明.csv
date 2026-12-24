@@ -1,0 +1,37 @@
+﻿表,字段,含义
+通用,seed,数据划分编号。分子、候选和假设的编号在同一划分内使用
+通用,r、L、Lpost,选样轮次（r0 至 r9）、选样前和选样后的记录数
+通用,H、C、O,假设编号、未测候选编号、实测编号。C 和 O 数字相同表示同一条实验
+picks,order、selected,批内次序、是否选中。此表仅含每批选中的 32 条
+picks,name、mol、token,分子名、分子编号、跨数据划分识别同一实验的标记
+picks,role、job、path、next_job,选样目的、当次回答编号、理由所在字段、下一轮回答编号
+picks,ratio、weak、strong,石油醚与乙酸乙酯体积比。弱洗脱为 20∶1 及以上，强洗脱为纯乙酸乙酯或 1∶1
+picks,solvent、load_uL、sample_uL、mg、flow,上样溶剂、溶剂体积和样品体积（μL）、上样量（mg）、流速（mL/min）
+picks,q1、q2、hist1、hist2,选样时看到的起点和终点预测中位数（mL）。hist 为测前保存的原精度预测
+picks,V1、V2、feedback_r、phase,起点和终点的实测体积（mL）、反馈轮次、是否属于末批补算
+picks,sig1、sig2、z1、z2,初始 333 条数据的两端尺度（mL），z 为各端 q 除以相应尺度
+picks,s、band、rank、hi、decile,z1 与 z2 的均值、分数乘 10 后向下取整、全池降序名次、是否前 10%、十分位组
+picks,ratio_rank、ratio_pool、ratio_hi,同一配比下的名次、候选总数、是否前 10%
+picks,nO、ob、novel,同分子已测数、分档（0、1、2–3、4–7、≥8 条）、是否首次测量
+picks,same、n_same、repeat,是否测过同分子同配比、此类记录数、是否已有相同模型输入
+picks,one、axes、anchors,是否有同分子只改一个条件的对照、变化的条件、对照记录
+picks,ratio_axis、sample_axis,是否有只改配比或只改样品体积的对照
+picks,stratum、others、support4,按 ratio、ob、same、one 分组，同组未选数，是否同分子已测至少 4 条且 same 和 one 均成立
+picks,rare、rare_names,是否含已测分子中至多出现 5 次的子结构、子结构名
+picks,sim、width,与已测分子的最大相似度、两端预测分位间距各除以尺度后的均值
+picks,residual1、residual2、over1、over2,预测减实测（mL）、预测是否偏高
+picks,zerr1、zerr2、zabs1、zabs2,各端残差除以相应尺度、其绝对值
+picks,e2、hist_e2,两端标准化残差的平方均值，分别按 q 和 hist 计算
+picks,prediction_gap、sign_check_gap、flags,两端预测舍入差的最大值、记录误差与重算误差的最大差异、异常值提示
+batch、choices,pool_high_p、sel_high_p、selected_high,每批或每轮的候选池高分占比、入选高分占比、入选高分条数
+batch、choices,main_expected、main_diff_pp,按 stratum 分组保持各组选样数后随机抽取的高分占比期望、实际减期望的百分点差
+batch、choices,H_mean、L_mean、H_median、L_median,高分组与其余入选记录的 e2 均值和中位数
+claims,claim、interpretation、selected,假设原话节选、中文概括、直接检验这条假设的候选编号
+claims、chains,verdict、last,r9 选样时按原门槛的判断、Astra 最后记录的状态。末批实测后另见假设检验.csv
+claims,need、total、meets,至少要达到的项数、计划检验项数、r9 选样时达标项数
+tests,component、rows、conditions、visible,检验项编号、记录顺序、条件、当时可见的 C 预测和 O 实测
+tests,mode、rule、result、pass_case,计算方法、两个判据（* 表示不限制）、计算结果、是否同时达标
+chains,linked、versions、silent,各轮关联的候选、假设的修订与判断、未提及它的轮次
+handoff,arm、L、row_dev_nrmse,共同前三批后，S 继续用 Astra 6.3，N 换用 IVR。L 是本批加入后的记录数，误差在开发集上计算。
+handoff,completion_source,ivr 为数值选样，original 为原先完成的 Astra 批次。后补批次中，recovered_original 和 recovered_patch 规整已有答卷，guided 用调整后的提示重新请求，guided_resubmission 又重试一次。
+handoff,local_receipt_checked、volume_after_L429,原核查仅对 N 端另查过本机回执。两端均保留前后权重摘要。N 端缺逐条选样编号，不能据此核算后七批耗液量。

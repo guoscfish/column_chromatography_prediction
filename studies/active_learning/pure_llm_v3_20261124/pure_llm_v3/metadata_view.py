@@ -18,7 +18,7 @@ from src.qgeognn_al.artifacts import sha256_file
 
 
 RAW_PATH = Path("dataset/dataset_4g.csv")
-E0_PATH = Path("experiments/e0_4g_baseline")
+E0_PATH = Path("dataset/4g_baseline")
 BENCHMARK_PATH = Path("studies/active_learning/qgeognn_v2_row_small_batch_benchmark")
 CONFIRMATION_SEEDS = (157, 887, 2357, 6101, 12203)
 RAW_COLUMNS = ("CAS", "name", "Purity", "Density g/ml", "V/ul", "loading solvent",

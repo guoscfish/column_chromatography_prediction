@@ -1,13 +1,14 @@
 """Read-only bridge for SHA-bound production NoCW snapshots and past feedback."""
 import csv
 import json
+import zipfile
 from dataclasses import dataclass
 from pathlib import Path
 
 from .records import digest, file_digest, read
 
-HISTORICAL = Path("studies/active_learning/qgeognn_v2_row_llm_nocw_ablation/revisions")
-FIRST = HISTORICAL / "five_seed_nocw_to1005_20261029"
+FIRST = Path("studies/active_learning/pure_llm_v3_20261124/nocw_rounds_00_01.zip")
+FIRST_SHA256 = "c0c0511ce348b9a0ab994f0320a1aafcdbc1e59e69f0e43919a75a4d81ad115a"
 SPLITS = Path("studies/active_learning/qgeognn_v2_row_sequential_b32/splits")
 SEEDS = (157, 887, 2357, 6101, 12203)
 METHOD = "llm32_nocw"
@@ -99,8 +100,21 @@ def load_historical(root, seed, round_index, revision=FIRST):
     """Fix roles from the split and move rows using prior freezes with label receipts."""
     if seed not in SEEDS or not 0 <= round_index < 36:
         raise ValueError("unregistered historical seed or round")
+    relative = Path("selections") / f"seed_{seed}" / METHOD
+    source = root / revision
+    origin = str(revision / relative / f"round_{round_index:02d}")
+    if revision == FIRST:
+        if round_index > 1:
+            raise ValueError("the bundled replay covers rounds 00 and 01 only; supply a full --revision directory")
+        _matches(source, FIRST_SHA256)
+        with zipfile.ZipFile(source) as archive:
+            base = zipfile.Path(archive, at=relative.as_posix() + "/")
+            return _load_round(root, seed, round_index, base, origin)
+    return _load_round(root, seed, round_index, source / relative, origin)
+
+
+def _load_round(root, seed, round_index, base, origin):
     observed, candidates, split_sha = verified_split(root, seed)
-    base = root / revision / "selections" / f"seed_{seed}" / METHOD
     history = []
     for index in range(round_index + 1):
         directory = base / f"round_{index:02d}"
@@ -128,5 +142,5 @@ def load_historical(root, seed, round_index, revision=FIRST):
     return FrozenState(seed, round_index, contract["checkpoint_sha256"], packet, messages, history,
         {"split_sha256": split_sha, "input_sha256": contract["input_sha256"],
          "expected_observed": sorted(observed), "expected_candidates": sorted(candidates),
-         "source_directory": str(directory.relative_to(root)),
+         "source_directory": origin,
          "batch_freeze_sha256": file_digest(directory / "batch_freeze.json")})

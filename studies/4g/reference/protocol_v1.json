@@ -1,0 +1,27 @@
+{
+ "version": "A-local-v1",
+ "phase": "developmental within-domain grouped cross-validation, no held-out test",
+ "domains": {
+  "4g": {"solvents":"PE/EA","queries":["0/1","1/1","2/1","5/1","10/1"],"targets":["20/1","50/1"],"source":"dataset/4g_baseline/canonical_4g.csv","source_sha":"6cbe81311177ae178d10ff75a8f07c41c99a18648ec6104d2ffedca6e912d51c","split":"studies/active_learning/qgeognn_v2_row_small_batch_benchmark/splits/row_seed_157.csv","split_sha":"e1718212472ae86f5ca3f16c4d8e3905c043b06bf4830e87b5a9d0bb64577472","allowed_roles":["l0","u0"]},
+  "DCM": {"solvents":"DCM/MeOH","queries":["15/1","30/1","50/1"],"targets":["100/1","1/0"]},
+  "C18": {"solvents":"MeOH/H2O","queries":["90/10","80/20","70/30"],"targets":["60/40","50/50"]},
+  "CN": {"solvents":"MeOH/H2O","queries":["90/10","80/20","70/30"],"targets":["60/40","50/50"]},
+  "NH2": {"solvents":"MeOH/H2O","queries":["90/10","80/20","70/30"],"targets":["60/40","50/50"]}
+ },
+ "series": "fixed full canonical isomeric SMILES, CAS, density, purity if available, flow, column, loading solvent and volumes. Exactly one row per required ratio. One series per nonstereo fragment-parent and neutralized group chosen by input-only preferred proximity to 100 ul sample, 300 ul loading solvent, 10 mL/min flow then deterministic context order; no fallback if QC fails.",
+ "qc": "t1,t2 finite and 0<=t1<=t2; exclude entire selected series otherwise; disclose selection. No 60/120mL new tail filter. Raw t * flow /1200 = mL, reveal both window endpoints per selected query. No intervention across contexts, outcomes of unqueried conditions or evaluation parents inaccessible. Never impute missing measurements.",
+ "seeds":[157,887,2357],
+ "cv": "157 primary, others stability. Group KFold shuffled sorted parents, five folds if >=25 parents, three if >=15 else audit only. Inner five folds on train, fixed model settings. No label-driven search.",
+ "models": {
+  "zero": "training medians and structure/context kernel ridge on log(1+V), kernel 50% chiral Morgan radius2, 2048-bit Tanimoto + 50% RBF of training-z-scored RDKit descriptors and loading conditions; ridge=0.25, centered log targets",
+  "fixed": "last candidate in listed order. Per-endpoint affine OLS; training median target/anchor ratio for strictly positive anchors; direct copying; rescale both kernel predictions by observed vs predicted probe center; all projected to 0<=V1<=V2",
+  "shared": "Kernel ridge plus linear update using train-only out-of-fold log1p residuals, covariance regularized by adding 0.10 times its diagonal. Same estimator for all selections. Zero slope on constant coordinates.",
+  "one": "fixed, exact random expectation over candidate actions, inner OOF best common action, and personalized minimum risk. Estimate risk as inner OOF shared-model MAE averaged over target endpoints, with 50% weight all parents and 50% nearest 12 in kernel similarity. Ties in listed order.",
+  "two": "last two probes in reverse order (OLS and shared), uniform distinct pair exact expectation, inner OOF best common pair, active first followed by preordered second vs same first followed by responsive second. Same risk rule, dynamic neighbors add squared distance on internally standardized selected probe log volume endpoints. Also retain all action-specific losses.",
+  "negative": "fixed probe residual update trained with 20 joint endpoint permutations of out-of-fold residuals on train only. No evaluation parent labels exchanged."
+ },
+ "sensitivity": ["4g 5/1 and 10/1 candidates only, same 20/1 and 50/1 targets, broader support", "Murcko scaffold blocking, acyclics by parent", "nearest one-probe paired OLS robustness under multiplying its two observed endpoints together by 0.95 and 1.05 as hypothetical systematic measurement perturbations, no perturbation to targets"],
+ "outcomes": "V1, V2 and W=V2-V1 MAE mL separately, targets equally weighted then parents. Also average of V1 and V2 for choice and paired summary. Lower is better. Cost proxy is V2 of observed probes. Parent paired bootstrap (5000, percentile 95%) descriptive, wins/losses, leave-one-fold-out, selected IDs, absolute errors.",
+ "decision": "Primary contrasts fixed shared vs zero structure, personalized one vs fixed shared, responsive second vs preordered second with identical first. Prioritize further replication only if >5% paired endpoint MAE gain in 4g and same direction in >=3/4 other domains, stable to dropping one fold in 4g. Compare to simple controls before attributing mechanism. Do not claim separation, causal benefit, or cross-lab validation.",
+ "failure": "Stop affected domain for mapping or identity failure; log and quarantine any leakage; no retries for scientific failures. Atomic per-fold outputs. No GPU."
+}

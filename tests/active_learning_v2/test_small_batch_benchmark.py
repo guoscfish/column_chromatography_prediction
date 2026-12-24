@@ -1,5 +1,7 @@
 import json
+import subprocess
 from pathlib import Path
+from zipfile import ZipFile
 
 import numpy as np
 import pandas as pd
@@ -128,10 +130,20 @@ def test_decision_gate_uses_five_outer_seeds_and_endpoint_guard():
         decision_gate(arms.iloc[1:], CONFIRMATION_SEEDS)
 
 
-def test_formal_execution_rejects_pre_preregistration_commit():
-    from src.qgeognn_al.active_learning_v2.benchmark_protocol import BASE_COMMIT, assert_formal_authorized
+def test_formal_execution_rejects_pre_preregistration_commit(tmp_path, monkeypatch):
+    from src.qgeognn_al.active_learning_v2 import benchmark_protocol as protocol
+
+    # A source archive or shallow clone may not contain the original 2026 commit.
+    commit = protocol.BASE_COMMIT
+    if subprocess.run(["git", "cat-file", "-e", commit], cwd=protocol.ROOT, capture_output=True).returncode:
+        subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+        subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                        "-c", "commit.gpgSign=false", "-c", "core.hooksPath=/dev/null", "commit",
+                        "-q", "--allow-empty", "-m", "Study before preregistration"], cwd=tmp_path, check=True)
+        monkeypatch.setattr(protocol, "ROOT", tmp_path)
+        commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=tmp_path, text=True).strip()
     with pytest.raises(RuntimeError, match="requires Commit A"):
-        assert_formal_authorized(BASE_COMMIT)
+        protocol.assert_formal_authorized(commit)
 
 
 def test_secondary_cannot_start_before_primary_freeze(monkeypatch, tmp_path):
@@ -144,12 +156,26 @@ def test_secondary_cannot_start_before_primary_freeze(monkeypatch, tmp_path):
 def test_frozen_333_lcmd_selected_ids_regression():
     from src.qgeognn_al.active_learning_v2.benchmark_protocol import OLD_STUDY
     from src.qgeognn_al.active_learning_v2.lcmd import lcmd_tp_select
+    from src.qgeognn_al.artifacts import sha256_file
+
+    reference = OLD_STUDY / "reference"
+    archive_path = reference / "models.zip"
+    assert sha256_file(archive_path) == "6b0545b292404239f70ab663edad37acca256603d14fa90801b81b2bc086ccab"
+    splits = json.loads((OLD_STUDY / "splits/split_manifest.json").read_text())
+    split_hashes = {row["outer_seed"]: row["sha256"] for row in splits["splits"]}
     for seed in DEVELOPMENT_SEEDS:
-        runtime = OLD_STUDY / "runtime" / f"seed_{seed}"
-        split = pd.read_csv(OLD_STUDY / "splits" / f"row_seed_{seed}.csv")
-        with np.load(runtime / "gradient_features.npz") as cache:
+        with ZipFile(archive_path) as archive:
+            frozen = json.loads(archive.read(f"seed_{seed}/gradient_feature_audit.json"))
+            with archive.open(f"seed_{seed}/selected_batches.csv") as rows:
+                old = pd.read_csv(rows)
+        path = reference / f"seed_{seed}.npz"
+        split_path = OLD_STUDY / "splits" / f"row_seed_{seed}.csv"
+        assert sha256_file(path) == frozen["feature_file_sha256"]
+        assert sha256_file(split_path) == split_hashes[seed]
+        split = pd.read_csv(split_path)
+        with np.load(path, allow_pickle=False) as cache:
             features, indices = cache["features"], cache["canonical_indices"]
+        assert np.array_equal(indices, np.r_[split.index[split.role.eq("l0")], split.index[split.role.eq("u0")]])
         selected = lcmd_tp_select(features[333:], features[:333], 333).selected_pool_positions
         actual = split.iloc[indices[333:][selected]].sample_id.tolist()
-        old = pd.read_csv(runtime / "selected_batches.csv")
         assert actual == old.loc[old.arm.eq("lcmd")].sort_values("selection_order").sample_id.tolist()

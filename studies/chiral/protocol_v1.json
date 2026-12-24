@@ -1,0 +1,13 @@
+{
+ "version":"A-v1",
+ "frozen":"2026-12-20T02:12:20+08:00",
+ "scope":"New-sample closed-library replay, no wet experiment. Only original measured A1 EES or A2 alpha_RS. No predictions or selected descriptors, row/order IDs, hidden measurements, test compounds.",
+ "panels":{"A1":"76 development molecules; exclude original two external ones. Lux Cellulose-1 nine compositions. Success EES>=1.3, retain -1. Stop at success.","A2":"48 compounds, 12 CSP x pH combinations, all positive alpha_RS scored by abs(ln alpha_RS); lower two-query regret better; direction secondary. No separation threshold."},
+ "inclusion":"complete menus only, enumerate support and distinguish unknown vs failed. If few complete cases freeze reduced common panel before examining ranks. No imputed outcomes.",
+ "groups":"de-salted nonstereochemical RDKit parent or unambiguous normalized author name if no structure. Keep isomeric structure at input. All same-parent measurements stay together. 5 folds (3 if <20 groups), seed 157 main, 887/2357 and Bemis-Murcko grouping robustness.",
+ "inputs":"molecule structures if recoverable from author names without ambiguity; otherwise no-structure baseline. Use circular fingerprint Tanimoto kernel radius 2, 2048 bits, chirality on. A1 numeric feedback EES only unless independent additional measurements available. A2 alpha only.",
+ "static":"train-only enumerate pair maximizing success/expected best utility. Ties maximize first-step, then condition order. Train-only greedy coverage and random exact without replacement. Structural static smooth training empirical joint utility by kernel neighbors. Binary-only identical after failure; A2 has no binary action.",
+ "feedback":"lock first to structural pair. Reweight structural neighbors in same failure stratum by closeness to measured continuous response; A2 match signed log. Also train-only residual covariance update from grouped internal cross-fit kernel ridge. Negative control 20 training feedback shuffles within first action and status stratum. Never permute outer labels.",
+ "metrics":"all-parent two-query success A1; matched rescue/loss, reachable, failed-1 recovery, first, attempts, top-3. A2 mean regret paired after two actions. Keep unreachable. Post-hoc ceiling only after all actions. Parent-cluster descriptive bootstrap intervals 95%, fold deletion and repeat sensitivity.",
+ "decision":"Primary paired conditional response versus joint static, plus strongest fixed and permuted controls. No claim of feedback value unless stable over folds and stronger than fixed. If few potentially rescuable report very limited headroom. Keep negative and failed tests. No tuning after ranking."
+}

@@ -157,11 +157,12 @@ def _fit(root, seed, directory, state, stage, frozen, *, device, fit_dir, feedba
     import torch
 
     from src.qgeognn_al.active_learning_v2.benchmark_protocol import initialization_seed, load_features, seed_config
-    from src.qgeognn_al.active_learning_v2.maxdet_study import historical_round0_paths
     from src.qgeognn_al.active_learning_v2.protocol import RestrictedLabelStore, validate_row_protocol
     from src.qgeognn_al.active_learning_v2.runner import fit_from_same_initialization
     from src.qgeognn_al.resources import SOURCE_DATA
     from src.qgeognn_al.schemas.conditions import ConditionNormalization
+    from studies.active_learning.graph_inputs import load_scrubbed_graphs
+    from studies.active_learning.numerical.states import archive_record
 
     l0, u0, split_sha = verified_split(root, seed)
     partition = pd.read_csv(root / SPLITS / f"row_seed_{seed}.csv")
@@ -182,19 +183,14 @@ def _fit(root, seed, directory, state, stage, frozen, *, device, fit_dir, feedba
     next_u = [key for key in partition.sample_id if key in current_u and key not in batch]
     validation = partition.loc[partition.role.eq("validation"), "sample_id"].tolist()
     index = dict(zip(partition.sample_id, partition.canonical_index, strict=True))
-    paths = historical_round0_paths(seed)
-    graph_path = paths["scrubbed_graphs"]
-    source_contract = read(paths["context"])
-    seal = read(graph_path.with_suffix(".pt.contract.json"))
-    contract = source_contract["contract"]
-    if (seal["contract"] != contract or source_contract["contract_hash"] != digest(contract)
-            or seal["contract_hash"] != digest(contract) or seal["sha256"] != file_digest(graph_path)
-            or contract["outer_seed"] != seed or contract["partition_hash"] != digest(partition.to_dict("list"))
+    atom, angle, contract = load_scrubbed_graphs(root, seed)
+    if (contract["outer_seed"] != seed or contract["partition_hash"] != digest(partition.to_dict("list"))
             or contract["source_sha256"] != file_digest(SOURCE_DATA)):
         raise ValueError("historical scrubbed graph or predictor contract drift")
-    atom, angle = torch.load(graph_path, map_location="cpu", weights_only=False)
-    if any(torch.count_nonzero(item.y) for item in atom):
-        raise ValueError("selector training graph base must be label-scrubbed")
+    # The five Random and LCMD round-zero models shared the same member-0 initialization.
+    anchor = archive_record(seed, "random", "round_00/contract.json")
+    if anchor["initialization_seed"] != initialization_seed(seed):
+        raise ValueError("fixed L333 initialization seed drift")
     torch.set_num_threads(2)
     device_scope = nullcontext()
     if device == "cuda":
@@ -250,7 +246,7 @@ def _fit(root, seed, directory, state, stage, frozen, *, device, fit_dir, feedba
             prediction_indices=[index[key] for key in next_u], prediction_sample_ids=next_u,
             initialization_seed=initialization_seed(seed), training_config=fit_config,
             contract=train_contract, runtime=fit_dir)
-    if fit["initialization_hash"] != read(paths["member0_audit"])["initialization_hash"]:
+    if fit["initialization_hash"] != anchor["initialization_hash"]:
         raise ValueError("fixed L333 initialization drift")
     return _next_snapshot(state, feedback, fit, fit_dir, next_l, next_u), fit
 

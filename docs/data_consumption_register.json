@@ -1,7 +1,10 @@
 {
   "schema_version": 1,
-  "updated": "2026-09-04",
+  "updated": "2026-12-24",
   "interpretation": {
+    "scope": "Local dataset/dataset_*.csv files. Historical uses remain recorded after the scripts are archived.",
+    "validation_model_selection": "Includes validation folds used to compare predictions or select a measurement condition.",
+    "test_truth_read": "Read labels from a designated test set. Developmental cross-validation is recorded under validation_model_selection.",
     "developmental_available": "The outcomes may be reused for explicitly developmental analysis with prior use disclosed.",
     "pristine_confirmatory_available": "False once outcomes have been inspected in any repository analysis, even if they were not used for model fitting."
   },
@@ -14,7 +17,7 @@
       "validation_model_selection": true,
       "test_truth_read": true,
       "outcomes_inspected": true,
-      "experiments": ["data_audit", "E0", "G0", "E1", "E2", "A1a", "I0", "4g source anchors for E4/S1/T1/T1b-1"],
+      "experiments": ["data_audit", "E0", "G0", "E1", "E2", "A1a", "I0", "4g source anchors for E4/S1/T1/T1b-1", "final_4g_qualification", "4g Row AL", "A-local-v1"],
       "developmental_available": true,
       "pristine_confirmatory_available": false,
       "notes": "Extensively consumed source and in-domain AL dataset."
@@ -27,7 +30,7 @@
       "validation_model_selection": true,
       "test_truth_read": true,
       "outcomes_inspected": true,
-      "experiments": ["data_audit", "E0", "G0", "E1", "E4", "S1", "T1", "T1b-1", "I0"],
+      "experiments": ["data_audit", "E0", "G0", "E1", "E4", "S1", "T1", "T1b-1", "I0", "matched_rmse_benchmark"],
       "developmental_available": true,
       "pristine_confirmatory_available": false,
       "notes": "Repeated target-outcome use means further architecture selection is developmental, not independent confirmation."
@@ -36,79 +39,79 @@
       "dataset_id": "25g",
       "source_file": "dataset/dataset_25g.csv",
       "source_sha256": "6ef36adfa8a73d5b51560cd39776cae78c731a1107b3dfdf2b90661942ac5d06",
-      "training_use": false,
-      "validation_model_selection": false,
-      "test_truth_read": false,
+      "training_use": true,
+      "validation_model_selection": true,
+      "test_truth_read": true,
       "outcomes_inspected": true,
-      "experiments": ["data_audit"],
+      "experiments": ["data_audit", "matched_rmse_benchmark", "column_conditioned_row_aligned_v1"],
       "developmental_available": true,
       "pristine_confirmatory_available": false,
-      "notes": "Outcome columns were read for repository data audit; no current-study training or held-out test artifact was found. Legacy application functions alone are not evidence of execution."
+      "notes": "Transfer fitting, validation and test scoring are documented in dadd2281f:studies/transfer/matched_rmse_benchmark/MATCHED_RMSE_REPORT.md and dadd2281f:studies/transfer/column_conditioned_row_aligned_v1/PHASE3B_REPORT.md."
     },
     {
       "dataset_id": "40g",
       "source_file": "dataset/dataset_40g.csv",
       "source_sha256": "2d89921b4c84c720a7b3ae97e76d7a996a8f296c417ac42c29adf68d21574e0e",
-      "training_use": false,
-      "validation_model_selection": false,
-      "test_truth_read": false,
+      "training_use": true,
+      "validation_model_selection": true,
+      "test_truth_read": true,
       "outcomes_inspected": true,
-      "experiments": ["data_audit"],
+      "experiments": ["data_audit", "matched_rmse_benchmark", "column_conditioned_row_aligned_v1"],
       "developmental_available": true,
       "pristine_confirmatory_available": false,
-      "notes": "Outcome columns were read for repository data audit; no current-study training or held-out test artifact was found."
+      "notes": "Transfer fitting, validation and test scoring are documented in dadd2281f:studies/transfer/matched_rmse_benchmark/MATCHED_RMSE_REPORT.md and dadd2281f:studies/transfer/column_conditioned_row_aligned_v1/PHASE3B_REPORT.md."
     },
     {
       "dataset_id": "C18",
       "source_file": "dataset/dataset_C18.csv",
       "source_sha256": "ee354cac032043d219f5bef717adb3ebf46ca8a732f425d97ed93e91d9adff01",
-      "training_use": false,
-      "validation_model_selection": false,
+      "training_use": true,
+      "validation_model_selection": true,
       "test_truth_read": false,
       "outcomes_inspected": true,
-      "experiments": ["data_audit"],
+      "experiments": ["data_audit", "A-local-v1"],
       "developmental_available": true,
       "pristine_confirmatory_available": false,
-      "notes": "Outcome columns were read for repository data audit; no current-study training or held-out test artifact was found."
+      "notes": "Exploratory grouped cross-validation for first-measurement calibration. See studies/4g/reference/primary.csv and protocol_v1.json."
     },
     {
       "dataset_id": "CN",
       "source_file": "dataset/dataset_CN.csv",
       "source_sha256": "6445efc28886812c195f5d13475f2e2f6f9f7f8b46ceb2028963c0502b050be5",
-      "training_use": false,
-      "validation_model_selection": false,
+      "training_use": true,
+      "validation_model_selection": true,
       "test_truth_read": false,
       "outcomes_inspected": true,
-      "experiments": ["data_audit"],
+      "experiments": ["data_audit", "A-local-v1"],
       "developmental_available": true,
       "pristine_confirmatory_available": false,
-      "notes": "Outcome columns were read for repository data audit; no current-study training or held-out test artifact was found."
+      "notes": "Exploratory grouped cross-validation for first-measurement calibration. See studies/4g/reference/primary.csv and protocol_v1.json."
     },
     {
       "dataset_id": "NH2",
       "source_file": "dataset/dataset_NH2.csv",
       "source_sha256": "4c16bb550fe7e0e865b2f68348b490fda772275e65daf19e4e346ea04c1f6b65",
-      "training_use": false,
-      "validation_model_selection": false,
+      "training_use": true,
+      "validation_model_selection": true,
       "test_truth_read": false,
       "outcomes_inspected": true,
-      "experiments": ["data_audit"],
+      "experiments": ["data_audit", "A-local-v1"],
       "developmental_available": true,
       "pristine_confirmatory_available": false,
-      "notes": "Outcome columns were read for repository data audit; no current-study training or held-out test artifact was found."
+      "notes": "Exploratory grouped cross-validation for first-measurement calibration. See studies/4g/reference/primary.csv and protocol_v1.json."
     },
     {
       "dataset_id": "DCM",
       "source_file": "dataset/dataset_DCM.csv",
       "source_sha256": "5e66e1344cb086add5308cbe31591b94f488cfb758cab8268dac3cc3dea396f2",
-      "training_use": false,
-      "validation_model_selection": false,
+      "training_use": true,
+      "validation_model_selection": true,
       "test_truth_read": false,
       "outcomes_inspected": true,
-      "experiments": ["data_audit"],
+      "experiments": ["data_audit", "A-local-v1"],
       "developmental_available": true,
       "pristine_confirmatory_available": false,
-      "notes": "Outcome columns were read for repository data audit; no current-study training or held-out test artifact was found."
+      "notes": "Exploratory grouped cross-validation for first-measurement calibration. See studies/4g/reference/primary.csv and protocol_v1.json."
     }
   ]
 }

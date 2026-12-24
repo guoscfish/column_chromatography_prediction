@@ -4,10 +4,8 @@ import json
 import numpy as np
 import pandas as pd
 
-from scripts.studies.run_qgeognn_v2_4g_row_lcmd_pilot import (
-    QUALIFICATION_PROTOCOL,
-    load_feature_frame,
-)
+from src.qgeognn_al.active_learning_v2.benchmark_protocol import load_features
+from src.qgeognn_al.resources import ROOT
 from src.qgeognn_al.active_learning_v2.protocol import (
     OUTER_SEEDS,
     batch_size,
@@ -37,8 +35,8 @@ def test_frozen_outer_seeds_and_integer_role_counts() -> None:
 
 
 def test_canonical_counts_are_read_and_checked_against_qualification() -> None:
-    qualified = json.loads(QUALIFICATION_PROTOCOL.read_text())
-    data = load_feature_frame()
+    qualified = json.loads((ROOT / "studies/predictor/final_4g_qualification/protocol.json").read_text())
+    data = load_features()
     assert len(data) == qualified["rows"]
     assert data.canonical_smiles.nunique() == qualified["compounds"]
 

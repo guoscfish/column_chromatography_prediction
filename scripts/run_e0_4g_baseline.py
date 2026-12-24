@@ -10,7 +10,6 @@ split only, and saves the best validation checkpoint.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import importlib.metadata
 import json
 import platform
@@ -24,7 +23,6 @@ import pandas as pd
 import torch
 from rdkit import Chem
 from rdkit import RDLogger
-from rdkit.Chem import Descriptors
 from torch_geometric.data import Data
 from torch_geometric.loader import DataLoader
 
@@ -33,23 +31,18 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts.qgeognn_graphs import build_graph_and_descriptor, qg  # noqa: E402
+from src.qgeognn_al.artifacts import sha256_file  # noqa: E402
+from src.qgeognn_al.data import (  # noqa: E402
+    LOADING_SOLVENT, build_graph_and_descriptor, eluent_descriptor,
+    minmax_transform, qg, stable_sample_id,
+)
+from src.qgeognn_al.resources import BASELINE, verify_baseline  # noqa: E402
 
 
 EXPECTED_SPEC = "Silica-CS 4g"
 V1_LIMIT_ML = 60.0
 V2_LIMIT_ML = 120.0
-ELUENT_SMILES = ["CCCCCC", "CC(OCC)=O", "C(Cl)Cl", "CO", "CCOCC"]
-LOADING_SOLVENT = {"PE": 0.0, "EA": 1.0, "DCM": 2.0}
 RDLogger.DisableLog("rdApp.warning")
-
-
-def sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
 
 
 def write_environment(output_dir: Path) -> None:
@@ -101,11 +94,6 @@ def write_artifact_manifest(output_dir: Path) -> None:
     )
 
 
-def stable_sample_id(source_hash: str, source_row_1based: int) -> str:
-    value = f"4g:{source_hash}:{source_row_1based}".encode("utf-8")
-    return hashlib.sha256(value).hexdigest()[:20]
-
-
 def ratio_valid(value: object) -> bool:
     try:
         left, right = str(value).strip().split("/")
@@ -115,37 +103,8 @@ def ratio_valid(value: object) -> bool:
         return False
 
 
-def eluent_descriptor(value: str) -> np.ndarray:
-    left, right = (float(part) for part in value.split("/"))
-    weights = np.array([left, right, 0.0, 0.0, 0.0], dtype=np.float32)
-    weights /= weights.sum()
-    result = np.zeros(6, dtype=np.float32)
-    for smiles, weight in zip(ELUENT_SMILES, weights):
-        if weight == 0:
-            continue
-        mol = Chem.MolFromSmiles(smiles)
-        result += weight * np.array(
-            [
-                Descriptors.ExactMolWt(mol),
-                Chem.rdMolDescriptors.CalcTPSA(mol),
-                Descriptors.NumRotatableBonds(mol),
-                Descriptors.NumHDonors(mol),
-                Descriptors.NumHAcceptors(mol),
-                Descriptors.MolLogP(mol),
-            ],
-            dtype=np.float32,
-        )
-    return result
-
-
 def minmax_fit(values: np.ndarray) -> dict[str, list[float]]:
     return {"min": values.min(axis=0).tolist(), "max": values.max(axis=0).tolist()}
-
-
-def minmax_transform(values: np.ndarray, scaler: dict[str, list[float]]) -> np.ndarray:
-    minimum = np.asarray(scaler["min"], dtype=np.float32)
-    maximum = np.asarray(scaler["max"], dtype=np.float32)
-    return (values - minimum) / (maximum - minimum + 1e-8)
 
 
 def prepare_data(
@@ -157,7 +116,7 @@ def prepare_data(
     source_hash = sha256_file(source_path)
     df = pd.read_csv(source_path).copy()
     df["source_row_1based"] = np.arange(len(df), dtype=int) + 2
-    df["sample_id"] = [stable_sample_id(source_hash, row) for row in df["source_row_1based"]]
+    df["sample_id"] = [stable_sample_id("4g", source_hash, row) for row in df["source_row_1based"]]
 
     numeric_columns = [
         "Density g/ml",
@@ -435,10 +394,11 @@ def evaluate_checkpoint(
     split_df: pd.DataFrame,
     output_dir: Path,
     batch_size: int,
+    model_dir: Path,
 ) -> dict:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     qg.device = str(device)
-    atom_data, angle_data, _ = build_model_data(
+    atom_data, angle_data, scaler = build_model_data(
         canonical_df, graph_cache, split_df, output_dir
     )
     loaders = {}
@@ -457,11 +417,13 @@ def evaluate_checkpoint(
         descriptor_dim=1827,
     ).to(device)
     checkpoint = torch.load(
-        output_dir / "checkpoints" / "best.pt", map_location=device, weights_only=False
+        model_dir / "checkpoints" / "best.pt", map_location=device, weights_only=False
     )
+    if checkpoint["seed"] != int(split_df["seed"].iloc[0]) or checkpoint["scaler"] != scaler:
+        raise ValueError("Evaluation split or scaler differs from the saved E0 model")
     model.load_state_dict(checkpoint["model_state_dict"])
     previous = {}
-    metrics_path = output_dir / "metrics.json"
+    metrics_path = model_dir / "metrics.json"
     if metrics_path.exists():
         previous = json.loads(metrics_path.read_text(encoding="utf-8"))
     metrics = {
@@ -472,7 +434,7 @@ def evaluate_checkpoint(
         "valid": evaluate(model, *loaders["valid"], device),
         "test": evaluate(model, *loaders["test"], device),
     }
-    metrics_path.write_text(json.dumps(metrics, indent=2), encoding="utf-8")
+    (output_dir / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
     return metrics
 
 
@@ -591,15 +553,18 @@ def train_baseline(
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", type=Path, default=ROOT / "dataset" / "dataset_4g.csv")
-    parser.add_argument("--output-dir", type=Path, default=ROOT / "experiments" / "e0_4g_baseline")
+    parser.add_argument("--output-dir", type=Path, default=ROOT / ".runtime/4g_baseline")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--epochs", type=int, default=1000)
     parser.add_argument("--batch-size", type=int, default=64)
     parser.add_argument("--learning-rate", type=float, default=1e-3)
     parser.add_argument("--patience", type=int, default=100)
-    parser.add_argument("--prepare-only", action="store_true")
-    parser.add_argument("--evaluate-only", action="store_true")
-    parser.add_argument("--reuse-cache", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--prepare-only", action="store_true")
+    mode.add_argument("--evaluate-only", action="store_true",
+                      help="Evaluate the local checkpoint, or the frozen E0 baseline on a fresh run.")
+    parser.add_argument("--reuse-cache", action="store_true",
+                        help="Use the prepared output cache, or the verified 4 g inputs on a fresh run.")
     parser.add_argument(
         "--conformer-policy",
         choices=["first_embedded", "lowest_energy"],
@@ -607,11 +572,23 @@ def main() -> None:
     )
     args = parser.parse_args()
 
+    if args.output_dir.resolve().is_relative_to(BASELINE):
+        parser.error("The frozen baseline is read-only. Choose a separate --output-dir.")
+    model_dir = args.output_dir
+    if args.evaluate_only and not (model_dir / "checkpoints/best.pt").exists():
+        model_dir = BASELINE
+    cache_dir = args.output_dir
+    if model_dir == BASELINE or (args.reuse_cache and not (cache_dir / "canonical_4g.csv").exists()):
+        cache_dir = BASELINE
+        verify_baseline()
+        if (args.source.resolve() != ROOT / "dataset/dataset_4g.csv"
+                or args.seed != 42 or args.conformer_policy != "first_embedded"):
+            parser.error("Frozen E0 inputs require the original 4 g CSV, seed 42 and first_embedded.")
     args.output_dir.mkdir(parents=True, exist_ok=True)
     write_environment(args.output_dir)
-    if args.reuse_cache:
-        canonical_df = pd.read_csv(args.output_dir / "canonical_4g.csv")
-        graph_cache = torch.load(args.output_dir / "graph_cache_4g.pt", weights_only=False)
+    if args.reuse_cache or cache_dir == BASELINE:
+        canonical_df = pd.read_csv(cache_dir / "canonical_4g.csv")
+        graph_cache = torch.load(cache_dir / "graph_cache_4g.pt", weights_only=False)
     else:
         canonical_df, graph_cache = prepare_data(
             args.source, args.output_dir, args.seed, args.conformer_policy
@@ -639,7 +616,7 @@ def main() -> None:
         return
     if args.evaluate_only:
         metrics = evaluate_checkpoint(
-            canonical_df, graph_cache, split_df, args.output_dir, args.batch_size
+            canonical_df, graph_cache, split_df, args.output_dir, args.batch_size, model_dir
         )
         write_artifact_manifest(args.output_dir)
         print(json.dumps(metrics, ensure_ascii=False))
